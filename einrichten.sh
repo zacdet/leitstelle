@@ -15,11 +15,14 @@ settings="$HOME/.claude/settings.json"
 claudemd="$HOME/.claude/CLAUDE.md"
 sync='git -C "$HOME/.claude/matt" pull --ff-only -q >/dev/null 2>&1 || true'
 
-# 1. Offiziellen Marketplace sicherstellen und mattpocock-skills für den Benutzer installieren
+# 1. Offiziellen Marketplace sicherstellen, auf den neuesten Stand bringen und mattpocock-skills für den
+#    Benutzer installieren bzw. aktualisieren. Ohne Update installiert ein veralteter Katalog eine alte Version.
 if ! claude plugin marketplace list 2>/dev/null | grep -q 'claude-plugins-official'; then
   claude plugin marketplace add anthropics/claude-plugins-official
 fi
+claude plugin marketplace update claude-plugins-official
 claude plugin install mattpocock-skills@claude-plugins-official --scope user
+claude plugin update mattpocock-skills@claude-plugins-official --scope user
 
 # 2. Schalter: mattpocock an, superpowers aus (auch wenn superpowers später installiert wird).
 #    Dazu ein SessionStart-Hook, der diesen Ordner beim Start jeder Session still aktualisiert (nur wenn er ein Git-Klon ist).
