@@ -41,8 +41,8 @@ touch "$claudemd"
 grep -qxF '## Arbeitsweise' "$claudemd" || printf '\n## Arbeitsweise\n' >>"$claudemd"
 for datei in arbeitsweise lokal; do
   zeile="@~/.claude/matt/$datei.md"
-  # Die deutsche Fassung (…_de.md) zählt als vorhanden, damit beide nicht doppelt geladen werden.
-  grep -qxE "@~/\.claude/matt/${datei}(_de)?\.md" "$claudemd" || printf '\n%s\n' "$zeile" >>"$claudemd"
+  # Die englische Fassung (…_en.md) zählt als vorhanden, damit beide nicht doppelt geladen werden.
+  grep -qxE "@~/\.claude/matt/${datei}(_en)?\.md" "$claudemd" || printf '\n%s\n' "$zeile" >>"$claudemd"
 done
 
 echo "Fertig. Gilt ab der nächsten Session."

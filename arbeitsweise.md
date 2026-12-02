@@ -1,81 +1,81 @@
-# How I work: Matt Pocock's skills instead of superpowers
+# Arbeitsweise: Matt-Pocock-Skills statt superpowers
 
-Personal rules that apply in every repo and on every machine. They are not stored in the repos and affect
-no one else. A repo's own rules (`CLAUDE.md`, `docs/agents/`) take precedence, with one exception:
-superpowers (see below).
+Persönliche Regeln, gelten in jedem Repo und auf jedem Rechner. Sie stehen nicht in den Repos und
+betreffen niemanden sonst. Die Regeln eines Repos (`CLAUDE.md`, `docs/agents/`) gehen vor, mit einer
+Ausnahme: superpowers (siehe unten).
 
-Whatever applies only to this user (tracker, projects, ticket id, assignee) is in `lokal.md`.
-If a step needs a detail that is missing there: ask, don't guess.
+Was nur für diesen Benutzer gilt (Tracker, Projekte, Ticket-Kennung, Assignee), steht in `lokal.md`.
+Fehlt dort eine Angabe, die ein Schritt braucht: fragen, nicht raten.
 
 ## Agent skills
 
 ### Issue tracker
 
-See `lokal.md`. In general:
+Siehe `lokal.md`. Allgemein:
 
-- Search for duplicates before creating a ticket.
-- Sub-tickets use the parent relation, blockers use the native relation, not text.
-- Add or remove labels one at a time; never replace the whole list.
-- Tickets with a different assignee: don't change their status, only comment.
+- Vor dem Anlegen nach Dubletten suchen.
+- Unterticket über die Parent-Relation, Blocker als native Relation, nicht als Text.
+- Labels einzeln hinzufügen oder entfernen, nie die ganze Liste ersetzen.
+- Tickets mit anderem Assignee: Status nicht ändern, nur kommentieren.
 
 ### Triage labels
 
-The five standard labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
+Die fünf Standard-Labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`.
 
 ### Domain docs
 
-Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. Both are created only during grilling.
+Single-context: ein `GLOSSARY.md` und `docs/adr/` an der Repo-Wurzel. Beides entsteht erst beim Grillen.
 
-## Flow
+## Ablauf
 
-`/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement` per ticket → `/retro`.
+`/grill-with-docs` → `/to-spec` → `/to-tickets` → je Ticket `/implement` → `/retro`.
 
-Below, `<TICKET>` stands for the ticket id from `lokal.md` (e.g. `ABC-123`), and `<ticket>` for the same id
-in lowercase.
+`<TICKET>` steht unten für die Ticket-Kennung aus `lokal.md` (z. B. `ABC-123`), `<ticket>` für dieselbe
+Kennung kleingeschrieben.
 
-- The agent cannot start the steps that the human starts. So every step ends with a line
-  **Next step:** with the exact command, including `/clear` and the ticket number
-  (e.g. `/clear`, then `/implement <TICKET>`).
-- Grilling, spec and tickets run in one context. Then `/clear`; every `/implement` starts fresh.
-- A small change that fits in one session: recommend `/implement` right after grilling.
-- Alternative for large specs, only when the human calls it: `/mattpocock-skills:implement-spec`.
-  The integration branch is its own `feat/<ticket>-<short>` branch, never the default branch.
-- When the human writes "merged" after a PR (in any language): **Finishing** (below), then the next step.
+- Die Schritte, die der Mensch startet, kann der Agent nicht selbst aufrufen. Deshalb endet jeder
+  Schritt mit einer Zeile **Nächster Schritt:** mit dem genauen Befehl, einschließlich `/clear` und
+  Ticketnummer (z. B. `/clear`, dann `/implement <TICKET>`).
+- Grillen, Spec und Tickets laufen in einem Kontext. Danach `/clear`; jedes `/implement` startet frisch.
+- Kleine Änderung, die in eine Session passt: nach dem Grillen direkt `/implement` empfehlen.
+- Alternative für große Specs, nur wenn der Mensch sie aufruft: `/mattpocock-skills:implement-spec`.
+  Der Integrations-Branch ist ein eigener `feat/<ticket>-<kurz>`-Branch, nie der Default-Branch.
+- Schreibt der Mensch nach einem PR „gemergt“: **Abschluss** (unten), dann der nächste Schritt.
 
-## Implementation
+## Umsetzung
 
-1. Move the ticket to `In Progress`. A small change without a ticket: create one first.
-2. Branch `feat/<ticket>-<short>` (or `fix/`, `docs/`) from the repo's default branch
-   (`git symbolic-ref --short refs/remotes/origin/HEAD`). Never commit to the default branch.
-3. `/tdd` at the points agreed in the spec.
-4. Check commands from the repo docs or `package.json`. The actual output goes into the PR.
-5. The commit subject ends with `(<TICKET>)`.
-6. Push, open a PR against the default branch, move the ticket to `In Review`.
+1. Ticket auf `In Progress`. Kleine Änderung ohne Ticket: erst eins anlegen.
+2. Branch `feat/<ticket>-<kurz>` (bzw. `fix/`, `docs/`) vom Default-Branch des Repos
+   (`git symbolic-ref --short refs/remotes/origin/HEAD`). Nie auf den Default-Branch committen.
+3. `/tdd` an den in der Spec vereinbarten Stellen.
+4. Prüfbefehle aus der Repo-Doku bzw. `package.json`. Die tatsächliche Ausgabe kommt in den PR.
+5. Commit-Betreff endet auf `(<TICKET>)`.
+6. Push, PR gegen den Default-Branch, Ticket auf `In Review`.
 
 ## Review
 
-- Always `mattpocock-skills:code-review` with the full name; the short name hits the built-in review.
-- Fixed point: the default branch. Spec source: `(<TICKET>)` in the commit → ticket → its parent.
+- Immer `mattpocock-skills:code-review` mit vollem Namen; der kurze Name trifft das eingebaute Review.
+- Fester Punkt: der Default-Branch. Spec-Quelle: `(<TICKET>)` im Commit → Ticket → dessen Parent.
 
-## Merge and finishing
+## Merge und Abschluss
 
-- The human merges, or says explicitly "merge it". Then `gh pr merge <n> --squash --delete-branch`.
-- A ticket is done when the checks with their output are in the PR, the PR is merged, the ticket is
-  `Done` (with a closing comment and the PR link), and the branch is deleted remotely and locally.
-  If the repo asks for more (e.g. deploy and a live check before `Done`), the repo wins.
-- After the last ticket of a spec: close the spec ticket the same way, then `/retro`.
+- Der Mensch merged oder sagt ausdrücklich „merge es“. Dann `gh pr merge <n> --squash --delete-branch`.
+- Fertig ist ein Ticket, wenn die Prüfungen mit Ausgabe im PR stehen, der PR gemergt ist, das Ticket auf
+  `Done` steht (mit Abschluss-Kommentar und PR-Link) und der Branch remote und lokal gelöscht ist.
+  Verlangt das Repo mehr (z. B. Deploy und Live-Prüfung vor `Done`), gilt das Repo.
+- Nach dem letzten Ticket einer Spec: Spec-Ticket ebenso schließen, dann `/retro`.
 
 ## superpowers
 
-Turned off. If a repo asks for superpowers skills, follow the intent of that rule with these commands:
+Abgeschaltet. Verlangt ein Repo superpowers-Skills, gilt die Absicht der Regel mit diesen Befehlen:
 
-| Repo asks for | Instead |
+| Repo verlangt | Stattdessen |
 | --- | --- |
 | `brainstorming` | `/grill-with-docs` |
-| `writing-plans` | `/to-spec`, then `/to-tickets` |
-| `subagent-driven-development`, `executing-plans` | `/implement` per ticket or `/mattpocock-skills:implement-spec` |
+| `writing-plans` | `/to-spec`, dann `/to-tickets` |
+| `subagent-driven-development`, `executing-plans` | `/implement` je Ticket oder `/mattpocock-skills:implement-spec` |
 | `test-driven-development` | `/tdd` |
 | `systematic-debugging` | `/diagnosing-bugs` |
-| `verification-before-completion`, `requesting-code-review` | Checks with output, `mattpocock-skills:code-review` |
+| `verification-before-completion`, `requesting-code-review` | Prüfung mit Ausgabe, `mattpocock-skills:code-review` |
 
-If a `superpowers:` skill shows up anyway: don't use it, and tell the human.
+Taucht trotzdem ein `superpowers:`-Skill auf: nicht nutzen und dem Menschen melden.
