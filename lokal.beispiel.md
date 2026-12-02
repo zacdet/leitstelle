@@ -1,23 +1,44 @@
 # Lokale Angaben (Vorlage)
 
 `einrichten.sh` kopiert diese Datei nach `lokal.md`, wenn es die noch nicht gibt. `lokal.md` bleibt auf
-dem Rechner und kommt nicht ins Repo. Beispiele unten anpassen, Unpassendes löschen.
+dem Rechner und kommt nicht ins Repo. Eines der Beispiele unten nehmen, anpassen, den Rest löschen.
 
-## Issue tracker
+Hat ein Repo eine eigene Einstellung (`docs/agents/issue-tracker.md`, z. B. aus
+`/setup-matt-pocock-skills`), gilt die des Repos. Für eigene Repos ist das der einfachste Weg. `lokal.md`
+ist für Repos, in die nichts davon soll.
 
-**Beispiel Linear:** Linear, Team **ABC**, Ticket-Kennung `ABC-<n>` (Branch: `feat/abc-<n>-<kurz>`).
+## Beispiel 1: ein Tracker für alle Repos (Linear)
+
+Linear, Team **ABC**, Ticket-Kennung `ABC-<n>` (Branch: `feat/abc-<n>-<kurz>`).
 Zugriff über den Linear-MCP. Unterticket über `parentId`, Blocker über `blockedBy`, Labels über
 `addLabels` / `removeLabels`.
-
-**Beispiel GitHub Issues:** Issues im jeweiligen Repo über `gh issue`, Kennung `#<n>`
-(Branch: `feat/<n>-<kurz>`).
 
 - Assignee: <dein Name, oder „keiner“>
 
 Projekt je Repo (Name des Repo-Ordners):
 
-| Repo | Projekt |
+| Repo | Linear-Projekt |
 | --- | --- |
 | mein-repo | Mein Projekt |
 
 Repo nicht in der Tabelle: vor dem ersten Ticket nach dem Projekt fragen.
+
+## Beispiel 2: Tracker je Repo (GitHub oder lokal)
+
+Tracker je Repo (Name des Repo-Ordners):
+
+| Repo | Tracker |
+| --- | --- |
+| mein-projekt | GitHub Issues (`gh issue`), Kennung `#<n>`, Branch `feat/<n>-<kurz>` |
+| notizen-app | Lokal: Markdown unter `.scratch/<feature>/` im Repo, Kennung `<feature>/<NN>`, Branch `feat/<feature>-<NN>` |
+
+**GitHub:** Issues des Repos über `gh issue`. Unterticket über Sub-Issues, sonst `Part of #<n>` oben im
+Text. Labels mit `--add-label` / `--remove-label`.
+
+**Lokal:** Spec in `.scratch/<feature>/spec.md`, Tickets in `.scratch/<feature>/issues/<NN>-<slug>.md`
+(ab `01` nummeriert, eine Datei je Ticket). Status als `Status:`-Zeile oben, Blocker als
+`Blocked by: <NN>, <NN>`, Kommentare unten unter `## Comments`. Sollen die Tickets nicht mit ins Repo,
+steht `.scratch/` in dessen `.gitignore`.
+
+- Assignee: keiner.
+- Repo nicht in der Tabelle: vor dem ersten Ticket fragen, welcher Tracker gilt.
