@@ -1,61 +1,61 @@
-# Spickzettel: Arbeiten mit Claude (Matt-Pocock-Ablauf)
+# Cheat sheet: working with Claude (Matt Pocock flow)
 
-Für dich. Was du wann tippst. Die Regeln für den Agenten stehen in `arbeitsweise.md`.
+For you. What to type when. The rules for the agent are in `arbeitsweise.md`.
 
-## Session starten
+## Starting a session
 
-- Immer an der **Repo-Wurzel** starten, nie im Ordner darüber.
-- Kurz prüfen: `/superpowers` tippen, es darf nichts kommen.
+- Always start at the **repo root**, never in the folder above it.
+- Quick check: type `/superpowers`. Nothing should come up.
 
-## Groß oder klein?
+## Big or small?
 
-- **Klein:** passt in eine Session, ein PR. → `/grill-with-docs`, dann direkt `/implement`.
-- **Groß:** mehrere PRs oder Tage. → Grillen, Spec, Tickets, dann je Ticket `/implement`.
+- **Small:** fits in one session, one PR. → `/grill-with-docs`, then straight to `/implement`.
+- **Big:** several PRs or days. → Grilling, spec, tickets, then `/implement` per ticket.
 
-Im Zweifel mit `/grill-with-docs` anfangen. Claude sagt am Ende, welcher Weg passt.
+When in doubt, start with `/grill-with-docs`. At the end, Claude tells you which way fits.
 
-## Großer Ablauf
+## Big flow
 
-| # | Du tippst | Was du dabei tust |
+| # | You type | What you do |
 | --- | --- | --- |
-| 1 | `/grill-with-docs <Idee in 1–2 Sätzen>` | Fragen beantworten. „Empfehlung ok“ reicht. |
-| 2 | `/to-spec` | Testpunkte bestätigen. Claude legt die Spec im Tracker an. |
-| 3 | `/to-tickets` | Aufteilung prüfen, dann „ok“. |
+| 1 | `/grill-with-docs <idea in 1–2 sentences>` | Answer the questions. "Recommendation ok" is enough. |
+| 2 | `/to-spec` | Confirm the test points. Claude creates the spec in the tracker. |
+| 3 | `/to-tickets` | Check the split, then "ok". |
 | 4 | `/clear` | – |
-| 5 | `/implement <TICKET>` | Nichts, bis der PR da ist. |
-| 6 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf. |
-| 7 | `/clear`, dann `/implement` fürs nächste Ticket | Bis alle Tickets durch sind. |
-| 8 | `/retro` | Sagen, welche Vorschläge umgesetzt werden. |
+| 5 | `/implement <TICKET>` | Nothing, until the PR is there. |
+| 6 | Read and merge the PR | Then tell Claude: "merged". Claude cleans up. |
+| 7 | `/clear`, then `/implement` for the next ticket | Until all tickets are done. |
+| 8 | `/retro` | Say which suggestions to adopt. |
 
-Schritte 1–3 in **einer** Session. Claude nennt nach jedem Schritt den nächsten Befehl.
+Steps 1–3 in **one** session. After each step, Claude names the next command.
 
-### Alternative für große Sachen
+### Alternative for big things
 
-Ab etwa 5 Tickets: statt 5–7 einmal `/mattpocock-skills:implement-spec <Spec-TICKET>`. Claude baut alle
-freien Tickets parallel in Worktrees und führt sie auf einem Sammel-Branch zusammen; du prüfst nur
-den Sammel-PR.
+From about 5 tickets: instead of steps 5–7, run `/mattpocock-skills:implement-spec <spec TICKET>` once.
+Claude builds all unblocked tickets in parallel in worktrees and merges them onto an integration branch;
+you only review the integration PR.
 
-## Kleiner Ablauf
+## Small flow
 
-| # | Du tippst | Was du dabei tust |
+| # | You type | What you do |
 | --- | --- | --- |
-| 1 | `/grill-with-docs <Idee>` | Fragen beantworten. |
-| 2 | `/implement` | Claude legt das Ticket an und baut. |
-| 3 | PR mergen, dann „gemergt“ | – |
+| 1 | `/grill-with-docs <idea>` | Answer the questions. |
+| 2 | `/implement` | Claude creates the ticket and builds. |
+| 3 | Merge the PR, then "merged" | – |
 
-## Parallel arbeiten
+## Working in parallel
 
-- Verschiedene Repos: je Repo eine Session.
-- Dasselbe Repo: jede Aufgabe mit eingeschaltetem Worktree (App) bzw. eigenem Worktree.
-- Planen nacheinander, `/implement` parallel. 2–3 Sessions gleichzeitig sind realistisch.
+- Different repos: one session per repo.
+- Same repo: each task with worktree turned on (app) or its own worktree.
+- Plan one after another, `/implement` in parallel. 2–3 sessions at a time is realistic.
 
-## Wenn etwas hakt
+## When something is stuck
 
-- Claude hat etwas falsch verstanden: `/wait-what`.
-- Etwas ist kaputt, Ursache unklar: `/diagnosing-bugs`.
-- Unklar, welcher Befehl passt: `/ask-matt <Situation>`.
-- Session sehr lang: an einer Schrittgrenze `/compact`.
+- Claude misunderstood something: `/wait-what`.
+- Something is broken and the cause is unclear: `/diagnosing-bugs`.
+- Not sure which command fits: `/ask-matt <situation>`.
+- Session very long: `/compact` at a step boundary.
 
-## Neues Repo
+## New repo
 
-In `lokal.md` eine Zeile in die Tabelle „Projekt je Repo“ eintragen. Sonst nichts.
+Add a line to the "project per repo" table in `lokal.md`. Nothing else.
