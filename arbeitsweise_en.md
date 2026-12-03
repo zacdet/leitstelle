@@ -8,7 +8,8 @@ The building blocks are Matt Pocock's skills (`mattpocock-skills`). Who starts t
 the skills in this repo: `leitstelle` (dispatch), `erkundung` (planning), `umsetzen` (implementation) and
 `nachbesprechung` (retro). The skills themselves are written in German.
 
-Whatever applies only to this user (tracker, projects, ticket id, assignee) is in `lokal.md`.
+Whatever applies only to this user (tracker, projects, ticket id, assignee, the Leitstelle's starting
+values) is in `lokal.md`.
 If a step needs a detail that is missing there: ask, don't guess.
 
 ## Agent skills

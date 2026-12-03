@@ -42,3 +42,12 @@ steht `.scratch/` in dessen `.gitignore`.
 
 - Assignee: keiner.
 - Repo nicht in der Tabelle: vor dem ersten Ticket fragen, welcher Tracker gilt.
+
+## Leitstelle (optional, gilt mit jedem Tracker)
+
+Startwerte für `/leitstelle`. Fehlt der Abschnitt oder eine Zeile, gilt der Wert in Klammern. Im Chat
+der Leitstelle lassen sich beide Zahlen für die laufende Sitzung ändern (`Grenze 7`, `Schwelle 90 %`).
+
+- Grenze: 5 (so viele Trupps laufen höchstens gleichzeitig; hängt am Rechner)
+- Schwelle: 80 % (ab diesem Anteil des 5-Stunden-Limits startet kein Trupp mehr; hängt am Tarif)
+- Modell der Untersessions: (leer: dasselbe Modell wie die Leitstelle)

@@ -26,8 +26,10 @@ Sie braucht die Session-Werkzeuge der Desktop-App (`mcp__ccd_session__start_sess
 - **Wahrheit:** der Tracker (Status, Blocker, Assignee), dazu `gh` für PRs und `list_sessions` für
   Sessions. Die Leitstelle führt keine eigene Liste. Meldungen von Untersessions sind Behauptungen,
   bis der Abgleich sie bestätigt.
-- **Grenze:** höchstens 5 Trupps gleichzeitig. **Schwelle:** 80 % des 5-Stunden-Limits.
-  Beide ändert der Mensch im Chat (`Grenze 7`, `Schwelle 90 %`); der neue Wert gilt ab sofort.
+- **Grenze:** so viele Trupps laufen höchstens gleichzeitig. **Schwelle:** ab diesem Anteil des
+  5-Stunden-Limits startet kein Trupp mehr. Die Startwerte stehen in `lokal.md` unter „Leitstelle“;
+  fehlen sie dort, gelten 5 und 80 %. Der Mensch ändert beide im Chat (`Grenze 7`,
+  `Schwelle 90 %`); das gilt ab sofort, nur für diese Leitstelle, und ändert `lokal.md` nicht.
 
 ## Jeder Zug
 
@@ -92,7 +94,8 @@ Welche Session ein alarmierter Einsatz bekommt:
 In Reihenfolge der Tracker-Priorität, je Start:
 
 1. **Platz:** laufende Trupps unter der Grenze. Erkundungen zählen nicht mit.
-2. **Last:** `uptime`, Regel in `~/.claude/CLAUDE.md`.
+2. **Last:** Nennen die Regeln des Rechners (`~/.claude/CLAUDE.md`) eine Lastgrenze: `uptime`
+   dagegen prüfen. Sonst entfällt der Schritt.
 3. **Verbrauch:** `get_usage`, 5-Stunden-Limit unter der Schwelle.
 4. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 

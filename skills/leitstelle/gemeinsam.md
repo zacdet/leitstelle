@@ -73,13 +73,16 @@ App-Branch, der vom Default-Branch abweichen kann. Vor dem ersten Befehl, der Ab
 
 1. `git fetch`, dann `git merge --ff-only origin/<Default-Branch>`; das bringt den sauberen Worktree
    auf den aktuellen Stand (der Auto-Modus sperrt `git reset --hard`).
-2. `schwer npm ci` (bzw. der Install-Befehl des Repos).
+2. Abhängigkeiten mit dem Install-Befehl des Repos installieren (z. B. `npm ci`), nach **Prüfen**.
 
 ## Prüfen
 
-Jeder schwere Befehl (Typecheck, Tests, Lint, Build, Install) läuft über `schwer`, mit großzügigem
-Timeout, und nur für den eigenen **Ausschnitt**: betroffenes Paket, betroffene Dateien, betroffene
-Testdateien. Wie der Ausschnitt im Repo geprüft wird (Lint je Datei, Type-check je Paket, e2e je
-Spec), steht in den Prüfbefehlen des Repos. Das geht jeder Anweisung „volle Suite am Ende“ und jedem
-Ticket-Kriterium „repo-weit“ vor; repo-weit prüft die CI am PR. Der PR-Text nennt, was lokal
-ungeprüft blieb. Einzelheiten: `~/.claude/CLAUDE.md`.
+Schwere Befehle (Typecheck, Tests, Lint, Build, Install) laufen nur für den eigenen **Ausschnitt**:
+betroffenes Paket, betroffene Dateien, betroffene Testdateien. Wie der Ausschnitt im Repo geprüft
+wird (Lint je Datei, Type-check je Paket, e2e je Spec), steht in den Prüfbefehlen des Repos. Das
+geht jeder Anweisung „volle Suite am Ende“ und jedem Ticket-Kriterium „repo-weit“ vor; repo-weit
+prüft die CI am PR. Der PR-Text nennt, was lokal ungeprüft blieb.
+
+Gibt es auf dem Rechner `schwer` (`command -v schwer`), läuft jeder schwere Befehl darüber, mit
+großzügigem Timeout; Einzelheiten stehen dann in `~/.claude/CLAUDE.md`. Ohne `schwer` laufen sie
+direkt.

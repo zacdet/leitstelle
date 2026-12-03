@@ -7,7 +7,8 @@ Ausnahme: superpowers (siehe unten).
 Die Bausteine sind Matt Pococks Skills (`mattpocock-skills`). Wer den nächsten Schritt startet,
 regeln die eigenen Skills `leitstelle`, `erkundung`, `umsetzen` und `nachbesprechung`.
 
-Was nur für diesen Benutzer gilt (Tracker, Projekte, Ticket-Kennung, Assignee), steht in `lokal.md`.
+Was nur für diesen Benutzer gilt (Tracker, Projekte, Ticket-Kennung, Assignee, Startwerte der
+Leitstelle), steht in `lokal.md`.
 Fehlt dort eine Angabe, die ein Schritt braucht: fragen, nicht raten.
 
 ## Agent skills
