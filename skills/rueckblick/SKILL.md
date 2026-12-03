@@ -1,0 +1,63 @@
+---
+name: rueckblick
+description: "Rückblick über alle Sessions einer abgeschlossenen Spec: Vorschläge, wie die Umgebung des Agenten besser wird. Nur aufrufen, wenn ein Auftrag oder der Mensch `rueckblick` ausdrücklich nennt."
+argument-hint: "<Spec-TICKET> <Session-ID> …"
+---
+
+# Rückblick
+
+Aus den Sessions einer Spec Vorschläge ableiten, die die **Umgebung** des Agenten verbessern:
+Regeln, Prüfungen, Skills, Zugänge. Argumente: `$ARGUMENTS`
+
+Lies zuerst `~/.claude/skills/leitstand/gemeinsam.md` vollständig.
+
+## 1. Schreibregeln
+
+Das Skill-Werkzeug mit `mattpocock-skills:writing-for-agents` aufrufen.
+
+## 2. Quellen lesen
+
+Je genannter Session das Protokoll lesen, per Subagent, damit nur die Befunde hier landen:
+
+- In der App: `mcp__ccd_session_mgmt__export_transcript` bzw. `search_session_transcripts`.
+- Sonst: die Logs unter `~/.claude/projects/`. Worktree-Sessions liegen in einem eigenen
+  Projektordner, nicht in dem des Repos.
+
+Dazu die Spec mit Untertickets, die PRs und ihre Review-Befunde. Fehlen Session-IDs: Sessions
+suchen, deren Titel mit einer Ticket-Kennung der Spec beginnt.
+
+Fertig, wenn jede genannte Session gelesen ist oder als unlesbar genannt wird.
+
+## 3. Kandidaten suchen
+
+- **Eingaben des Menschen:** Erwartet sind fünf Arten: Vorhaben nennen, Grill-Fragen beantworten,
+  ein OK, `merge`, Vorschläge wählen. Jede weitere Eingabe einzeln aufführen (Session, Wortlaut) und
+  dazu, welche Regel oder welcher Skill sie überflüssig gemacht hätte. Das ist die Mängelliste.
+- **Angenommen:** Einträge, denen der Mensch widersprochen hat, und Menschenfragen, die er nur
+  durchgewinkt hat. Beides verschiebt die Grenze in `gemeinsam.md`.
+- **Navigation:** Wo hat eine Session lange nach einer Information gesucht? Hilft ein Zeiger?
+- **Automatische Prüfungen:** Welchen Fehler hätte Lint, Typen, Test oder CI gefangen? Erst die
+  vorhandenen Prüfbefehle und die CI lesen: Eine Prüfung, die es gibt, aber nicht läuft, ist der Befund.
+- **Standards:** Was hat das Review übersehen? Mechanisches wird eine Prüfung, nur echte
+  Ermessensfragen werden eine Regel fürs Review.
+- **Steuerdateien:** Zeilen in `CLAUDE.md` und den Skills, die nichts am Verhalten ändern, und
+  Regeln, die besser eine Prüfung wären.
+- **Werkzeuge:** teure Aufrufe, die sich straffen lassen.
+- **Zugang:** Informationen, die einer Session gefehlt haben.
+- **Nachziehen und Konflikte:** Tickets, die sich in die Quere kamen. Das ist ein Befund für die
+  Schnittregeln in `~/.claude/skills/planen/vorlagen.md`.
+
+Fertig, wenn jede Kategorie einen Befund oder ein ausdrückliches „nichts“ hat.
+
+## 4. Vorlegen
+
+Die Kandidaten nach Schwere geordnet zeigen, je einer mit Beleg (Session, Stelle) und dem
+vorgeschlagenen Eingriff. Der Mensch wählt: **Meldung** `WARTET`.
+
+## 5. Umsetzen
+
+Nur die gewählten Vorschläge umsetzen, nach den Regeln des jeweiligen Ortes: im Repo über Ticket,
+Branch und PR; in `~/.claude/` nach den Veröffentlichungs-Regeln in `~/.claude/CLAUDE.md`.
+
+Fertig, wenn jeder gewählte Vorschlag umgesetzt oder mit Grund zurückgestellt ist. **Meldung**
+`FERTIG` mit der Liste.
