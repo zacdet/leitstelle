@@ -1,4 +1,4 @@
-# Spickzettel: Arbeiten mit Claude (Matt-Pocock-Ablauf)
+# Spickzettel: Arbeiten mit der Leitstelle
 
 Für dich. Was du wann tippst. Die Regeln für den Agenten stehen in `arbeitsweise.md`.
 
@@ -7,47 +7,45 @@ Für dich. Was du wann tippst. Die Regeln für den Agenten stehen in `arbeitswei
 - Immer an der **Repo-Wurzel** starten, nie im Ordner darüber.
 - Kurz prüfen: `/superpowers` tippen, es darf nichts kommen.
 
-## Groß oder klein?
+## Mit Leitstelle (Desktop-App)
 
-- **Klein:** passt in eine Session, ein PR. → `/grill-with-docs`, dann direkt `/implement`.
-- **Groß:** mehrere PRs oder Tage. → Grillen, Spec, Tickets, dann je Ticket `/implement`.
+Eine Session je Repo ist die Leitstelle. Sie startet alle anderen Sessions selbst.
 
-Im Zweifel mit `/grill-with-docs` anfangen. Claude sagt am Ende, welcher Weg passt.
+| # | Du tippst | Wo | Was passiert |
+| --- | --- | --- | --- |
+| 1 | `/leitstelle <Spec-TICKET, Tickets oder Idee>` | Leitstelle | Sie startet eine Erkundung oder je freiem Ticket einen Trupp. |
+| 2 | Grill-Fragen beantworten. „Empfehlung ok“ reicht. | Erkundung | Nur Fragen zu Umfang, Kunde, Daten, Kosten kommen bei dir an. |
+| 3 | Den Entschluss bestätigen („ok“) | Erkundung | Spec und Tickets entstehen im Tracker. Kleine Einsätze brauchen kein OK. |
+| 4 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. |
+| 5 | Vorschläge wählen („1–3 umsetzen“) | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
+| 6 | „Ja“ zum Einrücken | Leitstelle | Sessions werden archiviert, Branches gelöscht. |
 
-## Großer Ablauf
+Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf dich“, „Läuft“, „Fertig“.
+
+- `weiter`: Abgleich wiederholen, wenn etwas hängen geblieben scheint.
+- Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
+- `Grenze 7`, `Schwelle 90 %`: mehr oder weniger Trupps gleichzeitig, früher oder später aufhören.
+
+### Meldungen der Sessions
+
+| Meldung | Bedeutet |
+| --- | --- |
+| `LAGEMELDUNG` | Zwischenstand. Die Session arbeitet weiter. |
+| `SPRECHWUNSCH` | Du musst dort antworten. |
+| `MAYDAY` | Die Session hängt und sagt, was sie braucht. |
+| `FEUER AUS` | Ergebnis steht: Tickets, PR oder Vorschläge. |
+
+## Ohne Leitstelle (Terminal oder einzelne Session)
 
 | # | Du tippst | Was du dabei tust |
 | --- | --- | --- |
-| 1 | `/grill-with-docs <Idee in 1–2 Sätzen>` | Fragen beantworten. „Empfehlung ok“ reicht. |
-| 2 | `/to-spec` | Testpunkte bestätigen. Claude legt die Spec im Tracker an. |
-| 3 | `/to-tickets` | Aufteilung prüfen, dann „ok“. |
-| 4 | `/clear` | – |
-| 5 | `/implement <TICKET>` | Nichts, bis der PR da ist. |
-| 6 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf. |
-| 7 | `/clear`, dann `/implement` fürs nächste Ticket | Bis alle Tickets durch sind. |
-| 8 | `/retro` | Sagen, welche Vorschläge umgesetzt werden. |
+| 1 | `erkundung <TICKET oder Idee in 1–2 Sätzen>` | Fragen beantworten, den Entschluss bestätigen. |
+| 2 | `/clear`, dann `umsetzen <TICKET>` | Nichts, bis der PR da ist. |
+| 3 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf. |
+| 4 | Schritt 2–3 je Ticket | Bis alle Tickets durch sind. |
+| 5 | `nachbesprechung <Spec-TICKET>` | Sagen, welche Vorschläge umgesetzt werden. |
 
-Schritte 1–3 in **einer** Session. Claude nennt nach jedem Schritt den nächsten Befehl.
-
-### Alternative für große Sachen
-
-Ab etwa 5 Tickets: statt 5–7 einmal `/mattpocock-skills:implement-spec <Spec-TICKET>`. Claude baut alle
-freien Tickets parallel in Worktrees und führt sie auf einem Sammel-Branch zusammen; du prüfst nur
-den Sammel-PR.
-
-## Kleiner Ablauf
-
-| # | Du tippst | Was du dabei tust |
-| --- | --- | --- |
-| 1 | `/grill-with-docs <Idee>` | Fragen beantworten. |
-| 2 | `/implement` | Claude legt das Ticket an und baut. |
-| 3 | PR mergen, dann „gemergt“ | – |
-
-## Parallel arbeiten
-
-- Verschiedene Repos: je Repo eine Session.
-- Dasselbe Repo: jede Aufgabe mit eingeschaltetem Worktree (App) bzw. eigenem Worktree.
-- Planen nacheinander, `/implement` parallel. 2–3 Sessions gleichzeitig sind realistisch.
+Claude nennt nach jedem Schritt den nächsten Befehl. Ein kleiner Einsatz ist nach Schritt 1 schon beim PR.
 
 ## Wenn etwas hakt
 

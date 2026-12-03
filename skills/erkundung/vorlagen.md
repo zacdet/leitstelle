@@ -1,4 +1,4 @@
-# Vorlagen für `planen`
+# Vorlagen für `erkundung`
 
 Beide Vorlagen nennen Fachbegriffe aus dem Glossar des Repos und beachten dessen ADRs. Statt
 Dateipfaden und Code stehen Schnittstellen und Verhalten darin; Pfade veralten. Ausnahme: ein

@@ -1,8 +1,12 @@
-# How I work: Matt Pocock's skills instead of superpowers
+# How I work: Leitstelle
 
 Personal rules that apply in every repo and on every machine. They are not stored in the repos and affect
 no one else. A repo's own rules (`CLAUDE.md`, `docs/agents/`) take precedence, with one exception:
 superpowers (see below).
+
+The building blocks are Matt Pocock's skills (`mattpocock-skills`). Who starts the next step is settled by
+the skills in this repo: `leitstelle` (dispatch), `erkundung` (planning), `umsetzen` (implementation) and
+`nachbesprechung` (retro). The skills themselves are written in German.
 
 Whatever applies only to this user (tracker, projects, ticket id, assignee) is in `lokal.md`.
 If a step needs a detail that is missing there: ask, don't guess.
@@ -28,18 +32,22 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. Both are cre
 
 ## Flow
 
-`/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement` per ticket → `/retro`.
+Erkundung (planning) → one Trupp (implementation session) per ticket → Nachbesprechung (retro).
 
 Below, `<TICKET>` stands for the ticket id from `lokal.md` (e.g. `ABC-123`), and `<ticket>` for the same id
 in lowercase.
 
-- The agent cannot start the steps that the human starts. So every step ends with a line
-  **Next step:** with the exact command, including `/clear` and the ticket number
-  (e.g. `/clear`, then `/implement <TICKET>`).
-- Grilling, spec and tickets run in one context. Then `/clear`; every `/implement` starts fresh.
-- A small change that fits in one session: recommend `/implement` right after grilling.
-- Alternative for large specs, only when the human calls it: `/mattpocock-skills:implement-spec`.
-  The integration branch is its own `feat/<ticket>-<short>` branch, never the default branch.
+- **With the Leitstelle (desktop app):** The human types `/leitstelle <spec, tickets or idea>`. The
+  Leitstelle starts one Erkundung per job, one Trupp per ticket and the Nachbesprechung at the end, keeps
+  the status board (Lagebild) and merges on `merge <TICKET>`.
+- **Without the Leitstelle (terminal, single session):** `erkundung <TICKET or idea>`, then per ticket in a
+  fresh context `umsetzen <TICKET>`, and after the last ticket of a spec `nachbesprechung <spec TICKET>`.
+  Every step ends with a line **Next step:** with the exact command, including `/clear` and the ticket
+  number (e.g. `/clear`, then `umsetzen <TICKET>`).
+- A small job that fits in one session: the Erkundung implements it itself.
+- Matt's step commands (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/retro`,
+  `/mattpocock-skills:implement-spec`) still apply when the human calls them. For `implement-spec` the
+  integration branch is its own `feat/<ticket>-<short>` branch, never the default branch.
 - When the human writes "merged" after a PR (in any language): **Finishing** (below), then the next step.
 
 ## Implementation
@@ -59,11 +67,12 @@ in lowercase.
 
 ## Merge and finishing
 
-- The human merges, or says explicitly "merge it". Then `gh pr merge <n> --squash --delete-branch`.
+- The human merges, or says explicitly "merge it" (in the Leitstelle: `merge <TICKET>`). Then
+  `gh pr merge <n> --squash --delete-branch`.
 - A ticket is done when the checks with their output are in the PR, the PR is merged, the ticket is
   `Done` (with a closing comment and the PR link), and the branch is deleted remotely and locally.
   If the repo asks for more (e.g. deploy and a live check before `Done`), the repo wins.
-- After the last ticket of a spec: close the spec ticket the same way, then `/retro`.
+- After the last ticket of a spec: close the spec ticket the same way, then the Nachbesprechung.
 
 ## superpowers
 
@@ -71,9 +80,8 @@ Turned off. If a repo asks for superpowers skills, follow the intent of that rul
 
 | Repo asks for | Instead |
 | --- | --- |
-| `brainstorming` | `/grill-with-docs` |
-| `writing-plans` | `/to-spec`, then `/to-tickets` |
-| `subagent-driven-development`, `executing-plans` | `/implement` per ticket or `/mattpocock-skills:implement-spec` |
+| `brainstorming`, `writing-plans` | `erkundung` |
+| `subagent-driven-development`, `executing-plans` | `umsetzen` per ticket, through the Leitstelle or by hand |
 | `test-driven-development` | `/tdd` |
 | `systematic-debugging` | `/diagnosing-bugs` |
 | `verification-before-completion`, `requesting-code-review` | Checks with output, `mattpocock-skills:code-review` |

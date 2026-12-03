@@ -1,20 +1,20 @@
 ---
 name: umsetzen
-description: "Ein Ticket von der Reservierung bis zum offenen, grünen PR umsetzen. Nur aufrufen, wenn ein Auftrag oder der Mensch `umsetzen` ausdrücklich nennt."
+description: "Trupp: ein Ticket von der Reservierung bis zum offenen, grünen PR umsetzen. Nur aufrufen, wenn ein Auftrag oder der Mensch `umsetzen` ausdrücklich nennt."
 argument-hint: "<TICKET>, oder: nachziehen"
 ---
 
 # Umsetzen
 
-Ein Ticket bis zum offenen, grünen PR bringen. Argumente: `$ARGUMENTS`
+Als **Trupp** ein Ticket bis zum offenen, grünen PR bringen. Argumente: `$ARGUMENTS`
 
-Lies zuerst `~/.claude/skills/leitstand/gemeinsam.md` vollständig (Quellen, Angenommen, Meldung,
-Grenzen, Prüfen). Lautet der Auftrag `nachziehen`, direkt zum Abschnitt **Nachziehen**.
+Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
+Angenommen, Meldung, Grenzen, Worktree, Prüfen). Lautet der Auftrag `nachziehen`, direkt zum Abschnitt **Nachziehen**.
 
 ## 1. Reservieren
 
 Ticket, Kommentare und Parent (die Spec) lesen. Steht das Ticket schon auf `In Progress` oder
-`In Review`, oder gibt es einen offenen PR dazu: **Meldung** `HÄNGT` und Ende. Sonst Ticket auf
+`In Review`, oder gibt es einen offenen PR dazu: **Meldung** `MAYDAY` und Ende. Sonst Ticket auf
 `In Progress` setzen, mit Assignee. Das ist die Reservierung und der erste Schreibzugriff der Session.
 
 ## 2. Branch
@@ -33,7 +33,7 @@ installiert sind.
 Das Skill-Werkzeug mit `mattpocock-skills:tdd` aufrufen und an den Testpunkten der Spec arbeiten.
 Die Umsetzungs-Regeln des Repos gelten (z. B. Design-Skill vor UI-Arbeit, Schema-Änderung als
 Migration im selben PR). Entscheidungen unterwegs: **Angenommen** aus `gemeinsam.md`; eine
-Menschenfrage beendet den Zug mit **Meldung** `WARTET`.
+Menschenfrage beendet den Zug mit **Meldung** `SPRECHWUNSCH`.
 
 Fertig, wenn jedes Abnahmekriterium des Tickets durch einen Test oder eine Prüfung gedeckt ist.
 
@@ -46,7 +46,7 @@ ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR
 
 Das Skill-Werkzeug mit `mattpocock-skills:code-review` (voller Name) aufrufen. Fester Punkt: der
 Default-Branch. Spec-Quelle: Ticket → Parent. Endet der Zug, während die Review-Agenten noch laufen:
-**Meldung** `LÄUFT`. Befunde beheben.
+**Meldung** `LAGEMELDUNG`. Befunde beheben.
 
 ## 6. PR
 
@@ -54,26 +54,26 @@ Commit-Betreff nach Repo-Regel, Push, PR gegen den Default-Branch. Den Text mit
 `mattpocock-skills:pr` formen. Er enthält: die Ausgabe jeder Prüfung, das Ergebnis des Reviews, die
 Liste „Angenommen“ (aus Spec, Ticket und unterwegs), und was lokal ungeprüft blieb. Ticket auf
 `In Review`. Dann die CI am PR im selben Zug abwarten: `gh pr checks <n> --watch` im Vordergrund mit
-dem größten Timeout, bei Ablauf erneut. So fällt die Meldung in den Zug, der den Leitstand weckt.
+dem größten Timeout, bei Ablauf erneut. So fällt die Meldung in den Zug, der die Leitstelle weckt.
 
-Fertig, wenn die CI grün ist. Dann **Meldung** `FERTIG` mit PR-Link und drei Zeilen: was gebaut
+Fertig, wenn die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
 wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“.
 
 ## Zwei Anläufe
 
 Rote Prüfungen, Review-Befunde und rote CI behebt die Session selbst. Jede erneute Runde
 Prüfen → Review nach einem Fehlschlag ist ein Anlauf. Nach dem zweiten erfolglosen Anlauf:
-**Meldung** `HÄNGT`, mit dem, was versucht wurde, der letzten Ausgabe und dem, was vom Menschen
+**Meldung** `MAYDAY`, mit dem, was versucht wurde, der letzten Ausgabe und dem, was vom Menschen
 gebraucht wird. Der Branch bleibt gepusht, das Ticket auf `In Progress`.
 
 ## Nachziehen
 
-Auslöser: der Leitstand meldet, dass der Default-Branch sich bewegt hat.
+Auslöser: die Leitstelle meldet, dass der Default-Branch sich bewegt hat.
 
 1. `git fetch`, dann den Default-Branch in den Feature-Branch mergen (kein Rebase, kein Force-Push).
 2. Konflikte nach Absicht lösen: für jede Seite nachlesen, was ihr Commit bzw. Ticket wollte. Ist
-   unklar, welche Absicht gilt: **Meldung** `WARTET`.
+   unklar, welche Absicht gilt: **Meldung** `SPRECHWUNSCH`.
 3. Betroffene Prüfungen nach **Prüfen** wiederholen, pushen.
 4. Im PR kommentieren: „Seit <Zeitpunkt> geändert“ mit einer Zusammenfassung des Unterschieds.
 
-Fertig, wenn der PR wieder grün ist. **Meldung** `FERTIG` mit dem Hinweis „nachgezogen“.
+Fertig, wenn der PR wieder grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „nachgezogen“.

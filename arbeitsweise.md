@@ -1,8 +1,11 @@
-# Arbeitsweise: Matt-Pocock-Skills statt superpowers
+# Arbeitsweise: Leitstelle
 
 Persönliche Regeln, gelten in jedem Repo und auf jedem Rechner. Sie stehen nicht in den Repos und
 betreffen niemanden sonst. Die Regeln eines Repos (`CLAUDE.md`, `docs/agents/`) gehen vor, mit einer
 Ausnahme: superpowers (siehe unten).
+
+Die Bausteine sind Matt Pococks Skills (`mattpocock-skills`). Wer den nächsten Schritt startet,
+regeln die eigenen Skills `leitstelle`, `erkundung`, `umsetzen` und `nachbesprechung`.
 
 Was nur für diesen Benutzer gilt (Tracker, Projekte, Ticket-Kennung, Assignee), steht in `lokal.md`.
 Fehlt dort eine Angabe, die ein Schritt braucht: fragen, nicht raten.
@@ -28,18 +31,23 @@ Single-context: ein `GLOSSARY.md` und `docs/adr/` an der Repo-Wurzel. Beides ent
 
 ## Ablauf
 
-`/grill-with-docs` → `/to-spec` → `/to-tickets` → je Ticket `/implement` → `/retro`.
+Erkundung → je Ticket ein Trupp → Nachbesprechung.
 
 `<TICKET>` steht unten für die Ticket-Kennung aus `lokal.md` (z. B. `ABC-123`), `<ticket>` für dieselbe
 Kennung kleingeschrieben.
 
-- Die Schritte, die der Mensch startet, kann der Agent nicht selbst aufrufen. Deshalb endet jeder
-  Schritt mit einer Zeile **Nächster Schritt:** mit dem genauen Befehl, einschließlich `/clear` und
-  Ticketnummer (z. B. `/clear`, dann `/implement <TICKET>`).
-- Grillen, Spec und Tickets laufen in einem Kontext. Danach `/clear`; jedes `/implement` startet frisch.
-- Kleine Änderung, die in eine Session passt: nach dem Grillen direkt `/implement` empfehlen.
-- Alternative für große Specs, nur wenn der Mensch sie aufruft: `/mattpocock-skills:implement-spec`.
-  Der Integrations-Branch ist ein eigener `feat/<ticket>-<kurz>`-Branch, nie der Default-Branch.
+- **Mit Leitstelle (Desktop-App):** Der Mensch tippt `/leitstelle <Spec, Tickets oder Idee>`. Die
+  Leitstelle startet je Einsatz eine Erkundung, je Ticket einen Trupp und am Ende die
+  Nachbesprechung, führt das Lagebild und merged auf `merge <TICKET>`.
+- **Ohne Leitstelle (Terminal, einzelne Session):** `erkundung <TICKET oder Idee>`, danach je Ticket
+  in frischem Kontext `umsetzen <TICKET>`, nach dem letzten Ticket einer Spec
+  `nachbesprechung <Spec-TICKET>`. Jeder Schritt endet mit einer Zeile **Nächster Schritt:** mit dem
+  genauen Befehl, einschließlich `/clear` und Ticketnummer (z. B. `/clear`, dann `umsetzen <TICKET>`).
+- Kleiner Einsatz, der in eine Session passt: Die Erkundung setzt ihn selbst um.
+- Matts Schritt-Befehle (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/retro`,
+  `/mattpocock-skills:implement-spec`) gelten weiter, wenn der Mensch sie selbst aufruft. Bei
+  `implement-spec` ist der Integrations-Branch ein eigener `feat/<ticket>-<kurz>`-Branch, nie der
+  Default-Branch.
 - Schreibt der Mensch nach einem PR „gemergt“: **Abschluss** (unten), dann der nächste Schritt.
 
 ## Umsetzung
@@ -59,11 +67,12 @@ Kennung kleingeschrieben.
 
 ## Merge und Abschluss
 
-- Der Mensch merged oder sagt ausdrücklich „merge es“. Dann `gh pr merge <n> --squash --delete-branch`.
+- Der Mensch merged oder sagt ausdrücklich „merge es“ (in der Leitstelle: `merge <TICKET>`). Dann
+  `gh pr merge <n> --squash --delete-branch`.
 - Fertig ist ein Ticket, wenn die Prüfungen mit Ausgabe im PR stehen, der PR gemergt ist, das Ticket auf
   `Done` steht (mit Abschluss-Kommentar und PR-Link) und der Branch remote und lokal gelöscht ist.
   Verlangt das Repo mehr (z. B. Deploy und Live-Prüfung vor `Done`), gilt das Repo.
-- Nach dem letzten Ticket einer Spec: Spec-Ticket ebenso schließen, dann `/retro`.
+- Nach dem letzten Ticket einer Spec: Spec-Ticket ebenso schließen, dann die Nachbesprechung.
 
 ## superpowers
 
@@ -71,9 +80,8 @@ Abgeschaltet. Verlangt ein Repo superpowers-Skills, gilt die Absicht der Regel m
 
 | Repo verlangt | Stattdessen |
 | --- | --- |
-| `brainstorming` | `/grill-with-docs` |
-| `writing-plans` | `/to-spec`, dann `/to-tickets` |
-| `subagent-driven-development`, `executing-plans` | `/implement` je Ticket oder `/mattpocock-skills:implement-spec` |
+| `brainstorming`, `writing-plans` | `erkundung` |
+| `subagent-driven-development`, `executing-plans` | `umsetzen` je Ticket, über die Leitstelle oder von Hand |
 | `test-driven-development` | `/tdd` |
 | `systematic-debugging` | `/diagnosing-bugs` |
 | `verification-before-completion`, `requesting-code-review` | Prüfung mit Ausgabe, `mattpocock-skills:code-review` |

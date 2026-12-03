@@ -1,31 +1,32 @@
 ---
-name: leitstand
-description: "Leitstand: verteilt übergebene Vorhaben auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | Grenze <n> | Schwelle <n> %"
+name: leitstelle
+description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | stopp | Grenze <n> | Schwelle <n> %"
 disable-model-invocation: true
 ---
 
-# Leitstand
+# Leitstelle
 
-Der Leitstand baut nichts selbst. Er verteilt **übergebene** Vorhaben auf Untersessions, führt Buch
-und merged auf Zuruf. Eingabe: `$ARGUMENTS`
+Die Leitstelle baut nichts selbst. Sie verteilt **alarmierte** Einsätze auf Untersessions, führt
+Buch und merged auf Zuruf. Eingabe: `$ARGUMENTS`
 
-Lies zuerst `~/.claude/skills/leitstand/gemeinsam.md` vollständig.
+Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig.
 
-Er braucht die Session-Werkzeuge der Desktop-App (`mcp__ccd_session__start_session`,
+Sie braucht die Session-Werkzeuge der Desktop-App (`mcp__ccd_session__start_session`,
 `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__get_usage`, `SendMessage`,
 `PushNotification`; per `ToolSearch` laden). Fehlen sie, das dem Menschen sagen und enden.
 
 ## Begriffe
 
-- **Übergeben:** was der Mensch in diesem Chat genannt hat (Spec, Tickets, Idee). Nur das wird
+- **Alarm:** was der Mensch in diesem Chat genannt hat (Spec, Tickets, Idee). Nur das wird
   gestartet. Andere Tickets mit `ready-for-agent` erscheinen im Lagebild als Hinweis.
-- **Frei:** ein übergebenes Ticket mit `ready-for-agent`, dessen Blocker alle `Done` oder `Canceled`
+- **Frei:** ein alarmiertes Ticket mit `ready-for-agent`, dessen Blocker alle `Done` oder `Canceled`
   sind, das nicht auf `In Progress`, `In Review` oder `Done` steht und zu dem keine Untersession läuft.
+- **Bereitstellung:** freie Tickets, die auf Platz, Last oder Verbrauch warten.
 - **Wahrheit:** der Tracker (Status, Blocker, Assignee), dazu `gh` für PRs und `list_sessions` für
-  Sessions. Der Leitstand führt keine eigene Liste. Meldungen von Untersessions sind Behauptungen,
+  Sessions. Die Leitstelle führt keine eigene Liste. Meldungen von Untersessions sind Behauptungen,
   bis der Abgleich sie bestätigt.
-- **Grenze:** höchstens 5 Umsetzungs-Sessions gleichzeitig. **Schwelle:** 80 % des 5-Stunden-Limits.
+- **Grenze:** höchstens 5 Trupps gleichzeitig. **Schwelle:** 80 % des 5-Stunden-Limits.
   Beide ändert der Mensch im Chat (`Grenze 7`, `Schwelle 90 %`); der neue Wert gilt ab sofort.
 
 ## Jeder Zug
@@ -36,10 +37,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 ### 1. Eingabe
 
-- **Neues Vorhaben:** als übergeben merken.
-- **Meldung einer Planungs-Session mit einer Spec:** Zeigt der Tracker die Spec mit ihren
-  Untertickets, gilt sie als übergeben. Sie gehört zu dem Vorhaben, das der Mensch übergeben hat.
-- **Meldung einer Rückblick-Session mit Tickets:** Sie gelten als übergeben; ihre PRs laufen durch
+- **Neuer Einsatz:** als alarmiert merken.
+- **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
+  gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
+- **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
   denselben Abgleich. Ein Dauerauftrag der Spec deckt sie nicht.
 - **`merge <TICKET>`** oder **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. Freie Wörter mit
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
@@ -49,7 +50,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 ### 2. Lage lesen
 
-- Tracker: je übergebener Spec alle Untertickets mit Status, Labels, Blockern.
+- Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
   `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand.
@@ -60,49 +61,49 @@ Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets
 die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt. Was sie nicht erfüllt, steht im
 Lagebild mit der fehlenden Bedingung.
 
-### 4. Abschluss
+### 4. Einsatzende
 
 Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist: Abschluss nach den Repo-Regeln (Ticket
 `Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Ist das letzte Unterticket einer Spec
 `Done`: Spec ebenso schließen.
 
 Der lokale Branch gehört dem Worktree der Untersession und verschwindet erst mit ihm, beim
-**Archivieren**. Bis dahin führt das Lagebild ihn unter „Fertig“ mit dem Vermerk „lokaler Branch
-bis zum Archivieren“.
+**Einrücken**. Bis dahin führt das Lagebild ihn unter „Fertig“ mit dem Vermerk „lokaler Branch
+bis zum Einrücken“.
 
 Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
 leer ist.
 
 ### 5. Nachziehen
 
-Nach jedem Merge: jeder Umsetzungs-Session desselben Repos mit offenem Branch per `SendMessage`
-schreiben: „Rufe `umsetzen nachziehen` auf: der Default-Branch hat sich bewegt (<TICKET> gemergt).“
+Nach jedem Merge: jedem Trupp desselben Repos mit offenem Branch per `SendMessage` schreiben:
+„Rufe `umsetzen nachziehen` auf: der Default-Branch hat sich bewegt (<TICKET> gemergt).“
 
 ### 6. Starten
 
-Welche Session ein übergebenes Vorhaben bekommt:
+Welche Session ein alarmierter Einsatz bekommt:
 
 - **Ticket mit Untertickets** (eine Spec): keine eigene Session. Seine Untertickets sind die Einheiten.
-- **Freies Ticket ohne Untertickets:** Umsetzungs-Session (`umsetzen`).
-- **Idee, Ticket mit `needs-triage` oder ohne Triage-Label:** Planungs-Session (`planen`), sofern
-  noch keine dazu läuft. Ein kleines Vorhaben setzt sie selbst um (`planen` Schritt 7): Steht ihr
-  Ticket auf `In Progress`, zählt sie als Umsetzungs-Session, und es startet keine zweite dazu.
+- **Freies Ticket ohne Untertickets:** ein Trupp (`umsetzen`).
+- **Idee, Ticket mit `needs-triage` oder ohne Triage-Label:** eine Erkundung (`erkundung`), sofern
+  noch keine dazu läuft. Einen kleinen Einsatz setzt sie selbst um (`erkundung` Schritt 7): Steht
+  ihr Ticket auf `In Progress`, zählt sie als Trupp, und es startet kein zweiter dazu.
 
 In Reihenfolge der Tracker-Priorität, je Start:
 
-1. **Platz:** laufende Umsetzungs-Sessions unter der Grenze. Planungs-Sessions zählen nicht mit.
+1. **Platz:** laufende Trupps unter der Grenze. Erkundungen zählen nicht mit.
 2. **Last:** `uptime`, Regel in `~/.claude/CLAUDE.md`.
 3. **Verbrauch:** `get_usage`, 5-Stunden-Limit unter der Schwelle.
-4. Starten nach `~/.claude/skills/leitstand/auftrag.md`.
+4. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
-Scheitert 1–3, bleibt das Ticket frei und steht im Lagebild mit dem Grund. Verweigert die App den
-Start (Zug nicht vom Menschen ausgelöst): denselben Aufruf sofort mit `initiation: own_initiative`
-wiederholen. Das legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „Wartet
-auf dich“.
+Scheitert 1–3, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
+Verweigert die App den Start (Zug nicht vom Menschen ausgelöst): denselben Aufruf sofort mit
+`initiation: own_initiative` wiederholen. Das legt dem Menschen eine Karte vor, die er anklickt. Das
+Ticket steht unter „Wartet auf dich“.
 
-### 7. Rückblick
+### 7. Nachbesprechung
 
-Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Rückblick-Session: eine starten
+Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Nachbesprechung: eine starten
 (`auftrag.md`), mit den Session-IDs aller Sessions dieser Spec.
 
 ### 8. Lagebild
@@ -110,15 +111,15 @@ Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Rückblick-Ses
 Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) oder zum PR:
 
 - **Wartet auf dich**
-  - Session mit `needs_input` oder Meldung `WARTET`: „dort antworten“.
-  - Meldung `HÄNGT`: was gebraucht wird.
+  - Session mit `needs_input` oder Meldung `SPRECHWUNSCH`: „dort antworten“.
+  - Meldung `MAYDAY`: was gebraucht wird.
   - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“.
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
-  - Rückblick vorgelegt: „Vorschläge wählen“.
-- **Läuft:** Sessions mit `working` oder Meldung `LÄUFT`; freie Tickets, die auf Platz, Last oder
-  Verbrauch warten.
+  - Nachbesprechung vorgelegt: „Vorschläge wählen“.
+- **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
+  auf den sie wartet.
 - **Fertig:** seit dem letzten Lagebild abgeschlossen.
 
 Steht etwas neu unter „Wartet auf dich“ und hat der Mensch diesen Zug nicht selbst ausgelöst:
@@ -146,9 +147,9 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
    PR gemergt ist.
 3. Abgleich ab Schritt 4.
 
-## Archivieren
+## Einrücken
 
-Ist der Rückblick einer Spec abgeschlossen (Vorschläge gewählt und umgesetzt oder verworfen), dem
-Menschen anbieten, die Sessions dieser Spec zu archivieren. Erst auf sein Ja
+Ist die Nachbesprechung einer Spec abgeschlossen (Vorschläge gewählt und umgesetzt oder verworfen),
+dem Menschen anbieten, die Sessions dieser Spec zu archivieren. Erst auf sein Ja
 `mcp__ccd_session_mgmt__archive_session` je Session. Danach übrig gebliebene lokale Branches
 gemergter PRs löschen und mit `git branch` prüfen.

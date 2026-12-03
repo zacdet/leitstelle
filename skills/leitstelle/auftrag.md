@@ -1,0 +1,42 @@
+# Aufträge an Untersessions
+
+Jede Untersession startet mit `mcp__ccd_session__start_session`:
+
+| Feld | Wert |
+| --- | --- |
+| `initiation` | `user_asked` (der Mensch hat den Einsatz alarmiert). Verweigert die App den Start: `own_initiative` |
+| `context` | `fresh` |
+| `use_worktree` | `true` |
+| `wake_when_done` | `true` |
+| `title` | Trupp und Erkundung: `<TICKET> <Kurztitel>`, daran findet die Nachbesprechung die Session. Idee ohne Ticket: `Erkundung <Kurztitel>`. Nachbesprechung: `Nachbesprechung <Spec-TICKET>`, damit sie nicht wie die Spec selbst aussieht |
+| `name` | Ticket-Kennung kleingeschrieben |
+| `branch_name` | `<ticket>-<kurz>`; `umsetzen` benennt den Branch nach der Repo-Regel um |
+| `permission_mode`, `model` | weglassen (erbt von der Leitstelle) |
+
+Der Auftrag bleibt dünn: Er zeigt auf Ticket und Skill und wiederholt deren Inhalt nicht.
+
+## Erkundung
+
+- **prompt:** „Rufe den Skill `erkundung` mit `<TICKET oder Idee>` auf. Lädt er nicht, lies
+  `~/.claude/leitstelle/skills/erkundung/SKILL.md` und folge ihm.“
+- **background:** „Du bist eine Erkundung unter einer Leitstelle. Der Mensch beantwortet deine
+  Fragen in dieser Session. Regeln, Meldung und Grenzen:
+  `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`. Schwere Befehle nur über `schwer`.“
+
+## Trupp
+
+- **prompt:** „Rufe den Skill `umsetzen` mit `<TICKET>` auf. Lädt er nicht, lies
+  `~/.claude/leitstelle/skills/umsetzen/SKILL.md` und folge ihm.“
+- **background:** „Du bist ein Trupp unter einer Leitstelle und arbeitest ohne Rückfragen bis zum
+  offenen, grünen PR. Spec: `<Spec-TICKET>`. Du endest beim PR: kein Merge, kein Datenbank-Push,
+  keine schreibenden MCP-Aufrufe. Regeln und Meldung:
+  `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`. Schwere Befehle nur über `schwer`.“
+
+## Nachbesprechung
+
+- **prompt:** „Rufe den Skill `nachbesprechung` mit `<Spec-TICKET>` und diesen Session-IDs auf:
+  `<id> <id> …`. Lädt er nicht, lies `~/.claude/leitstelle/skills/nachbesprechung/SKILL.md` und
+  folge ihm.“
+- **background:** „Du bist die Nachbesprechung einer abgeschlossenen Spec unter einer Leitstelle.
+  Der Mensch wählt in dieser Session aus deinen Vorschlägen. Regeln und Meldung:
+  `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`. Schwere Befehle nur über `schwer`.“
