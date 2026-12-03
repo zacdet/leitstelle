@@ -23,6 +23,7 @@ words.
 | `skills/erkundung/` | Planning: triage, grilling, spec and tickets in one session. |
 | `skills/umsetzen/` | Implementation: one ticket up to an open, green PR. |
 | `skills/nachbesprechung/` | Retro over all sessions of a finished spec. |
+| `skills/leitstelle-einrichten/` | Setup helper (`/leitstelle-einrichten`): asks for your tracker, repos and starting values, writes `lokal.md` and checks the setup. |
 | `arbeitsweise.md` | The rules for the agent (German): the flow, branches, review, finishing work, and what replaces superpowers. |
 | `spickzettel.md` | Cheat sheet for you (German): what to type when. |
 | `arbeitsweise_en.md`, `spickzettel_en.md` | The same two files in English. |
@@ -61,8 +62,10 @@ The script uses only official Claude Code features:
 
 Then, by hand:
 
-1. Fill in `~/.claude/leitstelle/lokal.md`: your tracker, ticket prefix, assignee, and the project for each
-   repo.
+1. Start a new Claude session and type `/leitstelle-einrichten`. It asks for your tracker (tickets through
+   an MCP such as Linear, GitHub Issues, or local markdown), the project for each repo, your assignee and
+   the Leitstelle's starting values, writes `~/.claude/leitstelle/lokal.md` and checks the setup. You can
+   run it again at any time, or edit `lokal.md` by hand.
 2. In the desktop app, open "+" → Plugins → Manage plugins and turn off superpowers. The app ships its own
    plugins, and a script cannot turn those off.
 3. Check it: start a new session in a repo and type `/superpowers`. Nothing should come up. Then ask "Which

@@ -57,4 +57,4 @@ After each step, Claude names the next command. A small job is already at the PR
 
 ## New repo
 
-Add a line to the "project per repo" table in `lokal.md`. Nothing else.
+Type `/leitstelle-einrichten`, or add a line to the "project per repo" table in `lokal.md`. Nothing else.

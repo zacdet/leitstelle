@@ -1,0 +1,79 @@
+---
+name: leitstelle-einrichten
+description: "Richtet den persönlichen Teil der Leitstelle ein: fragt Tracker je Repo, Assignee und Startwerte ab, schreibt `lokal.md` und prüft die Voraussetzungen."
+argument-hint: "optional: prüfen (nur prüfen, nichts ändern)"
+disable-model-invocation: true
+---
+
+# Leitstelle einrichten
+
+Den persönlichen Teil der Einrichtung mit dem Menschen durchgehen. Das Mechanische (Plugin, Hook,
+Import-Zeilen, Skill-Links) macht `~/.claude/leitstelle/einrichten.sh`. Dieser Skill fragt, schreibt
+`~/.claude/leitstelle/lokal.md` und prüft. Er ist wiederholbar: Ein zweiter Lauf ändert nur, was der
+Mensch ändern will. Argumente: `$ARGUMENTS`
+
+## 1. Stand lesen
+
+`~/.claude/leitstelle/lokal.md` (falls vorhanden) und `~/.claude/leitstelle/lokal.beispiel.md` lesen.
+Dann prüfen und je Prüfung Befehl und Ergebnis nennen:
+
+- **Ordner:** `~/.claude/leitstelle` ist ein Git-Klon.
+- **Skills:** Zu jedem Ordner unter `~/.claude/leitstelle/skills/` gibt es einen Link in
+  `~/.claude/skills/`.
+- **Regeln:** `~/.claude/CLAUDE.md` enthält die Import-Zeilen für `arbeitsweise.md` (oder
+  `arbeitsweise_en.md`) und `lokal.md`.
+- **Plugins:** In `~/.claude/settings.json` ist `mattpocock-skills` an und `superpowers` aus.
+- **Werkzeuge:** `git` und `jq`; `gh` mit `gh auth status`, wenn ein Repo GitHub nutzt.
+- **`schwer`:** `command -v schwer`. Fehlt es, laufen schwere Befehle direkt; das ist kein Mangel.
+- **Bauart:** Per `ToolSearch` nach `mcp__ccd_session__start_session` suchen. Gibt es das Werkzeug,
+  läuft `/leitstelle` hier. Sonst gilt der Weg ohne Leitstelle aus
+  `~/.claude/leitstelle/spickzettel.md`.
+
+Fehlt etwas Mechanisches: dem Menschen `bash ~/.claude/leitstelle/einrichten.sh` anbieten und es auf
+sein Ja ausführen. Danach die Prüfungen wiederholen.
+
+Fertig, wenn jede Prüfung ein Ergebnis hat. Lautet das Argument `prüfen`: Ergebnis zeigen und enden.
+
+## 2. Fragen
+
+Eine Runde, nummeriert. Jede Frage nennt den heutigen Wert aus `lokal.md` als Empfehlung, so dass
+„ja“ ihn behält; ohne `lokal.md` die Empfehlung unten. Was sich nachsehen lässt, sieht ein Subagent
+nach, statt den Menschen zu fragen: Teams und Projekte im Tracker, Repo-Namen, `gh repo view`.
+
+1. **Tracker:** einer für alle Repos oder je Repo einer? Drei Arten:
+   - Tickets über einen MCP (z. B. Linear): Team, Ticket-Kennung, Projekt je Repo.
+   - GitHub Issues über `gh issue`.
+   - Lokal: Markdown unter `.scratch/` im Repo.
+2. **Repos:** Welche Repo-Ordner, und je Repo welches Projekt bzw. welcher Tracker? Das Repo dieser
+   Session vorschlagen.
+3. **Assignee:** ein Name oder „keiner“.
+4. **Leitstelle:** Grenze (Empfehlung 5; auf einem geteilten oder schwachen Rechner weniger),
+   Schwelle (Empfehlung 80 %), Modell der Untersessions (Empfehlung: leer, dasselbe wie die
+   Leitstelle).
+5. **Sprache der Regeln:** Deutsch oder Englisch.
+
+Fertig, wenn jede Frage eine Antwort hat.
+
+## 3. Schreiben
+
+`lokal.md` nach dem Muster in `lokal.beispiel.md` schreiben: nur die gewählte Tracker-Art, die
+Repo-Tabelle, der Assignee, der Abschnitt „Leitstelle“. Vorher zeigen, was sich gegenüber der alten
+Datei ändert, und auf ein Ja warten.
+
+- Zugangsschlüssel kommen nie in `lokal.md`. Sie gehören in eine Umgebungsvariable; dafür
+  `mattpocock-skills:wizard` aufrufen.
+- Englische Regeln: in `~/.claude/CLAUDE.md` die Zeile `@~/.claude/leitstelle/arbeitsweise.md` durch
+  `@~/.claude/leitstelle/arbeitsweise_en.md` ersetzen, für Deutsch umgekehrt.
+
+## 4. Prüfen
+
+- `git -C ~/.claude/leitstelle status --short` zeigt `lokal.md` nicht.
+- Je Repo der Tabelle, das auf diesem Rechner liegt: ein lesender Aufruf am Tracker gelingt (ein
+  Ticket listen, `gh issue list --limit 1`, oder der Ordner `.scratch/` lässt sich anlegen).
+
+Fertig, wenn `lokal.md` geschrieben ist und jede Prüfung ein Ergebnis hat. Zum Schluss dem Menschen
+sagen:
+
+- Die Angaben gelten ab der nächsten Session.
+- In der Desktop-App schaltet er superpowers einmal von Hand aus: „+“ → Plugins → Manage plugins.
+- Probe: neue Session an einer Repo-Wurzel, „Welcher Tracker und welches Projekt gelten hier?“

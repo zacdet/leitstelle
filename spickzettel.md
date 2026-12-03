@@ -56,4 +56,5 @@ Claude nennt nach jedem Schritt den nächsten Befehl. Ein kleiner Einsatz ist na
 
 ## Neues Repo
 
-In `lokal.md` eine Zeile in die Tabelle „Projekt je Repo“ eintragen. Sonst nichts.
+`/leitstelle-einrichten` tippen, oder in `lokal.md` eine Zeile in die Tabelle „Projekt je Repo“
+eintragen. Sonst nichts.
