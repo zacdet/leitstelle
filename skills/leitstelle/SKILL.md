@@ -43,7 +43,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
-  denselben Abgleich. Ein Dauerauftrag der Spec deckt sie nicht.
+  denselben Abgleich. Die Nachbesprechung setzt sie selbst um: Es startet kein Trupp dazu. Ein
+  Dauerauftrag der Spec deckt sie nicht.
 - **`merge <TICKET>`** oder **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. Freie Wörter mit
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
   zurückfragen.
@@ -103,6 +104,11 @@ Scheitert 1–3, bleibt das Ticket in der Bereitstellung und steht im Lagebild m
 Verweigert die App den Start (Zug nicht vom Menschen ausgelöst): denselben Aufruf sofort mit
 `initiation: own_initiative` wiederholen. Das legt dem Menschen eine Karte vor, die er anklickt. Das
 Ticket steht unter „Wartet auf dich“.
+
+- Je Ticket höchstens eine offene Karte, je Zug höchstens drei neue. Liegt zu einem Ticket schon
+  eine Karte vor, schlägt kein späterer Abgleich es erneut vor.
+- Schreibt der Mensch `weiter`, statt zu klicken: die offene Karte mit
+  `mcp__ccd_session__dismiss_task` zurückziehen, dann mit `user_asked` starten.
 
 ### 7. Nachbesprechung
 
