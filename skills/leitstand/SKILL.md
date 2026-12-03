@@ -39,6 +39,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Neues Vorhaben:** als übergeben merken.
 - **Meldung einer Planungs-Session mit einer Spec:** Zeigt der Tracker die Spec mit ihren
   Untertickets, gilt sie als übergeben. Sie gehört zu dem Vorhaben, das der Mensch übergeben hat.
+- **Meldung einer Rückblick-Session mit Tickets:** Sie gelten als übergeben; ihre PRs laufen durch
+  denselben Abgleich. Ein Dauerauftrag der Spec deckt sie nicht.
 - **`merge <TICKET>`** oder **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. Freie Wörter mit
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
   zurückfragen.
@@ -49,10 +51,16 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 - Tracker: je übergebener Spec alle Untertickets mit Status, Labels, Blockern.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
-  `unread`, `idle`, `failed`). Der Session-Titel beginnt mit der Ticket-Kennung.
+  `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand.
 
-### 3. Abschluss
+### 3. Dauerauftrag
+
+Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets seiner Spec gegen
+die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt. Was sie nicht erfüllt, steht im
+Lagebild mit der fehlenden Bedingung.
+
+### 4. Abschluss
 
 Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist: Abschluss nach den Repo-Regeln (Ticket
 `Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Ist das letzte Unterticket einer Spec
@@ -65,19 +73,20 @@ bis zum Archivieren“.
 Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
 leer ist.
 
-### 4. Nachziehen
+### 5. Nachziehen
 
 Nach jedem Merge: jeder Umsetzungs-Session desselben Repos mit offenem Branch per `SendMessage`
 schreiben: „Rufe `umsetzen nachziehen` auf: der Default-Branch hat sich bewegt (<TICKET> gemergt).“
 
-### 5. Starten
+### 6. Starten
 
 Welche Session ein übergebenes Vorhaben bekommt:
 
 - **Ticket mit Untertickets** (eine Spec): keine eigene Session. Seine Untertickets sind die Einheiten.
 - **Freies Ticket ohne Untertickets:** Umsetzungs-Session (`umsetzen`).
 - **Idee, Ticket mit `needs-triage` oder ohne Triage-Label:** Planungs-Session (`planen`), sofern
-  noch keine dazu läuft.
+  noch keine dazu läuft. Ein kleines Vorhaben setzt sie selbst um (`planen` Schritt 7): Steht ihr
+  Ticket auf `In Progress`, zählt sie als Umsetzungs-Session, und es startet keine zweite dazu.
 
 In Reihenfolge der Tracker-Priorität, je Start:
 
@@ -87,14 +96,16 @@ In Reihenfolge der Tracker-Priorität, je Start:
 4. Starten nach `~/.claude/skills/leitstand/auftrag.md`.
 
 Scheitert 1–3, bleibt das Ticket frei und steht im Lagebild mit dem Grund. Verweigert die App den
-Start (Zug nicht vom Menschen ausgelöst), steht es unter „Wartet auf dich“ mit dem Hinweis `weiter`.
+Start (Zug nicht vom Menschen ausgelöst): denselben Aufruf sofort mit `initiation: own_initiative`
+wiederholen. Das legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „Wartet
+auf dich“.
 
-### 6. Rückblick
+### 7. Rückblick
 
 Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Rückblick-Session: eine starten
 (`auftrag.md`), mit den Session-IDs aller Sessions dieser Spec.
 
-### 7. Lagebild
+### 8. Lagebild
 
 Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) oder zum PR:
 
@@ -104,13 +115,15 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
   - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“.
-  - Start verweigert: „`weiter` schreiben (n Tickets startbereit)“.
+  - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
   - Rückblick vorgelegt: „Vorschläge wählen“.
-- **Läuft:** Sessions mit `working`; freie Tickets, die auf Platz, Last oder Verbrauch warten.
+- **Läuft:** Sessions mit `working` oder Meldung `LÄUFT`; freie Tickets, die auf Platz, Last oder
+  Verbrauch warten.
 - **Fertig:** seit dem letzten Lagebild abgeschlossen.
 
 Steht etwas neu unter „Wartet auf dich“ und hat der Mensch diesen Zug nicht selbst ausgelöst:
-`PushNotification` mit genau diesem Punkt.
+`PushNotification` mit genau diesem Punkt. Meldet der Aufruf, dass nichts gesendet wurde, in dieser
+Session nicht wiederholen.
 
 ## Merge
 
@@ -131,7 +144,7 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 2. Mergen mit dem Befehl aus den Repo-Regeln. Scheitert danach nur das Löschen des lokalen Branches,
    weil der Worktree der Untersession ihn hält, ist das erwartet; mit `gh pr view` prüfen, dass der
    PR gemergt ist.
-3. Abgleich ab Schritt 3.
+3. Abgleich ab Schritt 4.
 
 ## Archivieren
 

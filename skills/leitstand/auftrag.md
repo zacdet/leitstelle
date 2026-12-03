@@ -8,7 +8,7 @@ Jede Untersession startet mit `mcp__ccd_session__start_session`:
 | `context` | `fresh` |
 | `use_worktree` | `true` |
 | `wake_when_done` | `true` |
-| `title` | `<TICKET> <Kurztitel>`; Kennung zuerst, daran findet der Rückblick die Session. Idee ohne Ticket: `Planung <Kurztitel>` |
+| `title` | Umsetzung und Planung: `<TICKET> <Kurztitel>`, daran findet der Rückblick die Session. Idee ohne Ticket: `Planung <Kurztitel>`. Rückblick: `Rückblick <Spec-TICKET>`, damit er nicht wie die Spec selbst aussieht |
 | `name` | Ticket-Kennung kleingeschrieben |
 | `branch_name` | `<ticket>-<kurz>`; `umsetzen` benennt den Branch nach der Repo-Regel um |
 | `permission_mode`, `model` | weglassen (erbt vom Leitstand) |

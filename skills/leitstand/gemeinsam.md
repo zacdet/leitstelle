@@ -31,17 +31,17 @@ Leitstand nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
 
 `<STATUS> <TICKET>: <ein Satz>`
 
-Ein Zug endet erst mit einem dieser drei Status. Auf eigene Subagents (etwa die Review-Agenten)
-wartet die Session im Vordergrund, im selben Zug. Zwischenstände bleiben in der Session; an den
-Leitstand geht nur eine Meldung.
-
+- `LÄUFT`: Der Zug endet, während eigene Hintergrundarbeit noch läuft (Subagents, etwa die
+  Review-Agenten; CI). Sagen, worauf gewartet wird. Diese Meldung geht nie per `send_message` an den
+  Leitstand; die Arbeit geht im nächsten Zug von selbst weiter.
 - `FERTIG`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Rückblick vorgelegt). Link dazu.
 - `WARTET`: Der Mensch muss hier antworten. Sagen, worauf.
 - `HÄNGT`: Zwei Anläufe verbraucht oder eine Grenze erreicht. Was versucht wurde, was gebraucht wird.
 
 Die App weckt den Leitstand nur nach dem ersten Zug einer Session und nach einem Zug, den eine
 Nachricht des Leitstands ausgelöst hat. In jedem anderen Zug (Antwort des Menschen, das OK,
-beendete Hintergrundarbeit) die Kurzfassung zusätzlich an ihn senden:
+beendete Hintergrundarbeit) die Kurzfassung mit `FERTIG`, `WARTET` oder `HÄNGT` zusätzlich an ihn
+senden:
 `mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (vorher per `ToolSearch` laden).
 
 Ohne Leitstand (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit

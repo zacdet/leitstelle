@@ -45,8 +45,8 @@ ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR
 ## 5. Review
 
 Das Skill-Werkzeug mit `mattpocock-skills:code-review` (voller Name) aufrufen. Fester Punkt: der
-Default-Branch. Spec-Quelle: Ticket → Parent. Auf beide Review-Agenten im selben Zug warten
-(**Meldung** in `gemeinsam.md`). Befunde beheben.
+Default-Branch. Spec-Quelle: Ticket → Parent. Endet der Zug, während die Review-Agenten noch laufen:
+**Meldung** `LÄUFT`. Befunde beheben.
 
 ## 6. PR
 

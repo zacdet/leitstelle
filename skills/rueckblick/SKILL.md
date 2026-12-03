@@ -56,8 +56,12 @@ vorgeschlagenen Eingriff. Der Mensch wählt: **Meldung** `WARTET`.
 
 ## 5. Umsetzen
 
-Nur die gewählten Vorschläge umsetzen, nach den Regeln des jeweiligen Ortes: im Repo über Ticket,
-Branch und PR; in `~/.claude/` nach den Veröffentlichungs-Regeln in `~/.claude/CLAUDE.md`.
+Nur die gewählten Vorschläge umsetzen, nach den Regeln des jeweiligen Ortes:
+
+- **Im Repo:** je Vorschlag ein Ticket anlegen (mit Abnahmekriterien, `ready-for-agent`), dann das
+  Skill-Werkzeug mit `umsetzen` und der Ticket-Kennung aufrufen. So laufen Prüfen, Review und PR wie
+  bei jedem Ticket. Gemergt wird im Leitstand.
+- **In `~/.claude/`:** nach den Veröffentlichungs-Regeln in `~/.claude/CLAUDE.md`.
 
 Fertig, wenn jeder gewählte Vorschlag umgesetzt oder mit Grund zurückgestellt ist. **Meldung**
 `FERTIG` mit der Liste.
