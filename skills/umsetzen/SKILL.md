@@ -9,7 +9,7 @@ argument-hint: "<TICKET>, oder: nachziehen"
 Als **Trupp** ein Ticket bis zum offenen, grünen PR bringen. Argumente: `$ARGUMENTS`
 
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
-Angenommen, Meldung, Grenzen, Worktree, Prüfen). Lautet der Auftrag `nachziehen`, direkt zum Abschnitt **Nachziehen**.
+Angenommen, Meldung, Vorbehalte des Menschen, Worktree, Prüfen). Lautet der Auftrag `nachziehen`, direkt zum Abschnitt **Nachziehen**.
 
 ## 1. Reservieren
 

@@ -30,8 +30,11 @@ Fertig, wenn jede genannte Session gelesen ist oder als unlesbar genannt wird.
 
 ## 3. Kandidaten suchen
 
-- **Eingaben des Menschen:** Erwartet sind fünf Arten: Einsatz alarmieren, Grill-Fragen beantworten,
-  ein Befehl, `merge`, Vorschläge wählen. Jede weitere Eingabe einzeln aufführen (Session, Wortlaut) und
+- **Eingaben des Menschen:** Maßstab: Jede Eingabe ist eine Entscheidung. Erwartet sind der Alarm,
+  die Antwort auf den Einsatzauftrag, die Abnahme, die Antwort auf einen `SPRECHWUNSCH` oder
+  `MAYDAY`, die Auswahl hier und das Wort zu einem Vorbehalt des Menschen (`gemeinsam.md`, etwa
+  `merge`). Vorbehalte werden gezählt, nie als Mangel vorgeschlagen. Jede andere Eingabe (`weiter`,
+  Klick ohne Entscheidung, Bote spielen zwischen Sessions) einzeln aufführen (Session, Wortlaut) und
   dazu, welche Regel oder welcher Skill sie überflüssig gemacht hätte. Das ist die Mängelliste.
 - **Angenommen:** Einträge, denen der Mensch widersprochen hat, und Menschenfragen, die er nur
   durchgewinkt hat. Beides verschiebt die Grenze in `gemeinsam.md`.
@@ -61,7 +64,9 @@ Nur die gewählten Vorschläge umsetzen, nach den Regeln des jeweiligen Ortes:
 - **Im Repo:** je Vorschlag ein Ticket anlegen (mit Abnahmekriterien, `ready-for-agent`), dann das
   Skill-Werkzeug mit `umsetzen` und der Ticket-Kennung aufrufen. So laufen Prüfen, Review und PR wie
   bei jedem Ticket. Gemergt wird in der Leitstelle.
-- **In `~/.claude/`:** nach den Veröffentlichungs-Regeln in `~/.claude/CLAUDE.md`.
+- **In `~/.claude/`:** in einem eigenen Worktree auf einem Branch vorbereiten (die Skills sind live,
+  sobald die Datei im Hauptordner sich ändert), dem Menschen den Diff zeigen und erst nach seinem Ja
+  nach den Veröffentlichungs-Regeln in `~/.claude/CLAUDE.md` veröffentlichen (Vorbehalt 6).
 
 Fertig, wenn jeder gewählte Vorschlag umgesetzt oder mit Grund zurückgestellt ist. **Meldung**
 `FEUER AUS` mit der Liste.

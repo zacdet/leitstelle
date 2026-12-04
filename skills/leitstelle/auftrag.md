@@ -22,17 +22,17 @@ Der Auftrag bleibt dünn: Er zeigt auf Ticket und Skill und wiederholt deren Inh
 - **prompt:** „Rufe den Skill `erkundung` mit `<TICKET oder Idee>` auf. Lädt er nicht, lies
   `~/.claude/leitstelle/skills/erkundung/SKILL.md` und folge ihm.“
 - **background:** „Du bist eine Erkundung unter einer Leitstelle. Der Mensch beantwortet deine
-  Fragen in dieser Session. Regeln, Meldung und Grenzen:
+  Fragen in dieser Session. Regeln, Meldung und Vorbehalte des Menschen:
   `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`.“
 
 ## Trupp
 
 - **prompt:** „Rufe den Skill `umsetzen` mit `<TICKET>` auf. Lädt er nicht, lies
   `~/.claude/leitstelle/skills/umsetzen/SKILL.md` und folge ihm.“
-- **background:** „Du bist ein Trupp unter einer Leitstelle und arbeitest ohne Rückfragen bis zum
-  offenen, grünen PR. Spec: `<Spec-TICKET>`. Du endest beim PR: kein Merge, kein Datenbank-Push,
-  keine schreibenden MCP-Aufrufe. Regeln und Meldung:
-  `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`.“
+- **background:** „Du bist ein Trupp unter einer Leitstelle und arbeitest bis zum offenen, grünen
+  PR; Menschenfragen nur nach „Angenommen“ in den Regeln. Spec: `<Spec-TICKET>`. Du endest beim PR:
+  kein Merge, kein Datenbank-Push, keine schreibenden MCP-Aufrufe. Regeln, Meldung und Vorbehalte
+  des Menschen: `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`.“
 
 ## Nachbesprechung
 

@@ -29,6 +29,11 @@ Jede Entscheidung ist entweder eine **Menschenfrage** oder **umkehrbar-technisch
 - **Umkehrbar-technisch:** alles andere. Die Empfehlung gilt als angenommen und kommt als eine Zeile
   (Entscheidung, Grund) in die Liste **Angenommen**.
 - Im Zweifel ist es eine Menschenfrage.
+- **Im Trupp** ist eine Entscheidung nur dann eine Menschenfrage, wenn sie Zielbild,
+  Abnahmekriterien oder Nicht-Umfang ändert oder einen Vorbehalt des Menschen, das Lastenheft,
+  Schema, Daten oder Kosten berührt (im Zweifel: ja). Sonst baut der Trupp so, dass ein Revert seines
+  PRs die Entscheidung zurückdreht, und führt sie im PR unter „Zur Abnahme“ auf, wenn sie Umfang
+  oder Verhalten betrifft.
 
 Das geht der Regel des Skills `grilling` vor, nach der jede Entscheidung an den Menschen geht.
 Fakten (Code, Tracker, Lastenheft, Glossar, ADRs) klärt immer ein Subagent, nie der Mensch.
@@ -48,7 +53,8 @@ Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
 - `FEUER AUS`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Nachbesprechung
   vorgelegt). Link dazu.
 - `SPRECHWUNSCH`: Der Mensch muss hier antworten. Sagen, worauf.
-- `MAYDAY`: Zwei Anläufe verbraucht oder eine Grenze erreicht. Was versucht wurde, was gebraucht wird.
+- `MAYDAY`: Zwei Anläufe verbraucht oder an einem Vorbehalt des Menschen angekommen. Was versucht
+  wurde, was gebraucht wird.
 
 Die App weckt die Leitstelle nur nach dem ersten Zug einer Session und nach einem Zug, den eine
 Nachricht der Leitstelle ausgelöst hat. In jedem anderen Zug (Antwort des Menschen, der Befehl,
@@ -59,12 +65,23 @@ an sie senden:
 Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit
 **Nächster Schritt:** samt genauem Aufruf enden, z. B. `umsetzen <TICKET>` je freiem Ticket.
 
-## Grenzen
+## Vorbehalte des Menschen
 
-Eine Untersession endet beim offenen PR. Mergen tut nur die Leitstelle, und nur auf das ausdrückliche
-Wort des Menschen in ihrem Chat. Schritte, die die Repo-Regeln an ein OK des Menschen binden
-(Datenbank-Push, Deploy, schreibende MCP-Aufrufe), bleiben beim Menschen; die Meldung nennt sie.
-Status fremder Tickets bleibt unberührt.
+Diese Liste ist abschließend. Keiner der Punkte geschieht ohne das ausdrückliche Wort des Menschen
+im Chat der Leitstelle (ohne Leitstelle: in dieser Session):
+
+1. das Zielbild eines Einsatzes,
+2. der Merge in den Default-Branch,
+3. der Datenbank-Push und jede schreibende Datenbank-Aktion, auch per MCP,
+4. alles, was Kunden erreicht,
+5. mehr Autonomie: ein Tor abschalten, eine Freigabe ausweiten,
+6. Änderungen an Leitplanken (Skills, Regeln, Settings, Hooks, Repo-Regeln wie `CLAUDE.md`,
+   `docs/agents/`, `.github/`), außer als PR zu einem alarmierten Ticket, der über das Merge-Wort geht,
+7. der Status fremder Tickets (anderer Assignee: nur kommentieren).
+
+Wer einen PR öffnet, endet dort; gemergt wird nur in der Leitstelle. Tracker-Schreibzugriffe, die
+dein Skill verlangt, machst du selbst. Schritte, die die Repo-Regeln an ein OK des Menschen binden,
+nennt die Meldung.
 
 ## Worktree
 

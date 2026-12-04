@@ -10,7 +10,7 @@ Einen **Einsatz** vom rohen Ticket oder von der Idee bis zu umsetzbaren Tickets 
 Kontextfenster. Argumente: `$ARGUMENTS`
 
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
-Angenommen, Meldung, Grenzen, Worktree, Prüfen).
+Angenommen, Meldung, Vorbehalte des Menschen, Worktree, Prüfen).
 
 ## 1. Eingang
 
