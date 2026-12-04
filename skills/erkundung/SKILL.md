@@ -30,6 +30,10 @@ und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung a
   `needs-triage`, Assignee und Projekt nach den Tracker-Regeln. Es ist das **Einsatz-Ticket** und
   trägt später den Einsatzauftrag. Weiter mit Schritt 3.
 
+Ein **Nacharbeits-Ticket** (`gemeinsam.md`, Begriffe) nimmt in dieser Session die Rolle des
+Einsatz-Tickets ein: Einsatzauftrag und Antwort stehen an ihm. Es wird nie eine Spec; passt es nicht
+in einen kleinen Einsatz, ist das eine Menschenfrage.
+
 Fertig, wenn es ein Einsatz-Ticket gibt und feststeht, ob Triage nötig ist.
 
 ## 2. Triage (nur rohes Ticket)
@@ -88,8 +92,9 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
 
 - **Groß:** immer warten. **Meldung** `SPRECHWUNSCH` mit Link zum Kommentar und der Zahl der
   Menschenfragen.
-- **Klein:** warten nur, wenn Menschenfragen offen sind. Sonst den Einsatzauftrag in der Meldung
-  nennen und weiter mit Schritt 8.
+- **Klein:** warten nur, wenn Menschenfragen offen sind. Sonst Kommentar „Antwort auf
+  Einsatzauftrag v<n> (<Zeitpunkt>): keine Menschenfragen, ohne Halt weiter“, den Einsatzauftrag in
+  der Meldung nennen und weiter mit Schritt 8.
 
 ## 6. Antwort
 

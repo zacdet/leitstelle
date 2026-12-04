@@ -45,7 +45,8 @@ Kennung kleingeschrieben.
   in frischem Kontext `umsetzen <TICKET>`, nach dem letzten Ticket eines Einsatzes (Spec, oder das
   eine Ticket eines kleinen Einsatzes) die Abnahme nach
   `~/.claude/leitstelle/skills/leitstelle/abnahme.md` (der Mensch schreibt „Abnahme <TICKET>“),
-  bei einer Spec danach `nachbesprechung <Spec-TICKET>`. Jeder Schritt endet mit einer Zeile **Nächster Schritt:**
+  bei einer Spec danach `nachbesprechung <Spec-TICKET>`. Nach einem Nacharbeits-Ticket („Nacharbeit
+  zu <TICKET>“) gilt die Abnahme dem dort genannten Ticket. Jeder Schritt endet mit einer Zeile **Nächster Schritt:**
   mit dem genauen Befehl, einschließlich `/clear` und Ticketnummer (z. B. `/clear`, dann
   `umsetzen <TICKET>`).
 - Kleiner Einsatz, der in eine Session passt: Die Erkundung setzt ihn selbst um.

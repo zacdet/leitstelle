@@ -5,14 +5,15 @@ Freigabetor: Merge, Deploy und `Done` liefen vorher nach den Repo-Regeln. Sie is
 der Mensch die Richtung prüft. `abgenommen` löst nie einen Merge aus und ändert keinen Status.
 
 **Fällig**, sobald das Einsatz-Ticket (`gemeinsam.md`, Begriffe) `Done` ist, kein „Abgenommen …“
-trägt und keine Nacharbeit dazu offen ist. Nacharbeits-Tickets und Tickets einer Nachbesprechung
-haben keine eigene Abnahme; Nacharbeit zählt zur Abnahme ihres Einsatzes. Die Nachbesprechung
-startet davon unabhängig.
+trägt und jedes Ticket aus dem letzten Kommentar „Nacharbeit statt Abnahme“ `Done` ist.
+Nacharbeits-Tickets und Tickets einer Nachbesprechung haben keine eigene Abnahme. Die
+Nachbesprechung startet davon unabhängig.
 
 **Ohne Leitstelle** (der Mensch schreibt „Abnahme <TICKET>“): dieselben Schritte, die Seite geht
 direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:**
-`erkundung <TICKET>` enden; nach „abgenommen“ bei einer Spec mit **Nächster Schritt:**
-`nachbesprechung <Spec-TICKET>`.
+`erkundung <TICKET>` enden; ist die Nacharbeit fertig, ist der nächste Schritt „Abnahme
+<Einsatz-TICKET>“ für das Ticket, das ihre Beschreibung nennt. Nach „abgenommen“ bei einer Spec
+**Nächster Schritt:** `nachbesprechung <Spec-TICKET>`.
 
 ## 1. Material
 
@@ -51,10 +52,11 @@ Danach Kommentar am Einsatz-Ticket: „Abnahme vorgelegt (<Zeitpunkt>): Ausnahme
 
 - **`abgenommen <TICKET>`:** Kommentar am Einsatz-Ticket: „Abgenommen vom Menschen (<Zeitpunkt>):
   <Wortlaut>“. Die Zeit seit „Abnahme vorgelegt“ ist die Lesezeit.
-- **Nacharbeit:** je Punkt ein Ticket mit dem Wortlaut des Menschen, `needs-triage`, Assignee,
-  Parent ist das Einsatz-Ticket. Es gilt als alarmiert und bekommt eine Erkundung; die setzt es als
-  kleinen Einsatz um oder fragt zurück. Kommentar am Einsatz-Ticket: „Nacharbeit statt Abnahme
-  (<Zeitpunkt>): <Tickets>“. Sind alle Nacharbeits-Tickets `Done`, ist die Abnahme erneut fällig.
+- **Nacharbeit:** je Punkt ein Nacharbeits-Ticket: Beschreibung beginnt mit „Nacharbeit zu
+  <TICKET>“, dann der Wortlaut des Menschen; `needs-triage`, Assignee, kein Parent (sonst sähe das
+  Einsatz-Ticket wie eine Spec aus), als verwandt verknüpft, wo der Tracker das kann. Es gilt als
+  alarmiert und bekommt eine Erkundung. Kommentar am Einsatz-Ticket: „Nacharbeit statt Abnahme
+  (<Zeitpunkt>): <Tickets>“. Sind diese Tickets `Done`, ist die Abnahme erneut fällig.
 
 Fertig, wenn am Einsatz-Ticket „Abgenommen …“ steht. Bis dahin steht die Abnahme im Lagebild, und
 das Einrücken wartet.

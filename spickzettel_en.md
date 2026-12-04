@@ -20,7 +20,7 @@ alarm, check the picker: the model from `lokal.md` (e.g. Opus 5.5), effort high.
 | 3 | Read the PR, then `merge <TICKET>` | Leitstelle | Or `merge alle <spec TICKET>` once for all PRs of the spec. `stopp` ends that. |
 | 4 | Acceptance: `abgenommen <TICKET>` or name follow-up work | Leitstelle | Comes when the job is done: at most five exceptions and how to try it out. Follow-up work becomes a new ticket. |
 | 5 | Pick suggestions ("do 1–3") | Nachbesprechung (retro) | It starts by itself when the spec is done. |
-| 6 | "Yes" to archiving | Leitstelle | Only after acceptance and retro. Sessions are archived, branches deleted. |
+| 6 | "Yes" to archiving | Leitstelle | Only after acceptance and, for a spec, the retro. Sessions are archived, branches deleted. |
 
 The Leitstelle's **Lagebild** (status board) tells you where you are needed: waiting for you, running, done.
 

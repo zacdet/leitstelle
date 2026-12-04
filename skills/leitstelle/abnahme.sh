@@ -3,8 +3,8 @@
 # Nur lesend (gh, jq). Aufruf: abnahme.sh <owner/repo> <PR-Nummer> [<PR-Nummer> ...]
 # Ausgabe: Markdown auf stdout. Exit 0 nach vollem Lauf, 2 bei falschem Aufruf, sonst Fehler von gh.
 # Grenzen der Schattenstufe per Umgebung: ABNAHME_ZEILEN_AUTO (Standard 150).
-# Merge-Arten: Merge-Commit, Squash (Kopfzeile endet auf „(#n)“) und Rebase (sonst, bei mehr als
-# einem PR-Commit). Die Rebase-Erkennung ist eine Annahme über die Kopfzeile.
+# Merge-Arten: Merge-Commit, Squash und Rebase. Rebase gilt nur, wenn der Merge-Commit die Kopfzeile
+# des letzten PR-Commits trägt, kein „(#n)“ enthält und der PR mehr als einen Commit hat.
 set -euo pipefail
 
 if [[ $# -lt 2 ]]; then
@@ -62,13 +62,15 @@ abschnitt_aus() { # $1 Text, $2 Überschrift (Ebene 2 oder 3): Inhalt bis zur n�
   ' <<<"$1"
 }
 
-basis_beim_merge() { # $1 Merge-SHA, $2 PR-Nummer, $3 Zahl der PR-Commits: Stand des Ziels beim Merge
-  local daten eltern_zahl kopfzeile sha i
+basis_beim_merge() { # $1 Merge-SHA, $2 PR-Nummer, $3 Zahl der PR-Commits, $4 Kopfzeile des letzten
+  # PR-Commits: Stand des Ziels beim Merge
+  local daten eltern_zahl kopfzeile sha i letzte=${4%…}  # gh kürzt lange Kopfzeilen mit „…“
   daten=$(gh api "repos/$repo/commits/$1" --jq '"\(.parents | length) \(.parents[0].sha)\t\(.commit.message | split("\n")[0])"')
   eltern_zahl=${daten%% *}
   sha=${daten#* }; kopfzeile=${sha#*$'\t'}; sha=${sha%%$'\t'*}
-  # Merge-Commit (2 Eltern) oder Squash ("… (#n)"): erster Elternteil ist der Stand des Ziels.
-  if [[ $eltern_zahl -ge 2 || $kopfzeile == *"(#$2)"* || $3 -le 1 ]]; then
+  # Merge-Commit (2 Eltern) oder Squash: erster Elternteil ist der Stand des Ziels. Rebase nur, wenn
+  # der Merge-Commit die Kopfzeile des letzten PR-Commits trägt und kein „(#n)“.
+  if [[ $eltern_zahl -ge 2 || $kopfzeile == *"(#$2)"* || $3 -le 1 || -z $letzte || $kopfzeile != "$letzte"* ]]; then
     echo "$sha"
     return
   fi
@@ -98,7 +100,8 @@ for n in "$@"; do
   merge_sha=$(jq -r .mergeCommit.oid <<<"$pr")
   kopf_sha=$(jq -r .headRefOid <<<"$pr")
   ziel=$(jq -r .baseRefName <<<"$pr")
-  eltern=$(basis_beim_merge "$merge_sha" "$n" "$(jq -r '.commits | length' <<<"$pr")")
+  eltern=$(basis_beim_merge "$merge_sha" "$n" "$(jq -r '.commits | length' <<<"$pr")" \
+    "$(jq -r '.commits[-1].messageHeadline // ""' <<<"$pr")")
   hinter=$(gh api "repos/$repo/compare/$eltern...$kopf_sha" --jq .behind_by)
   if [[ $hinter == 0 ]]; then
     basis="aktuell"

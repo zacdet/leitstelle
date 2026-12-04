@@ -7,8 +7,10 @@
 - **Alarm:** Der Mensch nennt einen Einsatz im Chat der Leitstelle.
 - **Erkundung:** die Session, die einen Einsatz plant: Triage, Einsatzauftrag, Spec und Tickets.
 - **Einsatz-Ticket:** das Ticket, das der Mensch alarmiert hat (bei einer Spec: die Spec), oder das
-  die Erkundung zu seiner Idee angelegt hat. Nacharbeits-Tickets und Tickets einer Nachbesprechung
-  sind keine Einsatz-Tickets.
+  die Erkundung zu seiner Idee angelegt hat. Es trägt Einsatzauftrag und Abnahme.
+- **Nacharbeits-Ticket:** entsteht aus einer Abnahme; seine Beschreibung beginnt mit „Nacharbeit zu
+  <TICKET>“. Es trägt seinen eigenen Einsatzauftrag, hat aber keine eigene Abnahme: Es zählt zur
+  Abnahme des genannten Einsatz-Tickets. Tickets einer Nachbesprechung haben keine Abnahme.
 - **Einsatzauftrag:** die eine Vorlage der Erkundung an den Menschen: Zielbild, Abnahmekriterien,
   Rahmen, nummerierte Menschenfragen, Anhang (Testpunkte, Aufteilung, Angenommen). Liegt als
   Kommentar am Einsatz-Ticket. Sein **Ja** oder seine Antworten geben den Einsatz frei.
@@ -78,7 +80,7 @@ Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen rich
 
 Diese Liste ist abschließend. Keiner der Punkte geschieht ohne das ausdrückliche Wort des Menschen,
 im Chat der Leitstelle oder als Antwort auf die Frage der Session, die danach fragt (ohne
-Leitstelle: in dieser Session). Den Merge gibt es nur in der Leitstelle.
+Leitstelle: in dieser Session). Unter einer Leitstelle gibt es den Merge nur in ihrem Chat.
 
 1. das Zielbild eines Einsatzes,
 2. der Merge in den Default-Branch,

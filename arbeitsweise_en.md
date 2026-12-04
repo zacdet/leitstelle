@@ -46,7 +46,8 @@ in lowercase.
 - **Without the Leitstelle (terminal, single session):** `erkundung <TICKET or idea>`, then per ticket in a
   fresh context `umsetzen <TICKET>`, after the last ticket of a job (a spec, or the one ticket of a
   small job) the acceptance step from `~/.claude/leitstelle/skills/leitstelle/abnahme.md` (the human
-  writes "Abnahme <TICKET>"), for a spec then `nachbesprechung <spec TICKET>`. Every step ends with a line **Next step:** with the exact command,
+  writes "Abnahme <TICKET>"), for a spec then `nachbesprechung <spec TICKET>`. After a follow-up
+  ticket ("Nacharbeit zu <TICKET>"), the acceptance is for the ticket it names. Every step ends with a line **Next step:** with the exact command,
   including `/clear` and the ticket number (e.g. `/clear`, then `umsetzen <TICKET>`).
 - A small job that fits in one session: the Erkundung implements it itself.
 - Matt's step commands (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/retro`,

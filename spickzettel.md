@@ -19,7 +19,7 @@ Picker prüfen: das Modell aus `lokal.md` (z. B. Opus 5.5), Effort high.
 | 3 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. |
 | 4 | Abnahme: `abgenommen <TICKET>` oder Nacharbeit nennen | Leitstelle | Kommt, wenn der Einsatz fertig ist: höchstens fünf Ausnahmen und wie du es ausprobierst. Nacharbeit wird ein neues Ticket. |
 | 5 | Vorschläge wählen („1–3 umsetzen“) | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
-| 6 | „Ja“ zum Einrücken | Leitstelle | Erst nach Abnahme und Nachbesprechung. Sessions werden archiviert, Branches gelöscht. |
+| 6 | „Ja“ zum Einrücken | Leitstelle | Erst nach der Abnahme und, bei einer Spec, der Nachbesprechung. Sessions werden archiviert, Branches gelöscht. |
 
 Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf dich“, „Läuft“, „Fertig“.
 

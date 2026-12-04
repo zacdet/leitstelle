@@ -33,8 +33,8 @@ words.
 
 The flow: `/leitstelle <spec, tickets or idea>` → answer the job brief in the Leitstelle → `merge <TICKET>`
 → accept the finished job (`abgenommen <TICKET>`) → pick from the retro's suggestions. Without the desktop
-app you start the steps yourself: `erkundung`, then `umsetzen` per ticket, then the acceptance step, then
-`nachbesprechung`.
+app you start the steps yourself: `erkundung`, then `umsetzen` per ticket, then the acceptance step, then,
+for a spec, `nachbesprechung`.
 
 Each rebuild of the flow gets a tag (`stand-<date>`) on the commit before it, so you can go back.
 

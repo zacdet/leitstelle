@@ -74,10 +74,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 ### 2. Lage lesen
 
-- Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern. Je Einsatz-Ticket
-  die Kommentare: Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den
-  Menschen. **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein „Abgenommen …“ trägt und
-  dessen Nacharbeits-Tickets (seit dem letzten „Nacharbeit statt Abnahme“) alle `Done` sind.
+- Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern. Je Einsatz- und
+  Nacharbeits-Ticket die Kommentare: Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag
+  v<n>“ wartet auf den Menschen. **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein
+  „Abgenommen …“ trägt und dessen Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done`
+  sind.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
   `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand.
