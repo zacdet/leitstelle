@@ -42,9 +42,10 @@ Kennung kleingeschrieben.
   Nachbesprechung, führt das Lagebild, legt Einsatzauftrag und Abnahme vor und merged auf
   `merge <TICKET>`.
 - **Ohne Leitstelle (Terminal, einzelne Session):** `erkundung <TICKET oder Idee>`, danach je Ticket
-  in frischem Kontext `umsetzen <TICKET>`, nach dem letzten Ticket einer Spec die Abnahme nach
-  `~/.claude/leitstelle/skills/leitstelle/abnahme.md` (der Mensch schreibt „Abnahme <Spec-TICKET>“),
-  dann `nachbesprechung <Spec-TICKET>`. Jeder Schritt endet mit einer Zeile **Nächster Schritt:**
+  in frischem Kontext `umsetzen <TICKET>`, nach dem letzten Ticket eines Einsatzes (Spec, oder das
+  eine Ticket eines kleinen Einsatzes) die Abnahme nach
+  `~/.claude/leitstelle/skills/leitstelle/abnahme.md` (der Mensch schreibt „Abnahme <TICKET>“),
+  bei einer Spec danach `nachbesprechung <Spec-TICKET>`. Jeder Schritt endet mit einer Zeile **Nächster Schritt:**
   mit dem genauen Befehl, einschließlich `/clear` und Ticketnummer (z. B. `/clear`, dann
   `umsetzen <TICKET>`).
 - Kleiner Einsatz, der in eine Session passt: Die Erkundung setzt ihn selbst um.
@@ -76,7 +77,9 @@ Kennung kleingeschrieben.
 - Fertig ist ein Ticket, wenn die Prüfungen mit Ausgabe im PR stehen, der PR gemergt ist, das Ticket auf
   `Done` steht (mit Abschluss-Kommentar und PR-Link) und der Branch remote und lokal gelöscht ist.
   Verlangt das Repo mehr (z. B. Deploy und Live-Prüfung vor `Done`), gilt das Repo.
-- Nach dem letzten Ticket einer Spec: Spec-Ticket ebenso schließen, dann die Nachbesprechung.
+- Nach dem letzten Ticket eines Einsatzes: bei einer Spec das Spec-Ticket ebenso schließen, dann die
+  Abnahme (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`), bei einer Spec danach die
+  Nachbesprechung.
 
 ## superpowers
 

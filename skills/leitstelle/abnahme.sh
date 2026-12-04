@@ -3,6 +3,8 @@
 # Nur lesend (gh, jq). Aufruf: abnahme.sh <owner/repo> <PR-Nummer> [<PR-Nummer> ...]
 # Ausgabe: Markdown auf stdout. Exit 0 nach vollem Lauf, 2 bei falschem Aufruf, sonst Fehler von gh.
 # Grenzen der Schattenstufe per Umgebung: ABNAHME_ZEILEN_AUTO (Standard 150).
+# Merge-Arten: Merge-Commit, Squash (Kopfzeile endet auf „(#n)“) und Rebase (sonst, bei mehr als
+# einem PR-Commit). Die Rebase-Erkennung ist eine Annahme über die Kopfzeile.
 set -euo pipefail
 
 if [[ $# -lt 2 ]]; then
@@ -21,13 +23,15 @@ zeilen_auto=${ABNAHME_ZEILEN_AUTO:-150}
 re_test='(^|/)(__tests__|tests?|e2e|spec)/|\.(test|spec)\.[cm]?[jt]sx?$|_test\.(go|py)$|(^|/)test_[^/]*\.py$'
 # Neue Zeilen, die eine Prüfung abschalten.
 re_ausnahme='eslint-disable|@ts-ignore|@ts-expect-error|@ts-nocheck|#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore'
-re_abschalten='(^|[^[:alnum:]_])(it|test|describe)\.(skip|only|todo)\(|(^|[^[:alnum:]_])x(it|describe)\('
-# Lockfiles und Manifeste.
+re_abschalten='(^|[^[:alnum:]_])(it|test|describe)(\.(describe|concurrent|serial|parallel|each))?\.(skip|only|fixme|skipIf|runIf)[.(]|(^|[^[:alnum:]_])[xf](it|test|describe)\('
+# Lockfiles; in JSON-Manifesten Zeilen mit Versionsangabe (ohne die eigenen Felder version/engines).
+# Andere Manifeste deckt die Lockfile-Erkennung ab.
 re_lock='(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|poetry\.lock|Pipfile\.lock|go\.sum|Cargo\.lock|Gemfile\.lock|composer\.lock)$'
-re_manifest='(^|/)(package\.json|requirements[^/]*\.txt|pyproject\.toml|Pipfile|go\.mod|Cargo\.toml|Gemfile|composer\.json)$'
-re_version_zeile='^\+[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*"(\^|~|>|<|=|[0-9]|workspace:|npm:|file:|link:|git)'
+re_manifest='(^|/)(package\.json|composer\.json)$'
+re_version_zeile='^\+[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*"(\^|~|>|<|=|\*|[0-9]|workspace:|npm:|file:|link:|git|catalog:|latest)'
+re_eigenes_feld='^\+[[:space:]]*"(version|node|npm|pnpm|yarn|bun|php)"[[:space:]]*:'
 # Pfade, die nie ohne volle Abnahme durchgehen (Schattenstufe "voll").
-re_voll='(^|/)(\.github|\.claude|supabase|migrations?|docs/adr)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml)$'
+re_voll='(^|/)(\.github|\.claude|supabase|migrations?|docs/adr|docs/agents)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml)$'
 # Feste PR-Abschnitte, die die Abnahme liest.
 abschnitte=("Abweichungen" "Zur Abnahme" "Nicht geprüft")
 
@@ -40,21 +44,44 @@ abschnitt_text=""
 
 kuerzen() { cut -c1-120; }
 
-abschnitt_aus() { # $1 Text, $2 Überschrift: Inhalt bis zur nächsten Überschrift
+abschnitt_aus() { # $1 Text, $2 Überschrift (Ebene 2 oder 3): Inhalt bis zur nächsten Überschrift
+  # gleicher oder höherer Ebene; Zeilen in Code-Blöcken zählen nie als Überschrift.
   awk -v kopf="$2" '
     BEGIN { kopf = tolower(kopf) }
-    /^#{2,3}[[:space:]]/ {
+    /^[[:space:]]*```/ { zaun = !zaun }
+    !zaun && /^##+[[:space:]]/ {
+      match($0, /^#+/); ebene_jetzt = RLENGTH
       h = tolower($0); sub(/^#+[[:space:]]+/, "", h); sub(/[[:space:]]+$/, "", h)
-      if (drin) exit
-      if (h == kopf) { drin = 1; gefunden = 1; next }
+      if (drin && ebene_jetzt <= ebene) exit
+      if (!drin && (ebene_jetzt == 2 || ebene_jetzt == 3) && h == kopf) {
+        drin = 1; ebene = ebene_jetzt; gefunden = 1; next
+      }
     }
     drin { print }
     END { if (!gefunden) print "__FEHLT__" }
   ' <<<"$1"
 }
 
+basis_beim_merge() { # $1 Merge-SHA, $2 PR-Nummer, $3 Zahl der PR-Commits: Stand des Ziels beim Merge
+  local daten eltern_zahl kopfzeile sha i
+  daten=$(gh api "repos/$repo/commits/$1" --jq '"\(.parents | length) \(.parents[0].sha)\t\(.commit.message | split("\n")[0])"')
+  eltern_zahl=${daten%% *}
+  sha=${daten#* }; kopfzeile=${sha#*$'\t'}; sha=${sha%%$'\t'*}
+  # Merge-Commit (2 Eltern) oder Squash ("… (#n)"): erster Elternteil ist der Stand des Ziels.
+  if [[ $eltern_zahl -ge 2 || $kopfzeile == *"(#$2)"* || $3 -le 1 ]]; then
+    echo "$sha"
+    return
+  fi
+  # Rebase-Merge: die PR-Commits liegen einzeln auf dem Ziel; $3 Schritte zurück.
+  sha=$1
+  for ((i = 0; i < $3; i++)); do
+    sha=$(gh api "repos/$repo/commits/$sha" --jq '.parents[0].sha')
+  done
+  echo "$sha"
+}
+
 for n in "$@"; do
-  pr=$(gh pr view "$n" -R "$repo" --json number,title,state,body,mergeCommit,headRefOid,baseRefName,additions,deletions,statusCheckRollup)
+  pr=$(gh pr view "$n" -R "$repo" --json number,title,state,body,mergeCommit,headRefOid,baseRefName,additions,deletions,statusCheckRollup,commits)
   titel=$(jq -r .title <<<"$pr" | kuerzen)
   zustand=$(jq -r .state <<<"$pr")
   zeilen=$(jq -r '.additions + .deletions' <<<"$pr")
@@ -66,12 +93,12 @@ for n in "$@"; do
     continue
   fi
 
-  # Basis beim Merge: erster Elternteil des Merge-Commits = Stand des Ziel-Branches beim Merge
-  # (Squash- und Merge-Commit). behind_by > 0 heißt: der PR-Kopf kannte diesen Stand nicht.
+  # Basis beim Merge: Stand des Ziel-Branches direkt vor dem Merge (basis_beim_merge).
+  # behind_by > 0 heißt: der PR-Kopf kannte diesen Stand nicht.
   merge_sha=$(jq -r .mergeCommit.oid <<<"$pr")
   kopf_sha=$(jq -r .headRefOid <<<"$pr")
   ziel=$(jq -r .baseRefName <<<"$pr")
-  eltern=$(gh api "repos/$repo/commits/$merge_sha" --jq '.parents[0].sha')
+  eltern=$(basis_beim_merge "$merge_sha" "$n" "$(jq -r '.commits | length' <<<"$pr")")
   hinter=$(gh api "repos/$repo/compare/$eltern...$kopf_sha" --jq .behind_by)
   if [[ $hinter == 0 ]]; then
     basis="aktuell"
@@ -118,7 +145,7 @@ for n in "$@"; do
     while IFS= read -r zeile; do
       signale+=("#$n: Test abgeschaltet in $name: $(sed -E 's/^\+[[:space:]]*//' <<<"$zeile" | kuerzen)")
     done < <(grep -E "$re_abschalten" <<<"$neu" || true)
-    if [[ $name =~ $re_manifest ]] && grep -qE "$re_version_zeile" <<<"$neu"; then
+    if [[ $name =~ $re_manifest ]] && grep -vE "$re_eigenes_feld" <<<"$neu" | grep -qE "$re_version_zeile"; then
       signale+=("#$n: Abhängigkeit neu oder geändert in $name")
     fi
   done < <(jq -c '.[]' <<<"$dateien")
@@ -132,7 +159,7 @@ for n in "$@"; do
       continue
     fi
     sauber=$(grep -vE '^[[:space:]]*$' <<<"$inhalt" || true)
-    eintraege=$(grep -viE '^[[:space:]]*[-*]?[[:space:]]*(keine?|nichts|–|-)\.?[[:space:]]*$' <<<"$sauber" || true)
+    eintraege=$(grep -viE '^[[:space:]]*[-*]?[[:space:]]*[„"`'"'"']?(keine?|nichts|–|-)[“"`'"'"']?\.?[[:space:]]*$' <<<"$sauber" || true)
     if [[ -n $eintraege ]]; then
       kurz_gruende+=("#$n „$kopf“")
       abschnitt_text+="### #$n $kopf"$'\n'"$(head -n 12 <<<"$sauber")"$'\n\n'

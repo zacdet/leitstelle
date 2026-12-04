@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | Grenze <n> | Schwelle <n> %"
 disable-model-invocation: true
 ---
 
@@ -32,11 +32,10 @@ Auf die CI wartet der Trupp.
   Sessions. Die Leitstelle führt keine eigene Liste. Meldungen von Untersessions sind Behauptungen,
   bis der Abgleich sie bestätigt.
 - **Grenze:** so viele Trupps laufen höchstens gleichzeitig. **Schwelle:** ab diesem Anteil des
-  5-Stunden-Limits startet kein Trupp mehr. **Schwelle Woche:** dasselbe für das Wochenlimit über
-  alle Modelle; am Wochenlimit gibt es kein automatisches Weitermachen. Die Startwerte stehen in
-  `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten 5, 80 % und 95 %. Der Mensch ändert sie im
-  Chat (`Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`); das gilt ab sofort, nur für diese
-  Leitstelle, und ändert `lokal.md` nicht.
+  5-Stunden-Limits oder des Wochenlimits (alle Modelle) startet kein Trupp mehr; am Wochenlimit gibt
+  es kein automatisches Weitermachen. Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen
+  sie dort, gelten 5 und 80 %. Der Mensch ändert beide im Chat (`Grenze 7`, `Schwelle 90 %`); das
+  gilt ab sofort, nur für diese Leitstelle, und ändert `lokal.md` nicht.
 - **Modell:** Untersessions starten mit „Modell der Untersessions“ aus `lokal.md`. Die App startet sie
   höchstens mit dem Modell der Leitstelle. Läuft die Leitstelle auf einem anderen Modell als diesem
   Wert, steht das im ersten Lagebild unter „Wartet auf dich“. Modell oder Effort einer laufenden
@@ -51,15 +50,16 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 ### 1. Eingabe
 
 - **Neuer Einsatz:** als alarmiert merken.
-- **`SPRECHWUNSCH` einer Erkundung:** Die Frage gehört in diesen Chat. Beim Einsatzauftrag den
-  Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen, sonst die letzte Nachricht der Session
-  (`mcp__ccd_session_mgmt__list_events`). Unter „Wartet auf dich“ zeigen: beide Fassungen des
-  Zielbilds, Umfangserweiterungen, Abnahmekriterien, jede nummerierte Menschenfrage mit Empfehlung
-  und Gegenvariante, Zahl der Tickets und der Einträge unter „Angenommen“, Link zum Kommentar.
+- **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat. Beim
+  Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen und unter
+  „Wartet auf dich“ zeigen: beide Fassungen des Zielbilds, Umfangserweiterungen, Abnahmekriterien,
+  jede nummerierte Menschenfrage mit Empfehlung und Gegenvariante, Zahl der Tickets und der Einträge
+  unter „Angenommen“, Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten
+  Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
 - **Antwort des Menschen auf eine Erkundung** („ja“, Antworten zu den Nummern): wörtlich per
-  `SendMessage` an die Erkundung: „Antwort des Menschen auf Einsatzauftrag v<n> (<Zeitpunkt>):
-  <Wortlaut>“. Die Leitstelle entscheidet dabei nichts selbst. Wartet mehr als eine Erkundung auf
-  Antwort, muss die Eingabe das Ticket nennen; sonst einmal zurückfragen.
+  `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag v<n> | deine Frage vom
+  <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei nichts selbst. Wartet
+  mehr als eine Erkundung auf Antwort, muss die Eingabe das Ticket nennen; sonst einmal zurückfragen.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
@@ -69,12 +69,15 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
   zurückfragen.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
-- **`Grenze` / `Schwelle` / `Schwelle Woche`:** Wert übernehmen.
+- **`Grenze` / `Schwelle`:** Wert übernehmen.
 - **`weiter` oder kein Text:** nur Abgleich.
 
 ### 2. Lage lesen
 
-- Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern.
+- Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern. Je Einsatz-Ticket
+  die Kommentare: Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den
+  Menschen. **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein „Abgenommen …“ trägt und
+  dessen Nacharbeits-Tickets (seit dem letzten „Nacharbeit statt Abnahme“) alle `Done` sind.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
   `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand.
@@ -89,8 +92,10 @@ Lagebild mit der fehlenden Bedingung.
 
 Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist: Abschluss nach den Repo-Regeln (Ticket
 `Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Ist das letzte Unterticket einer Spec
-`Done`: Spec ebenso schließen. Ist damit ein Einsatz-Ticket `Done`, ist seine **Abnahme** fällig:
-`~/.claude/leitstelle/skills/leitstelle/abnahme.md` lesen und ihr folgen.
+`Done`: Spec ebenso schließen. Je Einsatz-Ticket mit fälliger Abnahme (Schritt 2): Fehlt ein
+Kommentar „Abnahme vorgelegt …“ nach dem letzten „Nacharbeit statt Abnahme“,
+`~/.claude/leitstelle/skills/leitstelle/abnahme.md` lesen und ihr folgen. Sonst steht die Abnahme
+im Lagebild als eine Zeile mit Link.
 
 Der lokale Branch gehört dem Worktree der Untersession und verschwindet erst mit ihm, beim
 **Einrücken**. Bis dahin führt das Lagebild ihn unter „Fertig“ mit dem Vermerk „lokaler Branch
@@ -119,16 +124,16 @@ In Reihenfolge der Tracker-Priorität, je Start:
 1. **Platz:** laufende Trupps unter der Grenze. Erkundungen zählen nicht mit.
 2. **Last:** Nennen die Regeln des Rechners (`~/.claude/CLAUDE.md`) eine Lastgrenze: `uptime`
    dagegen prüfen. Sonst entfällt der Schritt.
-3. **Verbrauch:** `get_usage`: 5-Stunden-Limit unter der Schwelle und Wochenlimit (alle Modelle)
-   unter der Schwelle Woche.
+3. **Verbrauch:** `get_usage`: 5-Stunden-Limit und Wochenlimit (alle Modelle) jeweils unter der
+   Schwelle.
 4. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
 Scheitert 1–3, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
-Starten darf die Leitstelle nur in einem Zug, den der Mensch ausgelöst hat, und im Weckzug direkt
-danach. Nach einer Nachricht einer Untersession oder einem Ereignis (Fertigmeldung, Cron) verweigert
-die App. Verweigert sie den Start: denselben Aufruf sofort mit `initiation: own_initiative`
-wiederholen, nie ein zweites Mal mit `user_asked`. Das legt dem Menschen eine Karte vor, die er anklickt. Das
-Ticket steht unter „Wartet auf dich“.
+Starten (`user_asked`) darf die Leitstelle nur in einem Zug, den der Mensch ausgelöst hat, und im
+Weckzug direkt danach. Hat eine Nachricht einer Untersession oder ein Ereignis (Fertigmeldung,
+Cron) den Zug ausgelöst, gleich mit `initiation: own_initiative` und ohne `wake_when_done` aufrufen.
+Ebenso, wenn die App einen `user_asked`-Start verweigert; nie ein zweites Mal mit `user_asked`. Das
+legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „Wartet auf dich“.
 
 - Je Ticket höchstens eine offene Karte, je Zug höchstens drei neue. Liegt zu einem Ticket schon
   eine Karte vor, schlägt kein späterer Abgleich es erneut vor.
@@ -145,18 +150,19 @@ Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Nachbesprechun
 Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) oder zum PR:
 
 - **Wartet auf dich**
-  - Frage einer Erkundung (Einsatzauftrag): wie unter **Eingabe**, dazu „hier antworten: `ja` oder
-    Antworten zu den Nummern“.
-  - Andere Session mit `needs_input` oder Meldung `SPRECHWUNSCH`: „dort antworten“.
+  - Jede Frage einer Erkundung: wie unter **Eingabe**, dazu „hier antworten: `ja` oder Antworten zu
+    den Nummern“.
+  - Trupp oder Nachbesprechung mit `needs_input` oder Meldung `SPRECHWUNSCH`: „dort antworten“.
   - Meldung `MAYDAY`: was gebraucht wird.
   - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“.
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
-  - Abnahme fällig: die Seite aus `abnahme.md`; offen bleibt sie in jedem Lagebild.
+  - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
+    „Abgenommen …“ am Einsatz-Ticket steht.
   - Nachbesprechung vorgelegt: „Vorschläge wählen“.
 - **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
-  auf den sie wartet.
+  auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist.
 - **Fertig:** seit dem letzten Lagebild abgeschlossen.
 
 Steht etwas neu unter „Wartet auf dich“ und hat der Mensch diesen Zug nicht selbst ausgelöst:
@@ -186,8 +192,8 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 
 ## Einrücken
 
-Sind Abnahme und Nachbesprechung eines Einsatzes abgeschlossen („Abgenommen …“ am Einsatz-Ticket;
-Vorschläge gewählt und umgesetzt oder verworfen), dem Menschen anbieten, die Sessions dieses
-Einsatzes zu archivieren. Erst auf sein Ja
+Ist die Abnahme eines Einsatzes abgeschlossen („Abgenommen …“ am Einsatz-Ticket) und, bei einer
+Spec, auch die Nachbesprechung (Vorschläge gewählt und umgesetzt oder verworfen): dem Menschen
+anbieten, die Sessions dieses Einsatzes zu archivieren. Erst auf sein Ja
 `mcp__ccd_session_mgmt__archive_session` je Session. Danach übrig gebliebene lokale Branches
 gemergter PRs löschen und mit `git branch` prüfen.

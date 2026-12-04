@@ -44,9 +44,9 @@ in lowercase.
   the status board (Lagebild), presents the job brief and the acceptance page, and merges on
   `merge <TICKET>`.
 - **Without the Leitstelle (terminal, single session):** `erkundung <TICKET or idea>`, then per ticket in a
-  fresh context `umsetzen <TICKET>`, after the last ticket of a spec the acceptance step from
-  `~/.claude/leitstelle/skills/leitstelle/abnahme.md` (the human writes "Abnahme <spec TICKET>"), then
-  `nachbesprechung <spec TICKET>`. Every step ends with a line **Next step:** with the exact command,
+  fresh context `umsetzen <TICKET>`, after the last ticket of a job (a spec, or the one ticket of a
+  small job) the acceptance step from `~/.claude/leitstelle/skills/leitstelle/abnahme.md` (the human
+  writes "Abnahme <TICKET>"), for a spec then `nachbesprechung <spec TICKET>`. Every step ends with a line **Next step:** with the exact command,
   including `/clear` and the ticket number (e.g. `/clear`, then `umsetzen <TICKET>`).
 - A small job that fits in one session: the Erkundung implements it itself.
 - Matt's step commands (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/retro`,
@@ -76,7 +76,8 @@ in lowercase.
 - A ticket is done when the checks with their output are in the PR, the PR is merged, the ticket is
   `Done` (with a closing comment and the PR link), and the branch is deleted remotely and locally.
   If the repo asks for more (e.g. deploy and a live check before `Done`), the repo wins.
-- After the last ticket of a spec: close the spec ticket the same way, then the Nachbesprechung.
+- After the last ticket of a job: for a spec close the spec ticket the same way, then the acceptance
+  step (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`), for a spec then the Nachbesprechung.
 
 ## superpowers
 

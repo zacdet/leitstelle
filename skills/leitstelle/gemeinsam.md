@@ -5,7 +5,10 @@
 - **Leitstelle:** der Chat, der Einsätze verteilt, das Lagebild führt und merged.
 - **Einsatz:** ein Vorhaben: eine Spec, einzelne Tickets oder eine Idee.
 - **Alarm:** Der Mensch nennt einen Einsatz im Chat der Leitstelle.
-- **Erkundung:** die Session, die einen Einsatz plant: Triage, Grillen, Spec und Tickets.
+- **Erkundung:** die Session, die einen Einsatz plant: Triage, Einsatzauftrag, Spec und Tickets.
+- **Einsatz-Ticket:** das Ticket, das der Mensch alarmiert hat (bei einer Spec: die Spec), oder das
+  die Erkundung zu seiner Idee angelegt hat. Nacharbeits-Tickets und Tickets einer Nachbesprechung
+  sind keine Einsatz-Tickets.
 - **Einsatzauftrag:** die eine Vorlage der Erkundung an den Menschen: Zielbild, Abnahmekriterien,
   Rahmen, nummerierte Menschenfragen, Anhang (Testpunkte, Aufteilung, Angenommen). Liegt als
   Kommentar am Einsatz-Ticket. Sein **Ja** oder seine Antworten geben den Einsatz frei.
@@ -33,8 +36,9 @@ Jede Entscheidung ist entweder eine **Menschenfrage** oder **umkehrbar-technisch
   (Entscheidung, Grund) in die Liste **Angenommen**.
 - Im Zweifel ist es eine Menschenfrage.
 - **Im Trupp** ist eine Entscheidung nur dann eine Menschenfrage, wenn sie Zielbild,
-  Abnahmekriterien oder Nicht-Umfang ändert oder einen Vorbehalt des Menschen, das Lastenheft,
-  Schema, Daten oder Kosten berührt (im Zweifel: ja). Sonst baut der Trupp so, dass ein Revert seines
+  Abnahmekriterien, Definition of Done oder Nicht-Umfang ändert, einen Vorbehalt des Menschen, das
+  Lastenheft, Schema, Daten oder Kosten berührt, oder wenn eine Regel des Repos oder des Rechners
+  dafür eine Rückfrage verlangt (im Zweifel: ja). Sonst baut der Trupp so, dass ein Revert seines
   PRs die Entscheidung zurückdreht, und führt sie im PR unter „Zur Abnahme“ auf, wenn sie Umfang
   oder Verhalten betrifft.
 
@@ -55,10 +59,9 @@ Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
   Leitstelle; die Arbeit geht im nächsten Zug von selbst weiter.
 - `FEUER AUS`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Nachbesprechung
   vorgelegt). Link dazu.
-- `SPRECHWUNSCH`: Der Mensch muss antworten. Sagen, worauf. Eine Erkundung unter einer Leitstelle
-  bekommt die Antwort von dort, ein Trupp hier.
-- `MAYDAY`: Zwei Anläufe verbraucht oder an einem Vorbehalt des Menschen angekommen. Was versucht
-  wurde, was gebraucht wird.
+- `SPRECHWUNSCH`: Der Mensch muss antworten, auch zu einem Vorbehalt des Menschen. Sagen, worauf.
+  Eine Erkundung unter einer Leitstelle bekommt die Antwort von dort, Trupp und Nachbesprechung hier.
+- `MAYDAY`: Zwei Anläufe verbraucht oder festgefahren. Was versucht wurde, was gebraucht wird.
 
 Die App weckt die Leitstelle nur nach dem ersten Zug einer Session und nach einem Zug, den eine
 Nachricht der Leitstelle ausgelöst hat. Starten darf die Leitstelle nur im Weckzug direkt nach einem
@@ -73,8 +76,9 @@ Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen rich
 
 ## Vorbehalte des Menschen
 
-Diese Liste ist abschließend. Keiner der Punkte geschieht ohne das ausdrückliche Wort des Menschen
-im Chat der Leitstelle (ohne Leitstelle: in dieser Session):
+Diese Liste ist abschließend. Keiner der Punkte geschieht ohne das ausdrückliche Wort des Menschen,
+im Chat der Leitstelle oder als Antwort auf die Frage der Session, die danach fragt (ohne
+Leitstelle: in dieser Session). Den Merge gibt es nur in der Leitstelle.
 
 1. das Zielbild eines Einsatzes,
 2. der Merge in den Default-Branch,
@@ -86,8 +90,8 @@ im Chat der Leitstelle (ohne Leitstelle: in dieser Session):
 7. der Status fremder Tickets (anderer Assignee: nur kommentieren).
 
 Wer einen PR öffnet, endet dort; gemergt wird nur in der Leitstelle. Tracker-Schreibzugriffe, die
-dein Skill verlangt, machst du selbst. Schritte, die die Repo-Regeln an ein OK des Menschen binden,
-nennt die Meldung.
+dein Skill verlangt, machst du selbst. Schritte, die die Regeln des Repos oder des Rechners an ein
+OK des Menschen binden, sind eine Menschenfrage (`SPRECHWUNSCH`), bevor sie geschehen.
 
 ## Worktree
 

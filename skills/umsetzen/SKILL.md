@@ -52,8 +52,8 @@ Zug doch vorher: **Meldung** `LAGEMELDUNG`. Befunde beheben.
 
 Commit-Betreff nach Repo-Regel, Push, PR gegen den Default-Branch. Den Text mit
 `mattpocock-skills:pr` formen. Er enthält die Ausgabe jeder Prüfung, das Ergebnis des Reviews und
-diese Abschnitte mit genau diesen Überschriften, leer als „keine“ (die Abnahme liest sie
-maschinell):
+diese Abschnitte mit genau diesen Überschriften; ein leerer Abschnitt enthält nur das Wort `keine`
+(die Abnahme liest sie maschinell):
 
 - `## Angenommen`: die Liste aus Spec, Ticket und unterwegs.
 - `## Abweichungen`: wo der PR vom Ticket oder vom Einsatzauftrag abweicht.

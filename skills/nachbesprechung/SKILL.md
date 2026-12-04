@@ -37,7 +37,8 @@ Fertig, wenn jede genannte Session gelesen ist oder als unlesbar genannt wird.
   Klick ohne Entscheidung, Bote spielen zwischen Sessions) einzeln aufführen (Session, Wortlaut) und
   dazu, welche Regel oder welcher Skill sie überflüssig gemacht hätte. Das ist die Mängelliste.
 - **Angenommen:** Einträge, denen der Mensch widersprochen hat, und Menschenfragen, die er nur
-  durchgewinkt hat. Beides verschiebt die Grenze in `gemeinsam.md`.
+  durchgewinkt hat. Beides verschiebt die Trennlinie zwischen Menschenfrage und umkehrbar-technisch
+  (`gemeinsam.md`, Abschnitt **Angenommen**).
 - **Navigation:** Wo hat eine Session lange nach einer Information gesucht? Hilft ein Zeiger?
 - **Automatische Prüfungen:** Welchen Fehler hätte Lint, Typen, Test oder CI gefangen? Erst die
   vorhandenen Prüfbefehle und die CI lesen: Eine Prüfung, die es gibt, aber nicht läuft, ist der Befund.

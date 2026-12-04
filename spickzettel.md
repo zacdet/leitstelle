@@ -26,8 +26,8 @@ Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf d
 - `weiter`: Abgleich wiederholen, wenn etwas hängen geblieben scheint, oder nachdem du doch in einer
   Untersession geantwortet hast.
 - Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
-- `Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
-  oder später aufhören.
+- `Grenze 7`, `Schwelle 90 %`: mehr oder weniger Trupps gleichzeitig, früher oder später aufhören
+  (die Schwelle gilt für das 5-Stunden- und das Wochenlimit).
 
 Rückweg zum Stand vor einem Umbau: `git -C ~/.claude/leitstelle checkout <Tag>` (z. B.
 `stand-2026-12-04`), zurück mit `git -C ~/.claude/leitstelle checkout main`.
@@ -49,8 +49,8 @@ Rückweg zum Stand vor einem Umbau: `git -C ~/.claude/leitstelle checkout <Tag>`
 | 2 | `/clear`, dann `umsetzen <TICKET>` | Nichts, bis der PR da ist. |
 | 3 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf. |
 | 4 | Schritt 2–3 je Ticket | Bis alle Tickets durch sind. |
-| 5 | `/clear`, dann „Abnahme <Spec-TICKET>“ | Die Seite lesen, `abgenommen <TICKET>` oder Nacharbeit nennen. |
-| 6 | `nachbesprechung <Spec-TICKET>` | Sagen, welche Vorschläge umgesetzt werden. |
+| 5 | `/clear`, dann „Abnahme <TICKET>“ (Spec, oder das Ticket eines kleinen Einsatzes) | Die Seite lesen, `abgenommen <TICKET>` oder Nacharbeit nennen. |
+| 6 | `nachbesprechung <Spec-TICKET>` (nur bei einer Spec) | Sagen, welche Vorschläge umgesetzt werden. |
 
 Claude nennt nach jedem Schritt den nächsten Befehl. Ein kleiner Einsatz ist nach Schritt 1 schon beim PR.
 

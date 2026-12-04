@@ -4,10 +4,10 @@ Jede Untersession startet mit `mcp__ccd_session__start_session`:
 
 | Feld | Wert |
 | --- | --- |
-| `initiation` | `user_asked` (der Mensch hat den Einsatz alarmiert). Verweigert die App den Start: `own_initiative` |
+| `initiation` | `user_asked` im Zug des Menschen und im Weckzug direkt danach. Sonst, oder wenn die App den Start verweigert: `own_initiative` |
 | `context` | `fresh` |
 | `use_worktree` | `true` |
-| `wake_when_done` | `true` |
+| `wake_when_done` | `true`; bei `own_initiative` weglassen |
 | `title` | Trupp und Erkundung: `<TICKET> <Kurztitel>`, daran findet die Nachbesprechung die Session. Idee ohne Ticket: `Erkundung <Kurztitel>`. Nachbesprechung: `Nachbesprechung <Spec-TICKET>`, damit sie nicht wie die Spec selbst aussieht |
 | `name` | Ticket-Kennung kleingeschrieben |
 | `branch_name` | `<ticket>-<kurz>`; `umsetzen` benennt den Branch nach der Repo-Regel um |
@@ -32,7 +32,8 @@ Der Auftrag bleibt dünn: Er zeigt auf Ticket und Skill und wiederholt deren Inh
   `~/.claude/leitstelle/skills/umsetzen/SKILL.md` und folge ihm.“
 - **background:** „Du bist ein Trupp unter einer Leitstelle und arbeitest bis zum offenen, grünen
   PR; Menschenfragen nur nach „Angenommen“ in den Regeln. Spec: `<Spec-TICKET>`. Du endest beim PR:
-  kein Merge, kein Datenbank-Push, keine schreibenden MCP-Aufrufe. Regeln, Meldung und Vorbehalte
+  kein Merge, kein Datenbank-Push, keine schreibenden Datenbank-Aufrufe, auch nicht per MCP;
+  Tracker-Schreibzugriffe deines Skills machst du selbst. Regeln, Meldung und Vorbehalte
   des Menschen: `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`.“
 
 ## Nachbesprechung

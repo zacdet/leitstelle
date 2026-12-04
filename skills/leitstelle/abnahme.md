@@ -4,8 +4,15 @@ Der Mensch urteilt über einen fertigen Einsatz, gemessen am Einsatzauftrag. Die
 Freigabetor: Merge, Deploy und `Done` liefen vorher nach den Repo-Regeln. Sie ist der Punkt, an dem
 der Mensch die Richtung prüft. `abgenommen` löst nie einen Merge aus und ändert keinen Status.
 
-**Fällig**, sobald das Einsatz-Ticket `Done` ist: die Spec (groß) bzw. das Ticket (klein, oder ohne
-Spec alarmiert). Die Nachbesprechung startet davon unabhängig.
+**Fällig**, sobald das Einsatz-Ticket (`gemeinsam.md`, Begriffe) `Done` ist, kein „Abgenommen …“
+trägt und keine Nacharbeit dazu offen ist. Nacharbeits-Tickets und Tickets einer Nachbesprechung
+haben keine eigene Abnahme; Nacharbeit zählt zur Abnahme ihres Einsatzes. Die Nachbesprechung
+startet davon unabhängig.
+
+**Ohne Leitstelle** (der Mensch schreibt „Abnahme <TICKET>“): dieselben Schritte, die Seite geht
+direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:**
+`erkundung <TICKET>` enden; nach „abgenommen“ bei einer Spec mit **Nächster Schritt:**
+`nachbesprechung <Spec-TICKET>`.
 
 ## 1. Material
 
@@ -20,7 +27,8 @@ Spec alarmiert). Die Nachbesprechung startet davon unabhängig.
 
 ## 2. Seite
 
-Eine Seite unter „Wartet auf dich“, erste Zeile `Abnahme <TICKET>: <Zielbild in einem Satz>`:
+Eine Seite unter „Wartet auf dich“, erste Zeile `Abnahme <TICKET>: <Zielbild in einem Satz>`.
+Nacharbeit, die seit der letzten Seite fertig wurde, steht mit ihren PRs darin:
 
 1. **Ausnahmen:** höchstens fünf, in dieser Folge, dazu die Gesamtzahl („5 von 9“):
    1. offene Vorbehalte des Menschen (Datenbank-Push, etwas an Kunden),
@@ -36,16 +44,17 @@ Eine Seite unter „Wartet auf dich“, erste Zeile `Abnahme <TICKET>: <Zielbild
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 4. Schlusszeile: „`abgenommen <TICKET>` oder Nacharbeit nennen.“
 
-Den Zeitpunkt merken, zu dem die Seite erschien.
+Danach Kommentar am Einsatz-Ticket: „Abnahme vorgelegt (<Zeitpunkt>): Ausnahmen <n>, Schattenstufe
+<Stufe>“. Er hält fest, dass die Seite gezeigt wurde, auch über einen Kontextverlust hinweg.
 
 ## 3. Antwort
 
 - **`abgenommen <TICKET>`:** Kommentar am Einsatz-Ticket: „Abgenommen vom Menschen (<Zeitpunkt>):
-  <Wortlaut>. Seite gezeigt <Zeitpunkt>, Ausnahmen <n>, Schattenstufe <Stufe>.“
+  <Wortlaut>“. Die Zeit seit „Abnahme vorgelegt“ ist die Lesezeit.
 - **Nacharbeit:** je Punkt ein Ticket mit dem Wortlaut des Menschen, `needs-triage`, Assignee,
-  Parent ist das Einsatz-Ticket. Es gilt als alarmiert und bekommt eine Erkundung. Kommentar am
-  Einsatz-Ticket: „Nacharbeit statt Abnahme (<Zeitpunkt>): <Tickets>“. Sind alle Nacharbeits-Tickets
-  `Done`, ist die Abnahme erneut fällig.
+  Parent ist das Einsatz-Ticket. Es gilt als alarmiert und bekommt eine Erkundung; die setzt es als
+  kleinen Einsatz um oder fragt zurück. Kommentar am Einsatz-Ticket: „Nacharbeit statt Abnahme
+  (<Zeitpunkt>): <Tickets>“. Sind alle Nacharbeits-Tickets `Done`, ist die Abnahme erneut fällig.
 
-Fertig, wenn am Einsatz-Ticket „Abgenommen …“ steht. Bis dahin steht die Abnahme in jedem Lagebild
-unter „Wartet auf dich“, und das Einrücken wartet.
+Fertig, wenn am Einsatz-Ticket „Abgenommen …“ steht. Bis dahin steht die Abnahme im Lagebild, und
+das Einrücken wartet.

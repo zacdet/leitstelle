@@ -22,6 +22,7 @@ und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung a
 ## 1. Eingang
 
 - **Antwort auf einen Einsatzauftrag** (Nachricht der Leitstelle oder der Mensch hier): Schritt 6.
+- **Antwort auf eine Triage-Frage:** Schritt 2.3 abschließen.
 - **Ticket genannt:** Ticket, Kommentare und Labels lesen. Trägt es `needs-triage` oder kein
   Triage-Label, weiter mit Schritt 2. Sonst Schritt 3.
 - **Idee genannt:** im Tracker nach Dubletten suchen. Gibt es ein passendes Ticket, dieses nehmen.
@@ -82,8 +83,8 @@ Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
    groß: nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von Ende zu Ende liefert;
    Schnittregeln in `~/.claude/leitstelle/skills/erkundung/vorlagen.md`), die Liste Angenommen.
 
-Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben. Diese Fassung ist der Maßstab
-der Abnahme.
+Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen statt Kundennamen
+(„Pilotkunde“), auch im zitierten Alarm. Diese Fassung ist der Maßstab der Abnahme.
 
 - **Groß:** immer warten. **Meldung** `SPRECHWUNSCH` mit Link zum Kommentar und der Zahl der
   Menschenfragen.

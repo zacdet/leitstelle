@@ -27,8 +27,8 @@ The Leitstelle's **Lagebild** (status board) tells you where you are needed: wai
 - `weiter`: repeat the reconcile pass when something seems stuck, or after you answered in a
   sub-session after all.
 - When the Leitstelle shows a card for a start: click it. The app allows starts only on your word.
-- `Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
-  later (5-hour and weekly limit).
+- `Grenze 7`, `Schwelle 90 %`: more or fewer Trupps at once, stop earlier or later (the threshold
+  applies to the 5-hour and the weekly limit).
 
 Way back to the state before a rebuild: `git -C ~/.claude/leitstelle checkout <tag>` (e.g.
 `stand-2026-12-04`), return with `git -C ~/.claude/leitstelle checkout main`.
@@ -50,8 +50,8 @@ Way back to the state before a rebuild: `git -C ~/.claude/leitstelle checkout <t
 | 2 | `/clear`, then `umsetzen <TICKET>` | Nothing, until the PR is there. |
 | 3 | Read and merge the PR | Then tell Claude: "merged". Claude cleans up. |
 | 4 | Steps 2–3 per ticket | Until all tickets are done. |
-| 5 | `/clear`, then "Abnahme <spec TICKET>" | Read the page, write `abgenommen <TICKET>` or name follow-up work. |
-| 6 | `nachbesprechung <spec TICKET>` | Say which suggestions to adopt. |
+| 5 | `/clear`, then "Abnahme <TICKET>" (the spec, or the ticket of a small job) | Read the page, write `abgenommen <TICKET>` or name follow-up work. |
+| 6 | `nachbesprechung <spec TICKET>` (only for a spec) | Say which suggestions to adopt. |
 
 After each step, Claude names the next command. A small job is already at the PR after step 1.
 
