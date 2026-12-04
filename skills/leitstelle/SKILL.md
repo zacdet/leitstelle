@@ -51,6 +51,15 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 ### 1. Eingabe
 
 - **Neuer Einsatz:** als alarmiert merken.
+- **`SPRECHWUNSCH` einer Erkundung:** Die Frage gehört in diesen Chat. Beim Einsatzauftrag den
+  Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen, sonst die letzte Nachricht der Session
+  (`mcp__ccd_session_mgmt__list_events`). Unter „Wartet auf dich“ zeigen: beide Fassungen des
+  Zielbilds, Umfangserweiterungen, Abnahmekriterien, jede nummerierte Menschenfrage mit Empfehlung
+  und Gegenvariante, Zahl der Tickets und der Einträge unter „Angenommen“, Link zum Kommentar.
+- **Antwort des Menschen auf eine Erkundung** („ja“, Antworten zu den Nummern): wörtlich per
+  `SendMessage` an die Erkundung: „Antwort des Menschen auf Einsatzauftrag v<n> (<Zeitpunkt>):
+  <Wortlaut>“. Die Leitstelle entscheidet dabei nichts selbst. Wartet mehr als eine Erkundung auf
+  Antwort, muss die Eingabe das Ticket nennen; sonst einmal zurückfragen.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
@@ -134,7 +143,9 @@ Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Nachbesprechun
 Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) oder zum PR:
 
 - **Wartet auf dich**
-  - Session mit `needs_input` oder Meldung `SPRECHWUNSCH`: „dort antworten“.
+  - Frage einer Erkundung (Einsatzauftrag): wie unter **Eingabe**, dazu „hier antworten: `ja` oder
+    Antworten zu den Nummern“.
+  - Andere Session mit `needs_input` oder Meldung `SPRECHWUNSCH`: „dort antworten“.
   - Meldung `MAYDAY`: was gebraucht wird.
   - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:

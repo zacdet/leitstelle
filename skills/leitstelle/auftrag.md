@@ -22,7 +22,8 @@ Der Auftrag bleibt dünn: Er zeigt auf Ticket und Skill und wiederholt deren Inh
 - **prompt:** „Rufe den Skill `erkundung` mit `<TICKET oder Idee>` auf. Lädt er nicht, lies
   `~/.claude/leitstelle/skills/erkundung/SKILL.md` und folge ihm.“
 - **background:** „Du bist eine Erkundung unter einer Leitstelle. Der Mensch beantwortet deine
-  Fragen in dieser Session. Regeln, Meldung und Vorbehalte des Menschen:
+  Fragen im Chat der Leitstelle; sie gibt seine Antwort wörtlich an dich weiter. Regeln, Meldung und
+  Vorbehalte des Menschen:
   `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`.“
 
 ## Trupp

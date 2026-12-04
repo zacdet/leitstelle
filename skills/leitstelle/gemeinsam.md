@@ -6,8 +6,9 @@
 - **Einsatz:** ein Vorhaben: eine Spec, einzelne Tickets oder eine Idee.
 - **Alarm:** Der Mensch nennt einen Einsatz im Chat der Leitstelle.
 - **Erkundung:** die Session, die einen Einsatz plant: Triage, Grillen, Spec und Tickets.
-- **Entschluss:** der Plan der Erkundung (Testpunkte, Aufteilung, Angenommen). **Befehl:** das OK
-  des Menschen dazu.
+- **Einsatzauftrag:** die eine Vorlage der Erkundung an den Menschen: Zielbild, Abnahmekriterien,
+  Rahmen, nummerierte Menschenfragen, Anhang (Testpunkte, Aufteilung, Angenommen). Liegt als
+  Kommentar am Einsatz-Ticket. Sein **Ja** oder seine Antworten geben den Einsatz frei.
 - **Trupp:** eine Session, die ein Ticket umsetzt.
 - **Nachbesprechung:** der Rückblick über alle Sessions einer abgeschlossenen Spec.
 
@@ -38,7 +39,7 @@ Jede Entscheidung ist entweder eine **Menschenfrage** oder **umkehrbar-technisch
 Das geht der Regel des Skills `grilling` vor, nach der jede Entscheidung an den Menschen geht.
 Fakten (Code, Tracker, Lastenheft, Glossar, ADRs) klärt immer ein Subagent, nie der Mensch.
 
-Die Liste wandert mit: Entschluss → Abschnitt „Angenommen“ in Spec bzw. Ticket → PR-Text.
+Die Liste wandert mit: Einsatzauftrag → Abschnitt „Angenommen“ in Spec bzw. Ticket → PR-Text.
 
 ## Meldung
 
@@ -52,14 +53,17 @@ Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
   Leitstelle; die Arbeit geht im nächsten Zug von selbst weiter.
 - `FEUER AUS`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Nachbesprechung
   vorgelegt). Link dazu.
-- `SPRECHWUNSCH`: Der Mensch muss hier antworten. Sagen, worauf.
+- `SPRECHWUNSCH`: Der Mensch muss antworten. Sagen, worauf. Eine Erkundung unter einer Leitstelle
+  bekommt die Antwort von dort, ein Trupp hier.
 - `MAYDAY`: Zwei Anläufe verbraucht oder an einem Vorbehalt des Menschen angekommen. Was versucht
   wurde, was gebraucht wird.
 
 Die App weckt die Leitstelle nur nach dem ersten Zug einer Session und nach einem Zug, den eine
-Nachricht der Leitstelle ausgelöst hat. In jedem anderen Zug (Antwort des Menschen, der Befehl,
+Nachricht der Leitstelle ausgelöst hat. Starten darf die Leitstelle nur im Weckzug direkt nach einem
+Zug des Menschen; eine Nachricht von dir nimmt ihr das. Deshalb: Subagents und CI im selben Zug
+abwarten, damit solche Züge selten bleiben. In jedem anderen Zug (der Mensch hat hier geantwortet,
 beendete Hintergrundarbeit) die Kurzfassung mit `FEUER AUS`, `SPRECHWUNSCH` oder `MAYDAY` zusätzlich
-an sie senden:
+an sie senden, sonst erfährt sie nichts davon:
 `mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (vorher per `ToolSearch` laden).
 
 Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit

@@ -19,6 +19,11 @@ Schema, Typform).
 ## Spec
 
 ```markdown
+## Zielbild
+
+Aus dem Einsatzauftrag: der Wortlaut des Alarms und die eigene Fassung, mit Link zum Kommentar
+`Einsatzauftrag v<n>` und zur Antwort darauf.
+
 ## Problem
 
 Das Problem aus Sicht des Nutzers.
@@ -44,6 +49,11 @@ Testpunkte (Seams), was einen guten Test hier ausmacht (äußeres Verhalten), Vo
 
 Die Liste: je Zeile Entscheidung und Grund.
 
+## Abnahmekriterien
+
+Bis zum PR prüfbar: je Kriterium der Prüfbefehl, Test oder CI-Job.
+Erst nach dem Deploy prüfbar: Adresse und Klickpfad, für die Abnahme.
+
 ## Nicht im Umfang
 
 ## Definition of Done
@@ -54,13 +64,20 @@ In Klartext.
 ## Ticket
 
 ```markdown
+## Zielbild
+
+Nur beim kleinen Einsatz ohne Spec: wie in der Spec, dazu die Kriterien, die erst nach dem Deploy
+prüfbar sind.
+
 ## Was gebaut wird
 
 Das Verhalten von Ende zu Ende, aus Sicht des Nutzers.
 
 ## Abnahmekriterien
 
-- [ ] Je Kriterium eine Prüfung mit sichtbarer Ausgabe: ein Befehl, ein Test, ein Screenshot.
+- [ ] Je Kriterium eine Prüfung mit sichtbarer Ausgabe: ein Befehl, ein Test, ein Screenshot. Nur
+      Kriterien, die bis zum PR prüfbar sind; was erst nach dem Deploy geht, steht unter Zielbild
+      bzw. in der Spec.
 
 ## Nicht im Umfang
 ```

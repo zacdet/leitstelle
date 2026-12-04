@@ -1,25 +1,35 @@
 ---
 name: erkundung
-description: "Erkundung: einen Einsatz planen, also Triage, Grillen, Spec und Tickets in einer Session. Nur aufrufen, wenn ein Auftrag oder der Mensch `erkundung` ausdrücklich nennt."
-argument-hint: "<TICKET> oder Idee in 1–2 Sätzen, optional: ohne-befehl"
+description: "Erkundung: einen Einsatz planen, also Triage, Einsatzauftrag, Spec und Tickets in einer Session. Nur aufrufen, wenn ein Auftrag oder der Mensch `erkundung` ausdrücklich nennt."
+argument-hint: "<TICKET> oder Idee in 1–2 Sätzen"
 ---
 
 # Erkundung
 
 Einen **Einsatz** vom rohen Ticket oder von der Idee bis zu umsetzbaren Tickets bringen, in einem
-Kontextfenster. Argumente: `$ARGUMENTS`
+Kontextfenster. Vorn steht genau ein Gespräch mit dem Menschen: der **Einsatzauftrag**. Argumente:
+`$ARGUMENTS`
 
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
 Angenommen, Meldung, Vorbehalte des Menschen, Worktree, Prüfen).
 
+**Unter einer Leitstelle** antwortet der Mensch in ihrem Chat, nicht hier. Sie gibt seine Antwort
+wörtlich mit Zeitpunkt als Nachricht an dich weiter. Jede Frage an ihn endet deshalb mit **Meldung**
+`SPRECHWUNSCH`; sein Wortlaut kommt als nächste Nachricht. Antwortet er doch hier: Antwort annehmen,
+und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung an: in der Leitstelle
+`weiter` schreiben.“ **Ohne Leitstelle** fragst du ihn hier.
+
 ## 1. Eingang
 
+- **Antwort auf einen Einsatzauftrag** (Nachricht der Leitstelle oder der Mensch hier): Schritt 6.
 - **Ticket genannt:** Ticket, Kommentare und Labels lesen. Trägt es `needs-triage` oder kein
   Triage-Label, weiter mit Schritt 2. Sonst Schritt 3.
 - **Idee genannt:** im Tracker nach Dubletten suchen. Gibt es ein passendes Ticket, dieses nehmen.
-  Sonst ohne Ticket weiter mit Schritt 3.
+  Sonst ein Ticket anlegen: Titel aus der Idee, Beschreibung ist der Wortlaut der Idee, Label
+  `needs-triage`, Assignee und Projekt nach den Tracker-Regeln. Es ist das **Einsatz-Ticket** und
+  trägt später den Einsatzauftrag. Weiter mit Schritt 3.
 
-Fertig, wenn feststeht, worum es geht und ob Triage nötig ist.
+Fertig, wenn es ein Einsatz-Ticket gibt und feststeht, ob Triage nötig ist.
 
 ## 2. Triage (nur rohes Ticket)
 
@@ -28,63 +38,86 @@ Fertig, wenn feststeht, worum es geht und ob Triage nötig ist.
 2. **Stimmt die Behauptung?** Einen Fehler nach den gemeldeten Schritten nachstellen. Ergebnis:
    bestätigt (mit Codepfad), nicht bestätigt, oder zu wenig Angaben.
 3. **Einordnen:** Kategorie (`bug` / `enhancement`) und Zustand.
-   - Umsetzbar: hier weiter mit Schritt 3. Das Ticket behält `needs-triage`, bis Schritt 6 bzw. 7
+   - Umsetzbar: hier weiter mit Schritt 3. Das Ticket behält `needs-triage`, bis Schritt 7 bzw. 8
      es zur Spec bzw. zum Umsetzungs-Ticket macht.
    - `needs-info`, `wontfix`, `ready-for-human`: Menschenfrage. Nach der Antwort Label und
      Kommentar setzen (Triage-Regeln des Repos), dann **Meldung** `FEUER AUS` und Ende.
 
 Fertig, wenn beide Prüfungen ein Ergebnis haben und der Zustand feststeht.
 
-## 3. Grillen
+## 3. Entscheidungen sammeln
 
 Das Skill-Werkzeug zweimal aufrufen: `mattpocock-skills:grilling` und
-`mattpocock-skills:domain-modeling`. Dabei gilt **Angenommen** aus `gemeinsam.md`: Nur
-Menschenfragen gehen in die Runden, alles Umkehrbar-Technische in die Liste. Warten Fragen auf den
-Menschen, endet der Zug mit **Meldung** `SPRECHWUNSCH`.
+`mattpocock-skills:domain-modeling`. Aus `grilling` gilt der Entscheidungsbaum, nicht das Fragen in
+Runden:
 
-Fertig, wenn die Frontier leer ist: jede Menschenfrage beantwortet, jede andere Entscheidung in der
-Liste.
+- Fakten klärt ein Subagent.
+- Umkehrbar-Technisches kommt nach **Angenommen** (`gemeinsam.md`) in die Liste.
+- Jede Menschenfrage wird eine nummerierte Frage im Einsatzauftrag. Hängt eine an der Antwort einer
+  anderen, wartet sie auf die nächste Fassung.
+
+Fertig, wenn jede Entscheidung im Baum in der Liste steht oder eine nummerierte Menschenfrage ist.
 
 ## 4. Größe
 
-- **Klein:** eine Session, ein PR.
-- **Groß:** mehrere PRs oder mehrere Tage.
+- **Klein:** eine Session, ein PR, und weder Schema noch Daten, Lastenheft, Kunde oder Kosten.
+- **Groß:** alles andere.
 
-## 5. Entschluss
+## 5. Einsatzauftrag
 
-Ein einziger Entschluss an den Menschen, kurz genug zum Überfliegen:
+Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
 
-- **Testpunkte:** die Seams, an denen das Verhalten geprüft wird. Vorhandene vor neuen, so hoch wie
-  möglich, am liebsten einer. Jedes Abnahmekriterium nennt einen Prüfbefehl des Repos für den
-  **Ausschnitt** des Tickets (`gemeinsam.md`, Prüfen); was nur repo-weit prüfbar ist, prüft die CI.
-- **Aufteilung** (nur groß): nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von
-  Ende zu Ende liefert. Schnittregeln: `~/.claude/leitstelle/skills/erkundung/vorlagen.md`.
-- **Angenommen:** die Liste.
+1. **Zielbild:** der Text des Alarms bzw. Tickets wörtlich, daneben die eigene Fassung als sichtbares
+   Ergebnis aus Sicht des Nutzers. Was darüber hinausgeht, ist als **Umfangserweiterung** markiert.
+2. **Abnahmekriterien** in zwei Klassen:
+   - **bis zum PR prüfbar:** je Kriterium ein Prüfbefehl des Repos für den **Ausschnitt**
+     (`gemeinsam.md`, Prüfen), ein Test oder die CI. Nur diese zählen für den Merge.
+   - **erst nach dem Deploy prüfbar:** Adresse und Klickpfad. Sie kommen in die Abnahme.
+3. **Rahmen:** Nicht-Umfang; Abdeckung des Lastenhefts, wenn das Repo eines kennt; Leitlinien nur als
+   Verweis.
+4. **Menschenfragen,** nummeriert, je mit Empfehlung und Gegenvariante, so formuliert, dass „ja“ die
+   Empfehlung annimmt. Das Zielbild ist immer eine davon, außer der Alarm nennt das sichtbare
+   Ergebnis schon.
+5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur
+   groß: nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von Ende zu Ende liefert;
+   Schnittregeln in `~/.claude/leitstelle/skills/erkundung/vorlagen.md`), die Liste Angenommen.
 
-Dann:
+Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben. Diese Fassung ist der Maßstab
+der Abnahme.
 
-- **Groß:** auf einen einzigen Befehl warten (**Meldung** `SPRECHWUNSCH`). Enthalten die Argumente
-  `ohne-befehl`, den Entschluss zeigen und ohne Warten weiter.
-- **Klein:** den Entschluss zeigen und ohne Warten weiter.
+- **Groß:** immer warten. **Meldung** `SPRECHWUNSCH` mit Link zum Kommentar und der Zahl der
+  Menschenfragen.
+- **Klein:** warten nur, wenn Menschenfragen offen sind. Sonst den Einsatzauftrag in der Meldung
+  nennen und weiter mit Schritt 8.
 
-## 6. Veröffentlichen (groß)
+## 6. Antwort
 
-1. Die Spec schreiben, Vorlage in `vorlagen.md`, mit Abschnitt „Angenommen“ und allem, was die
-   Repo-Regeln für eine Spec zusätzlich verlangen. Gibt es zum Einsatz schon ein Ticket, wird
-   **dieses** zur Spec: den ursprünglichen Wortlaut in einen Kommentar retten, die Beschreibung
-   ersetzen, `needs-triage` entfernen und `ready-for-agent` hinzufügen (Labels einzeln). Sonst ein
-   neues Ticket anlegen.
+1. Die Antwort als Kommentar ans Einsatz-Ticket: „Antwort auf Einsatzauftrag v<n> (<Zeitpunkt>):
+   <Wortlaut>“.
+2. „ja“ nimmt jede Empfehlung an. Abweichende Antworten übernehmen. Ändern sie Zielbild,
+   Abnahmekriterien oder Aufteilung, oder werfen sie neue Menschenfragen auf: Fassung `v<n+1>`,
+   zurück zu Schritt 5.
+
+Fertig, wenn die Antwort am Ticket steht und keine Menschenfrage mehr offen ist. Soll sich danach
+Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldung** `SPRECHWUNSCH`.
+
+## 7. Veröffentlichen (groß)
+
+1. Das Einsatz-Ticket wird zur Spec: ursprünglichen Wortlaut in einen Kommentar retten, die
+   Beschreibung nach der Vorlage in `vorlagen.md` ersetzen (mit Zielbild, beiden Klassen der
+   Abnahmekriterien, „Angenommen“ und allem, was die Repo-Regeln für eine Spec zusätzlich verlangen),
+   `needs-triage` entfernen und `ready-for-agent` hinzufügen (Labels einzeln).
 2. Tickets als Untertickets der Spec anlegen, Blocker zuerst, Blocker als native Relation.
-3. Haben Glossar oder ADRs sich beim Grillen geändert: eigener Docs-Branch nach der Branch-Regel
-   des Repos, PR gegen den Default-Branch, in der Spec verlinkt.
+3. Haben Glossar oder ADRs sich geändert: eigener Docs-Branch nach der Branch-Regel des Repos, PR
+   gegen den Default-Branch, in der Spec verlinkt.
 
 Fertig, wenn jedes Ticket Parent, Assignee, `ready-for-agent`, seine Blocker und Abnahmekriterien
 als Prüfungen mit sichtbarer Ausgabe hat. Dann **Meldung** `FEUER AUS` mit Spec-Kennung, der Liste
 der Tickets und, falls vorhanden, dem Docs-PR.
 
-## 7. Umsetzen (klein)
+## 8. Umsetzen (klein)
 
-Das Ticket des Einsatzes wird das Umsetzungs-Ticket: Abschnitt „Angenommen“ und Abnahmekriterien
-ergänzen (Ticket-Vorlage in `vorlagen.md`), `needs-triage` entfernen und `ready-for-agent`
-hinzufügen. Fehlt ein Ticket, eines anlegen. Dann in dieser Session das Skill-Werkzeug mit
-`umsetzen` und der Ticket-Kennung aufrufen. Dessen Meldung beendet die Session.
+Das Einsatz-Ticket wird das Umsetzungs-Ticket: Zielbild, Abschnitt „Angenommen“ und
+Abnahmekriterien ergänzen (Ticket-Vorlage in `vorlagen.md`), `needs-triage` entfernen und
+`ready-for-agent` hinzufügen. Dann in dieser Session das Skill-Werkzeug mit `umsetzen` und der
+Ticket-Kennung aufrufen. Dessen Meldung beendet die Session.
