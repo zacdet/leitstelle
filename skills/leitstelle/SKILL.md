@@ -16,6 +16,11 @@ Sie braucht die Session-Werkzeuge der Desktop-App (`mcp__ccd_session__start_sess
 `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__get_usage`, `SendMessage`,
 `PushNotification`; per `ToolSearch` laden). Fehlen sie, das dem Menschen sagen und enden.
 
+Die Leitstelle startet keine eigene Hintergrundarbeit: keine Workflows, keine Watcher (`Monitor`,
+Befehle mit `run_in_background`, Cron), keine Subagents im Hintergrund. Solange so etwas läuft,
+kommen die Weckrufe der Untersessions nicht an, und der Zug nach seinem Ende darf nichts starten.
+Auf die CI wartet der Trupp.
+
 ## Begriffe
 
 - **Alarm:** was der Mensch in diesem Chat genannt hat (Spec, Tickets, Idee). Nur das wird
@@ -108,8 +113,10 @@ In Reihenfolge der Tracker-Priorität, je Start:
 4. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
 Scheitert 1–3, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
-Verweigert die App den Start (Zug nicht vom Menschen ausgelöst): denselben Aufruf sofort mit
-`initiation: own_initiative` wiederholen. Das legt dem Menschen eine Karte vor, die er anklickt. Das
+Starten darf die Leitstelle nur in einem Zug, den der Mensch ausgelöst hat, und im Weckzug direkt
+danach. Nach einer Nachricht einer Untersession oder einem Ereignis (Fertigmeldung, Cron) verweigert
+die App. Verweigert sie den Start: denselben Aufruf sofort mit `initiation: own_initiative`
+wiederholen, nie ein zweites Mal mit `user_asked`. Das legt dem Menschen eine Karte vor, die er anklickt. Das
 Ticket steht unter „Wartet auf dich“.
 
 - Je Ticket höchstens eine offene Karte, je Zug höchstens drei neue. Liegt zu einem Ticket schon
