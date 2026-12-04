@@ -10,6 +10,8 @@
   Rahmen, nummerierte Menschenfragen, Anhang (Testpunkte, Aufteilung, Angenommen). Liegt als
   Kommentar am Einsatz-Ticket. Sein **Ja** oder seine Antworten geben den Einsatz frei.
 - **Trupp:** eine Session, die ein Ticket umsetzt.
+- **Abnahme:** das Urteil des Menschen über einen fertigen Einsatz, gemessen am Einsatzauftrag. Sie
+  kommt nach Merge und `Done` und gibt nichts frei.
 - **Nachbesprechung:** der Rückblick über alle Sessions einer abgeschlossenen Spec.
 
 ## Quellen

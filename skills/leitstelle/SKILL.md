@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | stopp | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -68,6 +68,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`merge <TICKET>`** oder **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. Freie Wörter mit
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
   zurückfragen.
+- **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
 - **`Grenze` / `Schwelle` / `Schwelle Woche`:** Wert übernehmen.
 - **`weiter` oder kein Text:** nur Abgleich.
 
@@ -88,7 +89,8 @@ Lagebild mit der fehlenden Bedingung.
 
 Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist: Abschluss nach den Repo-Regeln (Ticket
 `Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Ist das letzte Unterticket einer Spec
-`Done`: Spec ebenso schließen.
+`Done`: Spec ebenso schließen. Ist damit ein Einsatz-Ticket `Done`, ist seine **Abnahme** fällig:
+`~/.claude/leitstelle/skills/leitstelle/abnahme.md` lesen und ihr folgen.
 
 Der lokale Branch gehört dem Worktree der Untersession und verschwindet erst mit ihm, beim
 **Einrücken**. Bis dahin führt das Lagebild ihn unter „Fertig“ mit dem Vermerk „lokaler Branch
@@ -109,7 +111,7 @@ Welche Session ein alarmierter Einsatz bekommt:
 - **Ticket mit Untertickets** (eine Spec): keine eigene Session. Seine Untertickets sind die Einheiten.
 - **Freies Ticket ohne Untertickets:** ein Trupp (`umsetzen`).
 - **Idee, Ticket mit `needs-triage` oder ohne Triage-Label:** eine Erkundung (`erkundung`), sofern
-  noch keine dazu läuft. Einen kleinen Einsatz setzt sie selbst um (`erkundung` Schritt 7): Steht
+  noch keine dazu läuft. Einen kleinen Einsatz setzt sie selbst um (`erkundung` Schritt 8): Steht
   ihr Ticket auf `In Progress`, zählt sie als Trupp, und es startet kein zweiter dazu.
 
 In Reihenfolge der Tracker-Priorität, je Start:
@@ -151,6 +153,7 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“.
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
+  - Abnahme fällig: die Seite aus `abnahme.md`; offen bleibt sie in jedem Lagebild.
   - Nachbesprechung vorgelegt: „Vorschläge wählen“.
 - **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet.
@@ -183,7 +186,8 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 
 ## Einrücken
 
-Ist die Nachbesprechung einer Spec abgeschlossen (Vorschläge gewählt und umgesetzt oder verworfen),
-dem Menschen anbieten, die Sessions dieser Spec zu archivieren. Erst auf sein Ja
+Sind Abnahme und Nachbesprechung eines Einsatzes abgeschlossen („Abgenommen …“ am Einsatz-Ticket;
+Vorschläge gewählt und umgesetzt oder verworfen), dem Menschen anbieten, die Sessions dieses
+Einsatzes zu archivieren. Erst auf sein Ja
 `mcp__ccd_session_mgmt__archive_session` je Session. Danach übrig gebliebene lokale Branches
 gemergter PRs löschen und mit `git branch` prüfen.

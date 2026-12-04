@@ -45,14 +45,23 @@ ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR
 ## 5. Review
 
 Das Skill-Werkzeug mit `mattpocock-skills:code-review` (voller Name) aufrufen. Fester Punkt: der
-Default-Branch. Spec-Quelle: Ticket → Parent. Endet der Zug, während die Review-Agenten noch laufen:
-**Meldung** `LAGEMELDUNG`. Befunde beheben.
+Default-Branch. Spec-Quelle: Ticket → Parent. Die Review-Agenten im selben Zug abwarten; endet der
+Zug doch vorher: **Meldung** `LAGEMELDUNG`. Befunde beheben.
 
 ## 6. PR
 
 Commit-Betreff nach Repo-Regel, Push, PR gegen den Default-Branch. Den Text mit
-`mattpocock-skills:pr` formen. Er enthält: die Ausgabe jeder Prüfung, das Ergebnis des Reviews, die
-Liste „Angenommen“ (aus Spec, Ticket und unterwegs), und was lokal ungeprüft blieb. Ticket auf
+`mattpocock-skills:pr` formen. Er enthält die Ausgabe jeder Prüfung, das Ergebnis des Reviews und
+diese Abschnitte mit genau diesen Überschriften, leer als „keine“ (die Abnahme liest sie
+maschinell):
+
+- `## Angenommen`: die Liste aus Spec, Ticket und unterwegs.
+- `## Abweichungen`: wo der PR vom Ticket oder vom Einsatzauftrag abweicht.
+- `## Zur Abnahme`: was der Trupp nach **Angenommen** (`gemeinsam.md`) selbst entschieden hat und
+  Umfang oder Verhalten betrifft.
+- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde.
+
+Ticket auf
 `In Review`. Dann die CI am PR im selben Zug abwarten: `gh pr checks <n> --watch` im Vordergrund mit
 dem größten Timeout, bei Ablauf erneut. So fällt die Meldung in den Zug, der die Leitstelle weckt.
 
