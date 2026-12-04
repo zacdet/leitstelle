@@ -13,6 +13,7 @@ Jede Untersession startet mit `mcp__ccd_session__start_session`:
 | `branch_name` | `<ticket>-<kurz>`; `umsetzen` benennt den Branch nach der Repo-Regel um |
 | `permission_mode` | weglassen (erbt von der Leitstelle) |
 | `model` | der Wert „Modell der Untersessions“ aus `lokal.md`; fehlt er, weglassen (erbt von der Leitstelle) |
+| `effort` | weglassen (erbt von der Leitstelle) |
 
 Der Auftrag bleibt dünn: Er zeigt auf Ticket und Skill und wiederholt deren Inhalt nicht.
 

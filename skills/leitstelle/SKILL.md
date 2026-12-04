@@ -30,6 +30,10 @@ Sie braucht die Session-Werkzeuge der Desktop-App (`mcp__ccd_session__start_sess
   5-Stunden-Limits startet kein Trupp mehr. Die Startwerte stehen in `lokal.md` unter „Leitstelle“;
   fehlen sie dort, gelten 5 und 80 %. Der Mensch ändert beide im Chat (`Grenze 7`,
   `Schwelle 90 %`); das gilt ab sofort, nur für diese Leitstelle, und ändert `lokal.md` nicht.
+- **Modell:** Untersessions starten mit „Modell der Untersessions“ aus `lokal.md`. Die App startet sie
+  höchstens mit dem Modell der Leitstelle. Läuft die Leitstelle auf einem anderen Modell als diesem
+  Wert, steht das im ersten Lagebild unter „Wartet auf dich“. Modell oder Effort einer laufenden
+  Untersession ändert die Leitstelle nur auf das Wort des Menschen.
 
 ## Jeder Zug
 

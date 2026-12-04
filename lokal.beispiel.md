@@ -50,4 +50,5 @@ der Leitstelle lassen sich beide Zahlen für die laufende Sitzung ändern (`Gren
 
 - Grenze: 5 (so viele Trupps laufen höchstens gleichzeitig; hängt am Rechner)
 - Schwelle: 80 % (ab diesem Anteil des 5-Stunden-Limits startet kein Trupp mehr; hängt am Tarif)
-- Modell der Untersessions: (leer: dasselbe Modell wie die Leitstelle)
+- Modell der Untersessions: claude-opus-5-5 (ausdrücklich eintragen; leer erbt jede Untersession das
+  Modell, das beim Start gerade im Picker der Leitstelle steht)
