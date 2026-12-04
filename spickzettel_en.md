@@ -27,8 +27,8 @@ The Leitstelle's **Lagebild** (status board) tells you where you are needed: wai
 - `weiter`: repeat the reconcile pass when something seems stuck, or after you answered in a
   sub-session after all.
 - When the Leitstelle shows a card for a start: click it. The app allows starts only on your word.
-- `Grenze 7`, `Schwelle 90 %`: more or fewer Trupps at once, stop earlier or later (the threshold
-  applies to the 5-hour and the weekly limit).
+- `Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
+  later (Schwelle: 5-hour limit, Schwelle Woche: weekly limit).
 
 Way back to the state before a rebuild: `git -C ~/.claude/leitstelle checkout <tag>` (e.g.
 `stand-2026-12-04`), return with `git -C ~/.claude/leitstelle checkout main`. While you are on the

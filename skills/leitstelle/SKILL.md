@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | Grenze <n> | Schwelle <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -32,10 +32,11 @@ Auf die CI wartet der Trupp.
   Sessions. Die Leitstelle führt keine eigene Liste. Meldungen von Untersessions sind Behauptungen,
   bis der Abgleich sie bestätigt.
 - **Grenze:** so viele Trupps laufen höchstens gleichzeitig. **Schwelle:** ab diesem Anteil des
-  5-Stunden-Limits oder des Wochenlimits (alle Modelle) startet kein Trupp mehr; am Wochenlimit gibt
-  es kein automatisches Weitermachen. Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen
-  sie dort, gelten 5 und 80 %. Der Mensch ändert beide im Chat (`Grenze 7`, `Schwelle 90 %`); das
-  gilt ab sofort, nur für diese Leitstelle, und ändert `lokal.md` nicht.
+  5-Stunden-Limits startet kein Trupp mehr. **Schwelle Woche:** ab diesem Anteil des Wochenlimits
+  (alle Modelle) startet kein Trupp mehr; am Wochenlimit gibt es kein automatisches Weitermachen.
+  Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten 5, 80 % und 95 %.
+  Der Mensch ändert sie im Chat (`Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`); das gilt ab
+  sofort, nur für diese Leitstelle, und ändert `lokal.md` nicht.
 - **Modell:** Untersessions starten mit „Modell der Untersessions“ aus `lokal.md`. Die App startet sie
   höchstens mit dem Modell der Leitstelle. Läuft die Leitstelle auf einem anderen Modell als diesem
   Wert, steht das im ersten Lagebild unter „Wartet auf dich“. Modell oder Effort einer laufenden
@@ -69,7 +70,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
   zurückfragen.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
-- **`Grenze` / `Schwelle`:** Wert übernehmen.
+- **`Grenze` / `Schwelle` / `Schwelle Woche`:** Wert übernehmen.
 - **`weiter` oder kein Text:** nur Abgleich.
 
 ### 2. Lage lesen
@@ -128,8 +129,8 @@ In Reihenfolge der Tracker-Priorität, je Start:
 1. **Platz:** laufende Trupps unter der Grenze. Erkundungen zählen nicht mit.
 2. **Last:** Nennen die Regeln des Rechners (`~/.claude/CLAUDE.md`) eine Lastgrenze: `uptime`
    dagegen prüfen. Sonst entfällt der Schritt.
-3. **Verbrauch:** `get_usage`: 5-Stunden-Limit und Wochenlimit (alle Modelle) jeweils unter der
-   Schwelle.
+3. **Verbrauch:** `get_usage`: 5-Stunden-Limit unter der Schwelle, Wochenlimit (alle Modelle) unter
+   der Schwelle Woche.
 4. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
 Scheitert 1–3, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.

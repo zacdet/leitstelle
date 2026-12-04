@@ -26,8 +26,8 @@ Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf d
 - `weiter`: Abgleich wiederholen, wenn etwas hängen geblieben scheint, oder nachdem du doch in einer
   Untersession geantwortet hast.
 - Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
-- `Grenze 7`, `Schwelle 90 %`: mehr oder weniger Trupps gleichzeitig, früher oder später aufhören
-  (die Schwelle gilt für das 5-Stunden- und das Wochenlimit).
+- `Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
+  oder später aufhören (Schwelle: 5-Stunden-Limit, Schwelle Woche: Wochenlimit).
 
 Rückweg zum Stand vor einem Umbau: `git -C ~/.claude/leitstelle checkout <Tag>` (z. B.
 `stand-2026-12-04`), zurück mit `git -C ~/.claude/leitstelle checkout main`. Solange du auf dem Tag

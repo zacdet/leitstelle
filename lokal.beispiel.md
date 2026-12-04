@@ -46,10 +46,11 @@ steht `.scratch/` in dessen `.gitignore`.
 ## Leitstelle (optional, gilt mit jedem Tracker)
 
 Startwerte für `/leitstelle`. Fehlt der Abschnitt oder eine Zeile, gilt der Wert in Klammern. Im Chat
-der Leitstelle lassen sich beide Zahlen für die laufende Sitzung ändern (`Grenze 7`, `Schwelle 90 %`).
+der Leitstelle lassen sich die Zahlen für die laufende Sitzung ändern (`Grenze 7`, `Schwelle 90 %`,
+`Schwelle Woche 98 %`).
 
 - Grenze: 5 (so viele Trupps laufen höchstens gleichzeitig; hängt am Rechner)
-- Schwelle: 80 % (ab diesem Anteil des 5-Stunden-Limits oder des Wochenlimits startet kein Trupp
-  mehr; hängt am Tarif)
+- Schwelle: 80 % (ab diesem Anteil des 5-Stunden-Limits startet kein Trupp mehr; hängt am Tarif)
+- Schwelle Woche: 95 % (ab diesem Anteil des Wochenlimits über alle Modelle startet kein Trupp mehr)
 - Modell der Untersessions: claude-opus-5-5 (ausdrücklich eintragen; leer erbt jede Untersession das
   Modell, das beim Start gerade im Picker der Leitstelle steht)
