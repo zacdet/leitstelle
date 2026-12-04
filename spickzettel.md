@@ -30,7 +30,8 @@ Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf d
   (die Schwelle gilt für das 5-Stunden- und das Wochenlimit).
 
 Rückweg zum Stand vor einem Umbau: `git -C ~/.claude/leitstelle checkout <Tag>` (z. B.
-`stand-2026-12-04`), zurück mit `git -C ~/.claude/leitstelle checkout main`.
+`stand-2026-12-04`), zurück mit `git -C ~/.claude/leitstelle checkout main`. Solange du auf dem Tag
+stehst, holt der Sessionstart keine Updates.
 
 ### Meldungen der Sessions
 

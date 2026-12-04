@@ -66,8 +66,8 @@ Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
 - `MAYDAY`: Zwei Anläufe verbraucht oder festgefahren. Was versucht wurde, was gebraucht wird.
 
 Die App weckt die Leitstelle nur nach dem ersten Zug einer Session und nach einem Zug, den eine
-Nachricht der Leitstelle ausgelöst hat. Starten darf die Leitstelle nur im Weckzug direkt nach einem
-Zug des Menschen; eine Nachricht von dir nimmt ihr das. Deshalb: Subagents und CI im selben Zug
+Nachricht der Leitstelle ausgelöst hat. Starten darf die Leitstelle nur in Weckzügen, die auf einen
+Zug des Menschen folgen; eine Nachricht von dir unterbricht diese Kette. Deshalb: Subagents und CI im selben Zug
 abwarten, damit solche Züge selten bleiben. In jedem anderen Zug (der Mensch hat hier geantwortet,
 beendete Hintergrundarbeit) die Kurzfassung mit `FEUER AUS`, `SPRECHWUNSCH` oder `MAYDAY` zusätzlich
 an sie senden, sonst erfährt sie nichts davon:

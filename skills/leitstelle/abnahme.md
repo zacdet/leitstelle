@@ -20,7 +20,7 @@ direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:
 - **Maßstab:** der letzte Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket mit der Antwort darauf.
   Fehlt er, gelten Spec bzw. Ticket.
 - **PRs:** je Ticket des Einsatzes der gemergte PR (`gh pr list --state merged --search "<TICKET>
-  in:title"`).
+  in:title"`), dazu die PRs der Tickets aus „Nacharbeit statt Abnahme“.
 - **Signale:** `bash ~/.claude/leitstelle/skills/leitstelle/abnahme.sh <owner/repo> <PR> …`. Das
   Skript liest nur. Es meldet je PR die Basis beim Merge, die CI am PR-Kopf, gelöschte oder
   abgeschaltete Tests, neue Lint- und Typ-Ausnahmen, geänderte Abhängigkeiten, die PR-Abschnitte

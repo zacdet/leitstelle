@@ -31,7 +31,8 @@ The Leitstelle's **Lagebild** (status board) tells you where you are needed: wai
   applies to the 5-hour and the weekly limit).
 
 Way back to the state before a rebuild: `git -C ~/.claude/leitstelle checkout <tag>` (e.g.
-`stand-2026-12-04`), return with `git -C ~/.claude/leitstelle checkout main`.
+`stand-2026-12-04`), return with `git -C ~/.claude/leitstelle checkout main`. While you are on the
+tag, session start fetches no updates.
 
 ### Status words of the sessions
 

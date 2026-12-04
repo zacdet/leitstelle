@@ -4,7 +4,7 @@ Jede Untersession startet mit `mcp__ccd_session__start_session`:
 
 | Feld | Wert |
 | --- | --- |
-| `initiation` | `user_asked` im Zug des Menschen und im Weckzug direkt danach. Sonst, oder wenn die App den Start verweigert: `own_initiative` |
+| `initiation` | `user_asked` im Zug des Menschen und in Weckzügen danach, solange kein Nachrichten- oder Ereignis-Zug dazwischen lag (`SKILL.md`, Starten). Sonst, oder wenn die App den Start verweigert: `own_initiative` |
 | `context` | `fresh` |
 | `use_worktree` | `true` |
 | `wake_when_done` | `true`; bei `own_initiative` weglassen |

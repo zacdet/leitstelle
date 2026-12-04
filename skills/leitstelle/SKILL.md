@@ -130,10 +130,11 @@ In Reihenfolge der Tracker-Priorität, je Start:
 4. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
 Scheitert 1–3, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
-Starten (`user_asked`) darf die Leitstelle nur in einem Zug, den der Mensch ausgelöst hat, und im
-Weckzug direkt danach. Hat eine Nachricht einer Untersession oder ein Ereignis (Fertigmeldung,
-Cron) den Zug ausgelöst, gleich mit `initiation: own_initiative` und ohne `wake_when_done` aufrufen.
-Ebenso, wenn die App einen `user_asked`-Start verweigert; nie ein zweites Mal mit `user_asked`. Das
+Starten (`user_asked`) darf die Leitstelle in einem Zug, den der Mensch ausgelöst hat, und in jedem
+Weckzug danach, solange seitdem kein Zug von einer Nachricht einer Untersession oder einem Ereignis
+(Fertigmeldung, Cron) ausgelöst wurde. Ist das geschehen, gleich mit `initiation: own_initiative`
+und ohne `wake_when_done` aufrufen. Ebenso, wenn die App einen `user_asked`-Start verweigert; nie
+ein zweites Mal mit `user_asked`. Das
 legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „Wartet auf dich“.
 
 - Je Ticket höchstens eine offene Karte, je Zug höchstens drei neue. Liegt zu einem Ticket schon
