@@ -9,29 +9,35 @@ Für dich. Was du wann tippst. Die Regeln für den Agenten stehen in `arbeitswei
 
 ## Mit Leitstelle (Desktop-App)
 
-Eine Session je Repo ist die Leitstelle. Sie startet alle anderen Sessions selbst.
+Eine Session je Repo ist die Leitstelle. Sie startet alle anderen Sessions selbst. Vor dem Alarm im
+Picker prüfen: das Modell aus `lokal.md` (z. B. Opus 5.5), Effort high.
 
 | # | Du tippst | Wo | Was passiert |
 | --- | --- | --- | --- |
 | 1 | `/leitstelle <Spec-TICKET, Tickets oder Idee>` | Leitstelle | Sie startet eine Erkundung oder je freiem Ticket einen Trupp. |
-| 2 | Grill-Fragen beantworten. „Empfehlung ok“ reicht. | Erkundung | Nur Fragen zu Umfang, Kunde, Daten, Kosten kommen bei dir an. |
-| 3 | Den Entschluss bestätigen („ok“) | Erkundung | Spec und Tickets entstehen im Tracker. Kleine Einsätze brauchen kein OK. |
-| 4 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. |
+| 2 | Den Einsatzauftrag beantworten: `ja` oder Antworten zu den Nummern | Leitstelle | Zielbild, Abnahmekriterien und deine Fragen auf einer Seite. Die Leitstelle gibt die Antwort an die Erkundung; Spec und Tickets entstehen. Kleine Einsätze ohne offene Frage laufen ohne Halt. |
+| 3 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. |
+| 4 | Abnahme: `abgenommen <TICKET>` oder Nacharbeit nennen | Leitstelle | Kommt, wenn der Einsatz fertig ist: höchstens fünf Ausnahmen und wie du es ausprobierst. Nacharbeit wird ein neues Ticket. |
 | 5 | Vorschläge wählen („1–3 umsetzen“) | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
-| 6 | „Ja“ zum Einrücken | Leitstelle | Sessions werden archiviert, Branches gelöscht. |
+| 6 | „Ja“ zum Einrücken | Leitstelle | Erst nach Abnahme und Nachbesprechung. Sessions werden archiviert, Branches gelöscht. |
 
 Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf dich“, „Läuft“, „Fertig“.
 
-- `weiter`: Abgleich wiederholen, wenn etwas hängen geblieben scheint.
+- `weiter`: Abgleich wiederholen, wenn etwas hängen geblieben scheint, oder nachdem du doch in einer
+  Untersession geantwortet hast.
 - Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
-- `Grenze 7`, `Schwelle 90 %`: mehr oder weniger Trupps gleichzeitig, früher oder später aufhören.
+- `Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
+  oder später aufhören.
+
+Rückweg zum Stand vor einem Umbau: `git -C ~/.claude/leitstelle checkout <Tag>` (z. B.
+`stand-2026-12-04`), zurück mit `git -C ~/.claude/leitstelle checkout main`.
 
 ### Meldungen der Sessions
 
 | Meldung | Bedeutet |
 | --- | --- |
 | `LAGEMELDUNG` | Zwischenstand. Die Session arbeitet weiter. |
-| `SPRECHWUNSCH` | Du musst dort antworten. |
+| `SPRECHWUNSCH` | Du musst antworten: bei einer Erkundung in der Leitstelle, sonst dort. |
 | `MAYDAY` | Die Session hängt und sagt, was sie braucht. |
 | `FEUER AUS` | Ergebnis steht: Tickets, PR oder Vorschläge. |
 
@@ -39,11 +45,12 @@ Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf d
 
 | # | Du tippst | Was du dabei tust |
 | --- | --- | --- |
-| 1 | `erkundung <TICKET oder Idee in 1–2 Sätzen>` | Fragen beantworten, den Entschluss bestätigen. |
+| 1 | `erkundung <TICKET oder Idee in 1–2 Sätzen>` | Den Einsatzauftrag beantworten: `ja` oder Antworten zu den Nummern. |
 | 2 | `/clear`, dann `umsetzen <TICKET>` | Nichts, bis der PR da ist. |
 | 3 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf. |
 | 4 | Schritt 2–3 je Ticket | Bis alle Tickets durch sind. |
-| 5 | `nachbesprechung <Spec-TICKET>` | Sagen, welche Vorschläge umgesetzt werden. |
+| 5 | `/clear`, dann „Abnahme <Spec-TICKET>“ | Die Seite lesen, `abgenommen <TICKET>` oder Nacharbeit nennen. |
+| 6 | `nachbesprechung <Spec-TICKET>` | Sagen, welche Vorschläge umgesetzt werden. |
 
 Claude nennt nach jedem Schritt den nächsten Befehl. Ein kleiner Einsatz ist nach Schritt 1 schon beim PR.
 

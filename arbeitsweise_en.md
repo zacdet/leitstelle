@@ -33,18 +33,21 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. Both are cre
 
 ## Flow
 
-Erkundung (planning) → one Trupp (implementation session) per ticket → Nachbesprechung (retro).
+Erkundung (planning) with an Einsatzauftrag (job brief) → one Trupp (implementation session) per ticket
+→ Abnahme (acceptance) → Nachbesprechung (retro).
 
 Below, `<TICKET>` stands for the ticket id from `lokal.md` (e.g. `ABC-123`), and `<ticket>` for the same id
 in lowercase.
 
 - **With the Leitstelle (desktop app):** The human types `/leitstelle <spec, tickets or idea>`. The
   Leitstelle starts one Erkundung per job, one Trupp per ticket and the Nachbesprechung at the end, keeps
-  the status board (Lagebild) and merges on `merge <TICKET>`.
+  the status board (Lagebild), presents the job brief and the acceptance page, and merges on
+  `merge <TICKET>`.
 - **Without the Leitstelle (terminal, single session):** `erkundung <TICKET or idea>`, then per ticket in a
-  fresh context `umsetzen <TICKET>`, and after the last ticket of a spec `nachbesprechung <spec TICKET>`.
-  Every step ends with a line **Next step:** with the exact command, including `/clear` and the ticket
-  number (e.g. `/clear`, then `umsetzen <TICKET>`).
+  fresh context `umsetzen <TICKET>`, after the last ticket of a spec the acceptance step from
+  `~/.claude/leitstelle/skills/leitstelle/abnahme.md` (the human writes "Abnahme <spec TICKET>"), then
+  `nachbesprechung <spec TICKET>`. Every step ends with a line **Next step:** with the exact command,
+  including `/clear` and the ticket number (e.g. `/clear`, then `umsetzen <TICKET>`).
 - A small job that fits in one session: the Erkundung implements it itself.
 - Matt's step commands (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/retro`,
   `/mattpocock-skills:implement-spec`) still apply when the human calls them. For `implement-spec` the

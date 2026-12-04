@@ -32,18 +32,21 @@ Single-context: ein `GLOSSARY.md` und `docs/adr/` an der Repo-Wurzel. Beides ent
 
 ## Ablauf
 
-Erkundung → je Ticket ein Trupp → Nachbesprechung.
+Erkundung mit Einsatzauftrag → je Ticket ein Trupp → Abnahme → Nachbesprechung.
 
 `<TICKET>` steht unten für die Ticket-Kennung aus `lokal.md` (z. B. `ABC-123`), `<ticket>` für dieselbe
 Kennung kleingeschrieben.
 
 - **Mit Leitstelle (Desktop-App):** Der Mensch tippt `/leitstelle <Spec, Tickets oder Idee>`. Die
   Leitstelle startet je Einsatz eine Erkundung, je Ticket einen Trupp und am Ende die
-  Nachbesprechung, führt das Lagebild und merged auf `merge <TICKET>`.
+  Nachbesprechung, führt das Lagebild, legt Einsatzauftrag und Abnahme vor und merged auf
+  `merge <TICKET>`.
 - **Ohne Leitstelle (Terminal, einzelne Session):** `erkundung <TICKET oder Idee>`, danach je Ticket
-  in frischem Kontext `umsetzen <TICKET>`, nach dem letzten Ticket einer Spec
-  `nachbesprechung <Spec-TICKET>`. Jeder Schritt endet mit einer Zeile **Nächster Schritt:** mit dem
-  genauen Befehl, einschließlich `/clear` und Ticketnummer (z. B. `/clear`, dann `umsetzen <TICKET>`).
+  in frischem Kontext `umsetzen <TICKET>`, nach dem letzten Ticket einer Spec die Abnahme nach
+  `~/.claude/leitstelle/skills/leitstelle/abnahme.md` (der Mensch schreibt „Abnahme <Spec-TICKET>“),
+  dann `nachbesprechung <Spec-TICKET>`. Jeder Schritt endet mit einer Zeile **Nächster Schritt:**
+  mit dem genauen Befehl, einschließlich `/clear` und Ticketnummer (z. B. `/clear`, dann
+  `umsetzen <TICKET>`).
 - Kleiner Einsatz, der in eine Session passt: Die Erkundung setzt ihn selbst um.
 - Matts Schritt-Befehle (`/grill-with-docs`, `/to-spec`, `/to-tickets`, `/implement`, `/retro`,
   `/mattpocock-skills:implement-spec`) gelten weiter, wenn der Mensch sie selbst aufruft. Bei

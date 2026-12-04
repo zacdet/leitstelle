@@ -10,29 +10,35 @@ words are German because the skills are.
 
 ## With the Leitstelle (desktop app)
 
-One session per repo is the Leitstelle (dispatch). It starts all other sessions itself.
+One session per repo is the Leitstelle (dispatch). It starts all other sessions itself. Before the
+alarm, check the picker: the model from `lokal.md` (e.g. Opus 5.5), effort high.
 
 | # | You type | Where | What happens |
 | --- | --- | --- | --- |
 | 1 | `/leitstelle <spec TICKET, tickets or idea>` | Leitstelle | It starts an Erkundung (planning), or one Trupp (implementation session) per unblocked ticket. |
-| 2 | Answer the grilling questions. "Recommendation ok" is enough. | Erkundung | Only questions about scope, customer, data and cost reach you. |
-| 3 | Confirm the plan ("ok") | Erkundung | Spec and tickets are created in the tracker. Small jobs need no ok. |
-| 4 | Read the PR, then `merge <TICKET>` | Leitstelle | Or `merge alle <spec TICKET>` once for all PRs of the spec. `stopp` ends that. |
+| 2 | Answer the Einsatzauftrag (job brief): `ja` or answers to the numbers | Leitstelle | Goal, acceptance criteria and your questions on one page. The Leitstelle relays your answer to the Erkundung; spec and tickets are created. Small jobs without open questions run without a stop. |
+| 3 | Read the PR, then `merge <TICKET>` | Leitstelle | Or `merge alle <spec TICKET>` once for all PRs of the spec. `stopp` ends that. |
+| 4 | Acceptance: `abgenommen <TICKET>` or name follow-up work | Leitstelle | Comes when the job is done: at most five exceptions and how to try it out. Follow-up work becomes a new ticket. |
 | 5 | Pick suggestions ("do 1–3") | Nachbesprechung (retro) | It starts by itself when the spec is done. |
-| 6 | "Yes" to archiving | Leitstelle | Sessions are archived, branches deleted. |
+| 6 | "Yes" to archiving | Leitstelle | Only after acceptance and retro. Sessions are archived, branches deleted. |
 
 The Leitstelle's **Lagebild** (status board) tells you where you are needed: waiting for you, running, done.
 
-- `weiter`: repeat the reconcile pass when something seems stuck.
+- `weiter`: repeat the reconcile pass when something seems stuck, or after you answered in a
+  sub-session after all.
 - When the Leitstelle shows a card for a start: click it. The app allows starts only on your word.
-- `Grenze 7`, `Schwelle 90 %`: more or fewer Trupps at once, stop earlier or later.
+- `Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
+  later (5-hour and weekly limit).
+
+Way back to the state before a rebuild: `git -C ~/.claude/leitstelle checkout <tag>` (e.g.
+`stand-2026-12-04`), return with `git -C ~/.claude/leitstelle checkout main`.
 
 ### Status words of the sessions
 
 | Word | Means |
 | --- | --- |
 | `LAGEMELDUNG` | Interim status. The session keeps working. |
-| `SPRECHWUNSCH` | You have to answer there. |
+| `SPRECHWUNSCH` | You have to answer: for an Erkundung in the Leitstelle, otherwise there. |
 | `MAYDAY` | The session is stuck and says what it needs. |
 | `FEUER AUS` | The result is there: tickets, a PR or suggestions. |
 
@@ -40,11 +46,12 @@ The Leitstelle's **Lagebild** (status board) tells you where you are needed: wai
 
 | # | You type | What you do |
 | --- | --- | --- |
-| 1 | `erkundung <TICKET or idea in 1–2 sentences>` | Answer the questions, confirm the plan. |
+| 1 | `erkundung <TICKET or idea in 1–2 sentences>` | Answer the job brief: `ja` or answers to the numbers. |
 | 2 | `/clear`, then `umsetzen <TICKET>` | Nothing, until the PR is there. |
 | 3 | Read and merge the PR | Then tell Claude: "merged". Claude cleans up. |
 | 4 | Steps 2–3 per ticket | Until all tickets are done. |
-| 5 | `nachbesprechung <spec TICKET>` | Say which suggestions to adopt. |
+| 5 | `/clear`, then "Abnahme <spec TICKET>" | Read the page, write `abgenommen <TICKET>` or name follow-up work. |
+| 6 | `nachbesprechung <spec TICKET>` | Say which suggestions to adopt. |
 
 After each step, Claude names the next command. A small job is already at the PR after step 1.
 

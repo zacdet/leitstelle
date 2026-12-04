@@ -19,8 +19,8 @@ words.
 
 | File | Purpose |
 | --- | --- |
-| `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. |
-| `skills/erkundung/` | Planning: triage, grilling, spec and tickets in one session. |
+| `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. Also holds the acceptance step (`abnahme.md`) and its read-only signal script (`abnahme.sh`, needs `gh` and `jq`). |
+| `skills/erkundung/` | Planning: triage, one job brief (Einsatzauftrag: goal, acceptance criteria, numbered questions), spec and tickets in one session. |
 | `skills/umsetzen/` | Implementation: one ticket up to an open, green PR. |
 | `skills/nachbesprechung/` | Retro over all sessions of a finished spec. |
 | `skills/leitstelle-einrichten/` | Setup helper (`/leitstelle-einrichten`): asks for your tracker, repos and starting values, writes `lokal.md` and checks the setup. |
@@ -31,9 +31,12 @@ words.
 | `lokal.md` | Your own details. Stays on your machine and is listed in `.gitignore`. |
 | `einrichten.sh` | Sets up a machine. Safe to run more than once. |
 
-The flow: `/leitstelle <spec, tickets or idea>` → answer the planning questions → `merge <TICKET>` → pick
-from the retro's suggestions. Without the desktop app you start the steps yourself: `erkundung`, then
-`umsetzen` per ticket, then `nachbesprechung`.
+The flow: `/leitstelle <spec, tickets or idea>` → answer the job brief in the Leitstelle → `merge <TICKET>`
+→ accept the finished job (`abgenommen <TICKET>`) → pick from the retro's suggestions. Without the desktop
+app you start the steps yourself: `erkundung`, then `umsetzen` per ticket, then the acceptance step, then
+`nachbesprechung`.
+
+Each rebuild of the flow gets a tag (`stand-<date>`) on the commit before it, so you can go back.
 
 ## Set up
 
