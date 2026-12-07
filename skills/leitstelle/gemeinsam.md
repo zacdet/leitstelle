@@ -39,7 +39,7 @@ Jede Entscheidung ist entweder eine **Menschenfrage** oder **umkehrbar-technisch
 
 - **Menschenfrage:** Umfang und Produktverhalten; Kundenzusagen und Lastenheft; Schema und Daten;
   Kosten; alles, was ein späterer PR nicht ohne Folgen zurückdrehen kann. Sie geht an den Menschen,
-  mit Empfehlung, so formuliert, dass „ja“ die Empfehlung annimmt.
+  mit Empfehlung, in der Form aus **Nachrichten an den Menschen**.
 - **Umkehrbar-technisch:** alles andere. Die Empfehlung gilt als angenommen und kommt als eine Zeile
   (Entscheidung, Grund) in die Liste **Angenommen**.
 - Im Zweifel ist es eine Menschenfrage.
@@ -60,7 +60,9 @@ Die Liste wandert mit: Einsatzauftrag → Abschnitt „Angenommen“ in Spec bzw
 Die letzte Nachricht jedes Zuges beginnt mit einer Kurzfassung in höchstens 400 Zeichen, weil die
 Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
 
-`<STATUS> <TICKET>: <ein Satz>`
+`<STATUS> <TICKET>: <ein Satz>`, bei `MAYDAY` mit 🚨 davor, bei `SPRECHWUNSCH` mit 🙋 davor. Wer eine
+Meldung liest, erkennt den Status am Statuswort in dieser Zeile, mit oder ohne Zeichen und Fettdruck
+davor. Was folgt, hat die Form aus **Nachrichten an den Menschen**.
 
 - `LAGEMELDUNG`: Der Zug endet, während eigene Hintergrundarbeit noch läuft (Subagents, etwa die
   Review-Agenten). Sagen, worauf gewartet wird. Diese Meldung geht nie per `send_message` an die
@@ -69,7 +71,8 @@ Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
   vorgelegt, Nachweis erbracht). Link dazu.
 - `SPRECHWUNSCH`: Der Mensch muss antworten, auch zu einem Vorbehalt des Menschen. Sagen, worauf.
   Eine Erkundung unter einer Leitstelle bekommt die Antwort von dort, Trupp und Nachbesprechung hier.
-- `MAYDAY`: Zwei Anläufe verbraucht oder festgefahren. Was versucht wurde, was gebraucht wird.
+- `MAYDAY`: Zwei Anläufe verbraucht oder festgefahren. Was gebraucht wird, darunter was versucht
+  wurde.
 
 Die App weckt die Leitstelle nur nach dem ersten Zug einer Session und nach einem Zug, den eine
 Nachricht der Leitstelle ausgelöst hat. Starten darf die Leitstelle nur in Weckzügen, die auf einen
@@ -86,13 +89,62 @@ nichts davon: `mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (
 des Kontexts.
 
 Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit
-**Nächster Schritt:** samt genauem Aufruf enden, z. B. `umsetzen <TICKET>` je freiem Ticket.
+➡️ **Nächster Schritt:** samt genauem Aufruf enden, z. B. `umsetzen <TICKET>` je freiem Ticket.
 
 **Push-Stopp:** Nach der Nachricht der Leitstelle „Kein Push, kein Tag bis zur Freigabe.“ gibt es
 keinen `git push` und kein Tag, bis sie „Push und Tag wieder frei.“ schreibt (betrifft etwa
 `umsetzen` Schritt 6 und **Nachziehen** 3). Steht ein solcher Schritt an: Zug mit **Meldung**
 `SPRECHWUNSCH` „wartet auf Push-Freigabe“ beenden. „Push und Tag wieder frei.“ setzt beim
 angehaltenen Schritt fort.
+
+## Nachrichten an den Menschen
+
+Diese Form gilt für jede Nachricht, die der Mensch liest: Lagebild, die Seiten zu Einsatzauftrag,
+Übergabe und Abnahme, die Vorschläge der Nachbesprechung, Meldungen `SPRECHWUNSCH` und `MAYDAY` und
+jede Menschenfrage. Die Skills legen nur fest, was darin steht.
+
+- **Zuerst, was wartet:** 👉 **Wartet auf dich** steht oben. In einer Meldung steht davor nur ihre
+  erste Zeile (**Meldung**), und die Überschrift entfällt.
+- **Frage:** `❓ **<Nr> – <Titel>**`, dann die Frage, so formuliert, dass `ja` die Empfehlung
+  annimmt. Die Nummern laufen ab 1 durch die Nachricht. Nummeriert ist, was der Mensch hier mit einem
+  Wort beantwortet.
+- **Antwort:** Die Zeile darunter beginnt mit ➡️: die Empfehlung und das genaue Wort zum Tippen in
+  Backticks, etwa ➡️ `merge ABC-12` oder ➡️ `ja` oder Antworten zu den Nummern. Es steht nur ein Wort
+  da, das der Empfänger annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein
+  festes Wort verlangt (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`), steht dieses
+  statt `ja`.
+- **Details** (Begründung, Gegenvariante, Belege, Signale) stehen unter der ➡️-Zeile ihres Punktes,
+  nie davor.
+- **Trenner:** zwischen zwei Punkten bzw. Fragen eine Zeile `---`, mit Leerzeile davor und danach
+  (ohne Leerzeile davor wird die Zeile darüber eine Überschrift).
+- **Zeichen:** 🚨 vor `MAYDAY`, 🙋 vor `SPRECHWUNSCH`, als `🚨 **MAYDAY** <TICKET>: <was gebraucht
+  wird>`. Das Statuswort bleibt wörtlich stehen. Solche Punkte und reine Hinweise tragen keine Nummer.
+- **Am Ende kompakt:** 🔄 **Läuft:** und ✅ **Fertig:**, je eine Zeile, wo es geht, Einträge durch
+  ` · ` getrennt. Ohne Einträge entfällt die Zeile.
+- **Fragen einer Erkundung** gibt die Leitstelle wörtlich in dieser Form weiter, unter dem Punkt
+  ihres Einsatzauftrags, mit ihren eigenen Nummern und der Zeile „Jev: …“ unter ihrer Frage.
+  „Antworten zu den Nummern“ meint diese Nummern, denn die Antwort geht wörtlich an die Erkundung.
+
+Beispiel, ein Lagebild:
+
+```markdown
+👉 **Wartet auf dich**
+
+❓ **1 – ABC-57 mergen?** PR #59 grün, Sortierung neu.
+➡️ `merge ABC-57`
+
+---
+
+❓ **2 – Einsatzauftrag ABC-69** (3 Fragen, Empfehlungen unten)
+➡️ `ja` oder Antworten zu den Nummern
+
+---
+
+🚨 **MAYDAY** ABC-66: braucht Zugang zu …
+
+🔄 **Läuft:** ABC-66 (Review) · ABC-69 (Tests)
+✅ **Fertig:** ABC-68 gemergt, Done
+```
 
 ## Vorbehalte des Menschen
 
