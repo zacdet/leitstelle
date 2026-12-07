@@ -1,7 +1,7 @@
 ---
 name: umsetzen
 description: "Trupp: ein Ticket von der Reservierung bis zum offenen, grünen PR umsetzen. Nur aufrufen, wenn ein Auftrag oder der Mensch `umsetzen` ausdrücklich nennt."
-argument-hint: "<TICKET>, oder: nachziehen"
+argument-hint: "<TICKET>, oder: nachziehen | nacharbeit <TICKET> | nachweis <TICKET>"
 ---
 
 # Umsetzen
@@ -9,7 +9,9 @@ argument-hint: "<TICKET>, oder: nachziehen"
 Als **Trupp** ein Ticket bis zum offenen, grünen PR bringen. Argumente: `$ARGUMENTS`
 
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
-Angenommen, Meldung, Vorbehalte des Menschen, Worktree, Prüfen). Lautet der Auftrag `nachziehen`, direkt zum Abschnitt **Nachziehen**.
+Angenommen, Meldung, Vorbehalte des Menschen, Worktree, Prüfen). Lautet der Auftrag `nachziehen`,
+`nacharbeit <TICKET>` oder `nachweis <TICKET>`, direkt zum Abschnitt **Nachziehen**,
+**Nacharbeit vor dem Merge** bzw. **Nachweis**.
 
 ## 1. Reservieren
 
@@ -70,7 +72,7 @@ liest sie maschinell):
 - `## Angenommen`: die Liste aus Spec, Ticket und unterwegs.
 - `## Abweichungen`: wo der PR vom Ticket oder vom Einsatzauftrag abweicht.
 - `## Zur Abnahme`: was der Trupp nach **Angenommen** (`gemeinsam.md`) selbst entschieden hat und
-  Umfang oder Verhalten betrifft.
+  Umfang oder Verhalten betrifft, dazu Nebenbefunde nach **Quellen** (`gemeinsam.md`).
 - `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde.
 
 Nach diesen vier Abschnitten folgen, je auf eigener Zeile, `Nur in der CI: <Prüfung>` für eine
@@ -124,3 +126,45 @@ kollidiert oder dasselbe Paket berührt.
    Zusammenfassung, was sich am eigenen Diff geändert hat. Ohne PR entfällt der Kommentar.
 
 Fertig, wenn der PR wieder grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „nachgezogen“.
+
+## Nacharbeit vor dem Merge
+
+Auslöser: die Leitstelle schickt `nacharbeit <TICKET>`, nach einem Wort des Menschen vor dem Merge
+oder einem Review mit Änderungswunsch am PR. Die Änderung landet im offenen PR des Tickets, es
+entsteht kein neues Ticket.
+
+1. Den jüngsten Kommentar „Nacharbeit vor dem Merge …“ am Ticket lesen. Nennt er ein Review: dessen
+   Text und Zeilenkommentare lesen (`gh pr view <n> --json reviews`,
+   `gh api repos/{owner}/{repo}/pulls/<n>/comments`).
+2. Steht die Session nicht im Worktree des PRs (frisch gestartet): `git fetch origin <PR-Branch>`,
+   `git switch <PR-Branch>`, Abhängigkeiten nach **Worktree** (`gemeinsam.md`) Schritt 2.
+3. Schritte 3 bis 5 für die Änderung. Ändert sie Zielbild, Abnahmekriterien oder Nicht-Umfang:
+   **Meldung** `SPRECHWUNSCH`.
+4. Commit, Push, die vier Abschnitte des PR-Texts nachführen (`gh pr edit <n> --body-file <Datei>`),
+   Kommentar am PR „Nacharbeit <Datum Uhrzeit UTC>: <was sich geändert hat>“. CI abwarten wie in
+   Schritt 6.
+
+Fertig, wenn die CI grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „Nacharbeit im PR“.
+
+## Nachweis
+
+Auslöser: die Leitstelle schickt nach dem Merge `nachweis <TICKET>`, weil die Repo-Regeln `Done` an
+Deploy und Live-Prüfung binden. Der Nachweis liest nur.
+
+1. Merge-Commit: `gh pr view <n> --json mergeCommit --jq .mergeCommit.oid`.
+2. Den Deploy-Lauf abwarten, den der Merge auslöste: `gh run list --commit <Merge-SHA> --json
+   databaseId,workflowName,event,status,conclusion`, darin der Push-Workflow, der laut Repo-Regeln
+   deployt; erscheint er noch nicht, erneut abfragen. Dann `gh run watch <id> --exit-status` im
+   Vordergrund mit dem größten Timeout. Rot: **Meldung** `MAYDAY` mit Lauf-Link und Fehlerzeile.
+3. Live prüfen, wie die Abschluss-Regeln des Repos es verlangen, nur lesend: API-GETs, Logs,
+   lesende MCP-Abfragen, ein Browser-Tab, in dem der Mensch angemeldet ist (**Umgebung und Jev** in
+   `gemeinsam.md`). Nie anmelden, nichts absenden, nichts schreiben. Braucht ein Schritt eine
+   Anmeldung oder eine Schreibaktion: **Meldung** `SPRECHWUNSCH` mit diesem Schritt. Der Dev-Deploy
+   reicht, außer die Repo-Regeln verlangen ausdrücklich Produktion.
+4. Ergebnis als Kommentar am Ticket, mit der tatsächlichen Ausgabe: „Nachweis erbracht
+   (<Zeitpunkt>): Deploy <Lauf-Link> grün; <Prüfung>: <Ausgabe>“ bzw. „Nachweis gescheitert
+   (<Zeitpunkt>): …“.
+
+Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
+`MAYDAY`). `Done` setzt die Leitstelle; ohne Leitstelle setzt der Trupp es selbst, mit
+Abschluss-Kommentar und PR-Link.
