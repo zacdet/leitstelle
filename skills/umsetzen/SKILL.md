@@ -9,9 +9,9 @@ argument-hint: "<TICKET>, oder: nachziehen | nacharbeit <TICKET> | nachweis <TIC
 Als **Trupp** ein Ticket bis zum offenen, grünen PR bringen. Argumente: `$ARGUMENTS`
 
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
-Angenommen, Meldung, Vorbehalte des Menschen, Worktree, Prüfen). Lautet der Auftrag `nachziehen`,
-`nacharbeit <TICKET>` oder `nachweis <TICKET>`, direkt zum Abschnitt **Nachziehen**,
-**Nacharbeit vor dem Merge** bzw. **Nachweis**.
+Angenommen, Meldung, Nachrichten an den Menschen, Vorbehalte des Menschen, Worktree, Prüfen).
+Lautet der Auftrag `nachziehen`, `nacharbeit <TICKET>` oder `nachweis <TICKET>`, direkt zum
+Abschnitt **Nachziehen**, **Nacharbeit vor dem Merge** bzw. **Nachweis**.
 
 ## 1. Reservieren
 
@@ -102,8 +102,8 @@ wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Ange
 
 Rote Prüfungen, Review-Befunde und rote CI behebt die Session selbst. Jede erneute Runde
 Prüfen → Review nach einem Fehlschlag ist ein Anlauf. Nach dem zweiten erfolglosen Anlauf:
-**Meldung** `MAYDAY`, mit dem, was versucht wurde, der letzten Ausgabe und dem, was vom Menschen
-gebraucht wird. Der Branch bleibt gepusht, das Ticket auf `In Progress`.
+**Meldung** `MAYDAY`: zuerst, was vom Menschen gebraucht wird, darunter, was versucht wurde, und die
+letzte Ausgabe. Der Branch bleibt gepusht, das Ticket auf `In Progress`.
 
 Scheitert ein CI-Job, bevor er den Diff prüft (Runner, Netz, Start eines Servers), ist ein
 `gh run rerun <id> --failed` kein Anlauf. Scheitert er erneut, zählt er als Anlauf. Jeden solchen
