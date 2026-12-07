@@ -68,10 +68,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
   heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja <TICKET>` oder `<TICKET>:` mit Antworten
-  zu den Nummern. Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante und, falls vorhanden, der
-  Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage sie trägt,
-  Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter „Angenommen“,
-  Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten Nachricht der Session
+  zu den Nummern. Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
+  und, falls vorhanden, der Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage
+  sie trägt, Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter
+  „Angenommen“, Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten Nachricht der Session
   lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
