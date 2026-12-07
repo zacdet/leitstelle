@@ -272,7 +272,7 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
     und seine letzte Zeile lautet `noul=<p> ab=<Wert> ja kopf=<sha>`. Das Skript fragt Jev nur, wenn
     `abnahme.sh --offen` die Stufe `auto` gibt (keine Signale, keine Pfade für volle Abnahme, nur
     Quellcode unter `apps/<x>/{src,app,components,lib,pages}/` oder `packages/<x>/src/`, keine
-    Punktdatei, Konfiguration, Skripte oder Umbenennung, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ leer, klein) und der
+    Punktdatei, Konfiguration, Skripte oder Umbenennung, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ ohne Einträge, klein) und der
     Kopf-Commit sich dabei nicht ändert.
 
   Jede Antwort Jevs kommt sofort, vor jedem weiteren Schritt, als Kommentar ans Ticket: „Jev zu
@@ -303,7 +303,7 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
      `~/.claude/leitstelle/skills/leitstelle/paket.sh`. Die gemeinsamen Pakete liefert
      `bash ~/.claude/leitstelle/skills/leitstelle/paket.sh <Repo-Ordner> --gemeinsam <Datei mit den
      Pfaden des PRs> < <Datei mit den Pfaden seit der Basis>`; leere Ausgabe: keins. Pfade des PRs:
-     `gh pr view <n> --json files`. Seit der Basis gemergt, im lokalen Klon: `git fetch origin
+     `gh pr view <n> --json files --jq '.files[].path'`. Seit der Basis gemergt, im lokalen Klon: `git fetch origin
      <Default-Branch> <PR-Branch>`, dann `git -c core.quotePath=false diff --name-only --no-renames
      -z $(git merge-base origin/<PR-Branch> origin/<Default-Branch>) origin/<Default-Branch> | tr
      '\0' '\n'`. Ohne lokalen Klon: `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch>

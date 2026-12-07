@@ -71,10 +71,12 @@ liest sie maschinell):
 - `## Abweichungen`: wo der PR vom Ticket oder vom Einsatzauftrag abweicht.
 - `## Zur Abnahme`: was der Trupp nach **Angenommen** (`gemeinsam.md`) selbst entschieden hat und
   Umfang oder Verhalten betrifft.
-- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde. Dazu, je auf eigener Zeile und
-  von der Abnahme nicht als Eintrag gezählt: `Nur in der CI: <Prüfung>` für eine Prüfung, die nur
-  die CI fuhr (etwa die volle Suite, **Prüfen** in `gemeinsam.md`), und `Hinweis: <Name> <Link>`
-  für einen roten externen Check, der nicht required ist (**CI grün** unten).
+- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde.
+
+Nach diesen vier Abschnitten folgen, je auf eigener Zeile, `Nur in der CI: <Prüfung>` für eine
+Prüfung, die nur die CI fuhr (etwa die volle Suite, **Prüfen** in `gemeinsam.md`), und
+`Hinweis: <Name> <Link>` für einen roten externen Check, der nicht required ist (**CI grün** unten).
+Sie gehören nicht zu „Nicht geprüft“; die Abnahme zählt sie nicht als Eintrag.
 
 Ticket auf
 `In Review`. Dann einmal `gh pr checks <n> --required`: Ein roter Check, der nur den PR-Text liest
@@ -87,8 +89,8 @@ Repo aus einem Worktree nicht; nicht aufrufen.
 **CI grün** heißt: jede Prüfung aus einem Actions-Workflow und jeder required Check grün (je
 Prüfung der jüngste Lauf). Ein roter Check, der nicht aus einem Actions-Workflow kommt (externe App:
 leeres `workflow` in `gh pr checks <n> --json name,workflow,bucket,link`) und nicht required ist
-(fehlt in `gh pr checks <n> --required`), zählt nicht: Er kommt als Zeile `Hinweis:` unter „Nicht
-geprüft“.
+(fehlt in `gh pr checks <n> --required`), zählt nicht: Er kommt als Zeile `Hinweis:` nach den vier
+Abschnitten.
 
 Fertig, wenn die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
 wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“. Senden nach

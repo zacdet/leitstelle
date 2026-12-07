@@ -14,7 +14,8 @@
 # zeigt), kommen die Workspace-Angaben aus origin/<Ziel-Branch> des PRs (sonst nach paket.sh) und die
 # seither gemergten Dateien aus git (ohne fetch; fehlt ein Commit lokal, aus der API), sonst beides
 # aus der GitHub-API.
-# Unter „Nicht geprüft“ zählen Zeilen „Nur in der CI: …“ und „Hinweis: …“ nicht als Eintrag.
+# Die Zeilen „Nur in der CI: …“ und „Hinweis: …“ nach dem letzten Abschnitt (umsetzen, Schritt 6)
+# landen im Text von „Nicht geprüft“, zählen dort aber nicht als Eintrag.
 set -euo pipefail
 
 offen=false
