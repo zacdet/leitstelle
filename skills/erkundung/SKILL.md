@@ -133,8 +133,8 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
 
 1. Das Einsatz-Ticket wird zur Spec: ursprünglichen Wortlaut in einen Kommentar retten, die
    Beschreibung nach der Vorlage in `vorlagen.md` ersetzen (mit Zielbild, beiden Klassen der
-   Abnahmekriterien, „Angenommen“ und allem, was die Repo-Regeln für eine Spec zusätzlich verlangen),
-   `needs-triage` entfernen und `ready-for-agent` hinzufügen (Labels einzeln).
+   Abnahmekriterien, „Angenommen“ und allem, was die Repo-Regeln für eine Spec zusätzlich
+   verlangen). Die Labels bleiben bis Punkt 4.
 2. Nur wenn die Repo-Regeln eine unabhängige Vorprüfung des Briefs verlangen: Vor dem Anlegen der
    Tickets prüft ein frischer Subagent Spec und geplante Tickets gegen den aktuellen Default-Branch
    (`git fetch`, dann `origin/<Default-Branch>`): die tatsächlichen Schreiber und Leser der
@@ -144,12 +144,14 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
    Fassung, zurück zu Schritt 5.
 3. Tickets als Untertickets der Spec anlegen, Blocker zuerst, Blocker als native Relation. Sieht
    die Spec Tickets aus der Umsetzung vor: das Sammel-Ticket dazu (`vorlagen.md`, Schnittregeln).
-4. Haben Glossar oder ADRs sich geändert: eigener Docs-Branch nach der Branch-Regel des Repos, PR
+4. Erst wenn die Untertickets stehen, an der Spec `needs-triage` entfernen und `ready-for-agent`
+   hinzufügen (Labels einzeln). Vorher sähe die Leitstelle sie als freies Ticket ohne Untertickets.
+5. Haben Glossar oder ADRs sich geändert: eigener Docs-Branch nach der Branch-Regel des Repos, PR
    gegen den Default-Branch, in der Spec verlinkt.
 
-Fertig, wenn jedes Ticket Parent, Assignee, `ready-for-agent`, seine Blocker und Abnahmekriterien
-als Prüfungen mit sichtbarer Ausgabe hat. Dann **Meldung** `FEUER AUS` mit Spec-Kennung, der Liste
-der Tickets und, falls vorhanden, dem Docs-PR.
+Fertig, wenn die Spec `ready-for-agent` trägt und jedes Ticket Parent, Assignee, `ready-for-agent`,
+seine Blocker und Abnahmekriterien als Prüfungen mit sichtbarer Ausgabe hat. Dann **Meldung**
+`FEUER AUS` mit Spec-Kennung, der Liste der Tickets und, falls vorhanden, dem Docs-PR.
 
 ## 8. Umsetzen (klein)
 
