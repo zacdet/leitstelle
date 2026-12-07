@@ -99,7 +99,8 @@ Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
    ```
 
    Zeile: „Jev: Empfehlung <p> · Gegenvariante <q>“ (aus `probabilities`) bzw. „Jev: nicht
-   erreicht“ / „Jev: nicht gesendet (<Grund>)“. Jev ändert weder Frage noch Empfehlung
+   erreicht“ (Ausgang 4) / „Jev: nicht gesendet (<Grund>)“ (Ausgang 2 oder 3). Die Zeilen
+   `Frage:`, `Option`, `---` und `EOF` beginnen in der ersten Spalte. Jev ändert weder Frage noch Empfehlung
    (`gemeinsam.md`, **Umgebung und Jev**).
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur
    groß: nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von Ende zu Ende liefert;

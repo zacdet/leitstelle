@@ -73,10 +73,12 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
   zurückfragen.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
-- **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an: Kommentar „Merge mit Jev
-  ausgesetzt (<Zeitpunkt>)“ an jedes alarmierte Einsatz-Ticket; ab dann steht in jedem Lagebild
-  „Merge mit Jev: ausgesetzt seit <Zeitpunkt>“. **`Jev weiter`** hebt das auf, mit Kommentar „Merge
-  mit Jev wieder an (<Zeitpunkt>)“.
+- **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an, setzt es ihn für die ganze
+  Leitstelle aus: Kommentar „Merge mit Jev ausgesetzt (<Zeitpunkt>)“ an jedes alarmierte Einsatz-
+  und Nacharbeits-Ticket, und an jedes, das danach alarmiert oder angelegt wird, sobald es im
+  Tracker steht. In jedem Lagebild steht dann „Merge mit Jev: ausgesetzt seit <Zeitpunkt>“.
+  **`Jev weiter`** hebt das auf, mit Kommentar „Merge mit Jev wieder an (<Zeitpunkt>)“ an
+  denselben Tickets.
 - **`Grenze` / `Schwelle` / `Schwelle Woche`:** Wert übernehmen.
 - **`weiter` oder kein Text:** nur Abgleich.
 
@@ -95,11 +97,13 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets seiner Spec gegen
 die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt. Was sie nicht erfüllt, steht im
-Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und am Einsatz-Ticket
-nicht als ausgesetzt vermerkt (jüngster der beiden Kommentare aus **Eingabe**, `stopp`): jeden
-übrigen offenen, grünen PR eines alarmierten Tickets danach prüfen (Abschnitt **Merge**). Jev wird
-je Kopf-Commit eines PRs höchstens einmal gefragt: Trägt das Ticket schon „Jev zu #<n> @<Kopf>“
-für den heutigen Kopf, wartet der PR ohne neue Frage auf `merge <TICKET>`.
+Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und nicht ausgesetzt:
+jeden übrigen offenen, grünen PR eines alarmierten Tickets danach prüfen (Abschnitt **Merge**).
+Ausgesetzt ist er, wenn der jüngste Kommentar „Merge mit Jev ausgesetzt …“ bzw. „… wieder an …“
+an irgendeinem alarmierten Einsatz- oder Nacharbeits-Ticket dieser Leitstelle „ausgesetzt“ lautet,
+und immer, wenn das unklar ist. Jev wird je Kopf-Commit eines PRs höchstens einmal gefragt: Trägt
+das Ticket schon „Jev zu #<n> @<Kopf>“ für den heutigen Kopf, wird nicht neu gefragt; ein „ja“
+dort, dessen Merge scheiterte, wartet auf `merge <TICKET>`.
 
 ### 4. Einsatzende
 
@@ -212,16 +216,17 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
     Skript ihn durchließe.
   - `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh merge <owner/repo> <n> <Wert>` endet mit 0,
     und seine letzte Zeile lautet `noul=<p> ab=<Wert> ja kopf=<sha>`. Das Skript fragt Jev nur, wenn
-    `abnahme.sh --offen` die Stufe `auto` gibt (keine Signale, keine Pfade für volle Abnahme, keine
-    Datei an der Wurzel, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ leer, klein) und der
+    `abnahme.sh --offen` die Stufe `auto` gibt (keine Signale, keine Pfade für volle Abnahme, nur
+    Dateien unter `apps/<x>/` oder `packages/<x>/`, keine Punktdatei, keine Umbenennung, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ leer, klein) und der
     Kopf-Commit sich dabei nicht ändert.
 
-  Gemergt wird dann genau dieser Stand: der Befehl aus den Repo-Regeln mit
-  `--match-head-commit <sha>` aus der letzten Zeile. Scheitert er daran, wartet der PR. Danach
-  Kommentar am Ticket: „Mit Jev gemergt (<Zeitpunkt>): noul <p>, ab <Wert>, Kopf <sha>, Einstellung
-  aus lokal.md“. Endet das Skript mit 6 (Wert darunter): Kommentar „Jev zu #<n> @<sha>: noul <p>,
-  ab <Wert>, nein“. Jeder andere Ausgang (3 nicht gesendet, 4 nicht erreicht, 5 Tor zu, 7
-  Trockenlauf) heißt ohne Kommentar: Der PR wartet wie sonst auf `merge <TICKET>`.
+  Jede Antwort Jevs kommt sofort, vor jedem weiteren Schritt, als Kommentar ans Ticket: „Jev zu
+  #<n> @<sha>: noul <p>, ab <Wert>, ja | nein | unbrauchbar“ (Ausgang 0, 6 bzw. 8). Bei „ja“ wird
+  dann genau dieser Stand gemergt: der Befehl aus den Repo-Regeln mit `--match-head-commit <sha>`
+  aus der letzten Zeile. Scheitert er, wartet der PR. Nach dem Merge Kommentar: „Mit Jev gemergt
+  (<Zeitpunkt>): noul <p>, ab <Wert>, Kopf <sha>, Einstellung aus lokal.md“. Jeder andere Ausgang
+  (3 nicht gesendet, 4 nicht erreicht, 5 Tor zu, 7 Trockenlauf) heißt ohne Kommentar: Der PR wartet
+  wie sonst auf `merge <TICKET>`; bei 3 und 4 fragt ein späterer Zug erneut.
 
 1. PR zum Ticket finden. Gemergt wird nur, wenn alle drei gelten; sonst den Stand nennen und nicht
    mergen:

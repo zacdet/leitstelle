@@ -25,8 +25,8 @@ direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:
   Skript liest nur. Es meldet je PR die Basis beim Merge, die CI am PR-Kopf, gelöschte oder
   abgeschaltete Tests, neue Lint- und Typ-Ausnahmen, geänderte Abhängigkeiten, die PR-Abschnitte
   „Abweichungen“, „Zur Abnahme“, „Nicht geprüft“ und eine Schattenstufe.
-- **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ an den Tickets des Einsatzes und an den
-  Tickets aus „Nacharbeit statt Abnahme“.
+- **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ und „Jev zu … ja“ an den Tickets des
+  Einsatzes und an den Tickets aus „Nacharbeit statt Abnahme“.
 
 ## 2. Seite
 

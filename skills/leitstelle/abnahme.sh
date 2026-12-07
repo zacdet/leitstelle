@@ -158,18 +158,28 @@ for n in "$@"; do
   # Dateien und neue Zeilen.
   while IFS= read -r datei; do
     name=$(jq -r .filename <<<"$datei")
+    alt=$(jq -r '.previous_filename // empty' <<<"$datei")
     status=$(jq -r .status <<<"$datei")
     if [[ $status == removed && $name =~ $re_test ]]; then
       signale+=("#$n: Testdatei gelöscht: $name")
     fi
+    if [[ $status == renamed && $alt =~ $re_test && ! $name =~ $re_test ]]; then
+      signale+=("#$n: Testdatei umbenannt zu Nicht-Test: $alt → $name")
+    fi
     if [[ $name =~ $re_lock ]]; then
       signale+=("#$n: Lockfile geändert: $name")
     fi
-    if [[ $name =~ $re_voll ]]; then
-      voll_gruende+=("#$n $name")
-    elif $offen && [[ $name != */* || $name == .* ]]; then
-      # Vor einem Merge ohne Menschen: jede Datei an der Wurzel und jede Punktdatei voll.
-      voll_gruende+=("#$n $name (Wurzel)")
+    for pfad in "$name" ${alt:+"$alt"}; do
+      if [[ $pfad =~ $re_voll ]]; then
+        voll_gruende+=("#$n $pfad")
+      elif $offen && [[ ! $pfad =~ ^(apps|packages)/[^/]+/ || $pfad =~ (^|/)\. ]]; then
+        # Vor einem Merge ohne Menschen: alles außerhalb von apps/<x>/ und packages/<x>/ und
+        # jede Punktdatei, in jeder Tiefe.
+        voll_gruende+=("#$n $pfad (außerhalb apps/packages oder Punktdatei)")
+      fi
+    done
+    if $offen && [[ $status == renamed ]]; then
+      voll_gruende+=("#$n $alt → $name: umbenannt")
     fi
     if ! jq -e 'has("patch")' <<<"$datei" >/dev/null; then
       if [[ $status != removed ]]; then

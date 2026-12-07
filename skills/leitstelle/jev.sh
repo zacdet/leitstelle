@@ -16,8 +16,9 @@
 # unverändertem Kopf geht eine Frage an Jev. Gesendet werden nur PR-Titel und Dateiliste mit
 # Zeilenzahlen, nie PR-, Ticket- oder Spec-Text.
 #
-# Vor jedem Senden (fail-closed): Sperrliste vorhanden und nicht leer, kein Eintrag im Text (Groß-
-# und Kleinschreibung egal, auch als Wortteil), Größe unter JEV_MAX_BYTES, Adresse https. Der
+# Vor jedem Senden (fail-closed): Sperrliste vorhanden, gültiges UTF-8 und nicht leer, kein Eintrag
+# im Text (nach Unicode-Normalisierung NFKC, ohne Unterschied der Groß- und Kleinschreibung, auch als
+# Wortteil, jeder Leerraum gleich), Größe unter JEV_MAX_BYTES, Adresse https. Braucht python3. Der
 # Schlüssel erscheint nie in Argumenten oder Ausgaben.
 #
 # Umgebung (nur für Tests nötig; die Pfade sind fest):
@@ -32,8 +33,9 @@
 # Ausgabe: JSON der Antworten auf stdout; bei merge danach die Zeile
 #   „noul=<p> ab=<ab> ja|nein kopf=<sha>“.
 # Exit: 0 Antwort (merge: Zeile „… ja …“ ausgegeben), 2 Aufruf, 3 nicht gesendet (Grund auf stderr),
-#       4 Jev nicht erreicht oder Antwort unbrauchbar, 5 merge: Tor zu (Stufe nicht auto oder Kopf
-#       geändert), 6 merge: noul unter ab, 7 merge: Trockenlauf (nichts gefragt, nie Zustimmung).
+#       4 Jev nicht erreicht, 5 merge: Tor zu (Stufe nicht auto, Kopf geändert, Dateiliste
+#       unvollständig), 6 merge: noul unter ab, 7 merge: Trockenlauf (nichts gefragt, nie
+#       Zustimmung), 8 merge: Jev hat geantwortet, aber ohne brauchbaren Wert.
 set -euo pipefail
 umask 077
 
@@ -57,29 +59,41 @@ for werkzeug in jq curl; do
   command -v "$werkzeug" >/dev/null || { echo "$werkzeug fehlt" >&2; exit 2; }
 done
 
-utf8_locale() { # eine UTF-8-Locale, damit grep -i auch Umlaute faltet
-  local l
-  for l in C.UTF-8 C.utf8 en_US.UTF-8 en_US.utf8 de_DE.UTF-8 de_DE.utf8; do
-    if locale -a 2>/dev/null | grep -qx "$l"; then echo "$l"; return 0; fi
-  done
-  return 1
-}
-
 pruefen() { # $1 Datei mit dem Anfrage-JSON: Sperrliste und Größe, sonst Ende mit 3
-  local anfrage=$1 muster=$tmp/muster text=$tmp/text loc rc groesse
+  local anfrage=$1 text=$tmp/text rc groesse
+  command -v python3 >/dev/null || nicht_gesendet "python3 fehlt für den Abgleich mit der Sperrliste"
   [[ -r $sperrliste ]] || nicht_gesendet "Sperrliste fehlt: $sperrliste"
-  # Kommentare (auch am Zeilenende) und Ränder weg, Leerraum im Eintrag zu einem Leerzeichen.
-  sed -E 's/(^|[[:space:]])#.*$//; s/[[:space:]]+/ /g; s/^ //; s/ $//' "$sperrliste" | grep -v '^$' >"$muster" || true
-  [[ -s $muster ]] || nicht_gesendet "Sperrliste leer: $sperrliste"
-  # Geprüft wird der Klartext aller Werte und Schlüssel, Leerraum zusammengezogen.
-  jq -r '.. | (strings), (objects | keys[])' "$anfrage" | tr -s '[:space:]' ' ' >"$text"
-  loc=$(utf8_locale) || nicht_gesendet "keine UTF-8-Locale für den Abgleich mit der Sperrliste"
+  # Geprüft wird der Klartext aller Werte und Schlüssel.
+  jq -r '.. | (strings), (objects | keys[])' "$anfrage" >"$text"
   rc=0
-  LC_ALL=$loc grep -qiFf "$muster" "$text" || rc=$?
+  python3 -I - "$sperrliste" "$text" <<'PY' || rc=$?
+import re, sys, unicodedata
+def norm(t):
+    t = unicodedata.normalize("NFKC", t)
+    t = re.sub("[\u00ad\u200b-\u200d\u2060\ufeff]", "", t)
+    return re.sub(r"\s+", " ", t).casefold().strip()
+try:
+    liste = open(sys.argv[1], encoding="utf-8", errors="strict").read()
+    text = open(sys.argv[2], encoding="utf-8", errors="strict").read()
+except (OSError, UnicodeDecodeError):
+    sys.exit(3)
+eintraege = []
+for zeile in liste.splitlines():
+    zeile = re.sub(r"(^|\s)#.*$", "", zeile.replace("\ufeff", ""))
+    zeile = norm(zeile)
+    if zeile:
+        eintraege.append(zeile)
+if not eintraege:
+    sys.exit(4)
+text = norm(text)
+sys.exit(0 if any(e in text for e in eintraege) else 1)
+PY
   case $rc in
   0) nicht_gesendet "Eintrag der Sperrliste im Text" ;;
   1) ;;
-  *) nicht_gesendet "Abgleich mit der Sperrliste gescheitert (grep $rc)" ;;
+  3) nicht_gesendet "Sperrliste oder Text kein gültiges UTF-8: $sperrliste" ;;
+  4) nicht_gesendet "Sperrliste leer: $sperrliste" ;;
+  *) nicht_gesendet "Abgleich mit der Sperrliste gescheitert ($rc)" ;;
   esac
   groesse=$(wc -c <"$anfrage")
   [[ $groesse -le $max_bytes ]] || nicht_gesendet "$groesse Bytes, Grenze $max_bytes"
@@ -152,16 +166,22 @@ merge)
     echo "Jev: nicht gefragt, Tor zu (Stufe ${stufe:-unbekannt})" >&2
     exit 5
   fi
-  daten=$(gh pr view "$pr" -R "$repo" --json title,files,headRefOid)
+  daten=$(gh pr view "$pr" -R "$repo" --json title,headRefOid,changedFiles)
   if [[ -z $kopf || $tor_kopf != "$kopf" || $(jq -r .headRefOid <<<"$daten") != "$kopf" ]]; then
     echo "Jev: nicht gefragt, Tor zu (Kopf des PRs hat sich während der Prüfung geändert)" >&2
     exit 5
   fi
-  jq -n --arg m "$modell" --argjson d "$daten" '{
+  # Volle Dateiliste über REST (gh pr view kürzt auf 100), gegen die Gesamtzahl geprüft.
+  gh api --paginate "repos/$repo/pulls/$pr/files?per_page=100" --jq '.[]' | jq -s '.' >"$tmp/dateien"
+  if [[ $(jq length "$tmp/dateien") != $(jq -r .changedFiles <<<"$daten") ]]; then
+    echo "Jev: nicht gefragt, Tor zu (Dateiliste unvollständig)" >&2
+    exit 5
+  fi
+  jq -n --arg m "$modell" --argjson d "$daten" --slurpfile f "$tmp/dateien" '{
     model: $m,
     state: {
       pr_titel: $d.title,
-      dateien: [$d.files[] | "\(.path) +\(.additions) -\(.deletions)"]
+      dateien: [$f[0][] | "\(.filename) +\(.additions) -\(.deletions)"]
     },
     questions: {im_rahmen: {
       type: "noul",
@@ -177,7 +197,7 @@ merge)
   antwort=$(senden "$tmp/anfrage")
   echo "$antwort"
   wert=$(jq -r '.answers.im_rahmen.noul | numbers | select(. >= 0 and . <= 1)' <<<"$antwort" 2>/dev/null || true)
-  [[ -n $wert ]] || { echo "Jev: Antwort unbrauchbar (noul fehlt oder keine Zahl zwischen 0 und 1)" >&2; exit 4; }
+  [[ -n $wert ]] || { echo "Jev: Antwort unbrauchbar (noul fehlt oder keine Zahl zwischen 0 und 1) kopf=$kopf" >&2; exit 8; }
   if jq -e -n --argjson w "$wert" --argjson a "$ab" '$w >= $a' >/dev/null; then
     echo "noul=$wert ab=$ab ja kopf=$kopf"
   else
