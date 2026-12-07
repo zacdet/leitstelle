@@ -112,7 +112,7 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   Backticks, etwa ➡️ `merge ABC-12` oder ➡️ `ja` oder Antworten zu den Nummern. Als Wort steht dort
   nur, was der Empfänger annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein
   festes Wort verlangt (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`), steht dieses
-  statt `ja`.
+  statt `ja`. Dort löst `ja` oder die Nummer nichts aus: Die Leitstelle zeigt die ➡️-Zeile erneut.
 - **Details** (Begründung, Gegenvariante, Belege, Signale) stehen unter der ➡️-Zeile ihres Punktes,
   nie davor.
 - **Trenner:** zwischen zwei Punkten bzw. Fragen eine Zeile `---`, mit Leerzeile davor und danach
