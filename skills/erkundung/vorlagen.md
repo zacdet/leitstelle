@@ -59,6 +59,9 @@ Testpunkte (Seams), was einen guten Test hier ausmacht (äußeres Verhalten), Vo
 Prüft die Spec bestehendes Verhalten gegen eine Definition: die Rangfolge der Definitionsquellen
 (z. B. Doku vor Spec vor Code-Kommentar; ein Kommentar als Quelle wird im Test gekennzeichnet).
 Erwartete Werte kommen nie aus der heutigen Ausgabe.
+Nur wenn die Repo-Regeln Mutationsproben für kritische Invarianten verlangen: je Invariante die
+Mutation (was auf einer isolierten Kopie absichtlich gebrochen wird) und der Test, der dann
+scheitern muss.
 
 ## Angenommen
 

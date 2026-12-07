@@ -23,6 +23,7 @@ und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung a
 
 - **Antwort auf einen Einsatzauftrag** (Nachricht der Leitstelle oder der Mensch hier): Schritt 6.
 - **Antwort auf eine Triage-Frage:** Schritt 2.3 abschließen.
+- **Ergebnis der Vorprüfung** (Subagent aus Schritt 7.2): Schritt 7.2 abschließen.
 - **Ticket genannt:** Ticket, Kommentare und Labels lesen. Trägt es `needs-triage` oder kein
   Triage-Label, weiter mit Schritt 2. Sonst Schritt 3.
 - **Idee genannt:** im Tracker nach Dubletten suchen. Gibt es ein passendes Ticket, dieses nehmen.
@@ -134,9 +135,16 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
    Beschreibung nach der Vorlage in `vorlagen.md` ersetzen (mit Zielbild, beiden Klassen der
    Abnahmekriterien, „Angenommen“ und allem, was die Repo-Regeln für eine Spec zusätzlich verlangen),
    `needs-triage` entfernen und `ready-for-agent` hinzufügen (Labels einzeln).
-2. Tickets als Untertickets der Spec anlegen, Blocker zuerst, Blocker als native Relation. Sieht
+2. Nur wenn die Repo-Regeln eine unabhängige Vorprüfung des Briefs verlangen: Vor dem Anlegen der
+   Tickets prüft ein frischer Subagent Spec und geplante Tickets gegen den aktuellen Default-Branch
+   (`git fetch`, dann `origin/<Default-Branch>`): die tatsächlichen Schreiber und Leser der
+   berührten Daten, Schnittstellen und heutigen Tore, und was die Repo-Regeln sonst für die
+   Vorprüfung nennen. Den Zug mit **Meldung** `LAGEMELDUNG` beenden; sein Ergebnis weckt die
+   Session. Befunde kommen in die Spec. Ändern sie Zielbild, Abnahmekriterien oder Aufteilung: neue
+   Fassung, zurück zu Schritt 5.
+3. Tickets als Untertickets der Spec anlegen, Blocker zuerst, Blocker als native Relation. Sieht
    die Spec Tickets aus der Umsetzung vor: das Sammel-Ticket dazu (`vorlagen.md`, Schnittregeln).
-3. Haben Glossar oder ADRs sich geändert: eigener Docs-Branch nach der Branch-Regel des Repos, PR
+4. Haben Glossar oder ADRs sich geändert: eigener Docs-Branch nach der Branch-Regel des Repos, PR
    gegen den Default-Branch, in der Spec verlinkt.
 
 Fertig, wenn jedes Ticket Parent, Assignee, `ready-for-agent`, seine Blocker und Abnahmekriterien
