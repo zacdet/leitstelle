@@ -15,6 +15,14 @@ Schema, Typform).
 - **Breiter Umbau** (eine mechanische Änderung, die überall zugleich bricht): erweitern, in Stapeln
   umstellen, zurückbauen. Erst die neue Form neben der alten, dann je Paket oder Ordner ein Ticket,
   am Ende ein Ticket, das die alte Form entfernt und von allen Stapeln blockiert wird.
+- **Tickets aus der Umsetzung** (Befunde, Folgearbeiten) hängen nie an der Spec, sonst ist sie nicht
+  schließbar. Rechnet die Spec mit solchen Tickets (etwa eine Prüf-Spec), legt die Erkundung ein
+  Sammel-Ticket an (`needs-triage`, Assignee, als verwandt mit der Spec verknüpft) und nennt es in
+  der Spec. Die Trupps hängen ihre Tickets darunter.
+- **Gemeinsame Ergebnisse** paralleler Tickets (Befundlisten, Abdeckung) stehen nicht in der
+  Spec-Beschreibung: Jedes Ticket trägt sein Ergebnis als Kommentar an sich selbst ein, die Spec
+  verlinkt die Tickets. Die Beschreibung bleibt kurz, weil jeder Trupp sie liest und jedes Schreiben
+  an ihr den ganzen Text zurückgibt. Lange Anhänge (Inventare) werden ein Dokument am Projekt.
 
 ## Spec
 
@@ -44,6 +52,9 @@ Module und ihre Schnittstellen, Architektur, Schema-Änderungen, API-Verträge, 
 ## Testentscheidungen
 
 Testpunkte (Seams), was einen guten Test hier ausmacht (äußeres Verhalten), Vorbilder im Code.
+Prüft die Spec bestehendes Verhalten gegen eine Definition: die Rangfolge der Definitionsquellen
+(z. B. Doku vor Spec vor Code-Kommentar; ein Kommentar als Quelle wird im Test gekennzeichnet).
+Erwartete Werte kommen nie aus der heutigen Ausgabe.
 
 ## Angenommen
 

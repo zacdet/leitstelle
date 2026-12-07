@@ -67,11 +67,17 @@ Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
 
 Die App weckt die Leitstelle nur nach dem ersten Zug einer Session und nach einem Zug, den eine
 Nachricht der Leitstelle ausgelöst hat. Starten darf die Leitstelle nur in Weckzügen, die auf einen
-Zug des Menschen folgen; eine Nachricht von dir unterbricht diese Kette. Deshalb: Subagents und CI im selben Zug
-abwarten, damit solche Züge selten bleiben. In jedem anderen Zug (der Mensch hat hier geantwortet,
-beendete Hintergrundarbeit) die Kurzfassung mit `FEUER AUS`, `SPRECHWUNSCH` oder `MAYDAY` zusätzlich
-an sie senden, sonst erfährt sie nichts davon:
-`mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (vorher per `ToolSearch` laden).
+Zug des Menschen folgen; eine Nachricht von dir unterbricht diese Kette. Deshalb wartet die Session
+die CI im Vordergrund ab (`gh pr checks <n> --watch`). Subagents laufen dagegen immer im
+Hintergrund: Wer auf sie wartet, beendet den Zug mit `LAGEMELDUNG`, und ihr Ergebnis löst einen
+neuen Zug aus.
+
+**Senden:** Endet ein Zug mit `FEUER AUS`, `SPRECHWUNSCH` oder `MAYDAY`, und hat ihn weder der Start
+der Session noch eine Nachricht der Leitstelle ausgelöst (sondern ein Subagent-Ergebnis, ein Weckruf
+oder der Mensch hier), dann geht die Kurzfassung zusätzlich an die Leitstelle, sonst erfährt sie
+nichts davon: `mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (vorher per
+`ToolSearch` laden). Das ist ein eigener Schritt vor dem Zugende, auch nach einer Zusammenfassung
+des Kontexts.
 
 Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit
 **Nächster Schritt:** samt genauem Aufruf enden, z. B. `umsetzen <TICKET>` je freiem Ticket.

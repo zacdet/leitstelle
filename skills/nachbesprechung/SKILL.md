@@ -17,16 +17,20 @@ Das Skill-Werkzeug mit `mattpocock-skills:writing-for-agents` aufrufen.
 
 ## 2. Quellen lesen
 
-Je genannter Session das Protokoll lesen, per Subagent, damit nur die Befunde hier landen:
+Je genannter Session das Protokoll lesen, per Subagent, damit nur die Befunde hier landen. Dazu das
+Protokoll der Leitstelle (die Session, die dich gestartet hat): Der Mensch tippt fast nur dort, und
+Freigabe-Dialoge und Wartezeiten sieht man nur dort.
 
-- In der App: `mcp__ccd_session_mgmt__export_transcript` bzw. `search_session_transcripts`.
-- Sonst: die Logs unter `~/.claude/projects/`. Worktree-Sessions liegen in einem eigenen
-  Projektordner, nicht in dem des Repos.
+- Die Logs liegen unter `~/.claude/projects/`; Worktree-Sessions in einem eigenen Projektordner,
+  nicht in dem des Repos, die Leitstelle in dem des Repos. `get_session` nennt den Ordner.
+- Vor dem Lesen verdichten (Text, Werkzeugaufrufe gekürzt, Fehler) und die Dichtfassung an die
+  Subagents geben, z. B. mit `jq` über die `.jsonl`.
 
-Dazu die Spec mit Untertickets, die PRs und ihre Review-Befunde. Fehlen Session-IDs: Sessions
-suchen, deren Titel eine Ticket-Kennung der Spec enthält.
+Dazu die Spec mit Untertickets, die PRs und ihre Review-Befunde, die CI-Läufe (`gh run list`,
+Versuche größer 1). Fehlen Session-IDs: Sessions suchen, deren Titel eine Ticket-Kennung der Spec
+enthält.
 
-Fertig, wenn jede genannte Session gelesen ist oder als unlesbar genannt wird.
+Fertig, wenn jede genannte Session und die Leitstelle gelesen sind oder als unlesbar genannt werden.
 
 ## 3. Kandidaten suchen
 

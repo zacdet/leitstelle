@@ -107,14 +107,17 @@ leer ist.
 
 ### 5. Nachziehen
 
-Nach jedem Merge: jedem Trupp desselben Repos mit offenem Branch per `SendMessage` schreiben:
-„Rufe `umsetzen nachziehen` auf: der Default-Branch hat sich bewegt (<TICKET> gemergt).“
+Nach jedem Merge für jeden offenen PR desselben Repos die zweite Merge-Bedingung prüfen (Abschnitt
+**Merge**). Nur wer sie verletzt, bekommt per `SendMessage`: „Rufe `umsetzen nachziehen` auf: der
+Default-Branch hat sich bewegt (<TICKET> gemergt).“
 
 ### 6. Starten
 
 Welche Session ein alarmierter Einsatz bekommt:
 
 - **Ticket mit Untertickets** (eine Spec): keine eigene Session. Seine Untertickets sind die Einheiten.
+  Das Sammel-Ticket einer Spec und die Tickets darunter (`erkundung/vorlagen.md`) gelten nicht als
+  alarmiert.
 - **Freies Ticket ohne Untertickets:** ein Trupp (`umsetzen`).
 - **Idee, Ticket mit `needs-triage` oder ohne Triage-Label:** eine Erkundung (`erkundung`), sofern
   noch keine dazu läuft. Einen kleinen Einsatz setzt sie selbst um (`erkundung` Schritt 8): Steht
@@ -145,7 +148,9 @@ legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „War
 ### 7. Nachbesprechung
 
 Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Nachbesprechung: eine starten
-(`auftrag.md`), mit den Session-IDs aller Sessions dieser Spec.
+(`auftrag.md`), mit den Session-IDs aller Sessions dieser Spec. Sie startet wie ein Trupp nur unter
+der Schwelle. Sonst steht sie als eigene Zeile unter „Wartet auf dich“, getrennt von der Abnahme:
+„Nachbesprechung <Spec> wartet auf Verbrauch (<n> %); `Schwelle <m> %` startet sie.“
 
 ### 8. Lagebild
 
@@ -183,13 +188,22 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 1. PR zum Ticket finden. Gemergt wird nur, wenn alle drei gelten; sonst den Stand nennen und nicht
    mergen:
    - Der PR ist offen und die CI grün.
-   - Er baut auf dem aktuellen Default-Branch auf:
-     `gh api repos/{owner}/{repo}/compare/<Default-Branch>...<PR-Branch> --jq .behind_by` ist `0`.
+   - Er verträgt sich mit allem, was seit seiner Basis gemergt wurde. Prüft die CI des Repos den
+     Default-Branch nach jedem Push (Auslöser `push` in den Workflows), reicht: `gh pr view <n>
+     --json mergeable` ist `MERGEABLE`, und kein Paket, das der PR ändert, wurde seit seiner Basis
+     geändert. Paket ist der Ordner unter `apps/` bzw. `packages/`, sonst der oberste Ordner. Die
+     Dateien des PRs: `gh pr view <n> --json files`; seit der Basis gemergt:
+     `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch> --jq '.files[].filename'`.
+     Ohne diese CI gilt stattdessen `compare/<Default-Branch>...<PR-Branch> --jq .behind_by` ist `0`.
    - Jede Prüfung, die die Spec verlangt und die CI nicht fährt, steht mit Ausgabe im PR-Text.
-     Meldet der PR eine solche Prüfung als lokal ungeprüft, geht er unter „Wartet auf dich“.
-2. Mergen mit dem Befehl aus den Repo-Regeln. Scheitert danach nur das Löschen des lokalen Branches,
-   weil der Worktree der Untersession ihn hält, ist das erwartet; mit `gh pr view` prüfen, dass der
-   PR gemergt ist.
+     Meldet der PR eine solche Prüfung als lokal ungeprüft, geht er unter „Wartet auf dich“. Diese
+     Bedingung gilt auch unter dem Dauerauftrag für jeden PR einzeln.
+2. Mergen mit dem Befehl aus den Repo-Regeln. Erfüllen mehrere PRs alle drei Bedingungen und ändern
+   sie verschiedene Pakete, alle in einem Bash-Aufruf mergen. Verlangt der Rechner für den Merge eine
+   Freigabe im Dialog (Regel `ask` in den Settings): vorher eine Zeile an den Menschen und
+   `PushNotification` „Merge von #… wartet auf deine Freigabe im Dialog“. Scheitert danach nur das
+   Löschen des lokalen Branches, weil der Worktree der Untersession ihn hält, ist das erwartet; mit
+   `gh pr view` prüfen, dass der PR gemergt ist.
 3. Abgleich ab Schritt 4.
 
 ## Einrücken

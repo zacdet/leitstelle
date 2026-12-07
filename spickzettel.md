@@ -17,7 +17,7 @@ Picker prüfen: das Modell aus `lokal.md` (z. B. Opus 5.5), Effort high.
 | 1 | `/leitstelle <Spec-TICKET, Tickets oder Idee>` | Leitstelle | Sie startet eine Erkundung oder je freiem Ticket einen Trupp. |
 | 2 | Den Einsatzauftrag beantworten: `ja` oder Antworten zu den Nummern | Leitstelle | Zielbild, Abnahmekriterien und deine Fragen auf einer Seite. Die Leitstelle gibt die Antwort an die Erkundung; Spec und Tickets entstehen. Kleine Einsätze ohne offene Frage laufen ohne Halt. |
 | 3 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. |
-| 4 | Abnahme: `abgenommen <TICKET>` oder Nacharbeit nennen | Leitstelle | Kommt, wenn der Einsatz fertig ist: höchstens fünf Ausnahmen und wie du es ausprobierst. Nacharbeit wird ein neues Ticket. |
+| 4 | Abnahme: `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen | Leitstelle | Kommt, wenn der Einsatz fertig ist: höchstens fünf Ausnahmen und wie du es ausprobierst. Du antwortest im Chat der Leitstelle; Linear nur zum Nachlesen. Offene Punkte landen im Sammel-Ticket, Nacharbeit wird ein neues Ticket. |
 | 5 | Vorschläge wählen („1–3 umsetzen“) | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
 | 6 | „Ja“ zum Einrücken | Leitstelle | Erst nach der Abnahme und, bei einer Spec, der Nachbesprechung. Sessions werden archiviert, Branches gelöscht. |
 
@@ -50,7 +50,7 @@ stehst, holt der Sessionstart keine Updates.
 | 2 | `/clear`, dann `umsetzen <TICKET>` | Nichts, bis der PR da ist. |
 | 3 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf. |
 | 4 | Schritt 2–3 je Ticket | Bis alle Tickets durch sind. |
-| 5 | `/clear`, dann „Abnahme <TICKET>“ (Spec, oder das Ticket eines kleinen Einsatzes) | Die Seite lesen, `abgenommen <TICKET>` oder Nacharbeit nennen. |
+| 5 | `/clear`, dann „Abnahme <TICKET>“ (Spec, oder das Ticket eines kleinen Einsatzes) | Die Seite lesen, `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen. |
 | 6 | `nachbesprechung <Spec-TICKET>` (nur bei einer Spec) | Sagen, welche Vorschläge umgesetzt werden. |
 
 Claude nennt nach jedem Schritt den nächsten Befehl. Ein kleiner Einsatz ist nach Schritt 1 schon beim PR.

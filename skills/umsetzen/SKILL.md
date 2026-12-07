@@ -17,6 +17,9 @@ Ticket, Kommentare und Parent (die Spec) lesen. Steht das Ticket schon auf `In P
 `In Review`, oder gibt es einen offenen PR dazu: **Meldung** `MAYDAY` und Ende. Sonst Ticket auf
 `In Progress` setzen, mit Assignee. Das ist die Reservierung und der erste Schreibzugriff der Session.
 
+Die Spec einmal ganz lesen. Danach nur gezielt (`fields`, einzelne Kommentare): Jeder Abruf und
+jedes Schreiben an ihrer Beschreibung bringt den ganzen Text zurück in den Kontext.
+
 ## 2. Branch
 
 Den aktuellen Branch gegen die Branch-Regel des Repos prüfen. Die App vergibt Worktree-Branches mit
@@ -35,6 +38,10 @@ Die Umsetzungs-Regeln des Repos gelten (z. B. Design-Skill vor UI-Arbeit, Schema
 Migration im selben PR). Entscheidungen unterwegs: **Angenommen** aus `gemeinsam.md`; eine
 Menschenfrage beendet den Zug mit **Meldung** `SPRECHWUNSCH`.
 
+Braucht ein Test oder der PR die Kennung eines neuen Tickets (Befund, Folgearbeit): erst das Ticket
+anlegen, dann die Kennung schreiben. Parallele Trupps ziehen Nummern aus demselben Zähler. Solche
+Tickets hängen am Sammel-Ticket, das die Spec nennt, nie an der Spec selbst.
+
 Fertig, wenn jedes Abnahmekriterium des Tickets durch einen Test oder eine Prüfung gedeckt ist.
 
 ## 4. Prüfen
@@ -45,8 +52,10 @@ ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR
 ## 5. Review
 
 Das Skill-Werkzeug mit `mattpocock-skills:code-review` (voller Name) aufrufen. Fester Punkt: der
-Default-Branch. Spec-Quelle: Ticket → Parent. Die Review-Agenten im selben Zug abwarten; endet der
-Zug doch vorher: **Meldung** `LAGEMELDUNG`. Befunde beheben.
+Default-Branch. Spec-Quelle: Ticket → Parent. Die Review-Agenten laufen im Hintergrund: Den Zug mit
+**Meldung** `LAGEMELDUNG` („Review läuft“) beenden; ihre Ergebnisse wecken die Session. Befunde
+beheben. Ab hier löst ein Subagent den Zug aus: Die Meldung am Ende von **6. PR** geht nach
+**Senden** (`gemeinsam.md`) an die Leitstelle.
 
 ## 6. PR
 
@@ -63,10 +72,12 @@ diese Abschnitte mit genau diesen Überschriften; ein leerer Abschnitt enthält 
 
 Ticket auf
 `In Review`. Dann die CI am PR im selben Zug abwarten: `gh pr checks <n> --watch` im Vordergrund mit
-dem größten Timeout, bei Ablauf erneut. So fällt die Meldung in den Zug, der die Leitstelle weckt.
+dem größten Timeout, bei Ablauf erneut. Meldet er direkt nach dem Push „no checks reported“: kurz
+warten, erneut. `mcp__ccd_pr__bind_pr` erkennt das Repo aus einem Worktree nicht; nicht aufrufen.
 
 Fertig, wenn die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
-wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“.
+wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“. Senden nach
+**Senden** (`gemeinsam.md`).
 
 ## Zwei Anläufe
 
@@ -75,14 +86,20 @@ Prüfen → Review nach einem Fehlschlag ist ein Anlauf. Nach dem zweiten erfolg
 **Meldung** `MAYDAY`, mit dem, was versucht wurde, der letzten Ausgabe und dem, was vom Menschen
 gebraucht wird. Der Branch bleibt gepusht, das Ticket auf `In Progress`.
 
+Scheitert ein CI-Job, bevor er den Diff prüft (Runner, Netz, Start eines Servers), ist ein
+`gh run rerun <id> --failed` kein Anlauf. Scheitert er erneut, zählt er als Anlauf. Jeden solchen
+Rerun im PR unter „Nicht geprüft“ nennen, mit Lauf-ID und Fehlerzeile.
+
 ## Nachziehen
 
-Auslöser: die Leitstelle meldet, dass der Default-Branch sich bewegt hat.
+Auslöser: die Leitstelle meldet, dass der Default-Branch sich bewegt hat und dieser PR damit
+kollidiert oder dasselbe Paket berührt.
 
 1. `git fetch`, dann den Default-Branch in den Feature-Branch mergen (kein Rebase, kein Force-Push).
 2. Konflikte nach Absicht lösen: für jede Seite nachlesen, was ihr Commit bzw. Ticket wollte. Ist
    unklar, welche Absicht gilt: **Meldung** `SPRECHWUNSCH`.
 3. Betroffene Prüfungen nach **Prüfen** wiederholen, pushen.
-4. Im PR kommentieren: „Seit <Zeitpunkt> geändert“ mit einer Zusammenfassung des Unterschieds.
+4. Gibt es schon einen PR: dort kommentieren „Nachgezogen <Datum Uhrzeit UTC>“ mit einer
+   Zusammenfassung, was sich am eigenen Diff geändert hat. Ohne PR entfällt der Kommentar.
 
 Fertig, wenn der PR wieder grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „nachgezogen“.

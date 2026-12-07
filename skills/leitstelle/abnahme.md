@@ -43,7 +43,11 @@ Nacharbeit, die seit der letzten Seite fertig wurde, steht mit ihren PRs darin:
 2. **So probierst du es aus:** die Kriterien „erst nach dem Deploy prüfbar“ als höchstens drei
    Schritte mit Adresse. Ist der Deploy nicht belegt: „Deploy nicht geprüft“.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
-4. Schlusszeile: „`abgenommen <TICKET>` oder Nacharbeit nennen.“
+4. Schlusszeile: „Antwort hier im Chat, Linear nur zum Nachlesen: `abgenommen <TICKET>`,
+   `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen.“
+
+Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht
+auf dieser Seite, sondern als eigene Zeile unter „Wartet auf dich“.
 
 Danach Kommentar am Einsatz-Ticket: „Abnahme vorgelegt (<Zeitpunkt>): Ausnahmen <n>, Schattenstufe
 <Stufe>“. Er hält fest, dass die Seite gezeigt wurde, auch über einen Kontextverlust hinweg.
@@ -52,6 +56,10 @@ Danach Kommentar am Einsatz-Ticket: „Abnahme vorgelegt (<Zeitpunkt>): Ausnahme
 
 - **`abgenommen <TICKET>`:** Kommentar am Einsatz-Ticket: „Abgenommen vom Menschen (<Zeitpunkt>):
   <Wortlaut>“. Die Zeit seit „Abnahme vorgelegt“ ist die Lesezeit.
+- **`abgenommen <TICKET>, offen: <Punkte>`** (oder freie Worte mit dieser Absicht: abnehmen, einzelne
+  Entscheidungen vertagen): wie `abgenommen`. Die offenen Punkte kommen als Abschnitt „Offen aus der
+  Abnahme von <TICKET>“ in das Sammel-Ticket des Einsatzes; gibt es keins, ein Ticket mit
+  `needs-triage`, Assignee, ohne Parent, als verwandt verknüpft. Sie gelten nicht als alarmiert.
 - **Nacharbeit:** je Punkt ein Nacharbeits-Ticket: Beschreibung beginnt mit „Nacharbeit zu
   <TICKET>“, dann der Wortlaut des Menschen; `needs-triage`, Assignee, kein Parent (sonst sähe das
   Einsatz-Ticket wie eine Spec aus), als verwandt verknüpft, wo der Tracker das kann. Es gilt als

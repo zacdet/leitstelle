@@ -86,6 +86,8 @@ Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur
    groß: nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von Ende zu Ende liefert;
    Schnittregeln in `~/.claude/leitstelle/skills/erkundung/vorlagen.md`), die Liste Angenommen.
+   Der Anhang steht eingeklappt (`+++ Anhang` … `+++`), damit die Punkte 1–4 auf eine
+   Bildschirmseite passen.
 
 Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen statt Kundennamen
 („Pilotkunde“), auch im zitierten Alarm. Diese Fassung ist der Maßstab der Abnahme.
@@ -113,7 +115,8 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
    Beschreibung nach der Vorlage in `vorlagen.md` ersetzen (mit Zielbild, beiden Klassen der
    Abnahmekriterien, „Angenommen“ und allem, was die Repo-Regeln für eine Spec zusätzlich verlangen),
    `needs-triage` entfernen und `ready-for-agent` hinzufügen (Labels einzeln).
-2. Tickets als Untertickets der Spec anlegen, Blocker zuerst, Blocker als native Relation.
+2. Tickets als Untertickets der Spec anlegen, Blocker zuerst, Blocker als native Relation. Sieht
+   die Spec Tickets aus der Umsetzung vor: das Sammel-Ticket dazu (`vorlagen.md`, Schnittregeln).
 3. Haben Glossar oder ADRs sich geändert: eigener Docs-Branch nach der Branch-Regel des Repos, PR
    gegen den Default-Branch, in der Spec verlinkt.
 
