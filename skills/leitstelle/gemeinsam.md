@@ -22,8 +22,10 @@
 ## Quellen
 
 Tracker, Ticket-Kennung, Branch-Regel, Prüfbefehle, Review und Abschluss stehen in den Regeln des
-Repos (`CLAUDE.md`, `docs/agents/`) und in `~/.claude/leitstelle/arbeitsweise.md` mit
-`~/.claude/leitstelle/lokal.md`. Sie gelten unverändert. Diese Skills ersetzen dort genau eines:
+Repos und in `~/.claude/leitstelle/arbeitsweise.md` mit `~/.claude/leitstelle/lokal.md`. Regeln des
+Repos sind `CLAUDE.md` bzw. `AGENTS.md` und alles, worauf sie für den berührten Bereich verweisen
+(Referenz-Dokumente, Skills des Repos unter `.claude/skills/`), dazu `CONTRIBUTING.md`, die
+PR-Vorlage und `docs/agents/`. Sie gelten unverändert. Diese Skills ersetzen dort genau eines:
 wer den nächsten Schritt startet. Wo jene Regeln eine Zeile „Nächster Schritt:“ mit einem Befehl für
 den Menschen verlangen, tritt die **Meldung** (unten) an ihre Stelle.
 
@@ -125,7 +127,10 @@ App-Branch, der vom Default-Branch abweichen kann. Vor dem ersten Befehl, der Ab
 
 1. `git fetch`, dann `git merge --ff-only origin/<Default-Branch>`; das bringt den sauberen Worktree
    auf den aktuellen Stand (der Auto-Modus sperrt `git reset --hard`).
-2. Abhängigkeiten mit dem Install-Befehl des Repos installieren (z. B. `npm ci`), nach **Prüfen**.
+2. Abhängigkeiten installieren, nach **Prüfen**. Den Install-Befehl bestimmt, in dieser Folge:
+   `packageManager` in `package.json`, dann der Install-Schritt des CI-Jobs, der den Ausschnitt
+   prüft, dann das dokumentierte Setup (`CONTRIBUTING.md`, README). Ein Lockfile allein entscheidet
+   nicht. Beispiele: `npm ci`, `pnpm install --frozen-lockfile`.
 
 ## Prüfen
 
@@ -133,7 +138,13 @@ Schwere Befehle (Typecheck, Tests, Lint, Build, Install) laufen nur für den eig
 betroffenes Paket, betroffene Dateien, betroffene Testdateien. Wie der Ausschnitt im Repo geprüft
 wird (Lint je Datei, Type-check je Paket, e2e je Spec), steht in den Prüfbefehlen des Repos. Das
 geht jeder Anweisung „volle Suite am Ende“ und jedem Ticket-Kriterium „repo-weit“ vor; repo-weit
-prüft die CI am PR. Der PR-Text nennt, was lokal ungeprüft blieb.
+prüft die CI am PR. Der PR-Text nennt, was lokal ungeprüft blieb. Verlangt das Repo eine volle
+Suite vor dem PR, nennt der PR sie unter „Nicht geprüft“ mit Verweis auf die Regel des Rechners; die
+CI fährt sie.
+
+Pflichtprüfungen außerhalb der CI, die die Regeln des Repos für den berührten Bereich verlangen,
+laufen wie die Prüfbefehle, außer solchen, die erst beim Release fällig sind. Läuft eine davon gegen
+Produktion oder geteilte Live-Daten, ist sie vorher eine Menschenfrage (Vorbehalte 3 und 4).
 
 Gibt es auf dem Rechner `schwer` (`command -v schwer`), läuft jeder schwere Befehl darüber, mit
 großzügigem Timeout; Einzelheiten stehen dann in `~/.claude/CLAUDE.md`. Ohne `schwer` laufen sie
