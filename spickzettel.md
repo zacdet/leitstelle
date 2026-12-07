@@ -27,6 +27,9 @@ Punkt ❓ und darunter ➡️, was du tippst, mit Ticket (`ja <TICKET>` nimmt di
 🔄 **Läuft** und ✅ **Fertig**. Dieselbe Form haben alle Nachrichten an dich; Nummern tragen nur Fragen,
 die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
 
+- Knöpfe (Desktop-App): Unter jedem Zug der Leitstelle stehen bis zu zwei Knöpfe mit genau dem
+  Wort, das du sonst tippst; ein Klick gilt wie getippt, auch `merge`. `Fragen <TICKET>` zeigt die
+  Fragen eines Einsatzauftrags als Karten zum Anklicken. Ohne App tippst du dieselben Wörter.
 - `weiter`: Abgleich wiederholen, wenn etwas hängen geblieben scheint, oder nachdem du doch in einer
   Untersession geantwortet hast.
 - `stopp` in einem Repo, dessen Regeln Pushes an dein Stopp-Wort binden: Die Trupps pushen und

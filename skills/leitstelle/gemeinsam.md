@@ -86,7 +86,9 @@ der Session noch eine Nachricht der Leitstelle ausgelöst (sondern ein Subagent-
 oder der Mensch hier), dann geht die Kurzfassung zusätzlich an die Leitstelle, sonst erfährt sie
 nichts davon: `mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (vorher per
 `ToolSearch` laden). Das ist ein eigener Schritt vor dem Zugende, auch nach einer Zusammenfassung
-des Kontexts.
+des Kontexts. Zeigt der Zug eine Frage-Karte (**Nachrichten an den Menschen**), geht die
+Kurzfassung `SPRECHWUNSCH` immer vor der Karte an die Leitstelle, gleich was den Zug auslöste:
+Solange die Karte offen ist, endet der Zug nicht, und die App weckt die Leitstelle nicht.
 
 Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit
 ➡️ **Nächster Schritt:** samt genauem Aufruf enden, z. B. `umsetzen <TICKET>` je freiem Ticket.
@@ -126,6 +128,18 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
 - **Fragen einer Erkundung** gibt die Leitstelle wörtlich in dieser Form weiter, unter dem Punkt
   ihres Einsatzauftrags, mit ihren eigenen Nummern und der Zeile „Jev: …“ unter ihrer Frage.
   „Antworten zu den Nummern“ meint diese Nummern, denn die Antwort geht wörtlich an die Erkundung.
+- **Frage-Karte:** Eine Frage mit festen Optionen zeigt die Session, die der Mensch direkt
+  beantwortet, zusätzlich mit `AskUserQuestion` (Felder nach dem geladenen Schema; fehlt das
+  Werkzeug, bleibt es beim Text). Eine Erkundung unter einer Leitstelle zeigt keine Karte; das tut
+  die Leitstelle (`leitstelle`, Schritt 9). Regeln der Karte:
+  - höchstens 4 Fragen je Aufruf, bei mehr mehrere Aufrufe nacheinander; je Frage 2–4 Optionen;
+  - die Empfehlung zuerst, ihr Label endet auf „ (Empfohlen)“; Jevs Zahlen stehen in der
+    Beschreibung der Option, zu der sie gehören;
+  - jede Frage steht für sich und nennt ihr Ticket und ihre Nummer („ABC-69, Frage 2: …?“);
+  - die gewählten Optionen und freier Text gelten wie getippte Antworten zu den Nummern.
+
+  Fragen ohne feste Optionen bleiben Text. Unter einer Leitstelle geht die Kurzfassung vor der
+  Karte an sie (**Senden**).
 
 Beispiel, ein Lagebild:
 

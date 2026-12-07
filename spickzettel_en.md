@@ -28,6 +28,9 @@ The Leitstelle's **Lagebild** (status board) tells you where you are needed: �
 accepts the recommendation); at the end 🔄 **Läuft** (running) and ✅ **Fertig** (done). All messages
 to you have the same form; only questions you answer by number carry a number (job brief, retro).
 
+- Buttons (desktop app): under every turn of the Leitstelle there are up to two buttons with exactly
+  the word you would otherwise type; a click counts as typed, `merge` included. `Fragen <TICKET>`
+  shows the questions of a job brief as cards to click. Without the app you type the same words.
 - `weiter`: repeat the reconcile pass when something seems stuck, or after you answered in a
   sub-session after all.
 - `stopp` in a repo whose rules tie pushes to your stop word: the Trupps stop pushing and tagging.

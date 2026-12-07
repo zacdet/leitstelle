@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | nachweis <TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | nachweis <TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -70,7 +70,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
   heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja <TICKET>` oder `<TICKET>:` mit Antworten
-  zu den Nummern. Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
+  zu den Nummern, in einem Weckzug dazu `Fragen <TICKET>` (Schritt 9). Darunter: jede nummerierte
+  Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
   und, falls vorhanden, der Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage
   sie trägt, Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter
   „Angenommen“, Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten
@@ -78,7 +79,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
   v<n> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei
-  nichts selbst.
+  nichts selbst. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als „<TICKET>: <Nr> <gewählte
+  Option bzw. freier Text>, …“.
+- **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
+  (Schritt 9).
 - **`ja <TICKET>` auf das Angebot zum Einrücken:** Abschnitt **Einrücken**.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
   geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung,
@@ -342,7 +346,15 @@ Steht etwas neu unter „Wartet auf dich“ und hat der Mensch diesen Zug nicht 
 `PushNotification` mit genau diesem Punkt. Meldet der Aufruf, dass nichts gesendet wurde, in dieser
 Session nicht wiederholen.
 
-### 9. Knopf-Box
+### 9. Frage-Karten und Knopf-Box
+
+**Frage-Karten** (`gemeinsam.md`, **Nachrichten an den Menschen**) zeigt die Leitstelle nur in
+einem Zug, den der Mensch ausgelöst hat (seine Nachricht oder ein Klick), nach den Schritten 2–7
+und vor dem Lagebild: für jeden Einsatzauftrag und jede Frage einer Erkundung mit festen Optionen,
+die in diesem Zug neu unter „Wartet auf dich“ steht, und auf `Fragen <TICKET>` für die Fragen
+dieses Tickets. Die Antworten gehen sofort an die Erkundung (Schritt 1). In einem Weckzug
+(Nachricht einer Untersession, Ereignis) keine Karte, weil sie die Leitstelle bis zur Antwort
+anhielte; dort bietet die Knopf-Box `Fragen <TICKET>` an.
 
 Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
 
@@ -351,7 +363,7 @@ Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
   Einsatzauftrag, Übergabe, Abnahme, der Rest.
 - `actions`: höchstens zwei Knöpfe, die Empfehlung zuerst. Ein Label ist genau ein Wort aus der
   ➡️-Zeile dieses Punktes, höchstens 24 Zeichen und 1–3 Wörter: `merge ABC-57`, `ja ABC-69`,
-  `übergeben ABC-12`. Kein Knopf für ein längeres Wort und für alles, was der Mensch nicht per
+  `übergeben ABC-12`, `Fragen ABC-69`. Kein Knopf für ein längeres Wort und für alles, was der Mensch nicht per
   Klick tun darf (anmelden, in einer Untersession antworten, einen Dialog freigeben).
 - `recap`: was sich in diesem Zug geändert hat, knapp wie 🔄 **Läuft** und ✅ **Fertig**
   (`gemeinsam.md`, **Nachrichten an den Menschen**).
