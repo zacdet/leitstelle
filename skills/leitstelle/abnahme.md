@@ -30,8 +30,9 @@ bei einer Spec: `nachbesprechung <Spec-TICKET>`.
 - **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ und „Jev zu … ja“ an den Tickets des
   Einsatzes und an den Tickets aus „Nacharbeit statt Abnahme“.
 
-**Nach einer Übergabe** (jeder gemergte PR des Einsatzes trägt „Übergabe: geprüft am Kopf <sha> …“,
-Abschnitt **Übergabe**) prüft die Abnahme nur noch:
+**Nach einer Übergabe** (jeder gemergte PR des Einsatzes trägt einen Kommentar „Übergabe: geprüft am
+Kopf <sha> …“ des Kontos der Sessions; nur diese zählen, `SKILL.md`, Begriffe) prüft die Abnahme
+nur noch:
 
 - (a) was zwischen diesem <sha> und dem Kopf beim Merge (`headRefOid` des gemergten PRs) dazukam,
   ermittelt wie unter **Übergabe**, Material,

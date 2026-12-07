@@ -71,16 +71,18 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   zu den Nummern. Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
   und, falls vorhanden, der Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage
   sie trägt, Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter
-  „Angenommen“, Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten Nachricht der Session
-  lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
+  „Angenommen“, Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten
+  Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
   v<n> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei
   nichts selbst.
 - **`ja <TICKET>` auf das Angebot zum Einrücken:** Abschnitt **Einrücken**.
-- **`ja`, `nein` oder Nummern ohne Ticket:** gehen an den einen Punkt unter „Wartet auf dich“, der
-  `ja` annimmt. Gibt es keinen oder mehr als einen: einmal zurückfragen und deren ➡️-Zeilen zeigen;
-  ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt `ja` nie an.
+- **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
+  geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung,
+  Angebot zum Einrücken). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
+  nie an. Gibt es keinen oder mehr als einen solchen Punkt, oder ist unklar, ob ein Text eine
+  Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller wartenden Punkte.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
@@ -120,12 +122,13 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 ### 2. Lage lesen
 
 - Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern. Je Einsatz- und
-  Nacharbeits-Ticket die Kommentare: Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag
-  v<n>“ wartet auf den Menschen. **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein
-  „Abgenommen …“ trägt und dessen Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done`
-  sind. In einem Repo mit Übergabe: je Einsatz, ob die Übergabe fällig ist (`abnahme.md`,
-  **Übergabe**), und je offenem PR mit Übergabe, ob sie veraltet ist. In einem Repo mit Nachweis:
-  je gemergtem PR, ob am Ticket „Nachweis angefordert …“ und „Nachweis erbracht …“ stehen.
+  Nacharbeits-Ticket die Kommentare (auch „Merge mit Jev …“, „Push-Stopp …“, „Fremder Merge …“):
+  Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den Menschen.
+  **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein „Abgenommen …“ trägt und dessen
+  Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done` sind. In einem Repo mit Übergabe:
+  je Einsatz, ob die Übergabe fällig ist (`abnahme.md`, **Übergabe**), und je offenem PR mit
+  Übergabe, ob sie veraltet ist. In einem Repo mit Nachweis: je gemergtem PR, ob am Ticket
+  „Nachweis angefordert …“ und „Nachweis erbracht …“ stehen.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
   `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand,
@@ -158,10 +161,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
     unbekannt (<Fehler>)“ unter „Wartet auf dich“, sonst ändert sich nichts.
     **Fremder Merge** gilt in einem Repo, sobald dort ein Merge der Leitstelle an Rechten oder
     einer Schutzregel scheitert (`GH006`, „protected branch“, „not allowed“, HTTP 403 oder 405):
-    Kommentar „Fremder Merge in <owner/repo> (<Zeitpunkt>): <Fehlerzeile>“ an das Ticket des PRs,
-    einmal unter „Wartet auf dich“: „Übergabe an für <owner/repo>: Konto <Konto> darf dort nicht
-    mergen, gemergt wird von anderen.“ Ein solcher Kommentar an einem alarmierten Ticket gilt in
-    jedem späteren Zug.
+    Kommentar „Fremder Merge in <owner/repo> (<Zeitpunkt>): <Fehlerzeile>“ an jedes alarmierte
+    Einsatz- und Nacharbeits-Ticket, einmal unter „Wartet auf dich“: „Übergabe an für <owner/repo>:
+    Konto <Konto> darf dort nicht mergen, gemergt wird von anderen.“ Ein solcher Kommentar an einem
+    dieser Tickets gilt in jedem späteren Zug.
   - **Selbst-Merge:** Hat das Repo einen aktiven Workflow (`gh workflow list --json name,path,state`,
     `state` ist `active`), dessen Inhalt PRs merged (`gh pr merge`, `pulls/<n>/merge`,
     `enablePullRequestAutoMerge`), steht unter „Wartet auf dich“: „Workflow <Name> merged PRs
