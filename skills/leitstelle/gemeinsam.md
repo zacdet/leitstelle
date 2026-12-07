@@ -25,9 +25,13 @@ Tracker, Ticket-Kennung, Branch-Regel, Prüfbefehle, Review und Abschluss stehen
 Repos und in `~/.claude/leitstelle/arbeitsweise.md` mit `~/.claude/leitstelle/lokal.md`. Regeln des
 Repos sind `CLAUDE.md` bzw. `AGENTS.md` und alles, worauf sie für den berührten Bereich verweisen
 (Referenz-Dokumente, Skills des Repos unter `.claude/skills/`), dazu `CONTRIBUTING.md`, die
-PR-Vorlage und `docs/agents/`. Sie gelten unverändert. Diese Skills ersetzen dort genau eines:
-wer den nächsten Schritt startet. Wo jene Regeln eine Zeile „Nächster Schritt:“ mit einem Befehl für
-den Menschen verlangen, tritt die **Meldung** (unten) an ihre Stelle.
+PR-Vorlage und `docs/agents/`. Sie gelten unverändert. Diese Skills ersetzen dort genau zwei Dinge:
+
+- **Wer den nächsten Schritt startet.** Wo jene Regeln eine Zeile „Nächster Schritt:“ mit einem
+  Befehl für den Menschen verlangen, tritt die **Meldung** (unten) an ihre Stelle.
+- **Ein PR je Ticket,** auch wo ein Repo einen Sammel-PR je Arbeitsrunde verlangt (Entscheidung des
+  Menschen). Nebenbefunde, die das Repo sofort zu beheben verlangt, kommen in den PR des Tickets und
+  stehen dort unter „Zur Abnahme“.
 
 ## Angenommen
 
@@ -62,7 +66,7 @@ Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
   Review-Agenten). Sagen, worauf gewartet wird. Diese Meldung geht nie per `send_message` an die
   Leitstelle; die Arbeit geht im nächsten Zug von selbst weiter.
 - `FEUER AUS`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Nachbesprechung
-  vorgelegt). Link dazu.
+  vorgelegt, Nachweis erbracht). Link dazu.
 - `SPRECHWUNSCH`: Der Mensch muss antworten, auch zu einem Vorbehalt des Menschen. Sagen, worauf.
   Eine Erkundung unter einer Leitstelle bekommt die Antwort von dort, Trupp und Nachbesprechung hier.
 - `MAYDAY`: Zwei Anläufe verbraucht oder festgefahren. Was versucht wurde, was gebraucht wird.
@@ -117,8 +121,9 @@ OK des Menschen binden, sind eine Menschenfrage (`SPRECHWUNSCH`), bevor sie gesc
 - **Umgebung:** wo die Sessions laufen und welcher Browser erreichbar ist. Ob er gerade verbunden
   ist, zeigt erst `list_connected_browsers` (Werkzeuge `claude-in-chrome`, per `ToolSearch`
   laden); fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
-  dient nur zum Ansehen: Adresse öffnen, Seite lesen. Nichts absenden, speichern, löschen und sich
-  nicht anmelden; ein Schritt, der das verlangt, bleibt dem Menschen.
+  dient nur zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
+  schon angemeldet ist. Nichts absenden, speichern, löschen und sich nicht anmelden; ein Schritt, der
+  das verlangt, bleibt dem Menschen.
 - **Jev:** eine zweite Stimme ohne Repo-Wissen, gefragt nur über
   `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh` (Aufruf im Kopf des Skripts). Das Skript sendet nichts ohne Sperrliste
   und nichts, was darauf steht. Jev streicht keine Frage und entscheidet nichts; einzige Ausnahme ist
