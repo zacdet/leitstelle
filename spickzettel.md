@@ -29,7 +29,9 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
 
 - Knöpfe (Desktop-App): Unter jedem Zug der Leitstelle stehen bis zu zwei Knöpfe mit genau dem
   Wort, das du sonst tippst; ein Klick gilt wie getippt, auch `merge`. `Fragen <TICKET>` zeigt die
-  Fragen eines Einsatzauftrags als Karten zum Anklicken. Ohne App tippst du dieselben Wörter.
+  Fragen eines Einsatzauftrags als Karten zum Anklicken. Die Antworten gehen erst weiter, wenn jede
+  Nummer eine hat; sonst ergänzt du die vorbereitete Zeile `<TICKET>: …`. Ohne App tippst du
+  dieselben Wörter.
 - Überschneidet sich ein Einsatz mit einem offenen („Berührt:“ im Ticket), nennt die Leitstelle die
   Merge-Reihenfolge. Bei derselben Funktion oder Komponente schlägt sie vor, später zu starten:
   `später <TICKET>` vor `ja <TICKET>`.

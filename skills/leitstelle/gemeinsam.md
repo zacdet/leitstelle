@@ -125,14 +125,15 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
 - **Zeichen:** 🚨 vor `MAYDAY`, 🙋 vor `SPRECHWUNSCH`, als `🚨 **MAYDAY** <TICKET>: <was gebraucht
   wird>`. Das Statuswort bleibt wörtlich stehen.
 - **Am Ende kompakt:** 🔄 **Läuft:** und ✅ **Fertig:**, je eine Zeile, wo es geht, Einträge durch
-  ` · ` getrennt. Ohne Einträge entfällt die Zeile.
+  ` · ` getrennt. Ohne Einträge entfällt die Zeile. In der Leitstelle ohne Knopf-Box folgt danach
+  eine letzte ➡️-Zeile (`leitstelle`, Schritt 9).
 - **Fragen einer Erkundung** gibt die Leitstelle wörtlich in dieser Form weiter, unter dem Punkt
   ihres Einsatzauftrags, mit ihren eigenen Nummern und der Zeile „Jev: …“ unter ihrer Frage.
   „Antworten zu den Nummern“ meint diese Nummern, denn die Antwort geht wörtlich an die Erkundung.
 - **Frage-Karte:** Eine Frage mit festen Optionen zeigt die Session, die der Mensch direkt
   beantwortet, zusätzlich mit `AskUserQuestion` (Felder nach dem geladenen Schema; fehlt das
-  Werkzeug, bleibt es beim Text). Eine Erkundung unter einer Leitstelle zeigt keine Karte; das tut
-  die Leitstelle (`leitstelle`, Schritt 9). Regeln der Karte:
+  Werkzeug, bleibt es beim Text). Eine Erkundung unter einer Leitstelle zeigt keine Karte; die
+  Leitstelle zeigt Karten nur nach `leitstelle`, Schritt 9. Regeln der Karte:
   - höchstens 4 Fragen je Aufruf, bei mehr mehrere Aufrufe nacheinander; je Frage 2–4 Optionen;
   - die Empfehlung zuerst, ihr Label endet auf „ (Empfohlen)“; Jevs Zahlen stehen in der
     Beschreibung der Option, zu der sie gehören;

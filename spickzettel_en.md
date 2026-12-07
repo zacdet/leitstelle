@@ -30,7 +30,9 @@ to you have the same form; only questions you answer by number carry a number (j
 
 - Buttons (desktop app): under every turn of the Leitstelle there are up to two buttons with exactly
   the word you would otherwise type; a click counts as typed, `merge` included. `Fragen <TICKET>`
-  shows the questions of a job brief as cards to click. Without the app you type the same words.
+  shows the questions of a job brief as cards to click. The answers go on only once every number
+  has one; otherwise you complete the prepared line `<TICKET>: …`. Without the app you type the
+  same words.
 - If a job overlaps an open one ("Berührt:" in the ticket), the Leitstelle names the merge order. If
   both touch the same function or component, it proposes a later start: `später <TICKET>` before
   `ja <TICKET>`.

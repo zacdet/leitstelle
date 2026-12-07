@@ -70,8 +70,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
   heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja <TICKET>` oder `<TICKET>:` mit Antworten
-  zu den Nummern, dazu `Fragen <TICKET>`, sofern eine Frage feste Optionen hat und dieser Zug sie
-  nicht als Karte zeigte (Schritt 9). Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
+  zu den Nummern, dazu `Fragen <TICKET>`, sofern `AskUserQuestion` geladen ist, eine Frage feste
+  Optionen hat und dieser Zug sie nicht als Karte zeigte (Schritt 9). Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
   und, falls vorhanden, der Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage
   sie trägt, Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter
   „Angenommen“, Link zum Kommentar, die Zeilen des **Berührt-Abgleichs**. Eine andere Frage (etwa
@@ -100,14 +100,16 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
   v<n> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei
   nichts selbst. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als „<TICKET>: <Nr> <gewählte
-  Option bzw. freier Text>, …“.
+  Option bzw. freier Text>, …“. Danach Kommentar am Einsatz-Ticket „Antwort weitergegeben
+  (<Zeitpunkt>): <Einsatzauftrag v<n> | Frage vom <Zeitpunkt>>“; damit wartet die Frage nicht mehr
+  (Schritt 2).
 - **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
-  (Schritt 9).
+  (Schritt 9); ohne `AskUserQuestion` noch einmal als Text.
 - **`ja <TICKET>` auf das Angebot zum Einrücken:** Abschnitt **Einrücken**.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
   geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung,
   Angebot zum Einrücken). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
-  nie an. Gibt es keinen oder mehr als einen solchen Punkt, oder ist unklar, ob ein Text eine
+  nie an, und ein festes Wort ohne Ticket (`später`, `Fragen`, `nachweis`) ist keine. Gibt es keinen oder mehr als einen solchen Punkt, oder ist unklar, ob ein Text eine
   Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller wartenden Punkte.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
@@ -152,7 +154,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 - Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern. Je Einsatz- und
   Nacharbeits-Ticket die Kommentare (auch „Merge mit Jev …“, „Push-Stopp …“, „Fremder Merge …“):
-  Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den Menschen.
+  Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den Menschen, außer
+  „Antwort weitergegeben … Einsatzauftrag v<n>“ steht schon da: Dann ist die Antwort unterwegs
+  (Schritt 8, „Läuft“). Ebenso wartet eine andere Frage einer Erkundung nicht mehr, sobald
+  „Antwort weitergegeben … Frage vom <Zeitpunkt>“ zu ihr dasteht.
   **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein „Abgenommen …“ trägt und dessen
   Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done` sind. In einem Repo mit Übergabe:
   je Einsatz, ob die Übergabe fällig ist (`abnahme.md`, **Übergabe**), und je offenem PR mit
@@ -378,7 +383,7 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;
   „Nachweis <TICKET>: wartet auf Deploy bzw. Prüfung“ zwischen „Nachweis angefordert“ und
-  Ergebnis.
+  Ergebnis; „<TICKET>: Antwort an die Erkundung unterwegs“ (Schritt 2).
 - ✅ **Fertig:** seit dem letzten Lagebild abgeschlossen; mit Jev gemergte PRs mit „mit Jev gemergt
   (noul <p>)“.
 
@@ -388,20 +393,31 @@ Session nicht wiederholen.
 
 ### 9. Frage-Karten und Knopf-Box
 
-**Frage-Karten** (`gemeinsam.md`, **Nachrichten an den Menschen**) zeigt die Leitstelle nur in
-einem Zug, den der Mensch ausgelöst hat (seine Nachricht oder ein Klick), nach den Schritten 2–7
-und vor dem Lagebild: für jeden Einsatzauftrag und jede Frage einer Erkundung mit festen Optionen,
-die in diesem Zug neu unter „Wartet auf dich“ steht, und auf `Fragen <TICKET>` für die Fragen
-dieses Tickets. Die Antworten gehen sofort an die Erkundung (Schritt 1). In einem Weckzug
-(Nachricht einer Untersession, Ereignis) keine Karte, weil sie die Leitstelle bis zur Antwort
-anhielte. Zeigte ein Zug für einen wartenden Punkt keine Karte, bietet die Knopf-Box `Fragen
-<TICKET>` an.
+**Frage-Karten** (`gemeinsam.md`, **Nachrichten an den Menschen**) zeigt die Leitstelle nur mit
+geladenem `AskUserQuestion` und nur in einem Zug, den der Mensch ausgelöst hat (seine Nachricht oder
+ein Klick): für jeden Einsatzauftrag und jede Frage einer Erkundung mit festen Optionen, die in
+diesem Zug neu unter „Wartet auf dich“ steht, und auf `Fragen <TICKET>` für die Fragen dieses
+Tickets. In jedem Zug, den nicht der Mensch ausgelöst hat (Weckruf der App, Nachricht einer
+Untersession, Ereignis), keine Karte, weil sie die Leitstelle bis zur Antwort anhielte. Andere
+Fragen der Leitstelle bleiben Text mit Knopf-Box.
+
+Folge im Zug: erst das Lagebild (Schritt 8) mit dem Punkt als Text, dann die Karten. Steht beim
+Punkt ein Vorschlag `später` (Schritt 1), ist er die erste Kartenfrage („ABC-69: erst nach dem Merge
+von ABC-12 starten? (Empfohlen)“); gewählt, gilt er sofort wie `später <TICKET>`, samt Blockern nach
+Schritt 6. Die Antworten gehen als eine Nachricht an die Erkundung (Schritt 1), aber nur, wenn die
+Karten dieses Zuges jede Nummer des Punktes beantwortet haben. Sonst (Frage ohne feste Optionen,
+Karte ohne Antwort geschlossen) geht nichts weiter: Der Punkt wartet, und seine ➡️-Zeile trägt die
+gewählten Antworten zum Ergänzen (`ABC-69: 1 …, 2 …, 3 `). Nach dem Weitergeben folgt die Zeile
+„<TICKET>: Antwort an die Erkundung unterwegs“; der Punkt bekommt keinen Knopf. Zeigte ein Zug für
+einen wartenden Punkt keine Karte, bietet die Knopf-Box `Fragen <TICKET>` an, sofern Schritt 1 es
+anbietet.
 
 Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
 
 - `ask`: der eine dringendste Punkt unter „Wartet auf dich“, in dieser Folge: `MAYDAY`,
   `SPRECHWUNSCH` (außer Einsatzauftrag), Merge (in der Folge der Merge-Punkte, Schritt 8),
-  Einsatzauftrag, Übergabe, Abnahme, der Rest.
+  Einsatzauftrag, Übergabe, Abnahme, der Rest. Löst ein Merge einen Datenbank-Push aus, endet das
+  `ask` mit der Zeile aus **Merge mit Datenbank-Push** (Abschnitt **Merge**).
 - `actions`: höchstens zwei Knöpfe, die Empfehlung zuerst. Ein Label ist genau ein Wort aus der
   ➡️-Zeile dieses Punktes, höchstens 24 Zeichen und 1–3 Wörter: `merge ABC-57`, `ja ABC-69`,
   `übergeben ABC-12`, `Fragen ABC-69`. Kein Knopf für ein längeres Wort und für alles, was der
