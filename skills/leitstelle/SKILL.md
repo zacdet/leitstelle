@@ -83,15 +83,16 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   das nicht `Done` ist. Die Zeilen eines Tickets kommen, in dieser Folge, aus der Zeile „Berührt:“
   des Tickets bzw. seiner Untertickets, aus dem Anhang seines jüngsten `Einsatzauftrag v<n>`, aus
   den Dateien seines offenen PRs. Überschneidung heißt: dieselbe Datei, eine Angabe enthält die
-  andere (Ordner, Bereich), oder dieselbe Funktion oder Komponente. Das später angelegte Ticket
-  mergt nach dem früheren. Je Überschneidung eine Zeile, beim späteren „überschneidet sich mit
-  ABC-12 in <Datei>; Vorschlag: nach ABC-12 mergen“, beim früheren „überschneidet sich mit ABC-70
-  in <Datei>; ABC-70 mergt danach“. Die Trupps laufen trotzdem parallel. Nur bei derselben Funktion
-  oder Komponente kommt beim Einsatzauftrag des späteren dazu: „Vorschlag: erst nach dem Merge von
-  ABC-12 starten“, mit ➡️ `später <TICKET>` vor `ja <TICKET>`; trägt sein Einsatz-Ticket schon
-  „Später …“ zu ABC-12, steht dort stattdessen „später gesetzt: nach ABC-12“. Ein kleiner Einsatz
-  ohne Menschenfragen hält nicht an (`erkundung`, Schritt 5); für ihn gilt nur die
-  Merge-Reihenfolge.
+  andere (Ordner, Bereich), oder dieselbe Funktion oder Komponente. **Vorrang:** Ein Ticket, das
+  `In Progress` oder `In Review` steht oder einen offenen PR hat, geht vor einem, das noch nicht
+  läuft; bei gleichem Stand geht das früher angelegte vor. Je Überschneidung eine Zeile, beim
+  nachrangigen „überschneidet sich mit ABC-12 in <Datei>; Vorschlag: nach ABC-12 mergen“, beim
+  vorrangigen „überschneidet sich mit ABC-70 in <Datei>; ABC-70 mergt danach“. Die Trupps laufen
+  trotzdem parallel. Nur bei derselben Funktion oder Komponente kommt beim Einsatzauftrag des
+  nachrangigen dazu: „Vorschlag: erst nach dem Merge von ABC-12 starten“, mit ➡️ `später <TICKET>`
+  vor `ja <TICKET>`; trägt sein Einsatz-Ticket schon „Später …“ zu ABC-12, steht dort stattdessen
+  „später gesetzt: nach ABC-12“. Ein kleiner Einsatz ohne Menschenfragen hält nicht an
+  (`erkundung`, Schritt 5); für ihn gilt nur die Merge-Reihenfolge.
 - **`später <TICKET>`:** nur bei offenem Vorschlag (**Berührt-Abgleich**), sonst Antwort „kein
   Vorschlag offen“. Kommentar am Einsatz-Ticket „Später (<Zeitpunkt>): nach <ABC-12>, <Funktion
   oder Komponente>“; Schritt 6 setzt daraus die Blocker. Steht ein Ticket, das er betrifft, schon
@@ -110,9 +111,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
   geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung,
   Angebot zum Einrücken). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
-  nie an, und ein festes Wort ohne Ticket (`später`, `Fragen`, `nachweis`) ist keine. Gibt es
-  keinen oder mehr als einen solchen Punkt, oder ist unklar, ob ein Text eine Antwort oder ein
-  neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller wartenden Punkte.
+  nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `nachweis`) ist weder Antwort noch
+  neuer Einsatz. Dann, und wenn es keinen oder mehr als einen solchen Punkt gibt oder unklar ist, ob
+  ein Text eine Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller
+  wartenden Punkte.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
@@ -130,7 +132,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`nachweis <TICKET>`:** fordert den Nachweis neu an (Schritt 4), etwa nach „Nachweis
   gescheitert …“ und einer Behebung.
 - **`nachweis <TICKET> gesehen`:** nur, wenn der jüngste Nachweis-Kommentar (Schritt 4) „Nachweis
-  offen …“ ist: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
+  offen …: Deploy-Stand nicht prüfbar …“ ist: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
   (<Wortlaut>)“, weiter mit Schritt 4. Sonst Antwort „kein Nachweis offen“.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
 - **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an, setzt es ihn für die ganze
@@ -360,7 +362,7 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
   - Meldung `MAYDAY`: 🚨 mit dem, was gebraucht wird.
   - PR offen und grün: Frage „<TICKET> mergen?“ mit ➡️ lesen, dann `merge <TICKET>`. Überschneiden
     sich zwei solche Tickets (**Berührt-Abgleich**, Schritt 1, in jedem Abgleich neu), steht das
-    früher angelegte zuerst und das andere mit „nach <TICKET> mergen“. Darunter drei Zeilen
+    vorrangige zuerst und das andere mit „nach <TICKET> mergen“. Darunter drei Zeilen
     Kurzfassung aus der Meldung, geprüft gegen `gh`. Wurde er nach einer früheren
     Lagebild-Zeile nachgezogen: „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das
     Tor zu: eine Zeile, warum (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“,
@@ -379,8 +381,9 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
   - „Nachweis gescheitert …“: Link zum Kommentar, ➡️ `nacharbeit <TICKET>: <was zu beheben ist>`
     (**Eingabe**), nach dem Merge ihres PRs `nachweis <TICKET>`; lag es nur am Deploy, gleich
     `nachweis <TICKET>`.
-  - „Nachweis offen …“: Link zum Kommentar, ➡️ selbst live nachsehen, dann `nachweis <TICKET>
-    gesehen`; oder `nachweis <TICKET>` für einen neuen Versuch.
+  - „Nachweis offen …“: Link zum Kommentar. Bei „Deploy-Stand nicht prüfbar“ ➡️ selbst live
+    nachsehen, dann `nachweis <TICKET> gesehen`, oder `nachweis <TICKET>` für einen neuen Versuch;
+    bei „Deploy läuft“ ➡️ `nachweis <TICKET>`.
   - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;
@@ -410,7 +413,8 @@ Schritt 6. Die Antworten gehen als eine Nachricht an die Erkundung (Schritt 1), 
 Karten dieses Zuges jede Nummer des Punktes beantwortet haben. Sonst (Frage ohne feste Optionen,
 Karte ohne Antwort geschlossen) geht nichts weiter: Der Punkt wartet, und seine ➡️-Zeile trägt die
 gewählten Antworten zum Ergänzen (`ABC-69: 1 …, 2 …, 3 `). Nach dem Weitergeben folgt die Zeile
-„<TICKET>: Antwort an die Erkundung unterwegs“; der Punkt bekommt keinen Knopf. Zeigte ein Zug für
+„<TICKET>: Antwort an die Erkundung unterwegs“; der Punkt bekommt keinen Knopf und ist nicht das
+`ask`. Zeigte ein Zug für
 einen wartenden Punkt keine Karte, bietet die Knopf-Box `Fragen <TICKET>` an, sofern Schritt 1 es
 anbietet.
 

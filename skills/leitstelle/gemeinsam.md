@@ -138,7 +138,8 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   - die Empfehlung zuerst, ihr Label endet auf „ (Empfohlen)“; Jevs Zahlen stehen in der
     Beschreibung der Option, zu der sie gehören;
   - jede Frage steht für sich und nennt ihr Ticket und ihre Nummer („ABC-69, Frage 2: …?“);
-  - die gewählten Optionen und freier Text gelten wie getippte Antworten zu den Nummern.
+  - die gewählten Optionen und freier Text gelten wie getippte Antworten zu den Nummern (in der
+    Leitstelle mit der Einschränkung aus `leitstelle`, Schritt 9).
 
   Fragen ohne feste Optionen bleiben Text. Unter einer Leitstelle geht die Kurzfassung vor der
   Karte an sie (**Senden**). Nach der Antwort geht der Zug weiter wie nach einer getippten; schließt
@@ -226,7 +227,8 @@ Merge-Commit ist oder nach `git fetch origin <Default-Branch>` `git merge-base -
      Einträge, deren `context` zu einem Deploy gehört, je `context` der jüngste.
 
    Stand: `success` bzw. grüne Deploy-Jobs heißt live; `queued`, `waiting`, `in_progress`,
-   `pending` heißt „Deploy läuft“; `failure`, `error` bzw. ein roter Deploy-Job heißt rot. Kein
+   `pending` heißt „Deploy läuft“, ebenso ein Deploy-Workflow aus den Repo-Regeln, dessen Lauf zum
+   Merge noch nicht gelistet ist; `failure`, `error` bzw. ein roter Deploy-Job heißt rot. Kein
    solcher Lauf, kein Deployment und kein Deploy-Status ist kein Signal, ebenso der kombinierte
    Status (`commits/<sha>/status`) `pending` mit `total_count: 0`.
 2. **Endpunkt:** Nennt die Repo-Doku einen Versions- oder Commit-Endpunkt der App, zeigt er den
