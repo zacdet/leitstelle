@@ -34,7 +34,8 @@ Eine Seite unter „Wartet auf dich“, erste Zeile `Abnahme <TICKET>: <Zielbild
 Nacharbeit, die seit der letzten Seite fertig wurde, steht mit ihren PRs darin:
 
 1. **Ausnahmen:** höchstens fünf, in dieser Folge, dazu die Gesamtzahl („5 von 9“):
-   1. offene Vorbehalte des Menschen (Datenbank-Push, etwas an Kunden),
+   1. offene Vorbehalte des Menschen (Datenbank-Push, etwas an Kunden); ein Datenbank-Push, den
+      schon der Merge auf `merge <TICKET>` auslöste (`SKILL.md`, **Merge**), ist nicht offen,
    2. Abweichungen vom Einsatzauftrag: Umfangserweiterungen, Einträge unter „Abweichungen“ und
       „Zur Abnahme“,
    3. was weder lokal noch in der CI geprüft wurde („Nicht geprüft“),

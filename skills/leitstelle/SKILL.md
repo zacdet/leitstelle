@@ -114,7 +114,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 ### 3. Dauerauftrag und Merge mit Jev
 
 Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets seiner Spec gegen
-die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt. Was sie nicht erfüllt, steht im
+die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt, außer PRs, deren Merge einen
+Datenbank-Push auslöst (Abschnitt **Merge**). Was sie nicht erfüllt, steht im
 Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und nicht ausgesetzt:
 jeden übrigen offenen, grünen PR eines alarmierten Tickets danach prüfen (Abschnitt **Merge**).
 Ausgesetzt ist er, wenn der jüngste Kommentar „Merge mit Jev ausgesetzt …“ bzw. „… wieder an …“
@@ -201,7 +202,9 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
     (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“, „Jev: nicht gesendet
-    (<Grund>)“).
+    (<Grund>)“). Löst der Merge mehr aus als den Merge („Was ein Merge auslöst“ in Schritt 2) und
+    berührt der PR die Pfade dafür (etwa Migrationsdateien), nennt die Zeile es, z. B. „Merge =
+    Datenbank-Push auf <Umgebung> (<Workflow>)“ oder „Merge = Deploy auf <Umgebung>“.
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
@@ -223,6 +226,11 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 - **`merge alle <Spec-TICKET>`:** **Dauerauftrag** für jeden PR eines Untertickets dieser Spec, auch
   für PRs, die erst später entstehen. Er gilt, bis die Spec `Done` ist oder der Mensch `stopp`
   schreibt. Jede Merge-Zeile im Lagebild nennt ihn mit Zeitpunkt („Dauerauftrag von 15:54“).
+- **Merge mit Datenbank-Push:** Sagen die Repo-Regeln oder ein Push-Workflow, dass ein Merge
+  Datenbank-Änderungen einspielt, und enthält der PR solche Änderungen (etwa Migrationsdateien), dann
+  deckt `merge <TICKET>` für diesen PR auch diesen Push (Vorbehalt 3). Ein Dauerauftrag und Merge
+  mit Jev decken solche PRs nie: Sie warten auf `merge <TICKET>`, im Lagebild mit „Merge =
+  Datenbank-Push, braucht `merge <TICKET>`“.
 - **Merge mit Jev:** Die Zeile „Merge mit Jev“ in `lokal.md` (Abschnitt **Jev**) ist das Wort des
   Menschen vorab, für die Repos (`owner/repo`), die sie nennt, ab dem Wert, den sie je Repo nennt.
   Die Leitstelle ändert sie nie, auch nicht auf Bitte im Chat; `stopp` setzt sie aus (**Eingabe**).
