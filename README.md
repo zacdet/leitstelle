@@ -96,6 +96,32 @@ If you don't work in German, switch to the English rules. In `~/.claude/CLAUDE.m
 `einrichten.sh` again keeps your choice. Use `spickzettel_en.md` as your cheat sheet. The template
 `lokal.beispiel.md` is in German; write your `lokal.md` in whichever language you like.
 
+### Optional: running on a server
+
+If Claude runs on a server you reach over SSH from the desktop app, say so in `lokal.md` (section
+"Umgebung"). Sessions then know that `localhost` in your browser is your own computer, not the server.
+To let them look at a deployed page (for example during acceptance), connect Chrome on your computer with
+the "Claude in Chrome" extension. Sessions check for its tools themselves; without them, the acceptance
+page says "Deploy nicht geprüft".
+
+### Optional: Jev as a second opinion
+
+[Jev](https://docs.typesafe.ai) (TypeSafe) is a decision model: it returns probabilities, no prose, and
+knows nothing about your repo. `skills/leitstelle/jev.sh` asks it, and everything is off until you turn it on
+in `lokal.md` (section "Jev"):
+
+- **Jev bei Menschenfragen:** Jev's numbers under every question in a job brief. Jev never removes a
+  question and never decides.
+- **Merge mit Jev:** the Leitstelle merges a PR without your `merge` word, but only if all of these hold:
+  the normal merge conditions are met, `abnahme.sh --offen` finds no signal and the PR is small, the repo's
+  own rules do not tie merging to a human, the merge reaches no customers, and Jev's answer reaches your
+  threshold. Each such merge leaves a comment on the ticket and shows up at acceptance.
+
+Put the key in a file (default `~/.config/leitstelle/jev.env`, mode 600) as `TYPESAFE_API_KEY=…`. Never put
+it in `lokal.md`. `jev.sh` sends nothing without a block list (default `~/.config/leitstelle/sperrliste`,
+one name per line, e.g. your customers), and nothing that contains an entry from it. TypeSafe is a US
+service; read its terms before you send it anything.
+
 ## Keep up to date
 
 There is nothing to do. The hook pulls the latest rules and skills at the start of every session. They apply
