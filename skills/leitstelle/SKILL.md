@@ -70,8 +70,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
   heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja <TICKET>` oder `<TICKET>:` mit Antworten
-  zu den Nummern, in einem Weckzug dazu `Fragen <TICKET>` (Schritt 9). Darunter: jede nummerierte
-  Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
+  zu den Nummern, in einem Weckzug dazu `Fragen <TICKET>`, sofern eine Frage feste Optionen hat
+  (Schritt 9). Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
   und, falls vorhanden, der Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage
   sie trägt, Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter
   „Angenommen“, Link zum Kommentar, die Zeilen des **Berührt-Abgleichs**. Eine andere Frage (etwa
@@ -251,8 +251,7 @@ bis zum Einrücken“.
 **Aufräumen nach dem Merge:** Verlangen die Repo-Regeln ausdrücklich, Worktree und Branch gleich
 nach dem Merge zu löschen (eine allgemeine Regel, gemergte Branches zu löschen, reicht nicht),
 räumt die Leitstelle einen Trupp auf, sobald sein Ticket `Done` ist, keine Vorschau mehr läuft und
-seine Session `idle` ist, ohne
-auf das Einrücken zu warten und ohne eigenes Ja des Menschen:
+seine Session `idle` ist, ohne auf das Einrücken zu warten und ohne eigenes Ja des Menschen:
 
 1. Kommentar ans Ticket: „Session <sessionId> eingerückt (<Zeitpunkt>)“; die Nachbesprechung
    braucht die ID.
@@ -310,8 +309,8 @@ In Reihenfolge der Tracker-Priorität, je Start:
 
 Scheitert 1–4, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
 Starten (`user_asked`) darf die Leitstelle in einem Zug, den der Mensch ausgelöst hat (auch per
-Knopf, Schritt 9), und in jedem Weckzug danach, solange seitdem kein Zug von einer Nachricht einer Untersession oder einem Ereignis
-(Fertigmeldung, Cron) ausgelöst wurde. Ist das geschehen, gleich mit `initiation: own_initiative`
+Knopf, Schritt 9), und in jedem Weckzug danach, solange seitdem kein Zug von einer Nachricht einer
+Untersession oder einem Ereignis (Fertigmeldung, Cron) ausgelöst wurde. Ist das geschehen, gleich mit `initiation: own_initiative`
 und ohne `wake_when_done` aufrufen. Ebenso, wenn die App einen `user_asked`-Start verweigert; nie
 ein zweites Mal mit `user_asked`. Das
 legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „Wartet auf dich“.
@@ -343,8 +342,8 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
   - Meldung `MAYDAY`: 🚨 mit dem, was gebraucht wird.
   - PR offen und grün: Frage „<TICKET> mergen?“ mit ➡️ lesen, dann `merge <TICKET>`. Überschneiden
     sich zwei solche Tickets (**Berührt-Abgleich**, Schritt 1, in jedem Abgleich neu), steht das
-    früher angelegte zuerst und das andere mit „nach <TICKET> mergen“. Darunter
-    drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`. Wurde er nach einer früheren
+    früher angelegte zuerst und das andere mit „nach <TICKET> mergen“. Darunter drei Zeilen
+    Kurzfassung aus der Meldung, geprüft gegen `gh`. Wurde er nach einer früheren
     Lagebild-Zeile nachgezogen: „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das
     Tor zu: eine Zeile, warum (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“,
     „Jev: nicht gesendet (<Grund>)“). Löst sein Merge einen Datenbank-Push aus, steht dabei die
@@ -391,8 +390,9 @@ Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
   Einsatzauftrag, Übergabe, Abnahme, der Rest.
 - `actions`: höchstens zwei Knöpfe, die Empfehlung zuerst. Ein Label ist genau ein Wort aus der
   ➡️-Zeile dieses Punktes, höchstens 24 Zeichen und 1–3 Wörter: `merge ABC-57`, `ja ABC-69`,
-  `übergeben ABC-12`, `Fragen ABC-69`. Kein Knopf für ein längeres Wort und für alles, was der Mensch nicht per
-  Klick tun darf (anmelden, in einer Untersession antworten, einen Dialog freigeben).
+  `übergeben ABC-12`, `Fragen ABC-69`. Kein Knopf für ein längeres Wort und für alles, was der
+  Mensch nicht per Klick tun darf (anmelden, in einer Untersession antworten, einen Dialog
+  freigeben).
 - `recap`: was sich in diesem Zug geändert hat, knapp wie 🔄 **Läuft** und ✅ **Fertig**
   (`gemeinsam.md`, **Nachrichten an den Menschen**).
 
@@ -511,5 +511,5 @@ Spec, auch die Nachbesprechung (Vorschläge gewählt und umgesetzt oder verworfe
 anbieten, die übrigen Sessions dieses Einsatzes zu archivieren (➡️ `ja <TICKET>`). Erst auf sein
 Ja `mcp__ccd_session_mgmt__archive_session` je Session; läuft zu ihrem Ticket noch eine Vorschau
 (`umsetzen`, **Vorschau**), zuerst „Rufe `umsetzen vorschau aus <TICKET>` auf.“ an sie und die
-Session erst archivieren, wenn „Vorschau beendet …“ am Ticket steht. Danach übrig gebliebene lokale Branches
-gemergter PRs löschen und mit `git branch` prüfen.
+Session erst archivieren, wenn „Vorschau beendet …“ am Ticket steht. Danach übrig gebliebene lokale
+Branches gemergter PRs löschen und mit `git branch` prüfen.
