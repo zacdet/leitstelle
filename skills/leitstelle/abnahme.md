@@ -127,14 +127,21 @@ Browser): Titel `Übergabe <TICKET>`, Frage „Übergeben? Ziel: <Zielbild in ei
 zuerst je PR `#<n> @<Kopf>`, bei einer Spec mit seinem Unterticket. Unterschiede zur Abnahme:
 
 - **So probierst du es aus** nimmt die Kriterien des Einsatzauftrags, die sich vor dem Merge
-  ausprobieren lassen, und läuft gegen das Preview-Deployment des PRs, falls das Repo eines hat:
-  `environment_url` des jüngsten Status aus `gh api "repos/{owner}/{repo}/deployments?sha=<Kopf>"
-  --jq '.[0].statuses_url'`, sonst ein Link aus `gh pr checks <n> --json name,link`, dessen Name
-  „preview“ enthält. Ohne Preview gegen den Dev-Server im Worktree des Trupps: Pfad (`git worktree
-  list`, Zeile mit dem PR-Branch), Dev-Befehl aus den Repo-Regeln bzw. `package.json`, Adresse mit
-  Port. Den Server startet der Mensch (die Leitstelle startet keine Hintergrundarbeit). Läuft die
-  Session laut `lokal.md` (Umgebung) per SSH auf einem Server, dazu: „Port-Weiterleitung nötig:
-  `ssh -L <Port>:localhost:<Port> <Rechner>`“.
+  ausprobieren lassen; der Deploy-Stand entfällt (vor dem Merge gibt es keinen Merge-Commit). Der
+  Zugang, in dieser Folge:
+  1. Das Preview-Deployment des PRs, falls das Repo eines hat, ohne Weiterleitung: `environment_url`
+     des jüngsten Status aus `gh api "repos/{owner}/{repo}/deployments?sha=<Kopf>" --jq
+     '.[0].statuses_url'`, sonst ein Link aus `gh pr checks <n> --json name,link`, dessen Name
+     „preview“ enthält.
+  2. Sonst die **Vorschau** des Trupps (`umsetzen`, **Vorschau**). Läuft keine am Kopf der Seite:
+     per `SendMessage` an den Trupp „Rufe `umsetzen vorschau <TICKET>` auf.“ (läuft keine Session
+     des Tickets mehr: Trupp nach `auftrag.md` mit `vorschau <TICKET>`). Bis sie läuft, wartet die
+     Seite; im Lagebild unter „Läuft“: „Vorschau <TICKET> startet“. Adresse `localhost:<Port>` mit
+     dem Port aus ihrem Kommentar. Der Weg dorthin nach `lokal.md`, Abschnitt **Umgebung**: ohne
+     den Abschnitt oder mit lokalem Rechner die Adresse direkt öffnen (Claude in Chrome oder der eingebaute Browser der App,
+     Browser-Regel in `gemeinsam.md`); per SSH trägt die Seite den fertigen Befehl `ssh -N -L
+     <Port>:127.0.0.1:<Port> <SSH-Host>`, mit dem Wert der Zeile „SSH-Host:“; fehlt sie, steht
+     `<SSH-Host>` da und einmal der Hinweis `/leitstelle-einrichten`.
 - Die Stufe aus dem Skript steht mit dem Zusatz „nur zur Messung“.
 
 Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @<Kopf>, …; Ausnahmen
@@ -154,7 +161,8 @@ Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @
   Eintrag aus `~/.config/leitstelle/sperrliste` (falls vorhanden; ohne Rücksicht auf
   Groß-/Kleinschreibung, auch als Teil eines Worts), entfällt sie. Bei einer Spec dazu an die
   Spec: „Übergabe: #<n> @<sha>, … (<gh-Konto>)“. Das Wort des Menschen ist die Zustimmung zu diesen
-  Kommentaren.
+  Kommentaren. Läuft für einen übergebenen PR eine Vorschau (`umsetzen`, **Vorschau**): per
+  `SendMessage` an seinen Trupp „Rufe `umsetzen vorschau aus <TICKET>` auf.“
 - **`nacharbeit <TICKET>: <Text>`** bei offenem PR (**Nacharbeit vor dem Merge**, in jedem Repo,
   auch ohne Übergabe): Kommentar am Ticket „Nacharbeit vor dem Merge (<Zeitpunkt>): <Wortlaut>“,
   dann per `SendMessage` an den Trupp

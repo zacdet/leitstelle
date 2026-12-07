@@ -203,7 +203,9 @@ dort, dessen Merge scheiterte, wartet auf `merge <TICKET>`.
 Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist und keine Untertickets hat: Abschluss
 nach den Repo-Regeln (Ticket `Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Das gilt auch
 für einen PR, den andere gemergt haben. Der gemergte PR einer Spec (etwa der Docs-PR der Erkundung)
-steht nur unter „Fertig“; die Spec schließt die Regel zum letzten Unterticket unten.
+steht nur unter „Fertig“; die Spec schließt die Regel zum letzten Unterticket unten. Läuft zum
+Ticket eines gemergten PRs noch eine Vorschau (`umsetzen`, **Vorschau**): per `SendMessage` an
+seinen Trupp „Rufe `umsetzen vorschau aus <TICKET>` auf.“
 
 Gilt im Repo **Nachweis**, wartet `Done` darauf. Es zählt der jüngste der Kommentare „Nachweis
 angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“, „Nachweis offen …“ am Ticket:
@@ -235,7 +237,8 @@ bis zum Einrücken“.
 
 **Aufräumen nach dem Merge:** Verlangen die Repo-Regeln ausdrücklich, Worktree und Branch gleich
 nach dem Merge zu löschen (eine allgemeine Regel, gemergte Branches zu löschen, reicht nicht),
-räumt die Leitstelle einen Trupp auf, sobald sein Ticket `Done` ist und seine Session `idle`, ohne
+räumt die Leitstelle einen Trupp auf, sobald sein Ticket `Done` ist, keine Vorschau mehr läuft und
+seine Session `idle` ist, ohne
 auf das Einrücken zu warten und ohne eigenes Ja des Menschen:
 
 1. Kommentar ans Ticket: „Session <sessionId> eingerückt (<Zeitpunkt>)“; die Nachbesprechung
@@ -483,5 +486,7 @@ einer Untersession:
 Ist die Abnahme eines Einsatzes abgeschlossen („Abgenommen …“ am Einsatz-Ticket) und, bei einer
 Spec, auch die Nachbesprechung (Vorschläge gewählt und umgesetzt oder verworfen): dem Menschen
 anbieten, die übrigen Sessions dieses Einsatzes zu archivieren (➡️ `ja <TICKET>`). Erst auf sein
-Ja `mcp__ccd_session_mgmt__archive_session` je Session. Danach übrig gebliebene lokale Branches
+Ja `mcp__ccd_session_mgmt__archive_session` je Session; läuft zu ihrem Ticket noch eine Vorschau
+(`umsetzen`, **Vorschau**), zuerst „Rufe `umsetzen vorschau aus <TICKET>` auf.“ an sie und die
+Session erst archivieren, wenn „Vorschau beendet …“ am Ticket steht. Danach übrig gebliebene lokale Branches
 gemergter PRs löschen und mit `git branch` prüfen.

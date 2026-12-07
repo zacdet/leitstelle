@@ -125,7 +125,9 @@ For repos where someone else merges or where a merge reaches customers, list the
 (section "Leitstelle", line "Übergabe: owner/repo, …"). A repo switches to it by itself once a merge by
 your account fails for lack of rights. In a repo where your account cannot push, the Leitstelle starts
 nothing. Once every ticket of a job has a green PR, the Leitstelle shows a hand-over page; you try
-the change (on the PR's preview deployment, or a local dev server) and answer `übergeben <TICKET>`. The
+the change (on the PR's preview deployment, or a dev server the Trupp starts on its own port from 3010
+up; over SSH the page carries the ready `ssh -N -L` forward, using the optional "SSH-Host" line in
+`lokal.md`) and answer `übergeben <TICKET>`. The
 Leitstelle then comments the checked head commit on each PR and ticket. A later push makes the hand-over
 stale, and the next page shows only what is new. Where others merge, the Leitstelle never merges; after
 their merge or a review, type `weiter` and it picks up.

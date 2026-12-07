@@ -68,6 +68,8 @@ jede Session.
 - Rechner: <z. B. „Linux-Server, per SSH aus der Desktop-App verbunden“ oder „dieser Laptop“>.
   Bei SSH: `localhost` im Browser ist der eigene PC, nicht der Server. Ein Dev-Server auf dem Server
   ist im Browser nur über eine Weiterleitung oder die Deploy-Adresse zu sehen.
+- SSH-Host: <Alias aus deiner `~/.ssh/config`, z. B. `mein-server`> (nur bei SSH; damit trägt die
+  Übergabe-Seite den fertigen Befehl für die Weiterleitung zur Vorschau)
 - Browser: <„Claude in Chrome auf meinem PC, wenn ich ihn verbunden habe“ oder „keiner“>. Ob er
   gerade verbunden ist, prüft die Session selbst (`list_connected_browsers`).
 - Computer-Use: <„nur nach Freigabe je App“ oder „nein“>.

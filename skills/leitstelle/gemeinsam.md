@@ -65,7 +65,7 @@ Meldung liest, erkennt den Status am Statuswort in dieser Zeile, mit oder ohne Z
 davor. Was folgt, hat die Form aus **Nachrichten an den Menschen**.
 
 - `LAGEMELDUNG`: Der Zug endet, während eigene Hintergrundarbeit noch läuft (Subagents, etwa die
-  Review-Agenten). Sagen, worauf gewartet wird. Diese Meldung geht nie per `send_message` an die
+  Review-Agenten; eine Vorschau aus `umsetzen`, **Vorschau**, zählt nicht). Sagen, worauf gewartet wird. Diese Meldung geht nie per `send_message` an die
   Leitstelle; die Arbeit geht im nächsten Zug von selbst weiter.
 - `FEUER AUS`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Nachbesprechung
   vorgelegt, Nachweis erbracht). Link dazu.
@@ -184,11 +184,13 @@ OK des Menschen binden, sind eine Menschenfrage (`SPRECHWUNSCH`), bevor sie gesc
 
 ## Umgebung und Jev
 
-`lokal.md` kann zwei Abschnitte haben; fehlen sie, gibt es beides nicht.
+`lokal.md` kann zwei Abschnitte haben. Fehlt **Umgebung**, laufen die Sessions auf dem Rechner des
+Menschen; fehlt **Jev**, gibt es Jev nicht.
 
-- **Umgebung:** wo die Sessions laufen und welcher Browser erreichbar ist. Ob er gerade verbunden
-  ist, zeigt erst `list_connected_browsers` (Werkzeuge `claude-in-chrome`, per `ToolSearch`
-  laden); fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
+- **Umgebung:** wo die Sessions laufen (per SSH mit der Zeile „SSH-Host:“) und welcher Browser
+  erreichbar ist. Ob er gerade verbunden ist, zeigt erst `list_connected_browsers` (Werkzeuge
+  `claude-in-chrome`, per `ToolSearch` laden); auf dem eigenen Rechner taugt auch der eingebaute
+  Browser der App. Fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
   dient nur zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
   schon angemeldet ist. Nichts absenden, speichern, löschen und sich nicht anmelden; ein Schritt, der
   das verlangt, bleibt dem Menschen.

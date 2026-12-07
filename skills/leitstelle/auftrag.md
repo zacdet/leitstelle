@@ -30,10 +30,12 @@ Der Auftrag bleibt dünn: Er zeigt auf Ticket und Skill und wiederholt deren Inh
 
 - **prompt:** „Rufe den Skill `umsetzen` mit `<TICKET>` auf. Lädt er nicht, lies
   `~/.claude/leitstelle/skills/umsetzen/SKILL.md` und folge ihm.“ Ein Folgeauftrag ohne laufende
-  Session des Tickets nimmt statt `<TICKET>` `nacharbeit <TICKET>` bzw. `nachweis <TICKET>`.
+  Session des Tickets nimmt statt `<TICKET>` `nacharbeit <TICKET>`, `nachweis <TICKET>` bzw.
+  `vorschau <TICKET>`.
 - **background:** „Du bist ein Trupp unter einer Leitstelle und arbeitest bis zum offenen, grünen
   PR; Menschenfragen nur nach „Angenommen“ in den Regeln. Spec: `<Spec-TICKET>`. Du endest beim PR
-  und arbeitest danach nur auf Nachricht der Leitstelle weiter (Nachziehen, Nacharbeit, Nachweis):
+  und arbeitest danach nur auf Nachricht der Leitstelle weiter (Nachziehen, Nacharbeit, Nachweis,
+  Vorschau):
   kein Merge, kein Datenbank-Push, keine schreibenden Datenbank-Aufrufe, auch nicht per MCP;
   Tracker-Schreibzugriffe deines Skills machst du selbst. Regeln, Meldung und Vorbehalte
   des Menschen: `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`.“

@@ -1,7 +1,7 @@
 ---
 name: umsetzen
 description: "Trupp: ein Ticket von der Reservierung bis zum offenen, grünen PR umsetzen. Nur aufrufen, wenn ein Auftrag oder der Mensch `umsetzen` ausdrücklich nennt."
-argument-hint: "<TICKET>, oder: nachziehen | nacharbeit <TICKET> | nachweis <TICKET>"
+argument-hint: "<TICKET>, oder: nachziehen | nacharbeit <TICKET> | nachweis <TICKET> | vorschau <TICKET> | vorschau aus <TICKET>"
 ---
 
 # Umsetzen
@@ -10,8 +10,8 @@ Als **Trupp** ein Ticket bis zum offenen, grünen PR bringen. Argumente: `$ARGUM
 
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
 Angenommen, Meldung, Nachrichten an den Menschen, Vorbehalte des Menschen, Worktree, Prüfen).
-Lautet der Auftrag `nachziehen`, `nacharbeit <TICKET>` oder `nachweis <TICKET>`, direkt zum
-Abschnitt **Nachziehen**, **Nacharbeit vor dem Merge** bzw. **Nachweis**.
+Lautet der Auftrag `nachziehen`, `nacharbeit <TICKET>`, `nachweis <TICKET>` oder `vorschau …`,
+direkt zum Abschnitt **Nachziehen**, **Nacharbeit vor dem Merge**, **Nachweis** bzw. **Vorschau**.
 
 ## 1. Reservieren
 
@@ -145,10 +145,38 @@ entsteht kein neues Ticket.
 3. Schritte 3 bis 5 für die Änderung. Ändert sie Zielbild, Abnahmekriterien oder Nicht-Umfang:
    **Meldung** `SPRECHWUNSCH`.
 4. Commit, Push, die vier Abschnitte des PR-Texts nachführen (`gh pr edit <n> --body-file <Datei>`),
-   Kommentar am PR „Nacharbeit <Datum Uhrzeit UTC>: <was sich geändert hat>“. CI abwarten wie in
-   Schritt 6.
+   Kommentar am PR „Nacharbeit <Datum Uhrzeit UTC>: <was sich geändert hat>“. Läuft eine Vorschau
+   (**Vorschau**), sie beenden wie bei `vorschau aus`. CI abwarten wie in Schritt 6.
 
 Fertig, wenn die CI grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „Nacharbeit im PR“.
+
+## Vorschau
+
+Auslöser: die Leitstelle schickt `vorschau <TICKET>`, weil die Übergabe-Seite fällig ist und der PR
+kein Preview-Deployment hat (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`, **Übergabe**),
+oder `vorschau aus <TICKET>`. Eine Vorschau **läuft**, solange am Ticket ein Kommentar „Vorschau
+läuft …“ steht, nach dem kein „Vorschau beendet …“ kam. Die Regeln des Rechners für schwere Befehle
+gelten (`gemeinsam.md`, **Prüfen**).
+
+**`vorschau <TICKET>`:**
+
+1. Worktree auf den PR-Branch wie **Nacharbeit vor dem Merge** Schritt 2. Fertig, wenn `git
+   rev-parse HEAD` den `headRefOid` des PRs zeigt.
+2. Port: der erste freie ab 3010 aufwärts; frei ist er, wenn `ss -ltnH "sport = :<Port>"` nichts
+   ausgibt (ohne `ss`, etwa auf macOS: `lsof -nP -iTCP:<Port> -sTCP:LISTEN`).
+3. Den Dev-Befehl aus den Repo-Regeln bzw. `package.json` mit diesem Port starten (etwa
+   `PORT=<Port>` oder `-- --port <Port>`), als Bash-Aufruf mit `run_in_background: true`.
+4. Belegen, dass er lauscht: `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:<Port>/` gibt
+   einen HTTP-Code. Weicht der Server auf einen anderen Port aus (seine Ausgabe), gilt dieser, mit
+   demselben Beleg. Startet er nicht: **Meldung** `MAYDAY` mit der Ausgabe.
+5. Kommentar am Ticket: „Vorschau läuft (<Zeitpunkt>): Port <Port>, Kopf <sha>“.
+
+Fertig, wenn der Kommentar steht. **Meldung** `FEUER AUS` „Vorschau läuft auf Port <Port>“.
+
+**`vorschau aus <TICKET>`:** die Hintergrundaufgabe des Servers beenden (`TaskStop`, sonst den
+Prozess, der auf dem Port lauscht), dann Kommentar am Ticket „Vorschau beendet (<Zeitpunkt>): Port
+<Port>“. Fertig, wenn die Prüfung aus Schritt 2 den Port wieder frei zeigt.
+**Meldung** `FEUER AUS` „Vorschau beendet“.
 
 ## Nachweis
 

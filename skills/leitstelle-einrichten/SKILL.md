@@ -67,7 +67,9 @@ nach, statt den Menschen zu fragen: Teams und Projekte im Tracker, Repo-Namen, `
    vom Default-Branch auf Produktion, automatisch oder per Release-Tag)? Ist eins davon ja:
    Empfehlung Übergabe für das Repo (Zeile „Übergabe: owner/repo, …“).
 5. **Umgebung:** Rechner und Browser so, wie die Prüfung sie fand (Empfehlung); der Mensch
-   ergänzt, was sie nicht sehen kann (etwa „Browser nur, wenn ich ihn verbinde“).
+   ergänzt, was sie nicht sehen kann (etwa „Browser nur, wenn ich ihn verbinde“). Bei SSH dazu der
+   SSH-Host: der Alias, mit dem er sich von seinem Rechner aus verbindet (Zeile „SSH-Host:“; optional,
+   ohne ihn trägt die Übergabe-Seite einen Platzhalter im Befehl für die Weiterleitung).
 6. **Jev:** an oder aus (Empfehlung: aus). Bei an: Sperrliste (Empfehlung: Namen aller Kunden; die
    Datei schreibt der Mensch oder diese Session nach seinem Diktat, nie ins Repo), Jev bei
    Menschenfragen je Repo (Empfehlung: aus bis zu einem Vergleich gegen einen Subagent; an für ein
