@@ -44,8 +44,11 @@ Sind (a) und (b) leer: ohne Seite und ohne Frage Kommentar am Einsatz-Ticket „
 
 ## 2. Seite
 
-Eine Seite unter „Wartet auf dich“, erste Zeile `Abnahme <TICKET>: <Zielbild in einem Satz>`.
-Nacharbeit, die seit der letzten Seite fertig wurde, steht mit ihren PRs darin:
+Ein Punkt unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**): Titel
+`Abnahme <TICKET>`, Frage „Abnehmen? Ziel: <Zielbild in einem Satz>“, dann ➡️ `abgenommen <TICKET>`,
+`abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen; Antwort hier im Chat, Linear nur zum
+Nachlesen. Darunter in dieser Folge (Nacharbeit, die seit der letzten Seite fertig wurde, steht mit
+ihren PRs darin):
 
 1. **Ausnahmen:** höchstens fünf, in dieser Folge, dazu die Gesamtzahl („5 von 9“):
    1. offene Vorbehalte des Menschen (Datenbank-Push, etwas an Kunden); ein Datenbank-Push, den
@@ -65,11 +68,9 @@ Nacharbeit, die seit der letzten Seite fertig wurde, steht mit ihren PRs darin:
    Tab, in dem der Mensch schon angemeldet ist. Ein Schritt, der Daten ändert oder eine Anmeldung
    verlangt: „ändert Daten bzw. braucht Anmeldung, nicht angesehen“.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
-4. Schlusszeile: „Antwort hier im Chat, Linear nur zum Nachlesen: `abgenommen <TICKET>`,
-   `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen.“
 
 Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht
-auf dieser Seite, sondern als eigene Zeile unter „Wartet auf dich“.
+auf dieser Seite, sondern als eigener Punkt unter „Wartet auf dich“.
 
 Danach Kommentar am Einsatz-Ticket: „Abnahme vorgelegt (<Zeitpunkt>): Ausnahmen <n>, Schattenstufe
 <Stufe>“. Er hält fest, dass die Seite gezeigt wurde, auch über einen Kontextverlust hinweg.
@@ -120,8 +121,10 @@ Wie Abschnitt 1, mit diesen Unterschieden:
 
 ### Seite
 
-Erste Zeile `Übergabe <TICKET>: <Zielbild in einem Satz>`, dann je PR `#<n> @<Kopf>`. Aufbau wie die
-Seite der Abnahme (Abschnitt 2, Punkte 1 bis 3, auch der Browser), mit diesen Unterschieden:
+Ein Punkt unter „Wartet auf dich“ wie die Seite der Abnahme (Abschnitt 2, Punkte 1 bis 3, auch der
+Browser): Titel `Übergabe <TICKET>`, Frage „Übergeben? Ziel: <Zielbild in einem Satz>“, dann
+➡️ `übergeben <TICKET>` oder `nacharbeit <Ticket des PRs>: <Text>`; Antwort hier im Chat. Darunter
+zuerst je PR `#<n> @<Kopf>`, bei einer Spec mit seinem Unterticket. Unterschiede zur Abnahme:
 
 - **So probierst du es aus** nimmt die Kriterien des Einsatzauftrags, die sich vor dem Merge
   ausprobieren lassen, und läuft gegen das Preview-Deployment des PRs, falls das Repo eines hat:
@@ -133,8 +136,6 @@ Seite der Abnahme (Abschnitt 2, Punkte 1 bis 3, auch der Browser), mit diesen Un
   Session laut `lokal.md` (Umgebung) per SSH auf einem Server, dazu: „Port-Weiterleitung nötig:
   `ssh -L <Port>:localhost:<Port> <Rechner>`“.
 - Die Stufe aus dem Skript steht mit dem Zusatz „nur zur Messung“.
-- Schlusszeile: „Antwort hier im Chat: `übergeben <TICKET>` oder `nacharbeit <Ticket des PRs>:
-  <Text>`.“ Bei einer Spec nennt die Seite je PR sein Unterticket.
 
 Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @<Kopf>, …; Ausnahmen
 <n>, Stufe <Stufe>“.
