@@ -78,17 +78,24 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   aus der Triage) aus der letzten Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`)
   und wörtlich zeigen.
 - **Berührt-Abgleich** (beim Einsatzauftrag, und vor dem Start eines alarmierten Tickets ohne
-  Einsatzauftrag): die Zeilen „Berührt:“ des Einsatzauftrags bzw. Tickets gegen die jedes anderen
-  alarmierten Tickets, das nicht `Done` ist; ein Ticket ohne die Zeile zählt mit den Dateien seines
-  offenen PRs. Überschneidung heißt: dieselbe Datei, eine Angabe enthält die andere (Ordner,
-  Bereich), oder dieselbe Funktion oder Komponente. Je Überschneidung eine Zeile: „überschneidet
-  sich mit ABC-12 in <Datei>; Vorschlag: nach ABC-12 mergen“. Die Trupps laufen trotzdem parallel.
-  Nur bei derselben Funktion oder Komponente kommt im Einsatzauftrag dazu: „Vorschlag: erst nach
-  dem Merge von ABC-12 starten“, mit ➡️ `später <TICKET>` vor `ja <TICKET>`.
-- **`später <TICKET>`:** Kommentar am Einsatz-Ticket „Später (<Zeitpunkt>): nach <ABC-12>,
-  <Funktion oder Komponente>“; Schritt 6 setzt daraus die Blocker. Steht ein Ticket, das er
-  betrifft, schon auf `In Progress`: Antwort „zu spät, der Trupp läuft; nur die Merge-Reihenfolge
-  gilt“.
+  Einsatzauftrag): die Zeilen „Berührt:“ des Einsatzes gegen die jedes anderen alarmierten Tickets,
+  das nicht `Done` ist. Die Zeilen eines Tickets kommen, in dieser Folge, aus der Zeile „Berührt:“
+  des Tickets bzw. seiner Untertickets, aus dem Anhang seines jüngsten `Einsatzauftrag v<n>`, aus
+  den Dateien seines offenen PRs. Überschneidung heißt: dieselbe Datei, eine Angabe enthält die
+  andere (Ordner, Bereich), oder dieselbe Funktion oder Komponente. Das später angelegte Ticket
+  mergt nach dem früheren. Je Überschneidung eine Zeile, beim späteren „überschneidet sich mit
+  ABC-12 in <Datei>; Vorschlag: nach ABC-12 mergen“, beim früheren „überschneidet sich mit ABC-70
+  in <Datei>; ABC-70 mergt danach“. Die Trupps laufen trotzdem parallel. Nur bei derselben Funktion
+  oder Komponente kommt beim Einsatzauftrag des späteren dazu: „Vorschlag: erst nach dem Merge von
+  ABC-12 starten“, mit ➡️ `später <TICKET>` vor `ja <TICKET>`; trägt sein Einsatz-Ticket schon
+  „Später …“ zu ABC-12, steht dort stattdessen „später gesetzt: nach ABC-12“. Ein kleiner Einsatz
+  ohne Menschenfragen hält nicht an (`erkundung`, Schritt 5); für ihn gilt nur die
+  Merge-Reihenfolge.
+- **`später <TICKET>`:** nur bei offenem Vorschlag (**Berührt-Abgleich**), sonst Antwort „kein
+  Vorschlag offen“. Kommentar am Einsatz-Ticket „Später (<Zeitpunkt>): nach <ABC-12>, <Funktion
+  oder Komponente>“; Schritt 6 setzt daraus die Blocker. Steht ein Ticket, das er betrifft, schon
+  auf `In Progress`: Antwort „zu spät, der Trupp läuft; nur die Merge-Reihenfolge gilt“. Zurück
+  nimmt ihn der Mensch im Tracker: Kommentar und Blocker löschen.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
   v<n> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei

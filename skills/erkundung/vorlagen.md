@@ -25,7 +25,8 @@ Schema, Typform), und die Zeile „Berührt:“ des Tickets.
   einen Trupp je Ressource zugleich.
 - **Berührt:** Jedes Ticket nennt in der Zeile „Berührt:“ die Dateien oder Bereiche, die es
   voraussichtlich ändert, Funktionen und Komponenten mit Namen. Die Leitstelle legt danach die
-  Merge-Reihenfolge fest (`leitstelle`, Schritt 1, Einsatzauftrag).
+  Merge-Reihenfolge fest (`leitstelle`, Schritt 1, **Berührt-Abgleich**; Merge-Reihenfolge im
+  Lagebild, Schritt 8).
 - **Gemeinsame Ergebnisse** paralleler Tickets (Befundlisten, Abdeckung) stehen nicht in der
   Spec-Beschreibung: Jedes Ticket trägt sein Ergebnis als Kommentar an sich selbst ein, die Spec
   verlinkt die Tickets. Die Beschreibung bleibt kurz, weil jeder Trupp sie liest und jedes Schreiben
