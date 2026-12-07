@@ -71,10 +71,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
   heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja <TICKET>` oder `<TICKET>:` mit Antworten
   zu den Nummern, dazu `Fragen <TICKET>`, sofern `AskUserQuestion` geladen ist, eine Frage feste
-  Optionen hat und dieser Zug sie nicht als Karte zeigte (Schritt 9). Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
-  und, falls vorhanden, der Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage
-  sie trägt, Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter
-  „Angenommen“, Link zum Kommentar, die Zeilen des **Berührt-Abgleichs**. Eine andere Frage (etwa
+  Optionen hat und dieser Zug sie nicht als Karte zeigte (Schritt 9). Darunter: jede nummerierte
+  Menschenfrage wörtlich, mit Empfehlung, Gegenvariante und, falls vorhanden, der Zeile „Jev: …“;
+  dann beide Fassungen des Zielbilds, sofern keine Frage sie trägt, Umfangserweiterungen,
+  Abnahmekriterien, Zahl der Tickets und der Einträge unter „Angenommen“, Link zum Kommentar, die
+  Zeilen des **Berührt-Abgleichs**. Eine andere Frage (etwa
   aus der Triage) aus der letzten Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`)
   und wörtlich zeigen.
 - **Berührt-Abgleich** (beim Einsatzauftrag, und vor dem Start eines alarmierten Tickets ohne
@@ -109,8 +110,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
   geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung,
   Angebot zum Einrücken). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
-  nie an, und ein festes Wort ohne Ticket (`später`, `Fragen`, `nachweis`) ist keine. Gibt es keinen oder mehr als einen solchen Punkt, oder ist unklar, ob ein Text eine
-  Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller wartenden Punkte.
+  nie an, und ein festes Wort ohne Ticket (`später`, `Fragen`, `nachweis`) ist keine. Gibt es
+  keinen oder mehr als einen solchen Punkt, oder ist unklar, ob ein Text eine Antwort oder ein
+  neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller wartenden Punkte.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
