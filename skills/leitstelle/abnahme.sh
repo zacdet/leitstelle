@@ -76,8 +76,8 @@ source "$hier/paket.sh"
 klon=${ABNAHME_KLON:-}
 if [[ -z $klon ]] && top=$(git rev-parse --show-toplevel 2>/dev/null); then
   url=$(git -C "$top" remote get-url origin 2>/dev/null || true)
-  url=${url%/}; url=${url%.git}
-  [[ ${url,,} == *[/:]"${repo,,}" ]] && klon=$top
+  url=$(printf '%s' "${url%/}" | tr '[:upper:]' '[:lower:]'); url=${url%.git}
+  [[ $url == *[/:]"$(printf '%s' "$repo" | tr '[:upper:]' '[:lower:]')" ]] && klon=$top
 fi
 
 roh() { # $1 Pfad, $2 Ref: Datei aus dem Repo über die API, leer wenn es sie nicht gibt
@@ -117,7 +117,8 @@ jq_pruefungen='def ergebnis: if (.conclusion // "") != "" then .conclusion elif 
         | .rot = (.e != "SUCCESS" and .e != "SKIPPED" and .e != "NEUTRAL"))'
 
 alle_pflicht="(alle)"
-declare -A pflicht_cache=()
+pflicht_fuer=""    # Ziel-Branch, für den pflicht_wert gilt (ein Branch je Lauf genügt fast immer)
+pflicht_wert=""
 pflicht_kontexte() { # $1 Ziel-Branch: Required Checks aus Branch-Schutz und Rulesets, eine Zeile je
   # Name. Exit 1, wenn der Branch-Schutz nicht lesbar ist und kein Ruleset welche nennt (dann gelten
   # alle Prüfungen als required).
@@ -227,10 +228,11 @@ for n in "$@"; do
   extern_frei=()
   if [[ -n $extern_rot ]]; then
     ziel_pflicht=$(jq -r .baseRefName <<<"$pr")
-    if [[ -z ${pflicht_cache[$ziel_pflicht]+x} ]]; then
-      pflicht_cache[$ziel_pflicht]=$(pflicht_kontexte "$ziel_pflicht" || echo "$alle_pflicht")
+    if [[ $pflicht_fuer != "$ziel_pflicht" ]]; then
+      pflicht_wert=$(pflicht_kontexte "$ziel_pflicht" || echo "$alle_pflicht")
+      pflicht_fuer=$ziel_pflicht
     fi
-    pflicht=${pflicht_cache[$ziel_pflicht]}
+    pflicht=$pflicht_wert
     while IFS= read -r name; do
       if [[ $pflicht == "$alle_pflicht" ]] || grep -qxF -- "$name" <<<"$pflicht"; then
         ci_rot=$((ci_rot + 1))

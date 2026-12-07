@@ -24,7 +24,8 @@ direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:
 - **Signale:** `bash ~/.claude/leitstelle/skills/leitstelle/abnahme.sh <owner/repo> <PR> …`. Das
   Skript liest nur. Es meldet je PR die Basis beim Merge, die CI am PR-Kopf, gelöschte oder
   abgeschaltete Tests, neue Lint- und Typ-Ausnahmen, geänderte Abhängigkeiten, die PR-Abschnitte
-  „Abweichungen“, „Zur Abnahme“, „Nicht geprüft“ und eine Schattenstufe.
+  „Abweichungen“, „Zur Abnahme“, „Nicht geprüft“ und eine Schattenstufe. Unter „Hinweise“ stehen
+  rote externe Checks, die nicht required sind; sie zählen auf der Seite unter 4.
 - **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ und „Jev zu … ja“ an den Tickets des
   Einsatzes und an den Tickets aus „Nacharbeit statt Abnahme“.
 

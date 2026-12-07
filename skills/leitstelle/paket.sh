@@ -87,7 +87,7 @@ paket() { # $1 Pfad: sein Paket, nach den Regeln im Kopf dieser Datei
   local pfad=$1 g bestes="" beste_n=0 beste_laenge=0 n i passt
   local -a ps gs
   IFS=/ read -r -a ps <<<"$pfad"
-  for g in "${PAKET_GLOBS[@]}"; do
+  for g in ${PAKET_GLOBS[@]+"${PAKET_GLOBS[@]}"}; do
     IFS=/ read -r -a gs <<<"$g"
     n=${#gs[@]}
     # Nur Dateien in dem Ordner, auf den der Glob passt: der Pfad hat mehr Teile als der Glob.
