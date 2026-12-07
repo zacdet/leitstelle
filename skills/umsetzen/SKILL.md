@@ -38,7 +38,7 @@ installiert sind.
 Das Skill-Werkzeug mit `mattpocock-skills:tdd` aufrufen und an den Testpunkten der Spec arbeiten.
 Die Umsetzungs-Regeln des Repos gelten (z. B. Design-Skill vor UI-Arbeit, Schema-Änderung als
 Migration im selben PR). Entscheidungen unterwegs: **Angenommen** aus `gemeinsam.md`; eine
-Menschenfrage beendet den Zug mit **Meldung** `SPRECHWUNSCH`.
+Menschenfrage beendet den Zug mit **Meldung** `SPRECHWUNSCH` (mit Frage-Karte: `gemeinsam.md`).
 
 Braucht ein Test oder der PR die Kennung eines neuen Tickets (Befund, Folgearbeit): erst das Ticket
 anlegen, dann die Kennung schreiben. Parallele Trupps ziehen Nummern aus demselben Zähler. Solche
@@ -155,28 +155,37 @@ Fertig, wenn die CI grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „Nachar
 Auslöser: die Leitstelle schickt `vorschau <TICKET>`, weil die Übergabe-Seite fällig ist und der PR
 kein Preview-Deployment hat (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`, **Übergabe**),
 oder `vorschau aus <TICKET>`. Eine Vorschau **läuft**, solange am Ticket ein Kommentar „Vorschau
-läuft …“ steht, nach dem kein „Vorschau beendet …“ kam. Die Regeln des Rechners für schwere Befehle
-gelten (`gemeinsam.md`, **Prüfen**).
+läuft …“ steht, nach dem kein „Vorschau beendet …“ kam. Beide Aufträge sind wiederholbar. Die Regeln
+des Rechners für schwere Befehle gelten (`gemeinsam.md`, **Prüfen**). Endet der Server von selbst
+(Meldung der Hintergrundaufgabe): Kommentar „Vorschau beendet (<Zeitpunkt>): Port <Port>, Server
+beendet“.
 
 **`vorschau <TICKET>`:**
 
-1. Worktree auf den PR-Branch wie **Nacharbeit vor dem Merge** Schritt 2. Fertig, wenn `git
+1. Läuft schon eine Vorschau am heutigen Kopf (`headRefOid`): weiter mit der Meldung unten. Läuft
+   eine an einem anderen Kopf: erst `vorschau aus`.
+2. Worktree auf den PR-Branch wie **Nacharbeit vor dem Merge** Schritt 2. Fertig, wenn `git
    rev-parse HEAD` den `headRefOid` des PRs zeigt.
-2. Port: der erste freie ab 3010 aufwärts; frei ist er, wenn `ss -ltnH "sport = :<Port>"` nichts
+3. Port: der erste freie ab 3010 aufwärts; frei ist er, wenn `ss -ltnH "sport = :<Port>"` nichts
    ausgibt (ohne `ss`, etwa auf macOS: `lsof -nP -iTCP:<Port> -sTCP:LISTEN`).
-3. Den Dev-Befehl aus den Repo-Regeln bzw. `package.json` mit diesem Port starten (etwa
+4. Den Dev-Befehl aus den Repo-Regeln bzw. `package.json` mit diesem Port starten (etwa
    `PORT=<Port>` oder `-- --port <Port>`), als Bash-Aufruf mit `run_in_background: true`.
-4. Belegen, dass er lauscht: `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:<Port>/` gibt
-   einen HTTP-Code. Weicht der Server auf einen anderen Port aus (seine Ausgabe), gilt dieser, mit
-   demselben Beleg. Startet er nicht: **Meldung** `MAYDAY` mit der Ausgabe.
-5. Kommentar am Ticket: „Vorschau läuft (<Zeitpunkt>): Port <Port>, Kopf <sha>“.
+5. Belegen, dass der eigene Server lauscht: Der Prozess auf dem Port (`ss -ltnpH "sport = :<Port>"`,
+   auf macOS `lsof -nP -iTCP:<Port> -sTCP:LISTEN`) arbeitet im eigenen Worktree (`readlink
+   /proc/<pid>/cwd`, auf macOS `lsof -a -p <pid> -d cwd -Fn`, liegt unter `git rev-parse
+   --show-toplevel`), und `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:<Port>/` gibt
+   einen HTTP-Code. Weicht der Server auf einen anderen Port aus (seine Ausgabe), gilt dieser.
+   Gehört der Port einem fremden Prozess oder scheitert der Start an einem belegten Port: eigenen
+   Server beenden, weiter mit dem nächsten freien Port ab Schritt 3. Startet er aus anderem Grund
+   nicht: **Meldung** `MAYDAY` mit der Ausgabe.
+6. Kommentar am Ticket: „Vorschau läuft (<Zeitpunkt>): Port <Port>, Kopf <sha>“.
 
 Fertig, wenn der Kommentar steht. **Meldung** `FEUER AUS` „Vorschau läuft auf Port <Port>“.
 
-**`vorschau aus <TICKET>`:** die Hintergrundaufgabe des Servers beenden (`TaskStop`, sonst den
-Prozess, der auf dem Port lauscht), dann Kommentar am Ticket „Vorschau beendet (<Zeitpunkt>): Port
-<Port>“. Fertig, wenn die Prüfung aus Schritt 2 den Port wieder frei zeigt.
-**Meldung** `FEUER AUS` „Vorschau beendet“.
+**`vorschau aus <TICKET>`:** Läuft keine Vorschau: nur die Meldung unten. Sonst die
+Hintergrundaufgabe des Servers beenden (`TaskStop`, sonst den Prozess aus Schritt 5), dann Kommentar
+am Ticket „Vorschau beendet (<Zeitpunkt>): Port <Port>“. Fertig, wenn die Prüfung aus Schritt 3 den
+Port wieder frei zeigt. **Meldung** `FEUER AUS` „Vorschau beendet“.
 
 ## Nachweis
 
@@ -206,5 +215,5 @@ Deploy und Live-Prüfung binden. Der Nachweis liest nur.
    (<Zeitpunkt>): Deploy-Stand nicht prüfbar, Änderung nicht gesehen; <Ausgabe>“.
 
 Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
-`MAYDAY`; offen: `SPRECHWUNSCH`). `Done` setzt die Leitstelle; ohne Leitstelle setzt der Trupp es selbst, mit
+`MAYDAY`; offen: `FEUER AUS` „Nachweis offen“). `Done` setzt die Leitstelle; ohne Leitstelle setzt der Trupp es selbst, mit
 Abschluss-Kommentar und PR-Link.

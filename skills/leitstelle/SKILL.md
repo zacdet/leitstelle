@@ -70,8 +70,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
   heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja <TICKET>` oder `<TICKET>:` mit Antworten
-  zu den Nummern, in einem Weckzug dazu `Fragen <TICKET>`, sofern eine Frage feste Optionen hat
-  (Schritt 9). Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
+  zu den Nummern, dazu `Fragen <TICKET>`, sofern eine Frage feste Optionen hat und dieser Zug sie
+  nicht als Karte zeigte (Schritt 9). Darunter: jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
   und, falls vorhanden, der Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage
   sie trägt, Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter
   „Angenommen“, Link zum Kommentar, die Zeilen des **Berührt-Abgleichs**. Eine andere Frage (etwa
@@ -290,8 +290,9 @@ Welche Session ein alarmierter Einsatz bekommt:
   zählt dann nicht als laufend.
 
 Vor den Starts: Trägt ein Einsatz-Ticket „Später …“ (Schritt 1), bekommt jedes betroffene Ticket den
-dort genannten Blocker als native Relation, falls er fehlt: bei einer Spec jedes Unterticket, dessen
-Zeile „Berührt:“ die genannte Funktion oder Komponente nennt, sonst das Einsatz-Ticket selbst.
+dort genannten Blocker als native Relation, falls er fehlt. Hat sein Einsatzauftrag eine Aufteilung
+(groß): jedes Unterticket, das im Tracker steht und dessen Zeile „Berührt:“ die genannte Funktion
+oder Komponente nennt. Sonst (klein): das Einsatz-Ticket selbst.
 
 In Reihenfolge der Tracker-Priorität, je Start:
 
@@ -381,7 +382,8 @@ und vor dem Lagebild: für jeden Einsatzauftrag und jede Frage einer Erkundung m
 die in diesem Zug neu unter „Wartet auf dich“ steht, und auf `Fragen <TICKET>` für die Fragen
 dieses Tickets. Die Antworten gehen sofort an die Erkundung (Schritt 1). In einem Weckzug
 (Nachricht einer Untersession, Ereignis) keine Karte, weil sie die Leitstelle bis zur Antwort
-anhielte; dort bietet die Knopf-Box `Fragen <TICKET>` an.
+anhielte. Zeigte ein Zug für einen wartenden Punkt keine Karte, bietet die Knopf-Box `Fragen
+<TICKET>` an.
 
 Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
 
@@ -392,7 +394,8 @@ Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
   ➡️-Zeile dieses Punktes, höchstens 24 Zeichen und 1–3 Wörter: `merge ABC-57`, `ja ABC-69`,
   `übergeben ABC-12`, `Fragen ABC-69`. Kein Knopf für ein längeres Wort und für alles, was der
   Mensch nicht per Klick tun darf (anmelden, in einer Untersession antworten, einen Dialog
-  freigeben).
+  freigeben). Beim Einsatzauftrag zuerst `später <TICKET>`, falls vorgeschlagen, sonst
+  `ja <TICKET>`; dann `Fragen <TICKET>`, falls angeboten, sonst `ja <TICKET>`, falls noch nicht da.
 - `recap`: was sich in diesem Zug geändert hat, knapp wie 🔄 **Läuft** und ✅ **Fertig**
   (`gemeinsam.md`, **Nachrichten an den Menschen**).
 

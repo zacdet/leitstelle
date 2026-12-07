@@ -139,7 +139,8 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   - die gewählten Optionen und freier Text gelten wie getippte Antworten zu den Nummern.
 
   Fragen ohne feste Optionen bleiben Text. Unter einer Leitstelle geht die Kurzfassung vor der
-  Karte an sie (**Senden**).
+  Karte an sie (**Senden**). Nach der Antwort geht der Zug weiter wie nach einer getippten; schließt
+  der Mensch die Karte ohne Antwort, endet der Zug wie ohne Karte.
 
 Beispiel, ein Lagebild:
 
@@ -218,6 +219,9 @@ Vor jeder Sichtprüfung nach einem Merge (Abnahme, Nachweis) belegen, dass der M
 3. **Sonst:** die Sichtprüfung einige Male über einige Minuten wiederholen (etwa alle zwei Minuten,
    bis zu zehn Minuten), bis die Änderung zu sehen ist, und beim Ergebnis „Deploy-Stand nicht
    prüfbar“ vermerken.
+
+Gibt es ein Signal nach 1 oder 2, entscheidet es: läuft der Deploy noch, warten bzw. „Deploy läuft“;
+ist er rot, ist das das Ergebnis, mit Link. Weg 3 gilt nur ohne jedes Signal.
 
 Solange der Deploy-Stand unbekannt ist, ist eine Prüfung, die die Änderung nicht zeigt, kein
 Fehlschlag: Sie heißt „Deploy-Stand nicht prüfbar, Änderung nicht gesehen“ und bleibt offen.

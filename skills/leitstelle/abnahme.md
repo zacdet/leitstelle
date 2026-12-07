@@ -141,7 +141,9 @@ zuerst je PR `#<n> @<Kopf>`, bei einer Spec mit seinem Unterticket. Unterschiede
      den Abschnitt oder mit lokalem Rechner die Adresse direkt öffnen (Claude in Chrome oder der eingebaute Browser der App,
      Browser-Regel in `gemeinsam.md`); per SSH trägt die Seite den fertigen Befehl `ssh -N -L
      <Port>:127.0.0.1:<Port> <SSH-Host>`, mit dem Wert der Zeile „SSH-Host:“; fehlt sie, steht
-     `<SSH-Host>` da und einmal der Hinweis `/leitstelle-einrichten`.
+     `<SSH-Host>` da und einmal der Hinweis `/leitstelle-einrichten`. Per SSH öffnet die
+     Leitstelle die Vorschau nicht selbst: Ihr Browser sähe `localhost` des Menschen, bevor die
+     Weiterleitung steht.
 - Die Stufe aus dem Skript steht mit dem Zusatz „nur zur Messung“.
 
 Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @<Kopf>, …; Ausnahmen
