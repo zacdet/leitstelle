@@ -63,13 +63,15 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 ### 1. Eingabe
 
 - **Neuer Einsatz:** als alarmiert merken.
-- **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat. Beim
-  Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen und unter
-  „Wartet auf dich“ zeigen: beide Fassungen des Zielbilds, Umfangserweiterungen, Abnahmekriterien,
-  jede nummerierte Menschenfrage mit Empfehlung, Gegenvariante und, falls vorhanden, der Zeile
-  „Jev: …“ darunter, Zahl der Tickets und der Einträge
-  unter „Angenommen“, Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten
-  Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
+- **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat, als Punkt
+  unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
+  Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
+  heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja` oder Antworten zu den Nummern. Darunter:
+  jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante und, falls vorhanden, der
+  Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage sie trägt,
+  Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter „Angenommen“,
+  Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten Nachricht der Session
+  lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
 - **Antwort des Menschen auf eine Erkundung** („ja“, Antworten zu den Nummern): wörtlich per
   `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag v<n> | deine Frage vom
   <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei nichts selbst. Wartet
@@ -277,37 +279,37 @@ Abnahme: „Nachbesprechung <Spec> wartet auf Verbrauch (<Limit> <n> %); `<Schwe
 
 ### 8. Lagebild
 
-Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) oder zum PR:
+Form: `gemeinsam.md`, **Nachrichten an den Menschen**. Jeder Punkt und Eintrag mit Link zur
+Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
 
-- **Wartet auf dich**
-  - Jede Frage einer Erkundung: wie unter **Eingabe**, dazu „hier antworten: `ja` oder Antworten zu
-    den Nummern“.
-  - Trupp oder Nachbesprechung mit `needs_input` oder Meldung `SPRECHWUNSCH`: „dort antworten“.
-    Wartet sie auf die Push-Freigabe (`gemeinsam.md`, **Push-Stopp**): „`weiter frei` gibt Push und
-    Tag frei“.
-  - Meldung `MAYDAY`: was gebraucht wird.
-  - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
-    „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
-    „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
-    (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“, „Jev: nicht gesendet
-    (<Grund>)“). Löst sein Merge einen Datenbank-Push aus, steht dabei die Zeile aus **Merge mit
-    Datenbank-Push** (Abschnitt **Merge**). In einem Repo mit Übergabe steht der PR hier erst mit
-    aktueller Übergabe, als „übergeben @<sha>, `merge <TICKET>`“, vorher unter „Läuft“ als „wartet
-    auf die Übergabe“; bei fremdem Merge steht er auch danach unter „Läuft“, als „übergeben
-    @<sha>, merged durch andere“.
-  - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
+- 👉 **Wartet auf dich**
+  - Jede Frage einer Erkundung: wie unter **Eingabe**.
+  - Trupp oder Nachbesprechung mit `needs_input` oder Meldung `SPRECHWUNSCH`: 🙋 mit ➡️ dort
+    antworten. Wartet sie auf die Push-Freigabe (`gemeinsam.md`, **Push-Stopp**): ➡️ `weiter frei`
+    gibt Push und Tag frei.
+  - Meldung `MAYDAY`: 🚨 mit dem, was gebraucht wird.
+  - PR offen und grün: Frage „<TICKET> mergen?“ mit ➡️ lesen, dann `merge <TICKET>`; darunter
+    drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`. Wurde er nach einer früheren
+    Lagebild-Zeile nachgezogen: „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das
+    Tor zu: eine Zeile, warum (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“,
+    „Jev: nicht gesendet (<Grund>)“). Löst sein Merge einen Datenbank-Push aus, steht dabei die
+    Zeile aus **Merge mit Datenbank-Push** (Abschnitt **Merge**). In einem Repo mit Übergabe steht
+    der PR hier erst mit aktueller Übergabe, mit „übergeben @<sha>“ unter der ➡️-Zeile, vorher
+    unter „Läuft“ als „wartet auf die Übergabe“; bei fremdem Merge steht er auch danach unter
+    „Läuft“, als „übergeben @<sha>, merged durch andere“.
+  - Start verweigert: ➡️ Karte anklicken oder `weiter` (n Tickets startbereit).
   - Übergabe fällig: beim ersten Mal die Seite aus `abnahme.md`, **Übergabe**, danach eine Zeile
     mit Link, bis jeder PR der Seite eine aktuelle Übergabe trägt. Je PR mit veralteter Übergabe:
     „Übergabe veraltet (#<n>, seit <sha>)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
-  - „Nachweis gescheitert …“: Link zum Kommentar, dazu „nach der Behebung `nachweis <TICKET>`“.
-  - Nachbesprechung vorgelegt: „Vorschläge wählen“.
-- **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
+  - „Nachweis gescheitert …“: Link zum Kommentar, ➡️ nach der Behebung `nachweis <TICKET>`.
+  - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
+- 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;
   „Nachweis <TICKET>: wartet auf Deploy bzw. Prüfung“ zwischen „Nachweis angefordert“ und
   Ergebnis.
-- **Fertig:** seit dem letzten Lagebild abgeschlossen; mit Jev gemergte PRs mit „mit Jev gemergt
+- ✅ **Fertig:** seit dem letzten Lagebild abgeschlossen; mit Jev gemergte PRs mit „mit Jev gemergt
   (noul <p>)“.
 
 Steht etwas neu unter „Wartet auf dich“ und hat der Mensch diesen Zug nicht selbst ausgelöst:
@@ -331,7 +333,7 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
   fremdem Merge „…, merged durch andere“.
 - **Merge mit Übergabe:** In einem Repo mit Übergabe gilt zusätzlich zu den drei Bedingungen unten:
   Der PR hat eine aktuelle Übergabe. Das gilt für `merge <TICKET>`, den Dauerauftrag und Merge mit
-  Jev. Fehlt sie oder ist sie veraltet, lautet die Antwort auf `merge <TICKET>`: „erst
+  Jev. Fehlt sie oder ist sie veraltet, lautet die Antwort auf `merge <TICKET>`: „➡️ erst
   `übergeben <TICKET>`, oder `merge <TICKET> ohne Übergabe`“. **`merge <TICKET> ohne Übergabe`**
   ist das ausdrückliche Wort, genau diesen PR einmal ohne Übergabe zu mergen; die drei Bedingungen
   gelten weiter. Mit Übergabe wird genau der übergebene Stand gemergt: der Befehl aus den
