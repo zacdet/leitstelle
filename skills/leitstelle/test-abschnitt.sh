@@ -98,4 +98,69 @@ EOF
 )
 pruefe "Ebene 3 bleibt drin" $'### Teil\n- Punkt' "$(abschnitt "Zur Abnahme" <<<"$text" | ohne_leer)"
 
+# 8. Co-Authored-By in anderer Schreibweise beendet den Abschnitt auch.
+text=$(cat <<'EOF'
+## Abweichungen
+keine
+Co-authored-by: Jemand <jemand@example.com>
+EOF
+)
+pruefe "Co-authored-by klein" "keine" "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
+
+# 9. ~~~-Block mit ``` und ## darin: ``` schließt ihn nicht.
+text=$(cat <<'EOF'
+## Abweichungen
+~~~
+```
+## keine Überschrift
+~~~
+- nachher
+## Zur Abnahme
+keine
+EOF
+)
+pruefe "~~~-Block mit \`\`\`" $'~~~\n```\n## keine Überschrift\n~~~\n- nachher' "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
+
+# 10. ````-Block: ein kürzerer Zaun und ein Zaun mit Text danach schließen ihn nicht.
+text=$(cat <<'EOF'
+## Abweichungen
+````
+```js
+## keine Überschrift
+```
+````
+- nachher
+## Zur Abnahme
+keine
+EOF
+)
+pruefe "\`\`\`\`-Block mit \`\`\`" $'````\n```js\n## keine Überschrift\n```\n````\n- nachher' \
+  "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
+
+# 11. Ein Zaun mit Text danach schließt einen offenen ```-Block nicht.
+text=$(cat <<'EOF'
+## Abweichungen
+```
+```js
+## keine Überschrift
+```
+- nachher
+## Zur Abnahme
+keine
+EOF
+)
+pruefe "\`\`\`js im offenen Block" $'```\n```js\n## keine Überschrift\n```\n- nachher' \
+  "$(abschnitt "Abweichungen" <<<"$text" | ohne_leer)"
+
+# 12. Eine Überschrift der Ebene 1 beendet einen Abschnitt der Ebene 2; als Abschnitt zählt sie nie.
+text=$(cat <<'EOF'
+## Nicht geprüft
+keine
+# Anhang
+- kein Eintrag
+EOF
+)
+pruefe "Ebene 1 beendet" "keine" "$(abschnitt "Nicht geprüft" <<<"$text" | ohne_leer)"
+pruefe "Ebene 1 kein Abschnitt" "__FEHLT__" "$(abschnitt "Anhang" <<<"$text")"
+
 exit $fehler
