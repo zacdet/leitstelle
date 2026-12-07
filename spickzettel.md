@@ -16,7 +16,7 @@ Picker prüfen: das Modell aus `lokal.md` (z. B. Opus 5.5), Effort high.
 | --- | --- | --- | --- |
 | 1 | `/leitstelle <Spec-TICKET, Tickets oder Idee>` | Leitstelle | Sie startet eine Erkundung oder je freiem Ticket einen Trupp. |
 | 2 | Den Einsatzauftrag beantworten: `ja` oder Antworten zu den Nummern | Leitstelle | Zielbild, Abnahmekriterien und deine Fragen auf einer Seite. Die Leitstelle gibt die Antwort an die Erkundung; Spec und Tickets entstehen. Kleine Einsätze ohne offene Frage laufen ohne Halt. |
-| 3 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. Steht in `lokal.md` „Merge mit Jev“ für das Repo, merged die Leitstelle kleine PRs ohne Signale selbst, wenn Jev zustimmt; `stopp` setzt das aus, `Jev weiter` schaltet es wieder an. |
+| 3 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. Spielt der Merge eines PRs Datenbank-Änderungen ein, sagt das die Merge-Zeile, und er braucht immer `merge <TICKET>`. Steht in `lokal.md` „Merge mit Jev“ für das Repo, merged die Leitstelle kleine PRs ohne Signale selbst, wenn Jev zustimmt; `stopp` setzt das aus, `Jev weiter` schaltet es wieder an. |
 | 4 | Abnahme: `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen | Leitstelle | Kommt, wenn der Einsatz fertig ist: höchstens fünf Ausnahmen und wie du es ausprobierst. Du antwortest im Chat der Leitstelle; Linear nur zum Nachlesen. Offene Punkte landen im Sammel-Ticket, Nacharbeit wird ein neues Ticket. |
 | 5 | Vorschläge wählen („1–3 umsetzen“) | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
 | 6 | „Ja“ zum Einrücken | Leitstelle | Erst nach der Abnahme und, bei einer Spec, der Nachbesprechung. Sessions werden archiviert, Branches gelöscht. |
@@ -25,6 +25,8 @@ Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf d
 
 - `weiter`: Abgleich wiederholen, wenn etwas hängen geblieben scheint, oder nachdem du doch in einer
   Untersession geantwortet hast.
+- `stopp` in einem Repo, dessen Regeln Pushes an dein Stopp-Wort binden: Die Trupps pushen und
+  taggen nicht mehr. `weiter frei` gibt Push und Tag wieder frei.
 - Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
   oder später aufhören (Schwelle: 5-Stunden-Limit, Schwelle Woche: Wochenlimit).
