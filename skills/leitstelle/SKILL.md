@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | später <TICKET> | nachweis <TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -118,6 +118,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   gescheitert …“: Das Nacharbeits-Ticket nennt dann das Einsatz-Ticket dieses Tickets.
 - **`nachweis <TICKET>`:** fordert den Nachweis neu an (Schritt 4), etwa nach „Nachweis
   gescheitert …“ und einer Behebung.
+- **`nachweis <TICKET> gesehen`:** nur, wenn der jüngste Nachweis-Kommentar (Schritt 4) „Nachweis
+  offen …“ ist: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
+  (<Wortlaut>)“, weiter mit Schritt 4. Sonst Antwort „kein Nachweis offen“.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
 - **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an, setzt es ihn für die ganze
   Leitstelle aus: Kommentar „Merge mit Jev ausgesetzt (<Zeitpunkt>)“ an jedes alarmierte Einsatz-
@@ -231,8 +234,8 @@ angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“,
 - „erbracht“: `Done`.
 - „gescheitert“: steht unter „Wartet auf dich“, bis der Mensch `nachweis <TICKET>` schreibt (etwa
   nach einer Behebung).
-- „offen“ (Deploy-Stand nicht prüfbar, `gemeinsam.md`): steht unter „Wartet auf dich“ mit ➡️
-  selbst nachsehen, dann `nachweis <TICKET>`; kein Fehlschlag.
+- „offen“ (`gemeinsam.md`, **Deploy-Stand**): kein Fehlschlag; steht unter „Wartet auf dich“
+  (Schritt 8).
 
 Tickets, die es blockiert, sind schon mit dem Merge frei (Begriffe).
 
@@ -362,6 +365,8 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
   - „Nachweis gescheitert …“: Link zum Kommentar, ➡️ `nacharbeit <TICKET>: <was zu beheben ist>`
     (**Eingabe**), nach dem Merge ihres PRs `nachweis <TICKET>`; lag es nur am Deploy, gleich
     `nachweis <TICKET>`.
+  - „Nachweis offen …“: Link zum Kommentar, ➡️ selbst live nachsehen, dann `nachweis <TICKET>
+    gesehen`; oder `nachweis <TICKET>` für einen neuen Versuch.
   - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;

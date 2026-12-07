@@ -40,7 +40,8 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
 - Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
 - Binden die Regeln eines Repos `Done` an Deploy und Live-Prüfung, prüft der Trupp nach dem Merge
   nur lesend nach (Nachweis); `Done` kommt danach. Braucht er dafür eine Anmeldung, fragt er dich.
-  Ist der Nachweis gescheitert, fordert `nachweis <TICKET>` ihn nach der Behebung neu an.
+  Ist der Nachweis gescheitert, fordert `nachweis <TICKET>` ihn nach der Behebung neu an. Steht
+  „Nachweis offen“ (Deploy nicht prüfbar): selbst live nachsehen, dann `nachweis <TICKET> gesehen`.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
   oder später aufhören (Schwelle: 5-Stunden-Limit, Schwelle Woche: Wochenlimit).
 - Läuft Claude auf einem Server (SSH) und soll im Browser nachsehen: Chrome mit „Claude in Chrome“

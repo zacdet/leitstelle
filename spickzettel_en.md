@@ -41,7 +41,8 @@ to you have the same form; only questions you answer by number carry a number (j
 - When the Leitstelle shows a card for a start: click it. The app allows starts only on your word.
 - If a repo's rules tie `Done` to deploy and a live check, the Trupp checks read-only after the merge
   (Nachweis); `Done` comes after that. If it needs a login for that, it asks you. If the check
-  failed, `nachweis <TICKET>` requests it again after the fix.
+  failed, `nachweis <TICKET>` requests it again after the fix. If it says "Nachweis offen" (deploy
+  not checkable): look at it live yourself, then type `nachweis <TICKET> gesehen`.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
   later (Schwelle: 5-hour limit, Schwelle Woche: weekly limit).
 - If Claude runs on a server (SSH) and should look at something in a browser: connect Chrome with

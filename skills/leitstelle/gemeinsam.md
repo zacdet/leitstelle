@@ -206,26 +206,50 @@ Menschen; fehlt **Jev**, gibt es Jev nicht.
 ## Deploy-Stand
 
 Vor jeder Sichtprüfung nach einem Merge (Abnahme, Nachweis) belegen, dass der Merge-Commit live ist
-(`gh pr view <n> --json mergeCommit --jq .mergeCommit.oid`), in dieser Folge:
+(`gh pr view <n> --json mergeCommit,mergedAt`). Ein Commit **enthält den Merge**, wenn er der
+Merge-Commit ist oder nach `git fetch origin <Default-Branch>` `git merge-base --is-ancestor
+<Merge-SHA> <sha>` Exit 0 gibt. Belege in dieser Folge:
 
-1. **GitHub:** ein erfolgreicher Deploy-Lauf (`gh run list --commit <sha> --json
-   workflowName,event,status,conclusion`, der Workflow, der laut Repo-Regeln deployt), ein
-   Deployment mit jüngstem Status `success` (`gh api "repos/{owner}/{repo}/deployments?sha=<sha>"`)
-   oder ein erfolgreicher Commit-Status eines Deploys (`gh api
-   repos/{owner}/{repo}/commits/<sha>/status`), für den Merge-Commit oder einen späteren Commit, der
-   ihn enthält (nach `git fetch origin <Default-Branch>`: `git merge-base --is-ancestor <Merge-SHA>
-   <sha>`).
+1. **GitHub,** je an einem Commit, der den Merge enthält:
+   - **Deploy-Lauf** des Workflows, der laut Repo-Regeln deployt: `gh run list --commit <sha> --json
+     databaseId,workflowName,event,status,conclusion`. Das Urteil geben die Deploy-Jobs, die die
+     Repo-Regeln nennen (`gh run view <id> --json jobs`), sonst alle Jobs, nie das Gesamtergebnis
+     des Laufs. Endet der Lauf `cancelled` (ein späterer Merge hat ihn in seiner Concurrency-Gruppe
+     abgelöst), gilt der nächste abgeschlossene Lauf desselben Workflows, dessen Commit den Merge
+     enthält (`gh run list --workflow <Datei> --branch <Default-Branch> --json
+     databaseId,headSha,status,conclusion`).
+   - **Deployment** der Umgebung, die die Repo-Regeln nennen: `gh api
+     "repos/{owner}/{repo}/deployments?sha=<sha>"`; sein Stand ist sein jüngster Status (`gh api
+     repos/{owner}/{repo}/deployments/<id>/statuses --jq '.[0].state'`).
+   - **Commit-Status** eines Deploys: `gh api repos/{owner}/{repo}/commits/<sha>/statuses`, nur
+     Einträge, deren `context` zu einem Deploy gehört, je `context` der jüngste.
+
+   Stand: `success` bzw. grüne Deploy-Jobs heißt live; `queued`, `waiting`, `in_progress`,
+   `pending` heißt „Deploy läuft“; `failure`, `error` bzw. ein roter Deploy-Job heißt rot. Kein
+   solcher Lauf, kein Deployment und kein Deploy-Status ist kein Signal, ebenso der kombinierte
+   Status (`commits/<sha>/status`) `pending` mit `total_count: 0`.
 2. **Endpunkt:** Nennt die Repo-Doku einen Versions- oder Commit-Endpunkt der App, zeigt er den
    Merge-Commit oder einen späteren, der ihn enthält.
-3. **Sonst:** die Sichtprüfung einige Male über einige Minuten wiederholen (etwa alle zwei Minuten,
-   bis zu zehn Minuten), bis die Änderung zu sehen ist, und beim Ergebnis „Deploy-Stand nicht
-   prüfbar“ vermerken.
+3. **Sonst** (kein Signal nach 1 oder 2): „Deploy-Stand nicht prüfbar“. Eine Sichtprüfung zählt dann
+   erst ab zehn Minuten nach `mergedAt`.
 
-Gibt es ein Signal nach 1 oder 2, entscheidet es: läuft der Deploy noch, warten bzw. „Deploy läuft“;
-ist er rot, ist das das Ergebnis, mit Link. Weg 3 gilt nur ohne jedes Signal.
+Ein Signal nach 1 oder 2 entscheidet; rot ist das Ergebnis, mit Link. Solange der Deploy-Stand
+unbekannt ist, ist eine Sichtprüfung, die die Änderung nicht zeigt, kein Fehlschlag: Sie heißt
+„Deploy-Stand nicht prüfbar, Änderung nicht gesehen“ und bleibt offen.
 
-Solange der Deploy-Stand unbekannt ist, ist eine Prüfung, die die Änderung nicht zeigt, kein
-Fehlschlag: Sie heißt „Deploy-Stand nicht prüfbar, Änderung nicht gesehen“ und bleibt offen.
+**Wer wartet:**
+
+- **Abnahme** wartet nie (die Leitstelle hat keine Hintergrundarbeit und keinen Wecker). Läuft der
+  Deploy, oder ist er nicht prüfbar und `mergedAt` jünger als zehn Minuten, steht jeder
+  Schritt, der den Deploy braucht, ungeöffnet da: „nicht angesehen: Deploy läuft“ bzw. „nicht
+  angesehen: Deploy-Stand nicht prüfbar, gemergt <hh:mm>“. Sonst genau eine Sichtprüfung je Schritt.
+- **Nachweis** wartet im Vordergrund: auf einen Deploy-Lauf mit `gh run watch <id>`, auf ein
+  Deployment oder einen Commit-Status mit einer `until`-Schleife, die den Stand alle 30 Sekunden
+  abfragt, bei Weg 3 mit einer `until`-Schleife bis zehn Minuten nach `mergedAt` (`until [
+  "$(date +%s)" -ge <Ziel> ]; do sleep 30; done`), je im Bash-Aufruf mit dem größten Timeout, bei
+  Ablauf erneut, insgesamt höchstens 30 Minuten. Verweigert die Umgebung das Warten im Vordergrund:
+  dieselbe Schleife mit `Monitor`, Zug mit `LAGEMELDUNG` beenden; ihr Ende weckt die Session.
+  Danach eine Sichtprüfung.
 
 ## Worktree
 

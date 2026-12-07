@@ -115,9 +115,11 @@ If Claude runs on a server you reach over SSH from the desktop app, say so in `l
 To let them look at a deployed page (for example during acceptance), connect Chrome on your computer with
 the "Claude in Chrome" extension. Sessions check for its tools themselves; without them, the page lists
 the steps for you to try. Before looking after a merge, a session confirms the merge commit is live (a
-GitHub deploy run, deployment or status, or a version endpoint named in the repo docs); where nothing
-shows that, it retries for a few minutes and notes "Deploy-Stand nicht prüfbar" instead of reporting a
-failure.
+GitHub deploy run, deployment or status, or a version endpoint named in the repo docs). Where nothing
+shows that, it notes "Deploy-Stand nicht prüfbar" instead of reporting a failure: the acceptance page
+never waits and marks a step it could not look at yet with the merge time, while the live check after
+the merge (Nachweis) waits ten minutes before looking. If that check stays open, look yourself and type
+`nachweis <TICKET> gesehen`.
 
 ### Optional: hand-over before the merge (Übergabe)
 
