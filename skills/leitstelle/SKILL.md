@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -26,7 +26,8 @@ Auf die CI wartet der Trupp.
 - **Alarm:** was der Mensch in diesem Chat genannt hat (Spec, Tickets, Idee). Nur das wird
   gestartet. Andere Tickets mit `ready-for-agent` erscheinen im Lagebild als Hinweis.
 - **Frei:** ein alarmiertes Ticket mit `ready-for-agent`, dessen Blocker alle `Done` oder `Canceled`
-  sind, das nicht auf `In Progress`, `In Review` oder `Done` steht und zu dem keine Untersession läuft.
+  sind (in einem Repo mit Nachweis zählt ein Blocker schon, sobald sein PR gemergt ist), das nicht
+  auf `In Progress`, `In Review` oder `Done` steht und zu dem keine Untersession läuft.
 - **Bereitstellung:** freie Tickets, die auf Platz, Last oder Verbrauch warten.
 - **Wahrheit:** der Tracker (Status, Blocker, Assignee), dazu `gh` für PRs und `list_sessions` für
   Sessions. Die Leitstelle führt keine eigene Liste. Meldungen von Untersessions sind Behauptungen,
@@ -43,6 +44,15 @@ Auf die CI wartet der Trupp.
   höchstens mit dem Modell der Leitstelle. Läuft die Leitstelle auf einem anderen Modell als diesem
   Wert, steht das im ersten Lagebild unter „Wartet auf dich“. Modell oder Effort einer laufenden
   Untersession ändert die Leitstelle nur auf das Wort des Menschen.
+- **Übergabe:** Der Mensch prüft die offenen PRs eines Einsatzes vor dem Merge und übergibt sie an
+  den, der merged. Sie gilt in den Repos der Zeile „Übergabe“ in `lokal.md` (Abschnitt
+  „Leitstelle“) und in jedem Repo, in dem das Konto der Sessions nicht mergen darf (**fremder
+  Merge**, Schritt 2). Die Übergabe eines PRs ist **aktuell**, solange sein Kopf (`headRefOid`) der
+  aus ihrem Kommentar „Übergabe: geprüft am Kopf <sha> …“ ist, sonst **veraltet**. Seite und
+  Antworten: `abnahme.md`, Abschnitt **Übergabe**.
+- **Nachweis:** die Live-Prüfung nach Merge und Deploy durch den Trupp (`umsetzen nachweis`). Sie
+  gilt in Repos, deren Regeln `Done` an Deploy und Live-Prüfung binden (Schritt 2); dort setzt die
+  Leitstelle `Done` erst nach dem Nachweis (Schritt 4).
 
 ## Jeder Zug
 
@@ -69,9 +79,13 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
   denselben Abgleich. Die Nachbesprechung setzt sie selbst um: Es startet kein Trupp dazu. Ein
   Dauerauftrag der Spec deckt sie nicht.
-- **`merge <TICKET>`** oder **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. Freie Wörter mit
-  derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
-  zurückfragen.
+- **`merge <TICKET>`**, **`merge <TICKET> ohne Übergabe`** oder **`merge alle <Spec-TICKET>`:**
+  Abschnitt **Merge**. Freie Wörter mit derselben Absicht („alles nacheinander mergen“) vor dem
+  Merge einmal als `merge alle <Spec>` zurückfragen.
+- **`übergeben <TICKET>`:** `abnahme.md`, Abschnitt **Übergabe**, Antwort.
+- **`nacharbeit <TICKET>: <Text>`** (oder freie Worte mit dieser Absicht): Ist der PR des Tickets
+  offen, `abnahme.md`, Abschnitt **Übergabe**, Antwort (Nacharbeit vor dem Merge). Sonst ist es
+  Nacharbeit zu einer Abnahme (nächste Zeile).
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
 - **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an, setzt es ihn für die ganze
   Leitstelle aus: Kommentar „Merge mit Jev ausgesetzt (<Zeitpunkt>)“ an jedes alarmierte Einsatz-
@@ -93,10 +107,13 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Nacharbeits-Ticket die Kommentare: Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag
   v<n>“ wartet auf den Menschen. **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein
   „Abgenommen …“ trägt und dessen Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done`
-  sind.
+  sind. In einem Repo mit Übergabe: je Einsatz, ob die Übergabe fällig ist (`abnahme.md`,
+  **Übergabe**), und je offenem PR mit Übergabe, ob sie veraltet ist. In einem Repo mit Nachweis:
+  je gemergtem PR, ob am Ticket „Nachweis angefordert …“ und „Nachweis erbracht …“ stehen.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
   `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
-- PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand.
+- PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand,
+  Kopf (`headRefOid`), in einem Repo mit Übergabe auch `reviewDecision` und `reviews`.
   Ein PR gehört zur Leitstelle, wenn die Kennung eines alarmierten Tickets im Branch oder im Titel
   steht. Nachziehen, Dauerauftrag und Merge mit Jev betrachten nur solche PRs; fremde PRs übergeht
   die Leitstelle. Trägt einer ihrer offenen PRs `autoMergeRequest` (`gh pr view <n> --json
@@ -111,17 +128,35 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
     (`git show origin/<Default-Branch>:.github/workflows/<Datei>`, samt der Workflows, die sie per
     `uses:` einbinden), dazu die Repo-Regeln. Festhalten, ob ein Merge deployt und ob er
     Datenbank-Änderungen einspielt (`db push`, Migrationen), und für welche Pfade.
+  - **Erreicht ein Merge Kunden:** ja, wenn das Repo vom Default-Branch auf Produktion deployt,
+    automatisch (Push-Workflow mit Produktionsziel) oder über regelmäßige Release-Tags von ihm
+    (Workflows mit Auslöser `push: tags`, Release-Doku in den Repo-Regeln).
+  - **Nachweis:** Binden die Repo-Regeln `Done` an Deploy und Live-Prüfung (etwa
+    `docs/agents/issue-tracker.md` oder ein Abschluss-Dokument, auf das sie verweisen), gilt
+    Nachweis für das Repo.
+  - **Merge-Rechte:** `gh api repos/{owner}/{repo} --jq .permissions`. Ist keins von `push`,
+    `maintain`, `admin` `true`: fremder Merge, Übergabe an; einmal unter „Wartet auf dich“:
+    „Übergabe an für <owner/repo>: Konto <Konto> darf dort nicht mergen, gemergt wird von
+    anderen.“ <Konto> ist das Konto der Sessions: `gh api user --jq .login`.
   - **Selbst-Merge:** Hat das Repo einen aktiven Workflow (`gh workflow list --json name,path,state`,
     `state` ist `active`), dessen Inhalt PRs merged (`gh pr merge`, `pulls/<n>/merge`,
     `enablePullRequestAutoMerge`), steht unter „Wartet auf dich“: „Workflow <Name> merged PRs
     selbst; Trupp-PRs können ohne dein Wort gemergt werden.“ Sonst ändert sich nichts.
+- **Einmal je Abgleich und Repo,** nur wenn dort ein offener PR der Leitstelle wartet: **Belebt**
+  ist das Repo, wenn in den letzten 24 Stunden mehr als 10 PRs anderer Konten in den Default-Branch
+  gemergt wurden: `gh pr list --state merged --base <Default-Branch> --search "merged:>=<Zeit>"
+  --limit 100 --json author --jq '[.[] | select(.author.login != "<Konto>")] | length'`, mit
+  `<Zeit>` aus `jq -rn 'now - 86400 | todate'`. Im Lagebild steht einmal, sobald es belebt ist,
+  „<owner/repo> belebt (<n> fremde Merges in 24 h): Merge-Bedingung 2 auf Dateiebene“, und einmal,
+  sobald es das nicht mehr ist, „<owner/repo> nicht mehr belebt“.
 
 ### 3. Dauerauftrag und Merge mit Jev
 
 Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets seiner Spec gegen
 die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt, außer PRs, deren Merge einen
-Datenbank-Push auslöst (**Merge mit Datenbank-Push** im Abschnitt **Merge**). Was sie nicht
-erfüllt, steht im Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und
+Datenbank-Push auslöst (**Merge mit Datenbank-Push** im Abschnitt **Merge**), und PRs ohne
+aktuelle Übergabe, wo sie gilt (**Merge mit Übergabe**). Was sie nicht erfüllt, steht im Lagebild
+mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und
 nicht ausgesetzt: jeden übrigen offenen, grünen PR eines alarmierten Tickets danach prüfen
 (Abschnitt **Merge**).
 Ausgesetzt ist er, wenn der jüngste Kommentar „Merge mit Jev ausgesetzt …“ bzw. „… wieder an …“
@@ -133,11 +168,20 @@ dort, dessen Merge scheiterte, wartet auf `merge <TICKET>`.
 ### 4. Einsatzende
 
 Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist: Abschluss nach den Repo-Regeln (Ticket
-`Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Ist das letzte Unterticket einer Spec
-`Done`: Spec ebenso schließen. Je Einsatz-Ticket mit fälliger Abnahme (Schritt 2): Fehlt ein
-Kommentar „Abnahme vorgelegt …“ nach dem letzten „Nacharbeit statt Abnahme“,
-`~/.claude/leitstelle/skills/leitstelle/abnahme.md` lesen und ihr folgen. Sonst steht die Abnahme
-im Lagebild als eine Zeile mit Link.
+`Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Das gilt auch für einen PR, den andere
+gemergt haben.
+
+Gilt im Repo **Nachweis**, wartet `Done` darauf: Fehlt am Ticket „Nachweis angefordert …“, dort
+„Nachweis angefordert (<Zeitpunkt>): #<n> gemergt als <Merge-SHA>, <PR-Link>“ kommentieren und per
+`SendMessage` an den Trupp des Tickets: „Rufe `umsetzen nachweis <TICKET>` auf.“ Läuft keine
+Session des Tickets mehr: Trupp nach `auftrag.md` mit `nachweis <TICKET>` starten (Schritt 6).
+Steht „Nachweis erbracht …“ am Ticket: `Done`. „Nachweis gescheitert …“ geht unter „Wartet auf
+dich“. Tickets, die es blockiert, sind schon mit dem Merge frei (Begriffe).
+
+Ist das letzte Unterticket einer Spec `Done`: Spec ebenso schließen. Je Einsatz-Ticket mit fälliger
+Abnahme (Schritt 2): Fehlt ein Kommentar „Abnahme vorgelegt …“ nach dem letzten „Nacharbeit statt
+Abnahme“, `~/.claude/leitstelle/skills/leitstelle/abnahme.md` lesen und ihr folgen. Sonst steht die
+Abnahme im Lagebild als eine Zeile mit Link.
 
 Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
 leer ist.
@@ -166,6 +210,12 @@ Nach jedem Merge für jeden offenen PR eines alarmierten Tickets (Kennung im Bra
 zweite Merge-Bedingung prüfen (Abschnitt **Merge**). Nur wer sie verletzt, bekommt per
 `SendMessage`: „Rufe `umsetzen nachziehen` auf: der Default-Branch hat sich bewegt (<TICKET>
 gemergt).“ `mergeable` `UNKNOWN` ist keine Verletzung (Abschnitt **Merge**).
+
+In einem Repo mit Übergabe geht in jedem Abgleich jedes Review mit `state` `CHANGES_REQUESTED` an
+einem solchen PR, dessen ID noch in keinem Kommentar „Nacharbeit vor dem Merge …“ am Ticket steht,
+an den Trupp: Kommentar am Ticket „Nacharbeit vor dem Merge (<Zeitpunkt>): Review <ID> von <login>,
+<Link>“, dann die Nachricht an den Trupp wie bei **Nacharbeit vor dem Merge** (`abnahme.md`,
+**Übergabe**, Antwort).
 
 ### 6. Starten
 
@@ -229,13 +279,22 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
     „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
     (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“, „Jev: nicht gesendet
     (<Grund>)“). Löst sein Merge einen Datenbank-Push aus, steht dabei die Zeile aus **Merge mit
-    Datenbank-Push** (Abschnitt **Merge**).
+    Datenbank-Push** (Abschnitt **Merge**). In einem Repo mit Übergabe steht der PR hier erst mit
+    aktueller Übergabe, als „übergeben @<sha>, `merge <TICKET>`“, vorher unter „Läuft“ als „wartet
+    auf die Übergabe“; bei fremdem Merge steht er auch danach unter „Läuft“, als „übergeben
+    @<sha>, merged durch andere“.
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
+  - Übergabe fällig: beim ersten Mal die Seite aus `abnahme.md`, **Übergabe**, danach eine Zeile
+    mit Link, bis jeder PR der Seite eine aktuelle Übergabe trägt. Je PR mit veralteter Übergabe:
+    „Übergabe veraltet (#<n>, seit <sha>)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
+  - „Nachweis gescheitert …“: Link zum Kommentar.
   - Nachbesprechung vorgelegt: „Vorschläge wählen“.
 - **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
-  auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist.
+  auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;
+  „Nachweis <TICKET>: wartet auf Deploy bzw. Prüfung“ zwischen „Nachweis angefordert“ und
+  Ergebnis.
 - **Fertig:** seit dem letzten Lagebild abgeschlossen; mit Jev gemergte PRs mit „mit Jev gemergt
   (noul <p>)“.
 
@@ -256,7 +315,17 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
   Änderungen (etwa Migrationsdateien), dann deckt `merge <TICKET>` für diesen PR auch diesen Push
   (Vorbehalt 3). Ein Dauerauftrag und Merge mit Jev decken solche PRs nie: Sie warten auf
   `merge <TICKET>`. Jede Zeile zu einem solchen PR im Lagebild nennt das, samt dem Deploy, der den
-  Push trägt: „Merge = Datenbank-Push auf <Umgebung> (<Workflow>), braucht `merge <TICKET>`“.
+  Push trägt: „Merge = Datenbank-Push auf <Umgebung> (<Workflow>), braucht `merge <TICKET>`“, bei
+  fremdem Merge „…, merged durch andere“.
+- **Merge mit Übergabe:** In einem Repo mit Übergabe gilt zusätzlich zu den drei Bedingungen unten:
+  Der PR hat eine aktuelle Übergabe. Das gilt für `merge <TICKET>`, den Dauerauftrag und Merge mit
+  Jev. Fehlt sie oder ist sie veraltet, lautet die Antwort auf `merge <TICKET>`: „erst
+  `übergeben <TICKET>`, oder `merge <TICKET> ohne Übergabe`“. **`merge <TICKET> ohne Übergabe`**
+  ist das ausdrückliche Wort, genau diesen PR einmal ohne Übergabe zu mergen; die drei Bedingungen
+  gelten weiter.
+- **Fremder Merge:** Dort merged die Leitstelle nie. Jedes `merge …` bekommt die Antwort „merged
+  durch andere“; Dauerauftrag und Merge mit Jev entfallen. Den Merge sieht der Abgleich (PR-Zustand
+  `MERGED`) und macht mit Schritt 4 weiter.
 - **Merge mit Jev:** Die Zeile „Merge mit Jev“ in `lokal.md` (Abschnitt **Jev**) ist das Wort des
   Menschen vorab, für die Repos (`owner/repo`), die sie nennt, ab dem Wert, den sie je Repo nennt.
   Die Leitstelle ändert sie nie, auch nicht auf Bitte im Chat; `stopp` setzt sie aus (**Eingabe**).
@@ -264,10 +333,10 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
   gilt:
   - Die Regeln des Repos oder des Rechners binden den Merge nicht an das Wort des Menschen. Tun sie
     es, ist die Zeile für dieses Repo ohne Wirkung; das steht einmal im Lagebild.
-  - Der Merge erreicht keine Kunden (kein Deploy auf Produktion) und das Ticket gehört zu einem
-    Einsatz, dessen Einsatzauftrag beantwortet ist; Tickets einer Nachbesprechung nie. Ein PR, der
-    eine Leitplanke oder ein Tor berührt (Vorbehalte 5 und 6 in `gemeinsam.md`), nie, auch wenn das
-    Skript ihn durchließe.
+  - Der Merge erreicht keine Kunden („Erreicht ein Merge Kunden“ in Schritt 2 ist nein), und das
+    Ticket gehört zu einem Einsatz, dessen Einsatzauftrag beantwortet ist; Tickets einer
+    Nachbesprechung nie. Ein PR, der eine Leitplanke oder ein Tor berührt (Vorbehalte 5 und 6 in
+    `gemeinsam.md`), nie, auch wenn das Skript ihn durchließe.
   - `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh merge <owner/repo> <n> <Wert>` endet mit 0,
     und seine letzte Zeile lautet `noul=<p> ab=<Wert> ja kopf=<sha>`. Das Skript fragt Jev nur, wenn
     `abnahme.sh --offen` die Stufe `auto` gibt (keine Signale, keine Pfade für volle Abnahme, nur
@@ -310,6 +379,12 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
      --jq '.files as $f | if ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename,
      (.previous_filename // empty)) end'`. Bei Umbenennungen zählen beide Pfade.
      Ohne diese CI gilt stattdessen `compare/<Default-Branch>...<PR-Branch> --jq .behind_by` ist `0`.
+     In einem **belebten** Repo (Schritt 2) gilt statt beidem die Dateiebene: `MERGEABLE`, und
+     keine Datei überschneidet sich. Überschneidung: ein Pfad in beiden Listen (`comm -12` über die
+     sortierten Listen), ein Pfad des Ziels unter `supabase/functions/_shared/` oder
+     `supabase/migrations/` bei einem Pfad des PRs unter `supabase/functions/` (Regel aus dem Kopf
+     von `paket.sh`), oder „(unvollständig)“ in der Liste des Ziels. Gemeinsame Pakete sind dort nur
+     eine Hinweiszeile in der Merge-Zeile: „gleiches Paket: <Pakete>“.
    - Jede Prüfung, die die Spec verlangt und die CI nicht fährt, steht mit Ausgabe im PR-Text.
      Meldet der PR eine solche Prüfung als lokal ungeprüft, geht er unter „Wartet auf dich“. Diese
      Bedingung gilt auch unter dem Dauerauftrag für jeden PR einzeln.

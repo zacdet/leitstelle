@@ -30,6 +30,18 @@ direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:
 - **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ und „Jev zu … ja“ an den Tickets des
   Einsatzes und an den Tickets aus „Nacharbeit statt Abnahme“.
 
+**Nach einer Übergabe** (jeder gemergte PR des Einsatzes trägt „Übergabe: geprüft am Kopf <sha> …“,
+Abschnitt **Übergabe**) prüft die Abnahme nur noch:
+
+- (a) was zwischen diesem <sha> und dem Kopf beim Merge (`headRefOid` des gemergten PRs) dazukam,
+  ermittelt wie unter **Übergabe**, Material,
+- (b) die Kriterien „erst nach dem Deploy prüfbar“, die die Übergabe nicht ausprobiert hat (ihre
+  Zeile „<was ausprobiert wurde>“).
+
+Sind (a) und (b) leer: ohne Seite und ohne Frage Kommentar am Einsatz-Ticket „Abgenommen über die
+Übergabe @<sha>, seither unverändert“ (mehrere PRs: „Abgenommen über die Übergabe #<n> @<sha>,
+#<m> @<sha>, seither unverändert“). Sonst zeigt die Seite nur (a) und (b).
+
 ## 2. Seite
 
 Eine Seite unter „Wartet auf dich“, erste Zeile `Abnahme <TICKET>: <Zielbild in einem Satz>`.
@@ -49,9 +61,9 @@ Nacharbeit, die seit der letzten Seite fertig wurde, steht mit ihren PRs darin:
 2. **So probierst du es aus:** die Kriterien „erst nach dem Deploy prüfbar“ als höchstens drei
    Schritte mit Adresse. Ist der Deploy nicht belegt: „Deploy nicht geprüft“. Ist ein Browser
    verbunden (`gemeinsam.md`, **Umgebung und Jev**): jeden Schritt, der nur Ansehen verlangt, vor
-   dem Vorlegen selbst öffnen und nennen, was zu sehen war („im Browser gesehen: …“). Ein Schritt,
-   der Daten ändert oder eine Anmeldung braucht: „ändert Daten bzw. braucht Anmeldung, nicht
-   angesehen“.
+   dem Vorlegen selbst öffnen und nennen, was zu sehen war („im Browser gesehen: …“), auch in einem
+   Tab, in dem der Mensch schon angemeldet ist. Ein Schritt, der Daten ändert oder eine Anmeldung
+   verlangt: „ändert Daten bzw. braucht Anmeldung, nicht angesehen“.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 4. Schlusszeile: „Antwort hier im Chat, Linear nur zum Nachlesen: `abgenommen <TICKET>`,
    `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen.“
@@ -78,3 +90,70 @@ Danach Kommentar am Einsatz-Ticket: „Abnahme vorgelegt (<Zeitpunkt>): Ausnahme
 
 Fertig, wenn am Einsatz-Ticket „Abgenommen …“ steht. Bis dahin steht die Abnahme im Lagebild, und
 das Einrücken wartet.
+
+## Übergabe
+
+Der Mensch prüft offene PRs eines Einsatzes vor dem Merge und übergibt sie an den, der merged
+(`SKILL.md`, Begriffe). Nur in Repos mit Übergabe.
+
+**Fällig**, sobald ein offener PR des Einsatzes keine aktuelle Übergabe hat und jedes Ticket des
+Einsatzes (die Untertickets der Spec bzw. das eine Ticket) eines davon ist: gemergt, mit aktueller
+Übergabe, mit offenem PR nach Merge-Bedingung 1 (`SKILL.md`, **Merge**; `BLOCKED` reicht, wenn alle
+Prüfungen grün sind und `reviewDecision` `REVIEW_REQUIRED` ist), oder nur blockiert von Tickets des
+Einsatzes, die noch nicht gemergt sind. Steht schon „Übergabe vorgelegt …“ mit genau diesen Köpfen
+am Einsatz-Ticket, steht sie im Lagebild als eine Zeile mit Link.
+
+### Material
+
+Wie Abschnitt 1, mit diesen Unterschieden:
+
+- **PRs:** die offenen PRs des Einsatzes ohne aktuelle Übergabe.
+- **Signale:** `bash ~/.claude/leitstelle/skills/leitstelle/abnahme.sh --offen <owner/repo> <PR> …`.
+  Seine Zeilen „Kopf #<n>: <sha>“ sind die Köpfe der Seite.
+- **Veraltet:** Hatte ein PR schon eine Übergabe am Kopf <sha>, zählt für ihn nur das Neue bis zu
+  seinem heutigen Kopf <Kopf> (`headRefOid`), nach `git fetch origin pull/<n>/head` (geht auch nach
+  dem Merge): die eigenen Commits mit Diff (`git log --first-parent --no-merges -p <sha>..<Kopf>`),
+  und je Merge vom Default-Branch dazwischen (`git log --first-parent --merges --oneline
+  <sha>..<Kopf>`) eine Zeile „nachgezogen“ mit dem Kommentar „Nachgezogen …“ des Trupps am PR. Die
+  Seite ist dann kurz: Ausnahmen nur aus dem Neuen.
+
+### Seite
+
+Erste Zeile `Übergabe <TICKET>: <Zielbild in einem Satz>`, dann je PR `#<n> @<Kopf>`. Aufbau wie die
+Seite der Abnahme (Abschnitt 2, Punkte 1 bis 3, auch der Browser), mit diesen Unterschieden:
+
+- **So probierst du es aus** nimmt die Kriterien des Einsatzauftrags, die sich vor dem Merge
+  ausprobieren lassen, und läuft gegen das Preview-Deployment des PRs, falls das Repo eines hat:
+  `environment_url` des jüngsten Status aus `gh api "repos/{owner}/{repo}/deployments?sha=<Kopf>"
+  --jq '.[0].statuses_url'`, sonst ein Link aus `gh pr checks <n> --json name,link`, dessen Name
+  „preview“ enthält. Ohne Preview gegen den Dev-Server im Worktree des Trupps: Pfad (`git worktree
+  list`, Zeile mit dem PR-Branch), Dev-Befehl aus den Repo-Regeln bzw. `package.json`, Adresse mit
+  Port. Den Server startet der Mensch (die Leitstelle startet keine Hintergrundarbeit). Läuft die
+  Session laut `lokal.md` (Umgebung) per SSH auf einem Server, dazu: „Port-Weiterleitung nötig:
+  `ssh -L <Port>:localhost:<Port> <Rechner>`“.
+- Die Stufe aus dem Skript steht mit dem Zusatz „nur zur Messung“.
+- Schlusszeile: „Antwort hier im Chat: `übergeben <TICKET>` oder `nacharbeit <TICKET>: <Text>`.“
+
+Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @<Kopf>, …; Ausnahmen
+<n>, Stufe <Stufe>“.
+
+### Antwort
+
+- **`übergeben <TICKET>`** (Einsatz-Ticket: alle PRs der letzten Seite; ein anderes Ticket: nur sein
+  PR): je PR zuerst `headRefOid` gegen den Kopf der Seite prüfen. Hat er sich bewegt: für diesen PR
+  nichts schreiben und die Seite kurz neu vorlegen (Material, **Veraltet**). Sonst an den PR
+  (`gh pr comment <n> --body-file <Datei>`) und an sein Ticket: „Übergabe: geprüft am Kopf <sha>
+  (<gh-Konto>). <eine Zeile, was ausprobiert wurde>“, mit `gh api user --jq .login` als Konto und
+  der Zeile aus „So probierst du es aus“ bzw. den Worten des Menschen. Bei einer Spec dazu an die
+  Spec: „Übergabe: #<n> @<sha>, … (<gh-Konto>)“. Das Wort des Menschen ist die Zustimmung zu diesen
+  Kommentaren.
+- **`nacharbeit <TICKET>: <Text>`** bei offenem PR (**Nacharbeit vor dem Merge**, in jedem Repo,
+  auch ohne Übergabe): Kommentar am
+  Ticket „Nacharbeit vor dem Merge (<Zeitpunkt>): <Wortlaut>“, dann per `SendMessage` an den Trupp
+  des Tickets: „Rufe `umsetzen nacharbeit <TICKET>` auf.“ Läuft keine Session des Tickets mehr:
+  Trupp nach `auftrag.md` mit `nacharbeit <TICKET>` starten (`SKILL.md`, Schritt 6). Kein neues
+  Ticket; die Änderung landet im selben PR. Danach ist die Übergabe veraltet, und die Seite kommt
+  kurz wieder.
+
+Fertig, wenn jeder PR der Seite eine aktuelle Übergabe trägt. Wer merged, regelt `SKILL.md`,
+**Merge**.
