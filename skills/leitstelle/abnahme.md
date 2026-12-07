@@ -149,7 +149,10 @@ Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @
   den PR
   (`gh pr comment <n> --body-file <Datei>`) und an sein Ticket: „Übergabe: geprüft am Kopf <sha>
   (<gh-Konto>). <eine Zeile, was ausprobiert wurde>“, mit `gh api user --jq .login` als Konto und
-  der Zeile aus „So probierst du es aus“ bzw. den Worten des Menschen. Bei einer Spec dazu an die
+  der Zeile aus „So probierst du es aus“ bzw. den Worten des Menschen, darin Rollen statt Kunden-
+  und Mandantennamen wie im Einsatzauftrag. Enthält die Zeile danach noch einen Namen, auch einen
+  Eintrag aus `~/.config/leitstelle/sperrliste` (falls vorhanden; ohne Rücksicht auf
+  Groß-/Kleinschreibung, auch als Teil eines Worts), entfällt sie. Bei einer Spec dazu an die
   Spec: „Übergabe: #<n> @<sha>, … (<gh-Konto>)“. Das Wort des Menschen ist die Zustimmung zu diesen
   Kommentaren.
 - **`nacharbeit <TICKET>: <Text>`** bei offenem PR (**Nacharbeit vor dem Merge**, in jedem Repo,

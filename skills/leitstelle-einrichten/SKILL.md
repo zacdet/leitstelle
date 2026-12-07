@@ -24,9 +24,9 @@ Dann prüfen und je Prüfung Befehl und Ergebnis nennen:
   `arbeitsweise_en.md`) und `lokal.md`.
 - **Plugins:** In `~/.claude/settings.json` ist `mattpocock-skills` an und `superpowers` aus.
 - **Werkzeuge:** `git` und `jq`; `gh` mit `gh auth status`, wenn ein Repo GitHub nutzt.
-- **Merge-Rechte:** je GitHub-Repo der Tabelle `gh api repos/<owner/repo> --jq .permissions`. Sind
-  `push`, `maintain` und `admin` alle `false`, gilt dort die Übergabe von selbst (`leitstelle`,
-  Begriffe); das in Schritt 2 bei Frage 4 nennen.
+- **Rechte:** je GitHub-Repo der Tabelle `gh api repos/<owner/repo> --jq .permissions`. Sind
+  `push`, `maintain` und `admin` alle `false`, startet die Leitstelle dort nichts (`leitstelle`,
+  Schritt 2, Rechte); das in Schritt 2 bei Frage 2 nennen.
 - **`schwer`:** `command -v schwer`. Fehlt es, laufen schwere Befehle direkt; das ist kein Mangel.
 - **Umgebung:** `hostname`, ob die Session per SSH läuft (`$SSH_CONNECTION` gesetzt), und per
   `ToolSearch` die Werkzeuge `claude-in-chrome` und `computer-use`; gibt es `claude-in-chrome`, mit

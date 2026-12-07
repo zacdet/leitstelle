@@ -57,8 +57,8 @@ der Leitstelle lassen sich die Zahlen für die laufende Sitzung ändern (`Grenze
   Modell, das beim Start gerade im Picker der Leitstelle steht)
 - Übergabe: owner/kunden-app (Repos, in denen du offene PRs vor dem Merge prüfst und an den
   übergibst, der merged; hier, weil ein Merge Kunden erreicht: das Repo deployt per Release-Tag vom
-  Default-Branch auf Produktion. Repos, in denen das Konto der Sessions nicht mergen darf, gelten
-  von selbst. Fehlt die Zeile: nur diese)
+  Default-Branch auf Produktion. Repos, in denen ein Merge des Kontos der Sessions an den Rechten
+  scheiterte, gelten von selbst. Fehlt die Zeile: nur diese)
 
 ## Umgebung (optional)
 

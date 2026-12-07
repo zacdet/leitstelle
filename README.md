@@ -113,12 +113,13 @@ page says "Deploy nicht geprüft".
 ### Optional: hand-over before the merge (Übergabe)
 
 For repos where someone else merges or where a merge reaches customers, list them in `lokal.md`
-(section "Leitstelle", line "Übergabe: owner/repo, …"). Repos where your account may not merge get it
-automatically. Once every ticket of a job has a green PR, the Leitstelle shows a hand-over page; you try
+(section "Leitstelle", line "Übergabe: owner/repo, …"). A repo switches to it by itself once a merge by
+your account fails for lack of rights. In a repo where your account cannot push, the Leitstelle starts
+nothing. Once every ticket of a job has a green PR, the Leitstelle shows a hand-over page; you try
 the change (on the PR's preview deployment, or a local dev server) and answer `übergeben <TICKET>`. The
 Leitstelle then comments the checked head commit on each PR and ticket. A later push makes the hand-over
-stale, and the next page shows only what is new. Where others merge, the Leitstelle never merges and picks
-up after their merge.
+stale, and the next page shows only what is new. Where others merge, the Leitstelle never merges; after
+their merge or a review, type `weiter` and it picks up.
 
 ### Optional: Jev as a second opinion
 

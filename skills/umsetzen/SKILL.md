@@ -61,7 +61,8 @@ beheben. Ab hier löst ein Subagent den Zug aus: Die Meldung am Ende von **6. PR
 
 ## 6. PR
 
-Commit-Betreff nach Repo-Regel, Push, PR gegen den Default-Branch. Den Text mit
+Commit-Betreff nach Repo-Regel, Push, PR gegen den Default-Branch. Scheitert der Push an fehlenden
+Rechten: sofort **Meldung** `MAYDAY`, ohne Fork. Den Text mit
 `mattpocock-skills:pr` formen. Hat das Repo eine PR-Vorlage (`.github/pull_request_template*.md`
 oder `.github/PULL_REQUEST_TEMPLATE/`), ist sie das Gerüst: ihre Pflichtabschnitte ausfüllen, die
 Ausgaben der Prüfungen in ihren Prüf-Abschnitt, falls sie einen hat; danach die vier Abschnitte
