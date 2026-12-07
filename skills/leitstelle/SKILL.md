@@ -123,9 +123,10 @@ leer ist.
 
 ### 5. Nachziehen
 
-Nach jedem Merge für jeden offenen PR desselben Repos die zweite Merge-Bedingung prüfen (Abschnitt
-**Merge**). Nur wer sie verletzt, bekommt per `SendMessage`: „Rufe `umsetzen nachziehen` auf: der
-Default-Branch hat sich bewegt (<TICKET> gemergt).“
+Nach jedem Merge für jeden offenen PR eines alarmierten Tickets (Kennung im Branch oder Titel) die
+zweite Merge-Bedingung prüfen (Abschnitt **Merge**). Nur wer sie verletzt, bekommt per
+`SendMessage`: „Rufe `umsetzen nachziehen` auf: der Default-Branch hat sich bewegt (<TICKET>
+gemergt).“ `mergeable` `UNKNOWN` ist keine Verletzung (Abschnitt **Merge**).
 
 ### 6. Starten
 
@@ -232,7 +233,14 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 
 1. PR zum Ticket finden. Gemergt wird nur, wenn alle drei gelten; sonst den Stand nennen und nicht
    mergen:
-   - Der PR ist offen und die CI grün.
+   - Der PR ist offen und die CI grün: jede Prüfung aus einem Actions-Workflow grün (je Prüfung der
+     jüngste Lauf), und `gh pr view <n> --json mergeStateStatus` ist `CLEAN` oder `UNSTABLE`, nie
+     `BLOCKED` oder `DIRTY`. Ein roter Check, der nicht aus einem Actions-Workflow kommt (externe
+     App: leeres `workflow` in `gh pr checks <n> --json name,workflow,bucket`) und nicht required
+     ist, hält den Merge nicht auf; er steht in der Merge-Zeile als „externer Check rot: <Name>“.
+     Required sind die Kontexte aus `gh api repos/{owner}/{repo}/branches/<Default-Branch>/protection/required_status_checks
+     -q '.contexts[]'` und aus den Rulesets (`gh api repos/{owner}/{repo}/rules/branches/<Default-Branch>`);
+     ist keins davon lesbar, gelten alle als required.
    - Er verträgt sich mit allem, was seit seiner Basis gemergt wurde. Prüft die CI des Repos den
      Default-Branch nach jedem Push (Auslöser `push` in den Workflows), reicht: `gh pr view <n>
      --json mergeable` ist `MERGEABLE`, und kein Paket, das der PR ändert, wurde seit seiner Basis
@@ -249,6 +257,10 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
    - Jede Prüfung, die die Spec verlangt und die CI nicht fährt, steht mit Ausgabe im PR-Text.
      Meldet der PR eine solche Prüfung als lokal ungeprüft, geht er unter „Wartet auf dich“. Diese
      Bedingung gilt auch unter dem Dauerauftrag für jeden PR einzeln.
+
+   `UNKNOWN` bei `mergeable` oder `mergeStateStatus` ist kein Ergebnis: bis zu dreimal neu abfragen
+   (`gh pr view`). Bleibt es `UNKNOWN`, steht der PR im Lagebild mit „mergeable unbekannt“; er wird
+   nicht gemergt und bekommt kein Nachziehen.
 2. Mergen mit dem Befehl aus den Repo-Regeln. Erfüllen mehrere PRs alle drei Bedingungen und ändern
    sie verschiedene Pakete, alle in einem Bash-Aufruf mergen. Verlangt der Rechner für den Merge eine
    Freigabe im Dialog (Regel `ask` in den Settings): vorher eine Zeile an den Menschen und
