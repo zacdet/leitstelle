@@ -99,7 +99,7 @@ Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
    ```
 
    Zeile: „Jev: Empfehlung <p> · Gegenvariante <q>“ (aus `probabilities`) bzw. „Jev: nicht
-   erreicht“ (Ausgang 4) / „Jev: nicht gesendet (<Grund>)“ (Ausgang 2 oder 3). Die Zeilen
+   erreicht“ (Ausgang 4 oder 8) / „Jev: nicht gesendet (<Grund>)“ (Ausgang 2 oder 3). Die Zeilen
    `Frage:`, `Option`, `---` und `EOF` beginnen in der ersten Spalte. Jev ändert weder Frage noch Empfehlung
    (`gemeinsam.md`, **Umgebung und Jev**).
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur

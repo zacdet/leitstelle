@@ -181,7 +181,8 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
   - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
-    (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: nicht gesendet (<Grund>)“).
+    (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“, „Jev: nicht gesendet
+    (<Grund>)“).
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
@@ -217,7 +218,8 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
   - `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh merge <owner/repo> <n> <Wert>` endet mit 0,
     und seine letzte Zeile lautet `noul=<p> ab=<Wert> ja kopf=<sha>`. Das Skript fragt Jev nur, wenn
     `abnahme.sh --offen` die Stufe `auto` gibt (keine Signale, keine Pfade für volle Abnahme, nur
-    Dateien unter `apps/<x>/` oder `packages/<x>/`, keine Punktdatei, keine Umbenennung, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ leer, klein) und der
+    Quellcode unter `apps/<x>/{src,app,components,lib,pages}/` oder `packages/<x>/src/`, keine
+    Punktdatei, Konfiguration, Skripte oder Umbenennung, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ leer, klein) und der
     Kopf-Commit sich dabei nicht ändert.
 
   Jede Antwort Jevs kommt sofort, vor jedem weiteren Schritt, als Kommentar ans Ticket: „Jev zu

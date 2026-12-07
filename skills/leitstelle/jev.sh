@@ -33,9 +33,10 @@
 # Ausgabe: JSON der Antworten auf stdout; bei merge danach die Zeile
 #   „noul=<p> ab=<ab> ja|nein kopf=<sha>“.
 # Exit: 0 Antwort (merge: Zeile „… ja …“ ausgegeben), 2 Aufruf, 3 nicht gesendet (Grund auf stderr),
-#       4 Jev nicht erreicht, 5 merge: Tor zu (Stufe nicht auto, Kopf geändert, Dateiliste
-#       unvollständig), 6 merge: noul unter ab, 7 merge: Trockenlauf (nichts gefragt, nie
-#       Zustimmung), 8 merge: Jev hat geantwortet, aber ohne brauchbaren Wert.
+#       4 Jev nicht erreicht (Netz, HTTP 429 oder 5xx; später erneut), 5 merge: Tor zu (Stufe nicht
+#       auto, Kopf geändert, Dateiliste unvollständig), 6 merge: noul unter ab, 7 merge: Trockenlauf
+#       (nichts gefragt, nie Zustimmung), 8 Antwort unbrauchbar (andere HTTP-Antwort oder kein
+#       brauchbarer Wert; nicht wiederholen).
 set -euo pipefail
 umask 077
 
@@ -68,9 +69,16 @@ pruefen() { # $1 Datei mit dem Anfrage-JSON: Sperrliste und Größe, sonst Ende 
   rc=0
   python3 -I - "$sperrliste" "$text" <<'PY' || rc=$?
 import re, sys, unicodedata
+# Exit: 0 Treffer, 10 sauber, 3 kein UTF-8, 4 Liste leer; jeder andere Ausgang (auch ein Absturz
+# mit 1) gilt als Fehler und sendet nichts.
+def unsichtbar(c):
+    o = ord(c)
+    return (unicodedata.category(c) in ("Cf", "Mn", "Me") or 0xFE00 <= o <= 0xFE0F
+            or 0xE0100 <= o <= 0xE01EF or o == 0x034F)
 def norm(t):
+    t = unicodedata.normalize("NFKD", t)
+    t = "".join(c for c in t if not unsichtbar(c))
     t = unicodedata.normalize("NFKC", t)
-    t = re.sub("[\u00ad\u200b-\u200d\u2060\ufeff]", "", t)
     return re.sub(r"\s+", " ", t).casefold().strip()
 try:
     liste = open(sys.argv[1], encoding="utf-8", errors="strict").read()
@@ -86,11 +94,11 @@ for zeile in liste.splitlines():
 if not eintraege:
     sys.exit(4)
 text = norm(text)
-sys.exit(0 if any(e in text for e in eintraege) else 1)
+sys.exit(0 if any(e in text for e in eintraege) else 10)
 PY
   case $rc in
   0) nicht_gesendet "Eintrag der Sperrliste im Text" ;;
-  1) ;;
+  10) ;;
   3) nicht_gesendet "Sperrliste oder Text kein gültiges UTF-8: $sperrliste" ;;
   4) nicht_gesendet "Sperrliste leer: $sperrliste" ;;
   *) nicht_gesendet "Abgleich mit der Sperrliste gescheitert ($rc)" ;;
@@ -115,9 +123,13 @@ senden() { # $1 Datei mit dem geprüften Anfrage-JSON; schreibt {model, answers}
     echo "Jev: nicht erreicht ($(head -c 200 "$tmp/curl_fehler"))" >&2
     exit 4
   }
-  if [[ $code != 200 ]] || ! jq -e '.answers | type == "object"' "$tmp/antwort" >/dev/null 2>&1; then
+  if [[ $code == 429 || $code == 5* || $code == 000 ]]; then
     echo "Jev: nicht erreicht (HTTP $code: $(head -c 200 "$tmp/antwort"))" >&2
     exit 4
+  fi
+  if [[ $code != 200 ]] || ! jq -e '.answers | type == "object"' "$tmp/antwort" >/dev/null 2>&1; then
+    echo "Jev: Antwort unbrauchbar (HTTP $code: $(head -c 200 "$tmp/antwort"))" >&2
+    exit 8
   fi
   jq -c '{model, answers}' "$tmp/antwort"
 }

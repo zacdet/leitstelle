@@ -116,8 +116,8 @@ in `lokal.md` (section "Jev"):
   the normal merge conditions are met, `abnahme.sh --offen` finds no signal and the PR is small, the repo's
   own rules do not tie merging to a human, the merge reaches no customers, and Jev's answer reaches your
   threshold. Jev is asked once per PR head, the merge is pinned to that head, and a PR that touches a
-  guardrail, a gate, a dot file or anything outside `apps/<x>/` and `packages/<x>/`, or that renames a
-  file, never qualifies. Each such merge leaves a comment on the
+  guardrail, a gate, a dot file, a config or setup file, or anything outside source folders under
+  `apps/<x>/` and `packages/<x>/`, or that renames a file, never qualifies. Each such merge leaves a comment on the
   ticket and shows up at acceptance. `stopp` in the Leitstelle pauses it, `Jev weiter` resumes it.
 
 Put the key in `~/.config/leitstelle/jev.env` (mode 600) as `TYPESAFE_API_KEY=…`. Never put it in

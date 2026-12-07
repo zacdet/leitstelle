@@ -33,7 +33,7 @@ zeilen_auto=${ABNAHME_ZEILEN_AUTO:-150}
 re_test='(^|/)(__tests__|tests?|e2e|spec)/|\.(test|spec)\.[cm]?[jt]sx?$|_test\.(go|py)$|(^|/)test_[^/]*\.py$'
 # Neue Zeilen, die eine Prüfung abschalten.
 re_ausnahme='eslint-disable|@ts-ignore|@ts-expect-error|@ts-nocheck|#[[:space:]]*noqa|#[[:space:]]*type:[[:space:]]*ignore'
-re_abschalten='(^|[^[:alnum:]_])(it|test|describe)(\.(describe|concurrent|serial|parallel|each))?\.(skip|only|fixme|skipIf|runIf)[.(]|(^|[^[:alnum:]_])[xf](it|test|describe)\('
+re_abschalten='(^|[^[:alnum:]_])(it|test|describe)(\.(describe|concurrent|serial|parallel|each))?\.(skip|only|fixme|todo|skipIf|runIf)[.(]|(^|[^[:alnum:]_])[xf](it|test|describe)\('
 # Lockfiles; in JSON-Manifesten Zeilen mit Versionsangabe (ohne die eigenen Felder version/engines).
 # Andere Manifeste deckt die Lockfile-Erkennung ab.
 re_lock='(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|poetry\.lock|Pipfile\.lock|go\.sum|Cargo\.lock|Gemfile\.lock|composer\.lock)$'
@@ -42,6 +42,9 @@ re_version_zeile='^\+[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*"(\^|~|>|<|=|\*
 re_eigenes_feld='^\+[[:space:]]*"(version|node|npm|pnpm|yarn|bun|php)"[[:space:]]*:'
 # Pfade, die nie ohne volle Abnahme durchgehen (Schattenstufe "voll"): Daten, Leitplanken, Tore.
 re_voll='(^|/)(\.github|\.claude|\.husky|\.lefthook|hooks|skills|supabase|migrations?|docs/adr|docs/agents)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|\.eslintignore|\.prettierrc[^/]*|prettier\.config\.[^/]+|biome\.jsonc?|turbo\.json|lefthook\.ya?ml|\.pre-commit-config\.ya?ml|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml)$'
+# Nur für --offen: was ohne Menschen gemergt werden darf (Quellcode), und was darin trotzdem voll ist.
+re_quelle='^(apps/[^/]+/(src|app|components|lib|pages)|packages/[^/]+/src)/'
+re_offen_voll='(^|/)\.|(^|/)scripts/|(^|/)[^/]*\.config\.[^/]+$|(^|/)[^/]*(setup|workspace|projects)[^/]*\.[cm]?[jt]sx?$'
 # Zeilen in Manifesten, die einen Prüfbefehl ändern (hinzugefügt oder entfernt).
 re_skript_zeile='^[+-][[:space:]]*"(lint|test|type-?check|typecheck|check|build|ci|e2e|verify|(pre|post)(install|test|build|lint|commit|push|pare|pack|publish))(:[^"]*)?"[[:space:]]*:'
 # Feste PR-Abschnitte, die die Abnahme liest.
@@ -172,10 +175,10 @@ for n in "$@"; do
     for pfad in "$name" ${alt:+"$alt"}; do
       if [[ $pfad =~ $re_voll ]]; then
         voll_gruende+=("#$n $pfad")
-      elif $offen && [[ ! $pfad =~ ^(apps|packages)/[^/]+/ || $pfad =~ (^|/)\. ]]; then
-        # Vor einem Merge ohne Menschen: alles außerhalb von apps/<x>/ und packages/<x>/ und
-        # jede Punktdatei, in jeder Tiefe.
-        voll_gruende+=("#$n $pfad (außerhalb apps/packages oder Punktdatei)")
+      elif $offen && [[ ! $pfad =~ $re_quelle || $pfad =~ $re_offen_voll ]]; then
+        # Vor einem Merge ohne Menschen nur Quellcode unter apps/<x>/ bzw. packages/<x>/, ohne
+        # Punktdateien, Konfiguration und Skripte.
+        voll_gruende+=("#$n $pfad (kein Quellcode unter apps/packages)")
       fi
     done
     if $offen && [[ $status == renamed ]]; then
