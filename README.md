@@ -19,7 +19,7 @@ words.
 
 | File | Purpose |
 | --- | --- |
-| `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. Also holds the acceptance step (`abnahme.md`), its read-only signal script (`abnahme.sh`, needs `gh` and `jq`; `--offen` checks an open PR) and `jev.sh`, the optional second opinion (below). |
+| `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. Also holds the acceptance step (`abnahme.md`), its read-only signal script (`abnahme.sh`, needs `gh` and `jq`; `--offen` checks an open PR), `paket.sh` (which package a path belongs to, from the repo's workspace globs; used by `abnahme.sh` and merge condition 2), `abschnitt.awk` (reads a PR section), their tests (`bash test-abschnitt.sh`, `bash test-paket.sh`) and `jev.sh`, the optional second opinion (below). |
 | `skills/erkundung/` | Planning: triage, one job brief (Einsatzauftrag: goal, acceptance criteria, numbered questions), spec and tickets in one session. |
 | `skills/umsetzen/` | Implementation: one ticket up to an open, green PR. |
 | `skills/nachbesprechung/` | Retro over all sessions of a finished spec. |

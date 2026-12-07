@@ -9,8 +9,10 @@
 # Merge-Arten: Merge-Commit, Squash und Rebase. Rebase gilt nur, wenn der Merge-Commit die Kopfzeile
 # des letzten PR-Commits trägt, kein „(#n)“ enthält und der PR mehr als einen Commit hat.
 # Rückstand beim Merge ist nur dann ein Signal, wenn seither gemergte Dateien ein Paket des PRs
-# berühren (Paket: apps/<x> bzw. packages/<x>, sonst der oberste Ordner, Dateien an der Wurzel
-# zusammen als „(Wurzel)“), wie die Merge-Regel der Leitstelle.
+# berühren (Paket nach paket.sh, wie die Merge-Regel der Leitstelle). Liegt ein lokaler Klon des
+# Repos vor (ABNAHME_KLON, sonst der aktuelle Ordner, wenn dessen origin auf <owner/repo> zeigt),
+# kommen Workspace-Angaben und die seither gemergten Dateien aus git (ohne fetch; fehlt ein Commit
+# lokal, aus der API), sonst aus der GitHub-API.
 set -euo pipefail
 
 offen=false
@@ -67,14 +69,42 @@ abschnitt_text=""
 
 kuerzen() { cut -c1-120; }
 
-paket() { # $1 Pfad: Paket nach der Merge-Regel der Leitstelle
-  if [[ $1 =~ ^(apps|packages)/[^/]+/ ]]; then
-    echo "${BASH_REMATCH[0]%/}"
-  elif [[ $1 == */* ]]; then
-    echo "${1%%/*}"
+# paket, paket_globs_laden, paket_globs_aus_text
+# shellcheck source=paket.sh
+source "$hier/paket.sh"
+
+klon=${ABNAHME_KLON:-}
+if [[ -z $klon ]] && top=$(git rev-parse --show-toplevel 2>/dev/null); then
+  url=$(git -C "$top" remote get-url origin 2>/dev/null || true)
+  url=${url%/}; url=${url%.git}
+  [[ ${url,,} == *[/:]"${repo,,}" ]] && klon=$top
+fi
+
+roh() { # $1 Pfad, $2 Ref: Datei aus dem Repo über die API, leer wenn es sie nicht gibt
+  local t
+  t=$(gh api "repos/$repo/contents/$1?ref=$2" -H 'Accept: application/vnd.github.raw' 2>/dev/null) || t=""
+  printf '%s' "$t"
+}
+
+globs_geladen=false
+globs_laden() { # $1 Ziel-Branch: Workspace-Angaben für paket, einmal je Lauf
+  $globs_geladen && return 0
+  globs_geladen=true
+  if [[ -n $klon ]]; then
+    paket_globs_laden "$klon" || paket_globs_aus_text "" ""
   else
-    echo "(Wurzel)"
+    paket_globs_aus_text "$(roh pnpm-workspace.yaml "$1")" "$(roh package.json "$1")"
   fi
+}
+
+ziel_dateien_lokal() { # $1 PR-Kopf, $2 Stand des Ziels: seit der gemeinsamen Basis geänderte Pfade
+  # (Umbenennung mit beiden Pfaden); Exit 1 ohne Klon oder wenn ein Commit lokal fehlt
+  local basis
+  [[ -n $klon ]] || return 1
+  git -C "$klon" cat-file -e "$1^{commit}" 2>/dev/null || return 1
+  git -C "$klon" cat-file -e "$2^{commit}" 2>/dev/null || return 1
+  basis=$(git -C "$klon" merge-base "$1" "$2" 2>/dev/null) || return 1
+  git -C "$klon" diff --name-only --no-renames "$basis" "$2"
 }
 
 # Prüfungen am PR-Kopf aus statusCheckRollup: je (Workflow, Name bzw. Kontext) der zuletzt gestartete
@@ -162,13 +192,18 @@ for n in "$@"; do
       basis="aktuell"
     else
       # Was seit der gemeinsamen Basis auf dem Ziel dazukam, gegen die Pakete des PRs.
-      # Umbenennungen zählen mit beiden Pfaden; ab 300 Dateien kürzt GitHub die Liste: dann
-      # gilt alles als gemeinsam.
+      # Umbenennungen zählen mit beiden Pfaden. Ohne lokalen Klon aus der API; ab 300 Dateien
+      # kürzt GitHub die Liste: dann gilt alles als gemeinsam.
+      globs_laden "$ziel"
       pr_pakete=$(jq -r '.[] | .filename, (.previous_filename // empty)' <<<"$dateien" |
-        while IFS= read -r f; do paket "$f"; done | sort -u)
-      ziel_pakete=$(gh api "repos/$repo/compare/$kopf_sha...$eltern" \
-        --jq '.files as $f | if ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename, (.previous_filename // empty)) end' |
-        while IFS= read -r f; do if [[ $f == "(unvollständig)" ]]; then echo "$f"; else paket "$f"; fi; done | sort -u)
+        while IFS= read -r f; do if [[ -n $f ]]; then paket "$f"; fi; done | sort -u)
+      if ! ziel_liste=$(ziel_dateien_lokal "$kopf_sha" "$eltern"); then
+        ziel_liste=$(gh api "repos/$repo/compare/$kopf_sha...$eltern" \
+          --jq '.files as $f | if ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename, (.previous_filename // empty)) end')
+      fi
+      ziel_pakete=$(while IFS= read -r f; do
+          if [[ -z $f ]]; then continue; elif [[ $f == "(unvollständig)" ]]; then echo "$f"; else paket "$f"; fi
+        done <<<"$ziel_liste" | sort -u)
       if grep -qx '(unvollständig)' <<<"$ziel_pakete"; then
         ziel_pakete=$pr_pakete$'\n(unvollständig)'
       fi

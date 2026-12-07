@@ -236,12 +236,15 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
    - Er verträgt sich mit allem, was seit seiner Basis gemergt wurde. Prüft die CI des Repos den
      Default-Branch nach jedem Push (Auslöser `push` in den Workflows), reicht: `gh pr view <n>
      --json mergeable` ist `MERGEABLE`, und kein Paket, das der PR ändert, wurde seit seiner Basis
-     geändert. Paket ist der Ordner unter `apps/` bzw. `packages/`, sonst der oberste Ordner; Dateien
-     an der Wurzel (etwa `package.json`, Lockfiles) bilden zusammen ein Paket. Die
-     Dateien des PRs: `gh pr view <n> --json files`; seit der Basis gemergt:
-     `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch> --jq '.files as $f | if
-     ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename, (.previous_filename //
-     empty)) end'`; bei Umbenennungen zählen beide Pfade, „(unvollständig)“ zählt als gemeinsames Paket.
+     geändert. Das Paket je Pfad liefert `bash ~/.claude/leitstelle/skills/leitstelle/paket.sh
+     <Repo-Ordner> < <Datei mit einem Pfad je Zeile>`; die Regeln stehen im Kopf des Skripts. Die
+     Dateien des PRs: `gh pr view <n> --json files`. Seit der Basis gemergt, im lokalen Klon:
+     `git fetch origin <Default-Branch> <PR-Branch>`, dann `git diff --name-only --no-renames
+     $(git merge-base origin/<PR-Branch> origin/<Default-Branch>) origin/<Default-Branch>`. Ohne
+     lokalen Klon: `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch> --jq '.files
+     as $f | if ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename,
+     (.previous_filename // empty)) end'`; „(unvollständig)“ zählt als gemeinsames Paket. Bei
+     Umbenennungen zählen beide Pfade.
      Ohne diese CI gilt stattdessen `compare/<Default-Branch>...<PR-Branch> --jq .behind_by` ist `0`.
    - Jede Prüfung, die die Spec verlangt und die CI nicht fährt, steht mit Ausgabe im PR-Text.
      Meldet der PR eine solche Prüfung als lokal ungeprüft, geht er unter „Wartet auf dich“. Diese
