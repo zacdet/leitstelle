@@ -1,23 +1,34 @@
 #!/usr/bin/env bash
-# paket.sh: Paket eines Pfads nach der Merge-Regel der Leitstelle (Merge-Bedingung 2 in SKILL.md,
-# Basis-Signal in abnahme.sh). Nur lesend, kein fetch.
+# paket.sh: Paket eines Pfads und gemeinsame Pakete nach der Merge-Regel der Leitstelle
+# (Merge-Bedingung 2 in SKILL.md, Basis-Signal in abnahme.sh). Nur lesend, kein fetch.
 #
-# Aufruf: paket.sh <Repo-Ordner oder Ref> < Pfade    je Zeile ein Pfad rein, je Pfad ein Paket raus
-#   Repo-Ordner mit Git: Workspace-Angaben aus origin/<Default-Branch> (git show; ohne origin/HEAD
-#     aus HEAD). Ordner ohne Git: aus den Dateien darin. Kein Ordner: Ref im Git-Repo des aktuellen
-#     Ordners (z. B. origin/main). „-“: ohne Workspace-Angaben.
-# Als Bibliothek: source paket.sh, dann paket_globs_laden <Ordner oder Ref> oder
-#   paket_globs_aus_text "<pnpm-workspace.yaml>" "<package.json>", danach paket <Pfad>.
+# Aufruf: paket.sh <Quelle> < Pfade                  je Zeile ein Pfad rein, je Pfad ein Paket raus
+#         paket.sh <Quelle> --gemeinsam <Datei> < Pfade
+#           <Datei>: Pfade des PRs, stdin: seit der Basis auf dem Ziel geänderte Pfade (je Zeile
+#           einer); raus: die gemeinsamen Pakete, je Zeile eines, sortiert
+#   <Quelle>: Repo-Ordner (oberste Ebene eines Git-Arbeitsbaums): Workspace-Angaben aus
+#     origin/<Default-Branch> (git show; ohne origin/HEAD aus HEAD). Anderer Ordner: aus den Dateien
+#     darin. Kein Ordner: Ref im Git-Repo des aktuellen Ordners (z. B. origin/main). „-“: ohne
+#     Workspace-Angaben.
+# Als Bibliothek: source paket.sh, dann paket_globs_laden <Quelle> [<Repo-Ordner für einen Ref>] oder
+#   paket_globs_aus_text "<pnpm-workspace.yaml>" "<package.json>", danach paket <Pfad> bzw.
+#   paket_gemeinsam "<Pfade des PRs>" "<Pfade des Ziels>"; dazu paket_ziel_pfade (unten).
 #
 # Paket eines Pfads, erste passende Regel gilt:
-#   1. der längste passende Workspace-Glob aus pnpm-workspace.yaml (packages) oder package.json
-#      (workspaces, als Liste oder unter packages); Paket ist der Ordner, auf den er passt
-#      (plugins/* → plugins/<x>); Einträge mit „!“ zählen nicht,
+#   1. der längste passende Workspace-Glob aus pnpm-workspace.yaml (packages, als Block- oder
+#      Flow-Liste) oder package.json (workspaces, als Liste oder unter packages); Paket ist der
+#      Ordner, auf den er passt (plugins/* → plugins/<x>); eine Klammer {a,b} je Glob wird
+#      ausgeschrieben; Einträge mit „!“ zählen nicht,
 #   2. apps/<x> bzw. packages/<x>,
 #   3. supabase/functions/<x> je Funktion (supabase/functions/_shared ist ein eigenes Paket);
 #      alles unter supabase/migrations/ ist das Paket „migrations“,
 #   4. der oberste Ordner; Dateien an der Wurzel bilden zusammen „(Wurzel)“.
-# Exit (CLI): 0, 2 bei falschem Aufruf oder unlesbarem Ref.
+#
+# Gemeinsam ist ein Paket, das ein Pfad des PRs und ein Pfad des Ziels haben. Auf der Seite des Ziels
+# zählt ein Pfad unter supabase/functions/_shared/ oder supabase/migrations/ zusätzlich als Änderung
+# an jedem Paket supabase/functions/<x> (auch _shared). Steht „(unvollständig)“ in den Pfaden des
+# Ziels (gekürzte Liste), ist jedes Paket des PRs gemeinsam.
+# Exit (CLI): 0, 2 bei falschem Aufruf oder unlesbarem Ref. Test: bash test-paket.sh
 
 PAKET_GLOBS=()
 
@@ -28,11 +39,31 @@ _paket_yaml_globs() { # stdin pnpm-workspace.yaml: Einträge unter packages, je 
       gsub(/^["\047]|["\047]$/, "", t)
       if (t != "") print t
     }
+    function flow(text,   i, c, tiefe, q, teil) { # Flow-Liste ohne Klammern: an Kommas außerhalb
+      teil = ""; tiefe = 0; q = ""                    # von {} und Anführungszeichen teilen
+      for (i = 1; i <= length(text); i++) {
+        c = substr(text, i, 1)
+        if (q != "") { if (c == q) q = ""; teil = teil c; continue }
+        if (c == "\"" || c == "\047") q = c
+        else if (c == "{") tiefe++
+        else if (c == "}") tiefe--
+        else if (c == "," && tiefe == 0) { eintrag(teil); teil = ""; continue }
+        teil = teil c
+      }
+      eintrag(teil)
+    }
+    liste { # mehrzeilige Flow-Liste bis „]“
+      z = $0; sub(/(^|[[:space:]]+)#.*$/, "", z)
+      if (z ~ /\][[:space:]]*$/) { sub(/\][[:space:]]*$/, "", z); flow(puffer " " z); liste = 0 }
+      else puffer = puffer " " z
+      next
+    }
     /^packages[[:space:]]*:/ {
-      rest = $0; sub(/^packages[[:space:]]*:[[:space:]]*/, "", rest); sub(/[[:space:]]+#.*$/, "", rest)
+      rest = $0; sub(/^packages[[:space:]]*:[[:space:]]*/, "", rest); sub(/(^|[[:space:]]+)#.*$/, "", rest)
       if (rest ~ /^\[/) {
-        gsub(/^\[|\][[:space:]]*$/, "", rest); n = split(rest, teile, ",")
-        for (i = 1; i <= n; i++) eintrag(teile[i])
+        sub(/^\[/, "", rest)
+        if (rest ~ /\][[:space:]]*$/) { sub(/\][[:space:]]*$/, "", rest); flow(rest) }
+        else { liste = 1; puffer = rest }
         next
       }
       drin = 1; next
@@ -49,37 +80,49 @@ _paket_json_globs() { # stdin package.json: workspaces (Liste oder {packages: [.
 }
 
 paket_globs_aus_text() { # $1 Inhalt pnpm-workspace.yaml, $2 Inhalt package.json (je leer erlaubt)
-  local g
+  local g t re_klammer='^([^{}]*)\{([^{}]*)\}([^{}]*)$'
+  local -a teile e
   PAKET_GLOBS=()
   while IFS= read -r g; do
     [[ -z $g || $g == '!'* ]] && continue
-    g=${g#./}
-    while [[ $g == */ ]]; do g=${g%/}; done
-    [[ -n $g ]] && PAKET_GLOBS+=("$g")
+    teile=("$g")
+    if [[ $g =~ $re_klammer ]]; then
+      e=("${BASH_REMATCH[1]}" "${BASH_REMATCH[3]}")
+      IFS=, read -r -a teile <<<"${BASH_REMATCH[2]}"
+      for ((t = 0; t < ${#teile[@]}; t++)); do teile[t]=${e[0]}${teile[t]}${e[1]}; done
+    fi
+    for g in ${teile[@]+"${teile[@]}"}; do
+      g=${g#./}
+      while [[ $g == */ ]]; do g=${g%/}; done
+      [[ -n $g ]] && PAKET_GLOBS+=("$g")
+    done
   done < <({ printf '%s\n' "${1:-}" | _paket_yaml_globs; printf '%s\n' "${2:-}" | _paket_json_globs; } | sort -u)
   return 0
 }
 
-paket_globs_laden() { # $1 Repo-Ordner, Ordner ohne Git, Ref oder „-“; Exit 2, wenn der Ref unlesbar ist
-  local quelle=$1 ref pnpm="" pj=""
+paket_globs_laden() { # $1 Quelle (siehe Aufruf), $2 bei einem Ref: Repo-Ordner (Standard: der
+  # aktuelle); Exit 2, wenn der Ref unlesbar ist
+  local quelle=$1 ordner=${2:-.} ref top pnpm="" pj=""
   if [[ $quelle == - ]]; then
     PAKET_GLOBS=()
     return 0
   fi
   if [[ -d $quelle ]]; then
-    if git -C "$quelle" rev-parse --git-dir >/dev/null 2>&1; then
-      ref=$(git -C "$quelle" symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null) || ref=HEAD
-      pnpm=$(git -C "$quelle" show "$ref:pnpm-workspace.yaml" 2>/dev/null) || pnpm=""
-      pj=$(git -C "$quelle" show "$ref:package.json" 2>/dev/null) || pj=""
-    else
+    top=$(git -C "$quelle" rev-parse --show-toplevel 2>/dev/null) || top=""
+    if [[ -z $top || ! $top -ef $quelle ]]; then
       [[ -r $quelle/pnpm-workspace.yaml ]] && pnpm=$(<"$quelle/pnpm-workspace.yaml")
       [[ -r $quelle/package.json ]] && pj=$(<"$quelle/package.json")
+      paket_globs_aus_text "$pnpm" "$pj"
+      return 0
     fi
+    ordner=$quelle
+    ref=$(git -C "$ordner" symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null) || ref=HEAD
   else
-    git rev-parse --verify -q "$quelle^{commit}" >/dev/null 2>&1 || { echo "paket.sh: weder Ordner noch Ref: $quelle" >&2; return 2; }
-    pnpm=$(git show "$quelle:pnpm-workspace.yaml" 2>/dev/null) || pnpm=""
-    pj=$(git show "$quelle:package.json" 2>/dev/null) || pj=""
+    ref=$quelle
+    git -C "$ordner" rev-parse --verify -q "$ref^{commit}" >/dev/null 2>&1 || { echo "paket.sh: weder Ordner noch Ref: $quelle" >&2; return 2; }
   fi
+  pnpm=$(git -C "$ordner" show "$ref:pnpm-workspace.yaml" 2>/dev/null) || pnpm=""
+  pj=$(git -C "$ordner" show "$ref:package.json" 2>/dev/null) || pj=""
   paket_globs_aus_text "$pnpm" "$pj"
 }
 
@@ -121,14 +164,59 @@ paket() { # $1 Pfad: sein Paket, nach den Regeln im Kopf dieser Datei
   fi
 }
 
+paket_gemeinsam() { # $1 Pfade des PRs, $2 Pfade des Ziels (je Zeile einer): gemeinsame Pakete nach
+  # der Regel im Kopf dieser Datei, je Zeile eines, sortiert
+  local f pr="" ziel="" alle_funktionen=false unvollstaendig=false
+  while IFS= read -r f; do
+    if [[ -n $f ]]; then pr+=$(paket "$f")$'\n'; fi
+  done <<<"$1"
+  while IFS= read -r f; do
+    if [[ -z $f ]]; then
+      continue
+    elif [[ $f == "(unvollständig)" ]]; then
+      unvollstaendig=true
+    else
+      ziel+=$(paket "$f")$'\n'
+      if [[ $f == supabase/functions/_shared/* || $f == supabase/migrations/* ]]; then alle_funktionen=true; fi
+    fi
+  done <<<"$2"
+  pr=$(printf '%s' "$pr" | sort -u)
+  if $unvollstaendig; then
+    ziel+=$pr$'\n'
+  elif $alle_funktionen; then
+    while IFS= read -r f; do
+      if [[ $f =~ ^supabase/functions/[^/]+$ ]]; then ziel+=$f$'\n'; fi
+    done <<<"$pr"
+  fi
+  comm -12 <(printf '%s\n' "$pr") <(printf '%s' "$ziel" | sort -u) | grep -v '^$' || true
+}
+
+paket_ziel_pfade() { # $1 Repo-Ordner, $2 PR-Kopf, $3 Stand des Ziels: seit der gemeinsamen Basis auf
+  # dem Ziel geänderte Pfade, je Zeile einer, Umbenennung mit beiden Pfaden, Umlaute unverändert;
+  # Exit 1, wenn ein Commit lokal fehlt
+  local basis
+  git -C "$1" cat-file -e "$2^{commit}" 2>/dev/null || return 1
+  git -C "$1" cat-file -e "$3^{commit}" 2>/dev/null || return 1
+  basis=$(git -C "$1" merge-base "$2" "$3" 2>/dev/null) || return 1
+  git -C "$1" -c core.quotePath=false diff --name-only --no-renames -z "$basis" "$3" | tr '\0' '\n'
+}
+
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
   set -euo pipefail
-  if [[ $# -ne 1 ]]; then
-    echo "Aufruf: $0 <Repo-Ordner oder Ref | -> < Pfade" >&2
+  if [[ $# -eq 1 ]]; then
+    pr_datei=""
+  elif [[ $# -eq 3 && $2 == --gemeinsam && -r $3 ]]; then
+    pr_datei=$3
+  else
+    echo "Aufruf: $0 <Repo-Ordner oder Ref | -> [--gemeinsam <Datei mit den Pfaden des PRs>] < Pfade" >&2
     exit 2
   fi
   paket_globs_laden "$1" || exit 2
-  while IFS= read -r zeile; do
+  if [[ -n $pr_datei ]]; then
+    paket_gemeinsam "$(<"$pr_datei")" "$(cat)"
+    exit 0
+  fi
+  while IFS= read -r zeile || [[ -n $zeile ]]; do
     [[ -z $zeile ]] && continue
     paket "$zeile"
   done

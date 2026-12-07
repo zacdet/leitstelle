@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# test-paket.sh: prüft paket.sh ohne Netz und ohne Repo. Reines bash und awk; jq nur für package.json.
+# test-paket.sh: prüft paket.sh ohne Netz. Reines bash und awk; jq nur für package.json, git nur in
+# einem Temp-Repo.
 # Aufruf: bash test-paket.sh   Exit 0, wenn alle Fälle stimmen, sonst 1.
 set -uo pipefail
 
@@ -70,6 +71,49 @@ paket_globs_aus_text $'packages:\n  - plugins/*\n  - plugins/*/teile/*' ""
 pruefe plugins/a/teile/b/x.ts plugins/a/teile/b
 pruefe plugins/a/x.ts plugins/a
 
+echo "# Flow-Liste mit Klammer, mehrzeilige Flow-Liste mit Kommentaren, Klammer in Block-Liste und JSON"
+paket_globs_aus_text "packages: ['libs/{a,b}/*', werk]" ""
+pruefe libs/a/x/index.ts libs/a/x
+pruefe libs/b/y/index.ts libs/b/y
+pruefe libs/c/z/index.ts libs
+pruefe werk/z.ts werk
+paket_globs_aus_text "$(cat <<'EOF'
+packages: [   # Pakete
+  'apps/*',   # Apps
+  # ganze Zeile Kommentar
+  "dienste/*"
+]
+catalog: [nicht-hier/*]
+EOF
+)" ""
+pruefe apps/web/a.ts apps/web
+pruefe dienste/d/a.ts dienste/d
+pruefe nicht-hier/x/a.ts nicht-hier
+paket_globs_aus_text $'packages:\n  - "{module,erweiterungen}/*"' '{"workspaces":["bausteine/{eins,zwei}"]}'
+pruefe module/m/a.ts module/m
+pruefe erweiterungen/e/a.ts erweiterungen/e
+pruefe bausteine/zwei/a.ts bausteine/zwei
+pruefe bausteine/drei/a.ts bausteine
+
+echo "# Gemeinsame Pakete"
+paket_globs_laden -
+gemeinsam() { # $1 Name, $2 Pfade des PRs, $3 Pfade des Ziels, $4 erwartet (mit Komma)
+  local ist
+  ist=$(paket_gemeinsam "$2" "$3" | paste -sd, -)
+  if [[ $ist == "$4" ]]; then echo "ok   $1 → $ist"; else echo "FEHL $1 → $ist (erwartet $4)"; fehler=1; fi
+}
+gemeinsam "gleiches Paket" $'apps/web/a.ts\nREADME.md' $'apps/web/b.ts\npackages/x/a.ts' "apps/web"
+gemeinsam "getrennt" "apps/web/a.ts" "apps/admin/a.ts" ""
+gemeinsam "Ziel Migration → jede Funktion" $'supabase/functions/versand/index.ts\nsupabase/functions/_shared/a.ts' \
+  "supabase/migrations/20260101000000_neu.sql" "supabase/functions/_shared,supabase/functions/versand"
+gemeinsam "Ziel _shared → jede Funktion" "supabase/functions/versand/index.ts" "supabase/functions/_shared/hilfe.ts" \
+  "supabase/functions/versand"
+gemeinsam "Ziel andere Funktion" "supabase/functions/versand/index.ts" "supabase/functions/abruf/index.ts" ""
+gemeinsam "nur Ziel-Seite: PR Migration, Ziel Funktion" "supabase/migrations/20260101000000_neu.sql" \
+  "supabase/functions/versand/index.ts" ""
+gemeinsam "unvollständig → alle des PRs" $'scripts/a.mjs\napps/web/a.ts\nliesmich.md' $'(unvollständig)\napps/admin/a.ts' \
+  "(Wurzel),apps/web,scripts"
+
 echo "# Ohne Workspace-Angabe"
 paket_globs_laden -
 pruefe apps/web/a.ts apps/web
@@ -78,5 +122,38 @@ pruefe plugins/x/a.ts plugins
 echo "# CLI"
 ist=$(printf 'plugins/x/a.ts\npackage.json\n' | bash "$hier/paket.sh" - | paste -sd' ' -)
 if [[ $ist == "plugins (Wurzel)" ]]; then echo "ok   CLI → $ist"; else echo "FEHL CLI → $ist"; fehler=1; fi
+ist=$(printf 'plugins/x/a.ts\npackage.json' | bash "$hier/paket.sh" - | paste -sd' ' -)
+if [[ $ist == "plugins (Wurzel)" ]]; then echo "ok   CLI ohne Zeilenende → $ist"; else echo "FEHL CLI ohne Zeilenende → $ist"; fehler=1; fi
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+printf 'supabase/functions/versand/index.ts\n' >"$tmp/pr.txt"
+ist=$(printf 'supabase/migrations/x.sql' | bash "$hier/paket.sh" - --gemeinsam "$tmp/pr.txt")
+if [[ $ist == "supabase/functions/versand" ]]; then echo "ok   CLI --gemeinsam → $ist"; else echo "FEHL CLI --gemeinsam → $ist"; fehler=1; fi
+
+echo "# Git: oberste Ebene, Unterordner, Ref mit Ordner, Pfade seit der Basis"
+g() { git -C "$tmp/repo" -c user.name=Test -c user.email=test@example.com "$@"; }
+mkdir -p "$tmp/repo/unter"
+g init -q
+g checkout -q -b haupt
+printf 'packages:\n  - werk/*\n' >"$tmp/repo/pnpm-workspace.yaml"
+printf 'packages:\n  - innen/*\n' >"$tmp/repo/unter/pnpm-workspace.yaml"
+g add -A && g commit -q -m basis
+g checkout -q -b pr && printf 'x\n' >"$tmp/repo/pr.txt" && g add -A && g commit -q -m pr
+g checkout -q haupt
+mkdir -p "$tmp/repo/werk/büro" && printf 'x\n' >"$tmp/repo/werk/büro/ä.ts" && g add -A && g commit -q -m ziel
+paket_globs_laden "$tmp/repo"
+pruefe werk/w/a.ts werk/w
+paket_globs_laden "$tmp/repo/unter"
+pruefe innen/i/a.ts innen/i
+pruefe werk/w/a.ts werk
+paket_globs_laden haupt "$tmp/repo"
+pruefe werk/w/a.ts werk/w
+ist=$(paket_ziel_pfade "$tmp/repo" pr haupt)
+if [[ $ist == "werk/büro/ä.ts" ]]; then echo "ok   Pfade seit der Basis → $ist"; else echo "FEHL Pfade seit der Basis → $ist"; fehler=1; fi
+if paket_ziel_pfade "$tmp/repo" pr 0000000000000000000000000000000000000000 >/dev/null; then
+  echo "FEHL fehlender Commit → Exit 0"; fehler=1
+else
+  echo "ok   fehlender Commit → Exit 1"
+fi
 
 exit $fehler
