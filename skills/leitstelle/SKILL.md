@@ -185,9 +185,12 @@ In Reihenfolge der Tracker-Priorität, je Start:
    dagegen prüfen. Sonst entfällt der Schritt.
 3. **Verbrauch:** `get_usage`: 5-Stunden-Limit unter der Schwelle, Wochenlimit (alle Modelle) unter
    der Schwelle Woche.
-4. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
+4. **Exklusiv:** Trägt die Beschreibung des Tickets die Zeile „Exklusiv: <Ressource>“, darf kein
+   anderes Ticket mit derselben Ressource gerade `In Progress` stehen oder eine laufende
+   Untersession mit `working` haben.
+5. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
-Scheitert 1–3, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
+Scheitert 1–4, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
 Starten (`user_asked`) darf die Leitstelle in einem Zug, den der Mensch ausgelöst hat, und in jedem
 Weckzug danach, solange seitdem kein Zug von einer Nachricht einer Untersession oder einem Ereignis
 (Fertigmeldung, Cron) ausgelöst wurde. Ist das geschehen, gleich mit `initiation: own_initiative`

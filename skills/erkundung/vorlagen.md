@@ -19,6 +19,10 @@ Schema, Typform).
   schließbar. Rechnet die Spec mit solchen Tickets (etwa eine Prüf-Spec), legt die Erkundung ein
   Sammel-Ticket an (`needs-triage`, Assignee, als verwandt mit der Spec verknüpft) und nennt es in
   der Spec. Die Trupps hängen ihre Tickets darunter.
+- **Exklusive Ressource:** Brauchen die Prüfbefehle des Repos für ein Ticket einen geteilten
+  lokalen Dienst (etwa einen lokalen Datenbank-Stack mit festem Namen und festen Ports), trägt die
+  Beschreibung des Tickets die Zeile „Exklusiv: <Ressource>“. Die Leitstelle startet dann höchstens
+  einen Trupp je Ressource zugleich.
 - **Gemeinsame Ergebnisse** paralleler Tickets (Befundlisten, Abdeckung) stehen nicht in der
   Spec-Beschreibung: Jedes Ticket trägt sein Ergebnis als Kommentar an sich selbst ein, die Spec
   verlinkt die Tickets. Die Beschreibung bleibt kurz, weil jeder Trupp sie liest und jedes Schreiben
@@ -75,6 +79,8 @@ In Klartext.
 ## Ticket
 
 ```markdown
+Exklusiv: <Ressource>   (nur wenn die Schnittregel „Exklusive Ressource“ greift; sonst weglassen)
+
 ## Zielbild
 
 Nur beim kleinen Einsatz ohne Spec: wie in der Spec, dazu die Kriterien, die erst nach dem Deploy
