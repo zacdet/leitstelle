@@ -225,9 +225,9 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
     (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“, „Jev: nicht gesendet
-    (<Grund>)“). Löst der Merge mehr aus als den Merge („Was ein Merge auslöst“ in Schritt 2) und
-    berührt der PR die Pfade dafür (etwa Migrationsdateien), nennt die Zeile es, z. B. „Merge =
-    Datenbank-Push auf <Umgebung> (<Workflow>)“ oder „Merge = Deploy auf <Umgebung>“.
+    (<Grund>)“). Löst ein Merge im Repo einen Deploy oder Datenbank-Push aus („Was ein Merge auslöst“
+    in Schritt 2) und berührt der PR die Pfade dafür (etwa Migrationsdateien), nennt die Zeile es,
+    z. B. „Merge = Datenbank-Push auf <Umgebung> (<Workflow>)“ oder „Merge = Deploy auf <Umgebung>“.
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
