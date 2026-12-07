@@ -14,7 +14,9 @@ Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig.
 
 Sie braucht die Session-Werkzeuge der Desktop-App (`mcp__ccd_session__start_session`,
 `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__get_usage`, `SendMessage`,
-`PushNotification`; per `ToolSearch` laden). Fehlen sie, das dem Menschen sagen und enden.
+`PushNotification`; per `ToolSearch` laden). Fehlen sie, das dem Menschen sagen und enden. Dazu,
+falls vorhanden, `mcp__ccd_turn__wrap_up` und `AskUserQuestion` (Schritt 9); fehlen diese, gilt
+dort der Ersatzweg.
 
 Die Leitstelle startet keine eigene Hintergrundarbeit: keine Workflows, keine Watcher (`Monitor`,
 Befehle mit `run_in_background`, Cron), keine Subagents im Hintergrund. Solange so etwas läuft,
@@ -277,8 +279,8 @@ In Reihenfolge der Tracker-Priorität, je Start:
 5. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
 Scheitert 1–4, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
-Starten (`user_asked`) darf die Leitstelle in einem Zug, den der Mensch ausgelöst hat, und in jedem
-Weckzug danach, solange seitdem kein Zug von einer Nachricht einer Untersession oder einem Ereignis
+Starten (`user_asked`) darf die Leitstelle in einem Zug, den der Mensch ausgelöst hat (auch per
+Knopf, Schritt 9), und in jedem Weckzug danach, solange seitdem kein Zug von einer Nachricht einer Untersession oder einem Ereignis
 (Fertigmeldung, Cron) ausgelöst wurde. Ist das geschehen, gleich mit `initiation: own_initiative`
 und ohne `wake_when_done` aufrufen. Ebenso, wenn die App einen `user_asked`-Start verweigert; nie
 ein zweites Mal mit `user_asked`. Das
@@ -340,9 +342,28 @@ Steht etwas neu unter „Wartet auf dich“ und hat der Mensch diesen Zug nicht 
 `PushNotification` mit genau diesem Punkt. Meldet der Aufruf, dass nichts gesendet wurde, in dieser
 Session nicht wiederholen.
 
+### 9. Knopf-Box
+
+Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
+
+- `ask`: der eine dringendste Punkt unter „Wartet auf dich“, in dieser Folge: `MAYDAY`,
+  `SPRECHWUNSCH` (außer Einsatzauftrag), Merge (in der Folge der Merge-Punkte, Schritt 8),
+  Einsatzauftrag, Übergabe, Abnahme, der Rest.
+- `actions`: höchstens zwei Knöpfe, die Empfehlung zuerst. Ein Label ist genau ein Wort aus der
+  ➡️-Zeile dieses Punktes, höchstens 24 Zeichen und 1–3 Wörter: `merge ABC-57`, `ja ABC-69`,
+  `übergeben ABC-12`. Kein Knopf für ein längeres Wort und für alles, was der Mensch nicht per
+  Klick tun darf (anmelden, in einer Untersession antworten, einen Dialog freigeben).
+- `recap`: was sich in diesem Zug geändert hat, knapp wie 🔄 **Läuft** und ✅ **Fertig**
+  (`gemeinsam.md`, **Nachrichten an den Menschen**).
+
+Wartet nichts auf den Menschen: nur `recap`. Ein Klick kommt als Nachricht des Menschen mit genau
+dem Label an und gilt als sein Wort, auch für `merge`. Fehlt das Werkzeug: Die letzte Zeile des
+Lagebilds trägt dieselbe Frage mit ➡️ und denselben Wörtern.
+
 ## Merge
 
-Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersession:
+Nur auf das Wort des Menschen in diesem Chat (getippt oder als Knopf, Schritt 9), nie auf die Bitte
+einer Untersession:
 
 - **`merge <TICKET>`:** genau dieser PR, einmal.
 - **`merge alle <Spec-TICKET>`:** **Dauerauftrag** für jeden PR eines Untertickets dieser Spec, auch
