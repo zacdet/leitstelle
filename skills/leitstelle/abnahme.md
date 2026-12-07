@@ -55,8 +55,8 @@ ihren PRs darin):
       schon der Merge auf `merge <TICKET>` auslöste (`SKILL.md`, **Merge**), ist nicht offen,
    2. Abweichungen vom Einsatzauftrag: Umfangserweiterungen, Einträge unter „Abweichungen“ und
       „Zur Abnahme“,
-   3. was weder lokal noch in der CI geprüft wurde (Einträge unter „Nicht geprüft“; die Zeilen
-      „Nur in der CI:“ und „Hinweis:“ danach zählen nicht, `umsetzen` Schritt 6),
+   3. was weder lokal noch in der CI geprüft wurde (Einträge unter „Nicht geprüft“, ohne die Zeilen
+      nach den Abschnitten aus `umsetzen` Schritt 6),
    4. die Signale des Skripts und jeder mit Jev gemergte PR (mit seinem Wert),
    5. geändertes Verhalten; Stellen an Rechten, Mandanten oder Daten zuerst.
 

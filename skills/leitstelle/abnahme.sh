@@ -14,8 +14,9 @@
 # zeigt), kommen die Workspace-Angaben aus origin/<Ziel-Branch> des PRs (sonst nach paket.sh) und die
 # seither gemergten Dateien aus git (ohne fetch; fehlt ein Commit lokal, aus der API), sonst beides
 # aus der GitHub-API.
-# Die Zeilen „Nur in der CI: …“ und „Hinweis: …“ nach dem letzten Abschnitt (umsetzen, Schritt 6)
-# landen im Text von „Nicht geprüft“, zählen dort aber nicht als Eintrag.
+# Die Zeilen „Nur in der CI: …“ und „Externer Check rot: <Name> <Link>“ nach dem letzten Abschnitt
+# (umsetzen, Schritt 6) landen im Text von „Nicht geprüft“, zählen dort aber nicht als Eintrag; jede
+# andere Zeile dort zählt.
 set -euo pipefail
 
 offen=false
@@ -60,6 +61,9 @@ re_offen_voll='(^|/)\.|(^|/)scripts/|(^|/)[^/]*\.config\.[^/]+$|(^|/)[^/]*(setup
 re_skript_zeile='^[+-][[:space:]]*"(lint|test|type-?check|typecheck|check|build|ci|e2e|verify|(pre|post)(install|test|build|lint|commit|push|pare|pack|publish))(:[^"]*)?"[[:space:]]*:'
 # Feste PR-Abschnitte, die die Abnahme liest.
 abschnitte=("Abweichungen" "Zur Abnahme" "Nicht geprüft")
+# Zeilen nach den Abschnitten (umsetzen, Schritt 6), die unter „Nicht geprüft“ nicht zählen; der
+# externe Check nur mit Link.
+re_nach_abschnitten='^[[:space:]]*([-*][[:space:]]*)?(\*\*)?(Nur in der CI(\*\*)?:|Externer Check rot(\*\*)?:.*https?://)'
 
 signale=()
 koepfe=()
@@ -312,7 +316,7 @@ for n in "$@"; do
     sauber=$(grep -vE '^[[:space:]]*$' <<<"$inhalt" || true)
     eintraege=$(grep -viE '^[[:space:]]*[-*]?[[:space:]]*[„"`'"'"']?(keine?|nichts|–|-)[“"`'"'"']?\.?[[:space:]]*$' <<<"$sauber" || true)
     if [[ $kopf == "Nicht geprüft" ]]; then
-      eintraege=$(grep -vE '^[[:space:]]*([-*][[:space:]]*)?(\*\*)?(Nur in der CI|Hinweis)(\*\*)?:' <<<"$eintraege" || true)
+      eintraege=$(grep -vE "$re_nach_abschnitten" <<<"$eintraege" || true)
     fi
     if [[ -n $eintraege ]]; then
       kurz_gruende+=("#$n „$kopf“")

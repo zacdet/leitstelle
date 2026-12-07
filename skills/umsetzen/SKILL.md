@@ -75,10 +75,11 @@ liest sie maschinell):
   Umfang oder Verhalten betrifft, dazu Nebenbefunde nach **Quellen** (`gemeinsam.md`).
 - `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde.
 
-Nach diesen vier Abschnitten folgen, je auf eigener Zeile, `Nur in der CI: <Prüfung>` für eine
-Prüfung, die nur die CI fuhr (etwa die volle Suite, **Prüfen** in `gemeinsam.md`), und
-`Hinweis: <Name> <Link>` für einen roten externen Check, der nicht required ist (**CI grün** unten).
-Sie gehören nicht zu „Nicht geprüft“; die Abnahme zählt sie nicht als Eintrag.
+Nach diesen vier Abschnitten folgen, je auf eigener Zeile und genau in dieser Form,
+`Nur in der CI: <Prüfung>` für eine Prüfung, die nur die CI fuhr (etwa die volle Suite, **Prüfen**
+in `gemeinsam.md`, oder ein Rerun, **Zwei Anläufe**), und `Externer Check rot: <Name> <Link>` für
+einen roten externen Check, der nicht required ist (**CI grün** unten). Sie gehören nicht zu „Nicht
+geprüft“; die Abnahme zählt nur diese beiden Formen nicht als Eintrag.
 
 Ticket auf
 `In Review`. Dann einmal `gh pr checks <n> --required`: Ein roter Check, der nur den PR-Text liest
@@ -91,8 +92,8 @@ Repo aus einem Worktree nicht; nicht aufrufen.
 **CI grün** heißt: jede Prüfung aus einem Actions-Workflow und jeder required Check grün (je
 Prüfung der jüngste Lauf). Ein roter Check, der nicht aus einem Actions-Workflow kommt (externe App:
 leeres `workflow` in `gh pr checks <n> --json name,workflow,bucket,link`) und nicht required ist
-(fehlt in `gh pr checks <n> --required`), zählt nicht: Er kommt als Zeile `Hinweis:` nach den vier
-Abschnitten.
+(fehlt in `gh pr checks <n> --required`), zählt nicht: Er kommt als Zeile `Externer Check rot:`
+nach den vier Abschnitten.
 
 Fertig, wenn die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
 wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“. Senden nach
@@ -107,7 +108,7 @@ letzte Ausgabe. Der Branch bleibt gepusht, das Ticket auf `In Progress`.
 
 Scheitert ein CI-Job, bevor er den Diff prüft (Runner, Netz, Start eines Servers), ist ein
 `gh run rerun <id> --failed` kein Anlauf. Scheitert er erneut, zählt er als Anlauf. Jeden solchen
-Rerun im PR unter „Nicht geprüft“ nennen, mit Lauf-ID und Fehlerzeile.
+Rerun im PR als Zeile `Nur in der CI: Rerun <Lauf-ID>, <Fehlerzeile>` nennen (Schritt 6).
 
 Kein Anlauf sind auch: eine Korrektur am PR-Text für einen Check, der nur den Text liest
 (`gh pr edit <n> --body-file <Datei>`), und ein roter externer Check, der nicht required ist
