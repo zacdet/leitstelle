@@ -66,16 +66,21 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat, als Punkt
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
-  heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja` oder Antworten zu den Nummern. Darunter:
+  heißt `Einsatzauftrag <TICKET>` (<k> Fragen) mit ➡️ `ja <TICKET>` oder `<TICKET>:` mit Antworten
+  zu den Nummern. Darunter:
   jede nummerierte Menschenfrage wörtlich, mit Empfehlung, Gegenvariante und, falls vorhanden, der
   Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage sie trägt,
   Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter „Angenommen“,
   Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten Nachricht der Session
   lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
-- **Antwort des Menschen auf eine Erkundung** („ja“, Antworten zu den Nummern): wörtlich per
-  `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag v<n> | deine Frage vom
-  <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei nichts selbst. Wartet
-  mehr als eine Erkundung auf Antwort, muss die Eingabe das Ticket nennen; sonst einmal zurückfragen.
+- **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
+  Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
+  v<n> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei
+  nichts selbst.
+- **`ja <TICKET>` auf das Angebot zum Einrücken:** Abschnitt **Einrücken**.
+- **`ja`, `nein` oder Nummern ohne Ticket:** gehen an den einen Punkt unter „Wartet auf dich“, der
+  `ja` annimmt. Gibt es keinen oder mehr als einen: einmal zurückfragen und deren ➡️-Zeilen zeigen;
+  ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt `ja` nie an.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
@@ -421,6 +426,6 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 
 Ist die Abnahme eines Einsatzes abgeschlossen („Abgenommen …“ am Einsatz-Ticket) und, bei einer
 Spec, auch die Nachbesprechung (Vorschläge gewählt und umgesetzt oder verworfen): dem Menschen
-anbieten, die übrigen Sessions dieses Einsatzes zu archivieren. Erst auf sein Ja
-`mcp__ccd_session_mgmt__archive_session` je Session. Danach übrig gebliebene lokale Branches
+anbieten, die übrigen Sessions dieses Einsatzes zu archivieren (➡️ `ja <TICKET>`). Erst auf sein
+Ja `mcp__ccd_session_mgmt__archive_session` je Session. Danach übrig gebliebene lokale Branches
 gemergter PRs löschen und mit `git branch` prüfen.

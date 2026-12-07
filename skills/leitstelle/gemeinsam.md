@@ -105,20 +105,22 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
 
 - **Zuerst, was wartet:** 👉 **Wartet auf dich** steht oben. In einer Meldung steht davor nur ihre
   erste Zeile (**Meldung**), und die Überschrift entfällt.
-- **Frage:** `❓ **<Nr> – <Titel>**`, dann die Frage, so formuliert, dass `ja` die Empfehlung
-  annimmt. Die Nummern laufen ab 1 durch die Nachricht (Fragen einer Erkundung: unten). Nummeriert
-  ist, was der Mensch hier mit einem Wort beantwortet.
+- **Frage:** `❓ **<Titel>**`, dann die Frage, so formuliert, dass `ja` die Empfehlung annimmt.
+  Eine Nummer (`❓ **<Nr> – <Titel>**`, ab 1 durch die Seite) tragen nur Fragen, die der Mensch über
+  ihre Nummer beantwortet: die Fragen eines Einsatzauftrags, die Vorschläge einer Nachbesprechung,
+  die Fragen von `leitstelle-einrichten`. Punkte des Lagebilds tragen keine.
 - **Antwort:** Die Zeile darunter beginnt mit ➡️: die Empfehlung und das genaue Wort zum Tippen in
-  Backticks, etwa ➡️ `merge ABC-12` oder ➡️ `ja` oder Antworten zu den Nummern. Als Wort steht dort
-  nur, was der Empfänger annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein
-  festes Wort verlangt (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`), steht dieses
-  statt `ja`. Dort löst `ja` oder die Nummer nichts aus: Die Leitstelle zeigt die ➡️-Zeile erneut.
+  Backticks. Jedes Wort hat genau einen Empfänger: Im Lagebild nennt es sein Ticket (➡️
+  `merge ABC-12`, ➡️ `ja ABC-69` oder `ABC-69:` mit Antworten zu den Nummern); in der Nachricht einer
+  Session, die selbst fragt, reicht `ja` bzw. die Nummer. Als Wort steht nur, was der Empfänger
+  annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein festes Wort verlangt
+  (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`), steht dieses statt `ja`.
 - **Details** (Begründung, Gegenvariante, Belege, Signale) stehen unter der ➡️-Zeile ihres Punktes,
   nie davor.
 - **Trenner:** zwischen zwei Punkten bzw. Fragen eine Zeile `---`, mit Leerzeile davor und danach
   (ohne Leerzeile davor wird die Zeile darüber eine Überschrift).
 - **Zeichen:** 🚨 vor `MAYDAY`, 🙋 vor `SPRECHWUNSCH`, als `🚨 **MAYDAY** <TICKET>: <was gebraucht
-  wird>`. Das Statuswort bleibt wörtlich stehen. Solche Punkte und reine Hinweise tragen keine Nummer.
+  wird>`. Das Statuswort bleibt wörtlich stehen.
 - **Am Ende kompakt:** 🔄 **Läuft:** und ✅ **Fertig:**, je eine Zeile, wo es geht, Einträge durch
   ` · ` getrennt. Ohne Einträge entfällt die Zeile.
 - **Fragen einer Erkundung** gibt die Leitstelle wörtlich in dieser Form weiter, unter dem Punkt
@@ -130,13 +132,13 @@ Beispiel, ein Lagebild:
 ```markdown
 👉 **Wartet auf dich**
 
-❓ **1 – ABC-57 mergen?** PR #59 grün, Sortierung neu.
+❓ **ABC-57 mergen?** PR #59 grün, Sortierung neu.
 ➡️ `merge ABC-57`
 
 ---
 
-❓ **2 – Einsatzauftrag ABC-69** (3 Fragen, Empfehlungen unten)
-➡️ `ja` oder Antworten zu den Nummern
+❓ **Einsatzauftrag ABC-69** (3 Fragen, Empfehlungen unten)
+➡️ `ja ABC-69` oder `ABC-69:` mit Antworten zu den Nummern
 
 ---
 
