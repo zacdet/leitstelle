@@ -20,10 +20,13 @@ alarm, check the picker: the model from `lokal.md` (e.g. Opus 5.5), effort high.
 | 3 | Hand-over (Übergabe): read the page, try it out, then `übergeben <TICKET>` or `nacharbeit <TICKET>: <text>` | Leitstelle | Only in repos with Übergabe (a line in `lokal.md`, or your account may not merge there). Comes as soon as every ticket of the job has a green PR. The Leitstelle writes the checked head to the PRs and tickets. If a PR changes after that, the hand-over is stale and comes back briefly, showing only what is new. |
 | 4 | Read the PR, then `merge <TICKET>` | Leitstelle | Or `merge alle <spec TICKET>` once for all PRs of the spec. `stopp` ends that. Before the merge, `nacharbeit <TICKET>: <text>` goes to the Trupp, into the same PR. If merging a PR applies database changes, the merge line says so, and that PR always needs `merge <TICKET>`. With Übergabe the Leitstelle merges only after `übergeben`, otherwise only on `merge <TICKET> ohne Übergabe`; if your account may not merge, it never merges ("merged durch andere") and carries on by itself after the merge. If `lokal.md` has "Merge mit Jev" for the repo, the Leitstelle merges small PRs without signals itself when Jev agrees; `stopp` pauses that, `Jev weiter` resumes it. |
 | 5 | Acceptance: `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <points>` or name follow-up work | Leitstelle | Comes when the job is done: at most five exceptions and how to try it out. After a hand-over only what changed since then or can only be checked after the deploy; if that is nothing, the Leitstelle records the acceptance itself. You answer in the Leitstelle chat; Linear is only for reading. Open points go to the collection ticket, follow-up work becomes a new ticket. |
-| 6 | Pick suggestions ("do 1–3") | Nachbesprechung (retro) | It starts by itself when the spec is done. |
+| 6 | Pick suggestions: `ja` for the recommended ones or "1–3 umsetzen" | Nachbesprechung (retro) | It starts by itself when the spec is done. |
 | 7 | "Yes" to archiving | Leitstelle | Only after acceptance and, for a spec, the retro. Sessions are archived, branches deleted. |
 
-The Leitstelle's **Lagebild** (status board) tells you where you are needed: waiting for you, running, done.
+The Leitstelle's **Lagebild** (status board) tells you where you are needed: 👉 **Wartet auf dich**
+(waiting for you) on top, each question ❓ with a number and below it ➡️ what to type (`ja` accepts
+the recommendation); at the end 🔄 **Läuft** (running) and ✅ **Fertig** (done). All messages to you
+have the same form.
 
 - `weiter`: repeat the reconcile pass when something seems stuck, or after you answered in a
   sub-session after all.
@@ -47,8 +50,8 @@ tag, session start fetches no updates.
 | Word | Means |
 | --- | --- |
 | `LAGEMELDUNG` | Interim status. The session keeps working. |
-| `SPRECHWUNSCH` | You have to answer: for an Erkundung in the Leitstelle, otherwise there. |
-| `MAYDAY` | The session is stuck and says what it needs. |
+| 🙋 `SPRECHWUNSCH` | You have to answer: for an Erkundung in the Leitstelle, otherwise there. |
+| 🚨 `MAYDAY` | The session is stuck and says what it needs. |
 | `FEUER AUS` | The result is there: tickets, a PR or suggestions. |
 
 ## Without the Leitstelle (terminal or a single session)

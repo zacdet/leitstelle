@@ -19,10 +19,12 @@ Picker prüfen: das Modell aus `lokal.md` (z. B. Opus 5.5), Effort high.
 | 3 | Übergabe: Seite lesen, ausprobieren, dann `übergeben <TICKET>` oder `nacharbeit <TICKET>: <Text>` | Leitstelle | Nur in Repos mit Übergabe (Zeile in `lokal.md`, oder dein Konto darf dort nicht mergen). Kommt, sobald jedes Ticket des Einsatzes einen grünen PR hat. Die Leitstelle schreibt den geprüften Kopf an PRs und Tickets. Ändert sich ein PR danach, ist die Übergabe veraltet und kommt kurz wieder, nur mit dem Neuen. |
 | 4 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. Vor dem Merge geht `nacharbeit <TICKET>: <Text>` an den Trupp, in denselben PR. Spielt der Merge eines PRs Datenbank-Änderungen ein, sagt das die Merge-Zeile, und er braucht immer `merge <TICKET>`. Mit Übergabe merged die Leitstelle erst nach `übergeben`, sonst nur auf `merge <TICKET> ohne Übergabe`; darf dein Konto nicht mergen, merged sie nie („merged durch andere“) und macht nach dem Merge von selbst weiter. Steht in `lokal.md` „Merge mit Jev“ für das Repo, merged die Leitstelle kleine PRs ohne Signale selbst, wenn Jev zustimmt; `stopp` setzt das aus, `Jev weiter` schaltet es wieder an. |
 | 5 | Abnahme: `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen | Leitstelle | Kommt, wenn der Einsatz fertig ist: höchstens fünf Ausnahmen und wie du es ausprobierst. Nach einer Übergabe nur, was sich seither geändert hat oder erst nach dem Deploy prüfbar ist; ist das nichts, trägt die Leitstelle die Abnahme selbst ein. Du antwortest im Chat der Leitstelle; Linear nur zum Nachlesen. Offene Punkte landen im Sammel-Ticket, Nacharbeit wird ein neues Ticket. |
-| 6 | Vorschläge wählen („1–3 umsetzen“) | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
+| 6 | Vorschläge wählen: `ja` für die empfohlenen oder „1–3 umsetzen“ | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
 | 7 | „Ja“ zum Einrücken | Leitstelle | Erst nach der Abnahme und, bei einer Spec, der Nachbesprechung. Sessions werden archiviert, Branches gelöscht. |
 
-Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf dich“, „Läuft“, „Fertig“.
+Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: 👉 **Wartet auf dich** oben, je
+Frage ❓ mit Nummer und darunter ➡️, was du tippst (`ja` nimmt die Empfehlung an); am Ende 🔄 **Läuft**
+und ✅ **Fertig**. Dieselbe Form haben alle Nachrichten an dich.
 
 - `weiter`: Abgleich wiederholen, wenn etwas hängen geblieben scheint, oder nachdem du doch in einer
   Untersession geantwortet hast.
@@ -46,8 +48,8 @@ stehst, holt der Sessionstart keine Updates.
 | Meldung | Bedeutet |
 | --- | --- |
 | `LAGEMELDUNG` | Zwischenstand. Die Session arbeitet weiter. |
-| `SPRECHWUNSCH` | Du musst antworten: bei einer Erkundung in der Leitstelle, sonst dort. |
-| `MAYDAY` | Die Session hängt und sagt, was sie braucht. |
+| 🙋 `SPRECHWUNSCH` | Du musst antworten: bei einer Erkundung in der Leitstelle, sonst dort. |
+| 🚨 `MAYDAY` | Die Session hängt und sagt, was sie braucht. |
 | `FEUER AUS` | Ergebnis steht: Tickets, PR oder Vorschläge. |
 
 ## Ohne Leitstelle (Terminal oder einzelne Session)
