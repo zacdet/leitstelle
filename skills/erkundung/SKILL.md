@@ -157,8 +157,9 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
    gegen den Default-Branch, in der Spec verlinkt.
 
 Fertig, wenn die Spec `ready-for-agent` trägt und jedes Ticket Parent, Assignee, `ready-for-agent`,
-seine Blocker, die Zeile „Berührt:“ und Abnahmekriterien als Prüfungen mit sichtbarer Ausgabe hat. Dann **Meldung**
-`FEUER AUS` mit Spec-Kennung, der Liste der Tickets und, falls vorhanden, dem Docs-PR.
+seine Blocker, die Zeile „Berührt:“ und Abnahmekriterien als Prüfungen mit sichtbarer Ausgabe hat.
+Dann **Meldung** `FEUER AUS` mit Spec-Kennung, der Liste der Tickets und, falls vorhanden, dem
+Docs-PR.
 
 ## 8. Umsetzen (klein)
 

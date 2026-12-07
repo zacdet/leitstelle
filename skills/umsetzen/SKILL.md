@@ -215,5 +215,5 @@ Deploy und Live-Prüfung binden. Der Nachweis liest nur.
    (<Zeitpunkt>): Deploy-Stand nicht prüfbar, Änderung nicht gesehen; <Ausgabe>“.
 
 Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
-`MAYDAY`; offen: `FEUER AUS` „Nachweis offen“). `Done` setzt die Leitstelle; ohne Leitstelle setzt der Trupp es selbst, mit
-Abschluss-Kommentar und PR-Link.
+`MAYDAY`; offen: `FEUER AUS` „Nachweis offen“). `Done` setzt die Leitstelle; ohne Leitstelle setzt
+der Trupp es selbst, mit Abschluss-Kommentar und PR-Link.

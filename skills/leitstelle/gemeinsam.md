@@ -65,8 +65,9 @@ Meldung liest, erkennt den Status am Statuswort in dieser Zeile, mit oder ohne Z
 davor. Was folgt, hat die Form aus **Nachrichten an den Menschen**.
 
 - `LAGEMELDUNG`: Der Zug endet, während eigene Hintergrundarbeit noch läuft (Subagents, etwa die
-  Review-Agenten; eine Vorschau aus `umsetzen`, **Vorschau**, zählt nicht). Sagen, worauf gewartet wird. Diese Meldung geht nie per `send_message` an die
-  Leitstelle; die Arbeit geht im nächsten Zug von selbst weiter.
+  Review-Agenten; eine Vorschau aus `umsetzen`, **Vorschau**, zählt nicht). Sagen, worauf gewartet
+  wird. Diese Meldung geht nie per `send_message` an die Leitstelle; die Arbeit geht im nächsten
+  Zug von selbst weiter.
 - `FEUER AUS`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Nachbesprechung
   vorgelegt, Nachweis erbracht). Link dazu.
 - `SPRECHWUNSCH`: Der Mensch muss antworten, auch zu einem Vorbehalt des Menschen. Sagen, worauf.
