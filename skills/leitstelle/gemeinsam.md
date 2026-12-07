@@ -280,4 +280,6 @@ Produktion oder geteilte Live-Daten, ist sie vorher eine Menschenfrage (Vorbehal
 
 Gibt es auf dem Rechner `schwer` (`command -v schwer`), läuft jeder schwere Befehl darüber, mit
 großzügigem Timeout; Einzelheiten stehen dann in `~/.claude/CLAUDE.md`. Ohne `schwer` laufen sie
-direkt.
+direkt. Ein Dev-Server (`umsetzen`, **Vorschau**) ist kein schwerer Befehl und belegt keinen Platz
+dort. Hält ein Hook des Rechners ihn trotzdem an, gilt die Ausnahme, die die Regeln des Rechners
+dafür nennen; die Meldung begründet sie.

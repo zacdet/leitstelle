@@ -135,10 +135,14 @@ zuerst je PR `#<n> @<Kopf>`, bei einer Spec mit seinem Unterticket. Unterschiede
      des jüngsten Status aus `gh api "repos/{owner}/{repo}/deployments?sha=<Kopf>" --jq
      '.[0].statuses_url'`, sonst ein Link aus `gh pr checks <n> --json name,link`, dessen Name
      „preview“ enthält.
-  2. Sonst die **Vorschau** des Trupps (`umsetzen`, **Vorschau**). Läuft keine am Kopf der Seite:
-     per `SendMessage` an den Trupp „Rufe `umsetzen vorschau <TICKET>` auf.“ (läuft keine Session
-     des Tickets mehr: Trupp nach `auftrag.md` mit `vorschau <TICKET>`). Bis sie läuft, wartet die
-     Seite; im Lagebild unter „Läuft“: „Vorschau <TICKET> startet“. Adresse `localhost:<Port>` mit
+  2. Sonst die **Vorschau** des Trupps (`umsetzen`, **Vorschau**), nur wenn mindestens ein
+     Kriterium die laufende App braucht. Ein Kriterium, das eine noch nicht eingespielte Migration
+     oder Geheimnisse braucht, die der Worktree nicht hat, steht als „erst nach dem Merge prüfbar“
+     da. Läuft keine Vorschau am Kopf der Seite: per `SendMessage` an den Trupp „Rufe `umsetzen
+     vorschau <TICKET>` auf.“ (läuft keine Session des Tickets mehr: Trupp nach `auftrag.md` mit
+     `vorschau <TICKET>`). Bis sie läuft, wartet die Seite; im Lagebild unter „Läuft“: „Vorschau
+     <TICKET> startet“. Steht „Vorschau nicht startbar …“ mit dem Kopf der Seite am Ticket, geht
+     die Seite ohne Vorschau hinaus, mit dieser Zeile, und es geht kein neuer Auftrag an den Trupp. Adresse `localhost:<Port>` mit
      dem Port aus ihrem Kommentar. Der Weg dorthin nach `lokal.md`, Abschnitt **Umgebung**: ohne
      den Abschnitt oder mit lokalem Rechner die Adresse direkt öffnen (Claude in Chrome oder der eingebaute Browser der App,
      Browser-Regel in `gemeinsam.md`); per SSH trägt die Seite den fertigen Befehl `ssh -N -L

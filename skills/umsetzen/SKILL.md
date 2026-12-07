@@ -155,8 +155,10 @@ Fertig, wenn die CI grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „Nachar
 Auslöser: die Leitstelle schickt `vorschau <TICKET>`, weil die Übergabe-Seite fällig ist und der PR
 kein Preview-Deployment hat (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`, **Übergabe**),
 oder `vorschau aus <TICKET>`. Eine Vorschau **läuft**, solange am Ticket ein Kommentar „Vorschau
-läuft …“ steht, nach dem kein „Vorschau beendet …“ kam. Beide Aufträge sind wiederholbar. Die Regeln
-des Rechners für schwere Befehle gelten (`gemeinsam.md`, **Prüfen**). Endet der Server von selbst
+läuft …“ steht, nach dem kein „Vorschau beendet …“ kam, und auf ihrem Port ein Server lauscht
+(Prüfung aus Schritt 3). Lauscht keiner, schreibt, wer das feststellt (Trupp oder Leitstelle):
+„Vorschau beendet (<Zeitpunkt>): Port <Port>, kein Server“. Beide Aufträge sind wiederholbar. Der
+Dev-Server ist kein schwerer Befehl (`gemeinsam.md`, **Prüfen**). Endet der Server von selbst
 (Meldung der Hintergrundaufgabe): Kommentar „Vorschau beendet (<Zeitpunkt>): Port <Port>, Server
 beendet“.
 
@@ -168,16 +170,20 @@ beendet“.
    rev-parse HEAD` den `headRefOid` des PRs zeigt.
 3. Port: der erste freie ab 3010 aufwärts; frei ist er, wenn `ss -ltnH "sport = :<Port>"` nichts
    ausgibt (ohne `ss`, etwa auf macOS: `lsof -nP -iTCP:<Port> -sTCP:LISTEN`).
-4. Den Dev-Befehl aus den Repo-Regeln bzw. `package.json` mit diesem Port starten (etwa
-   `PORT=<Port>` oder `-- --port <Port>`), als Bash-Aufruf mit `run_in_background: true`.
+4. Den Dev-Befehl aus den Repo-Regeln bzw. `package.json` mit diesem Port starten, nur für die
+   App im **Ausschnitt** des Tickets (etwa `pnpm --filter <App> dev -- --port <Port>`, `PORT=<Port>
+   npm run dev`), als Bash-Aufruf mit `run_in_background: true`.
 5. Belegen, dass der eigene Server lauscht: Der Prozess auf dem Port (`ss -ltnpH "sport = :<Port>"`,
    auf macOS `lsof -nP -iTCP:<Port> -sTCP:LISTEN`) arbeitet im eigenen Worktree (`readlink
    /proc/<pid>/cwd`, auf macOS `lsof -a -p <pid> -d cwd -Fn`, liegt unter `git rev-parse
-   --show-toplevel`), und `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:<Port>/` gibt
-   einen HTTP-Code. Weicht der Server auf einen anderen Port aus (seine Ausgabe), gilt dieser.
-   Gehört der Port einem fremden Prozess oder scheitert der Start an einem belegten Port: eigenen
-   Server beenden, weiter mit dem nächsten freien Port ab Schritt 3. Startet er aus anderem Grund
-   nicht: **Meldung** `MAYDAY` mit der Ausgabe.
+   --show-toplevel`), und `curl -s -o /dev/null -w '%{http_code}' --max-time 10
+   http://127.0.0.1:<Port>/` endet mit Exit 0 und gibt einen Code ungleich `000`. Lauscht der Server
+   nur auf IPv6 (`::1`), ihn mit Host 127.0.0.1 neu starten (etwa `--host 127.0.0.1`). Weicht der
+   Server auf einen anderen Port aus (seine Ausgabe), gilt dieser. Gehört der Port einem fremden
+   Prozess oder scheitert der Start an einem belegten Port: eigenen Server beenden, weiter mit dem
+   nächsten freien Port ab Schritt 3. Startet er aus anderem Grund nicht (etwa fehlende Geheimnisse
+   oder Migration): Kommentar am Ticket „Vorschau nicht startbar (<Zeitpunkt>): Kopf <sha>, <Grund>“,
+   **Meldung** `FEUER AUS` „Vorschau nicht startbar“ mit der Ausgabe, Ende.
 6. Kommentar am Ticket: „Vorschau läuft (<Zeitpunkt>): Port <Port>, Kopf <sha>“.
 
 Fertig, wenn der Kommentar steht. **Meldung** `FEUER AUS` „Vorschau läuft auf Port <Port>“.
