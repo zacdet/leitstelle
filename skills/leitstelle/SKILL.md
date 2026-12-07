@@ -137,6 +137,20 @@ Der lokale Branch gehört dem Worktree der Untersession und verschwindet erst mi
 **Einrücken**. Bis dahin führt das Lagebild ihn unter „Fertig“ mit dem Vermerk „lokaler Branch
 bis zum Einrücken“.
 
+**Aufräumen nach dem Merge:** Verlangen die Repo-Regeln ausdrücklich, Worktree und Branch gleich
+nach dem Merge zu löschen (eine allgemeine Regel, gemergte Branches zu löschen, reicht nicht),
+räumt die Leitstelle einen Trupp auf, sobald sein Ticket `Done` ist und seine Session `idle`, ohne
+auf das Einrücken zu warten und ohne eigenes Ja des Menschen:
+
+1. Kommentar ans Ticket: „Session <sessionId> eingerückt (<Zeitpunkt>)“; die Nachbesprechung
+   braucht die ID.
+2. `mcp__ccd_session_mgmt__archive_session` für diese Session.
+3. Steht ihr Worktree danach noch in `git worktree list`: `git worktree remove <Pfad>`, dann
+   `git branch -D <Branch>` (nach einem Squash-Merge greift `-d` nicht).
+
+Fertig, wenn `git worktree list` und `git branch --list <Branch>` beides nicht mehr zeigen. Der
+Vermerk „lokaler Branch bis zum Einrücken“ entfällt dann.
+
 Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
 leer ist.
 
@@ -184,7 +198,8 @@ legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „War
 ### 7. Nachbesprechung
 
 Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Nachbesprechung: eine starten
-(`auftrag.md`), mit den Session-IDs aller Sessions dieser Spec. Sie startet wie ein Trupp nur unter
+(`auftrag.md`), mit den Session-IDs aller Sessions dieser Spec, auch der schon eingerückten
+(Kommentare „Session <sessionId> eingerückt …“ an ihren Tickets). Sie startet wie ein Trupp nur unter
 beiden Schwellen. Sonst steht sie als eigene Zeile unter „Wartet auf dich“, getrennt von der
 Abnahme: „Nachbesprechung <Spec> wartet auf Verbrauch (<Limit> <n> %); `<Schwelle | Schwelle Woche>
 <m> %` startet sie.“
@@ -299,6 +314,6 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 
 Ist die Abnahme eines Einsatzes abgeschlossen („Abgenommen …“ am Einsatz-Ticket) und, bei einer
 Spec, auch die Nachbesprechung (Vorschläge gewählt und umgesetzt oder verworfen): dem Menschen
-anbieten, die Sessions dieses Einsatzes zu archivieren. Erst auf sein Ja
+anbieten, die übrigen Sessions dieses Einsatzes zu archivieren. Erst auf sein Ja
 `mcp__ccd_session_mgmt__archive_session` je Session. Danach übrig gebliebene lokale Branches
 gemergter PRs löschen und mit `git branch` prüfen.
