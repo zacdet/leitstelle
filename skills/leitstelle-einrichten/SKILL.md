@@ -47,8 +47,9 @@ Fertig, wenn jede Prüfung ein Ergebnis hat. Lautet das Argument `prüfen`: Erge
 
 ## 2. Fragen
 
-Eine Runde, nummeriert. Jede Frage nennt den heutigen Wert aus `lokal.md` als Empfehlung, so dass
-„ja“ ihn behält; ohne `lokal.md` die Empfehlung unten. Was sich nachsehen lässt, sieht ein Subagent
+Eine Runde in der Form aus **Nachrichten an den Menschen**
+(`~/.claude/leitstelle/skills/leitstelle/gemeinsam.md`). Jede Frage nennt den heutigen Wert aus
+`lokal.md` als Empfehlung, so dass „ja“ ihn behält; ohne `lokal.md` die Empfehlung unten. Was sich nachsehen lässt, sieht ein Subagent
 nach, statt den Menschen zu fragen: Teams und Projekte im Tracker, Repo-Namen, `gh repo view`.
 
 1. **Tracker:** einer für alle Repos oder je Repo einer? Drei Arten:
