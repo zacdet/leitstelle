@@ -106,11 +106,11 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
 - **Zuerst, was wartet:** 👉 **Wartet auf dich** steht oben. In einer Meldung steht davor nur ihre
   erste Zeile (**Meldung**), und die Überschrift entfällt.
 - **Frage:** `❓ **<Nr> – <Titel>**`, dann die Frage, so formuliert, dass `ja` die Empfehlung
-  annimmt. Die Nummern laufen ab 1 durch die Nachricht. Nummeriert ist, was der Mensch hier mit einem
-  Wort beantwortet.
+  annimmt. Die Nummern laufen ab 1 durch die Nachricht (Fragen einer Erkundung: unten). Nummeriert
+  ist, was der Mensch hier mit einem Wort beantwortet.
 - **Antwort:** Die Zeile darunter beginnt mit ➡️: die Empfehlung und das genaue Wort zum Tippen in
-  Backticks, etwa ➡️ `merge ABC-12` oder ➡️ `ja` oder Antworten zu den Nummern. Es steht nur ein Wort
-  da, das der Empfänger annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein
+  Backticks, etwa ➡️ `merge ABC-12` oder ➡️ `ja` oder Antworten zu den Nummern. Als Wort steht dort
+  nur, was der Empfänger annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein
   festes Wort verlangt (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`), steht dieses
   statt `ja`.
 - **Details** (Begründung, Gegenvariante, Belege, Signale) stehen unter der ➡️-Zeile ihres Punktes,
