@@ -120,9 +120,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets seiner Spec gegen
 die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt, außer PRs, deren Merge einen
-Datenbank-Push auslöst (Abschnitt **Merge**). Was sie nicht erfüllt, steht im
-Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und nicht ausgesetzt:
-jeden übrigen offenen, grünen PR eines alarmierten Tickets danach prüfen (Abschnitt **Merge**).
+Datenbank-Push auslöst (**Merge mit Datenbank-Push** im Abschnitt **Merge**). Was sie nicht
+erfüllt, steht im Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und
+nicht ausgesetzt: jeden übrigen offenen, grünen PR eines alarmierten Tickets danach prüfen
+(Abschnitt **Merge**).
 Ausgesetzt ist er, wenn der jüngste Kommentar „Merge mit Jev ausgesetzt …“ bzw. „… wieder an …“
 an irgendeinem alarmierten Einsatz- oder Nacharbeits-Ticket dieser Leitstelle „ausgesetzt“ lautet,
 und immer, wenn das unklar ist. Jev wird je Kopf-Commit eines PRs höchstens einmal gefragt: Trägt
@@ -137,6 +138,9 @@ Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist: Abschluss nach den
 Kommentar „Abnahme vorgelegt …“ nach dem letzten „Nacharbeit statt Abnahme“,
 `~/.claude/leitstelle/skills/leitstelle/abnahme.md` lesen und ihr folgen. Sonst steht die Abnahme
 im Lagebild als eine Zeile mit Link.
+
+Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
+leer ist.
 
 Der lokale Branch gehört dem Worktree der Untersession und verschwindet erst mit ihm, beim
 **Einrücken**. Bis dahin führt das Lagebild ihn unter „Fertig“ mit dem Vermerk „lokaler Branch
@@ -153,11 +157,8 @@ auf das Einrücken zu warten und ohne eigenes Ja des Menschen:
 3. Steht ihr Worktree danach noch in `git worktree list`: `git worktree remove <Pfad>`, dann
    `git branch -D <Branch>` (nach einem Squash-Merge greift `-d` nicht).
 
-Fertig, wenn `git worktree list` und `git branch --list <Branch>` beides nicht mehr zeigen. Der
-Vermerk „lokaler Branch bis zum Einrücken“ entfällt dann.
-
-Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
-leer ist.
+Aufräumen fertig, wenn `git worktree list` und `git branch --list <Branch>` beides nicht mehr
+zeigen. Der Vermerk „lokaler Branch bis zum Einrücken“ entfällt dann.
 
 ### 5. Nachziehen
 
@@ -220,15 +221,15 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
   - Jede Frage einer Erkundung: wie unter **Eingabe**, dazu „hier antworten: `ja` oder Antworten zu
     den Nummern“.
   - Trupp oder Nachbesprechung mit `needs_input` oder Meldung `SPRECHWUNSCH`: „dort antworten“.
+    Wartet sie auf die Push-Freigabe (`gemeinsam.md`, **Push-Stopp**): „`weiter frei` gibt Push und
+    Tag frei“.
   - Meldung `MAYDAY`: was gebraucht wird.
   - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
     (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“, „Jev: nicht gesendet
-    (<Grund>)“). Spielt ein Merge im Repo Datenbank-Änderungen ein („Was ein Merge auslöst“ in Schritt 2)
-    und enthält der PR solche Änderungen (etwa Migrationsdateien), nennt die Zeile es, samt dem
-    Deploy, der sie trägt: „Merge = Datenbank-Push auf <Umgebung> (<Workflow>)“. Sonst bleibt die
-    Zeile wie sie ist.
+    (<Grund>)“). Löst sein Merge einen Datenbank-Push aus, steht dabei die Zeile aus **Merge mit
+    Datenbank-Push** (Abschnitt **Merge**).
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
@@ -251,10 +252,11 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
   für PRs, die erst später entstehen. Er gilt, bis die Spec `Done` ist oder der Mensch `stopp`
   schreibt. Jede Merge-Zeile im Lagebild nennt ihn mit Zeitpunkt („Dauerauftrag von 15:54“).
 - **Merge mit Datenbank-Push:** Sagen die Repo-Regeln oder ein Push-Workflow, dass ein Merge
-  Datenbank-Änderungen einspielt, und enthält der PR solche Änderungen (etwa Migrationsdateien), dann
-  deckt `merge <TICKET>` für diesen PR auch diesen Push (Vorbehalt 3). Ein Dauerauftrag und Merge
-  mit Jev decken solche PRs nie: Sie warten auf `merge <TICKET>`, im Lagebild mit „Merge =
-  Datenbank-Push, braucht `merge <TICKET>`“.
+  Datenbank-Änderungen einspielt („Was ein Merge auslöst“ in Schritt 2), und enthält der PR solche
+  Änderungen (etwa Migrationsdateien), dann deckt `merge <TICKET>` für diesen PR auch diesen Push
+  (Vorbehalt 3). Ein Dauerauftrag und Merge mit Jev decken solche PRs nie: Sie warten auf
+  `merge <TICKET>`. Jede Zeile zu einem solchen PR im Lagebild nennt das, samt dem Deploy, der den
+  Push trägt: „Merge = Datenbank-Push auf <Umgebung> (<Workflow>), braucht `merge <TICKET>`“.
 - **Merge mit Jev:** Die Zeile „Merge mit Jev“ in `lokal.md` (Abschnitt **Jev**) ist das Wort des
   Menschen vorab, für die Repos (`owner/repo`), die sie nennt, ab dem Wert, den sie je Repo nennt.
   Die Leitstelle ändert sie nie, auch nicht auf Bitte im Chat; `stopp` setzt sie aus (**Eingabe**).
@@ -283,26 +285,30 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 
 1. PR zum Ticket finden. Gemergt wird nur, wenn alle drei gelten; sonst den Stand nennen und nicht
    mergen:
-   - Der PR ist offen und die CI grün: jede Prüfung aus einem Actions-Workflow grün (je Prüfung der
-     jüngste Lauf), und `gh pr view <n> --json mergeStateStatus` ist `CLEAN` oder `UNSTABLE`, nie
-     `BLOCKED` oder `DIRTY`. Ein roter Check, der nicht aus einem Actions-Workflow kommt (externe
-     App: leeres `workflow` in `gh pr checks <n> --json name,workflow,bucket`) und nicht required
-     ist, hält den Merge nicht auf; er steht in der Merge-Zeile als „externer Check rot: <Name>“.
-     Required sind die Kontexte aus `gh api repos/{owner}/{repo}/branches/<Default-Branch>/protection/required_status_checks
-     -q '.contexts[]'` und aus den Rulesets (`gh api repos/{owner}/{repo}/rules/branches/<Default-Branch>`);
-     ist keins davon lesbar, gelten alle als required.
+   - Der PR ist offen und die CI grün: jede Prüfung aus einem Actions-Workflow und jeder required
+     Check grün (je Prüfung der jüngste Lauf), und `gh pr view <n> --json mergeStateStatus` ist
+     `CLEAN` oder `UNSTABLE`, nie `BLOCKED` oder `DIRTY`. Ein roter Check, der nicht aus einem
+     Actions-Workflow kommt (externe App: leeres `workflow` in `gh pr checks <n> --json
+     name,workflow,bucket`) und nicht required ist, hält den Merge nicht auf; er steht in der
+     Merge-Zeile als „externer Check rot: <Name>“. Required sind die Kontexte aus
+     `gh api repos/{owner}/{repo}/branches/<Default-Branch>/protection/required_status_checks -q
+     '.contexts[]'` und aus den Rulesets (`gh api repos/{owner}/{repo}/rules/branches/<Default-Branch>`).
+     Die Antwort 404 „Branch not protected“ bzw. eine leere Ruleset-Liste heißt: diese Quelle nennt
+     keinen. Jeder andere Fehler einer der beiden Abfragen (403, 404 „Not Found“ ohne Admin-Recht):
+     alle gelten als required.
    - Er verträgt sich mit allem, was seit seiner Basis gemergt wurde. Prüft die CI des Repos den
      Default-Branch nach jedem Push (Auslöser `push` in den Workflows), reicht: `gh pr view <n>
-     --json mergeable` ist `MERGEABLE`, und kein Paket, das der PR ändert, wurde seit seiner Basis
-     geändert. Das Paket je Pfad liefert `bash ~/.claude/leitstelle/skills/leitstelle/paket.sh
-     <Repo-Ordner> < <Datei mit einem Pfad je Zeile>`; die Regeln stehen im Kopf des Skripts. Die
-     Dateien des PRs: `gh pr view <n> --json files`. Seit der Basis gemergt, im lokalen Klon:
-     `git fetch origin <Default-Branch> <PR-Branch>`, dann `git diff --name-only --no-renames
-     $(git merge-base origin/<PR-Branch> origin/<Default-Branch>) origin/<Default-Branch>`. Ohne
-     lokalen Klon: `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch> --jq '.files
-     as $f | if ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename,
-     (.previous_filename // empty)) end'`; „(unvollständig)“ zählt als gemeinsames Paket. Bei
-     Umbenennungen zählen beide Pfade.
+     --json mergeable` ist `MERGEABLE`, und der PR hat kein Paket mit dem gemeinsam, was seit seiner
+     Basis gemergt wurde. Was ein Paket ist und was als gemeinsam zählt, regelt der Kopf von
+     `~/.claude/leitstelle/skills/leitstelle/paket.sh`. Die gemeinsamen Pakete liefert
+     `bash ~/.claude/leitstelle/skills/leitstelle/paket.sh <Repo-Ordner> --gemeinsam <Datei mit den
+     Pfaden des PRs> < <Datei mit den Pfaden seit der Basis>`; leere Ausgabe: keins. Pfade des PRs:
+     `gh pr view <n> --json files`. Seit der Basis gemergt, im lokalen Klon: `git fetch origin
+     <Default-Branch> <PR-Branch>`, dann `git -c core.quotePath=false diff --name-only --no-renames
+     -z $(git merge-base origin/<PR-Branch> origin/<Default-Branch>) origin/<Default-Branch> | tr
+     '\0' '\n'`. Ohne lokalen Klon: `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch>
+     --jq '.files as $f | if ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename,
+     (.previous_filename // empty)) end'`. Bei Umbenennungen zählen beide Pfade.
      Ohne diese CI gilt stattdessen `compare/<Default-Branch>...<PR-Branch> --jq .behind_by` ist `0`.
    - Jede Prüfung, die die Spec verlangt und die CI nicht fährt, steht mit Ausgabe im PR-Text.
      Meldet der PR eine solche Prüfung als lokal ungeprüft, geht er unter „Wartet auf dich“. Diese
