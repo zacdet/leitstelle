@@ -9,10 +9,12 @@
 # Merge-Arten: Merge-Commit, Squash und Rebase. Rebase gilt nur, wenn der Merge-Commit die Kopfzeile
 # des letzten PR-Commits trägt, kein „(#n)“ enthält und der PR mehr als einen Commit hat.
 # Rückstand beim Merge ist nur dann ein Signal, wenn seither gemergte Dateien ein Paket des PRs
-# berühren (Paket nach paket.sh, wie die Merge-Regel der Leitstelle). Liegt ein lokaler Klon des
-# Repos vor (ABNAHME_KLON, sonst der aktuelle Ordner, wenn dessen origin auf <owner/repo> zeigt),
-# kommen Workspace-Angaben und die seither gemergten Dateien aus git (ohne fetch; fehlt ein Commit
-# lokal, aus der API), sonst aus der GitHub-API.
+# berühren (gemeinsame Pakete nach paket.sh, wie die Merge-Regel der Leitstelle). Liegt ein lokaler
+# Klon des Repos vor (ABNAHME_KLON, sonst der aktuelle Ordner, wenn dessen origin auf <owner/repo>
+# zeigt), kommen die Workspace-Angaben aus origin/<Ziel-Branch> des PRs (sonst nach paket.sh) und die
+# seither gemergten Dateien aus git (ohne fetch; fehlt ein Commit lokal, aus der API), sonst beides
+# aus der GitHub-API.
+# Unter „Nicht geprüft“ zählen Zeilen „Nur in der CI: …“ und „Hinweis: …“ nicht als Eintrag.
 set -euo pipefail
 
 offen=false
@@ -69,7 +71,7 @@ abschnitt_text=""
 
 kuerzen() { cut -c1-120; }
 
-# paket, paket_globs_laden, paket_globs_aus_text
+# paket_globs_laden, paket_globs_aus_text, paket_gemeinsam, paket_ziel_pfade
 # shellcheck source=paket.sh
 source "$hier/paket.sh"
 
@@ -86,33 +88,31 @@ roh() { # $1 Pfad, $2 Ref: Datei aus dem Repo über die API, leer wenn es sie ni
   printf '%s' "$t"
 }
 
-globs_geladen=false
-globs_laden() { # $1 Ziel-Branch: Workspace-Angaben für paket, einmal je Lauf
-  $globs_geladen && return 0
-  globs_geladen=true
+globs_fuer=""     # Ziel-Branch, für den die Workspace-Angaben geladen sind
+globs_laden() { # $1 Ziel-Branch: Workspace-Angaben für paket, einmal je Ziel-Branch; nicht in einer
+  # Subshell aufrufen, sonst gehen die Angaben verloren
+  [[ $globs_fuer == "$1" ]] && return 0
+  globs_fuer=$1
   if [[ -n $klon ]]; then
-    paket_globs_laden "$klon" || paket_globs_aus_text "" ""
+    paket_globs_laden "origin/$1" "$klon" 2>/dev/null || paket_globs_laden "$klon" || paket_globs_aus_text "" ""
   else
     paket_globs_aus_text "$(roh pnpm-workspace.yaml "$1")" "$(roh package.json "$1")"
   fi
 }
 
-ziel_dateien_lokal() { # $1 PR-Kopf, $2 Stand des Ziels: seit der gemeinsamen Basis geänderte Pfade
-  # (Umbenennung mit beiden Pfaden); Exit 1 ohne Klon oder wenn ein Commit lokal fehlt
-  local basis
-  [[ -n $klon ]] || return 1
-  git -C "$klon" cat-file -e "$1^{commit}" 2>/dev/null || return 1
-  git -C "$klon" cat-file -e "$2^{commit}" 2>/dev/null || return 1
-  basis=$(git -C "$klon" merge-base "$1" "$2" 2>/dev/null) || return 1
-  git -C "$klon" diff --name-only --no-renames "$basis" "$2"
-}
-
 # Prüfungen am PR-Kopf aus statusCheckRollup: je (Workflow, Name bzw. Kontext) der zuletzt gestartete
-# Lauf. Ergebnis: conclusion, sonst state (Commit-Status), sonst status (läuft noch: rot).
+# Lauf. Ergebnis: conclusion, sonst state (Commit-Status), sonst status (läuft noch: rot). Zeiten
+# „0001-…“ (noch nicht gestartet) gelten als leer; ein Lauf ohne Startzeit und ohne Ergebnis
+# (weder conclusion noch state) gilt als der jüngste.
 jq_pruefungen='def ergebnis: if (.conclusion // "") != "" then .conclusion elif (.state // "") != "" then .state else (.status // "UNBEKANNT") end;
+  def zeit: (. // "") | if startswith("0001-") then "" else . end;
   [.statusCheckRollup[]?]
   | group_by([(.workflowName // ""), (.name // .context // "")])
-  | map(max_by([(.startedAt // .createdAt // ""), (.completedAt // "")])
+  | map(max_by([
+          (if ((.startedAt | zeit) == "" and (.createdAt | zeit) == ""
+               and (.conclusion // "") == "" and (.state // "") == "") then 1 else 0 end),
+          ((.startedAt | zeit) as $s | if $s != "" then $s else (.createdAt | zeit) end),
+          (.completedAt | zeit)])
         | {name: (.name // .context // ""), workflow: (.workflowName // ""), e: ergebnis}
         | .rot = (.e != "SUCCESS" and .e != "SKIPPED" and .e != "NEUTRAL"))'
 
@@ -120,18 +120,18 @@ alle_pflicht="(alle)"
 pflicht_fuer=""    # Ziel-Branch, für den pflicht_wert gilt (ein Branch je Lauf genügt fast immer)
 pflicht_wert=""
 pflicht_kontexte() { # $1 Ziel-Branch: Required Checks aus Branch-Schutz und Rulesets, eine Zeile je
-  # Name. Exit 1, wenn der Branch-Schutz nicht lesbar ist und kein Ruleset welche nennt (dann gelten
-  # alle Prüfungen als required).
-  local klassisch="" regeln="" ok=false
-  if klassisch=$(gh api "repos/$repo/branches/$1/protection/required_status_checks" --jq '.contexts[]' 2>/dev/null); then
-    ok=true
-  else
-    klassisch=""
+  # Name, leer wenn keiner required ist. 404 „Branch not protected“ und eine leere Ruleset-Liste
+  # heißen: nichts required. Exit 1 bei jedem anderen Fehler einer der beiden Abfragen (403, Branch
+  # nicht gefunden, Netz); dann gelten alle Prüfungen als required.
+  local antwort klassisch="" regeln=""
+  # Bei einem Fehler schreibt gh den JSON-Text der Antwort auf stdout; deshalb jq erst nach Erfolg.
+  if antwort=$(gh api "repos/$repo/branches/$1/protection/required_status_checks" 2>&1); then
+    klassisch=$(jq -r '.contexts[]?' <<<"$antwort") || return 1
+  elif ! grep -qF 'Branch not protected (HTTP 404)' <<<"$antwort"; then
+    return 1
   fi
-  regeln=$(gh api "repos/$repo/rules/branches/$1" \
-    --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context' 2>/dev/null) || regeln=""
-  [[ -n $regeln ]] && ok=true
-  $ok || return 1
+  antwort=$(gh api "repos/$repo/rules/branches/$1" 2>&1) || return 1
+  regeln=$(jq -r '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context' <<<"$antwort") || return 1
   printf '%s\n%s\n' "$klassisch" "$regeln" | grep -v '^$' | sort -u || true
 }
 
@@ -192,26 +192,21 @@ for n in "$@"; do
     if [[ $hinter == 0 ]]; then
       basis="aktuell"
     else
-      # Was seit der gemeinsamen Basis auf dem Ziel dazukam, gegen die Pakete des PRs.
-      # Umbenennungen zählen mit beiden Pfaden. Ohne lokalen Klon aus der API; ab 300 Dateien
-      # kürzt GitHub die Liste: dann gilt alles als gemeinsam.
+      # Was seit der gemeinsamen Basis auf dem Ziel dazukam, gegen die Pakete des PRs
+      # (paket_gemeinsam). Umbenennungen zählen mit beiden Pfaden. Ohne lokalen Klon aus der API; ab
+      # 300 Dateien kürzt GitHub die Liste: dann gilt jedes Paket des PRs als gemeinsam.
       globs_laden "$ziel"
-      pr_pakete=$(jq -r '.[] | .filename, (.previous_filename // empty)' <<<"$dateien" |
-        while IFS= read -r f; do if [[ -n $f ]]; then paket "$f"; fi; done | sort -u)
-      if ! ziel_liste=$(ziel_dateien_lokal "$kopf_sha" "$eltern"); then
+      pr_pfade=$(jq -r '.[] | .filename, (.previous_filename // empty)' <<<"$dateien")
+      if [[ -z $klon ]] || ! ziel_liste=$(paket_ziel_pfade "$klon" "$kopf_sha" "$eltern"); then
         ziel_liste=$(gh api "repos/$repo/compare/$kopf_sha...$eltern" \
           --jq '.files as $f | if ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename, (.previous_filename // empty)) end')
       fi
-      ziel_pakete=$(while IFS= read -r f; do
-          if [[ -z $f ]]; then continue; elif [[ $f == "(unvollständig)" ]]; then echo "$f"; else paket "$f"; fi
-        done <<<"$ziel_liste" | sort -u)
-      if grep -qx '(unvollständig)' <<<"$ziel_pakete"; then
-        ziel_pakete=$pr_pakete$'\n(unvollständig)'
-      fi
-      gemeinsam=$(comm -12 <(printf '%s\n' "$pr_pakete") <(printf '%s\n' "$ziel_pakete") | grep -v '^$' | paste -sd, - || true)
+      gemeinsam=$(paket_gemeinsam "$pr_pfade" "$ziel_liste" | paste -sd, -)
+      unvollstaendig=""
+      if grep -qx '(unvollständig)' <<<"$ziel_liste"; then unvollstaendig=", Liste unvollständig"; fi
       if [[ -n $gemeinsam ]]; then
-        basis="**$hinter hinter $ziel, gemeinsam: $gemeinsam**"
-        signale+=("#$n: gemergt ohne aktuelle Basis ($hinter Commit(s) hinter $ziel), gemeinsames Paket: $gemeinsam")
+        basis="**$hinter hinter $ziel, gemeinsam: $gemeinsam$unvollstaendig**"
+        signale+=("#$n: gemergt ohne aktuelle Basis ($hinter Commit(s) hinter $ziel), gemeinsames Paket: $gemeinsam$unvollstaendig")
       else
         basis="$hinter hinter $ziel, Pakete getrennt"
       fi
@@ -284,10 +279,13 @@ for n in "$@"; do
       fi
       continue
     fi
-    if [[ $name =~ $re_manifest ]] && jq -r .patch <<<"$datei" | grep -qE "$re_skript_zeile"; then
+    # grep -q liest aus einem Here-String, nicht aus einer Pipe: unter pipefail ließe sein früher
+    # Ausstieg die Pipe scheitern (SIGPIPE beim Schreiber).
+    patch=$(jq -r .patch <<<"$datei")
+    if [[ $name =~ $re_manifest ]] && grep -qE "$re_skript_zeile" <<<"$patch"; then
       voll_gruende+=("#$n $name: Prüfbefehl unter scripts geändert")
     fi
-    neu=$(jq -r .patch <<<"$datei" | grep -E '^\+' | grep -vE '^\+\+\+' || true)
+    neu=$(grep -E '^\+' <<<"$patch" | grep -vE '^\+\+\+' || true)
     [[ -z $neu ]] && continue
     while IFS= read -r zeile; do
       signale+=("#$n: neue Ausnahme in $name: $(sed -E 's/^\+[[:space:]]*//' <<<"$zeile" | kuerzen)")
@@ -297,7 +295,7 @@ for n in "$@"; do
     done < <(grep -E "$re_abschalten" <<<"$neu" || true)
     re_version=$re_version_zeile
     [[ $name =~ $re_deno_manifest ]] && re_version="$re_version_zeile|$re_version_zeile_deno"
-    if [[ $name =~ $re_manifest ]] && grep -vE "$re_eigenes_feld" <<<"$neu" | grep -qE "$re_version"; then
+    if [[ $name =~ $re_manifest ]] && grep -qE "$re_version" <<<"$(grep -vE "$re_eigenes_feld" <<<"$neu" || true)"; then
       signale+=("#$n: Abhängigkeit neu oder geändert in $name")
     fi
   done < <(jq -c '.[]' <<<"$dateien")
@@ -312,6 +310,9 @@ for n in "$@"; do
     fi
     sauber=$(grep -vE '^[[:space:]]*$' <<<"$inhalt" || true)
     eintraege=$(grep -viE '^[[:space:]]*[-*]?[[:space:]]*[„"`'"'"']?(keine?|nichts|–|-)[“"`'"'"']?\.?[[:space:]]*$' <<<"$sauber" || true)
+    if [[ $kopf == "Nicht geprüft" ]]; then
+      eintraege=$(grep -vE '^[[:space:]]*([-*][[:space:]]*)?(\*\*)?(Nur in der CI|Hinweis)(\*\*)?:' <<<"$eintraege" || true)
+    fi
     if [[ -n $eintraege ]]; then
       kurz_gruende+=("#$n „$kopf“")
       abschnitt_text+="### #$n $kopf"$'\n'"$(head -n 12 <<<"$sauber")"$'\n\n'
