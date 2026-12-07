@@ -123,6 +123,30 @@ gemeinsam "PR Seed, Ziel Funktion" "supabase/seed.sql" "supabase/functions/f/i.t
 gemeinsam "unvollständig → alle des PRs" $'scripts/a.mjs\napps/web/a.ts\nliesmich.md' $'(unvollständig)\napps/admin/a.ts' \
   "(Wurzel),apps/web,scripts"
 
+echo "# Überschneidung auf Dateiebene (belebtes Repo)"
+dateien() { # $1 Name, $2 Pfade des PRs, $3 Pfade des Ziels, $4 erwartet (mit Komma)
+  local ist
+  ist=$(paket_ueberschneidung "$2" "$3" | paste -sd, -)
+  if [[ $ist == "$4" ]]; then echo "ok   $1 → $ist"; else echo "FEHL $1 → $ist (erwartet $4)"; fehler=1; fi
+}
+dateien "gleiche Datei" $'apps/web/a.ts\napps/web/b.ts' $'apps/web/b.ts\napps/web/c.ts' "apps/web/b.ts"
+dateien "gleiches Paket, andere Datei" "apps/web/a.ts" "apps/web/c.ts" ""
+dateien "Migration gegen fremde Migration" "supabase/migrations/20260102000000_wir.sql" \
+  "supabase/migrations/20260101000000_fremd.sql" "supabase/migrations/20260102000000_wir.sql"
+dateien "Migration außerhalb supabase" "db/migrations/002_wir.sql" "prisma/migrations/001_fremd/migration.sql" \
+  "db/migrations/002_wir.sql"
+dateien "Ordner migration/" "server/migration/b.ts" "server/migration/a.ts" "server/migration/b.ts"
+dateien "Migration gegen Code" "supabase/migrations/20260102000000_wir.sql" "apps/web/a.ts" ""
+dateien "nur Name enthält migration" "docs/migrations.md" "supabase/migrations/1_x.sql" ""
+dateien "Ziel Migration → Funktion" "supabase/functions/f/i.ts" "supabase/migrations/1_x.sql" \
+  "supabase/functions/f/i.ts"
+dateien "PR config.toml, Ziel Migration" "supabase/config.toml" "supabase/migrations/1_x.sql" "supabase/config.toml"
+dateien "andere Funktion" "supabase/functions/f/i.ts" "supabase/functions/g/i.ts" ""
+dateien "Sonderzeichen im Pfad" "apps/web/[id]/a*.ts" "apps/web/[id]/ab.ts" ""
+dateien "unvollständig" "apps/web/a.ts" $'(unvollständig)\napps/admin/a.ts' "(unvollständig)"
+ist=$(printf 'supabase/migrations/1_fremd.sql' | bash "$hier/paket.sh" - --dateien <(printf 'supabase/migrations/2_wir.sql\napps/web/a.ts\n'))
+if [[ $ist == "supabase/migrations/2_wir.sql" ]]; then echo "ok   CLI --dateien → $ist"; else echo "FEHL CLI --dateien → $ist"; fehler=1; fi
+
 echo "# Ohne Workspace-Angabe"
 paket_globs_laden -
 pruefe apps/web/a.ts apps/web

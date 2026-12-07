@@ -521,11 +521,11 @@ einer Untersession:
      (.previous_filename // empty)) end'`. Bei Umbenennungen zählen beide Pfade.
      Ohne diese CI gilt stattdessen `compare/<Default-Branch>...<PR-Branch> --jq .behind_by` ist `0`.
      In einem **belebten** Repo (Schritt 2) gilt statt beidem die Dateiebene: `MERGEABLE`, und
-     keine Datei überschneidet sich. Überschneidung: ein Pfad in beiden Listen (`comm -12` über die
-     sortierten Listen), ein supabase-weiter Pfad (Kopf von `paket.sh`) auf einer Seite bei einem
-     Pfad unter `supabase/functions/` auf der anderen, oder „(unvollständig)“ in der Liste des
-     Ziels. Gemeinsame Pakete sind dort nur eine Hinweiszeile in der Merge-Zeile: „gleiches Paket:
-     <Pakete>“.
+     keine Datei überschneidet sich. Was als Überschneidung zählt (gleiche Datei, supabase-Regel,
+     Migration gegen fremde Migration), regelt ebenfalls der Kopf von `paket.sh`; die
+     überschneidenden Pfade liefert derselbe Aufruf mit `--dateien` statt `--gemeinsam` (leere
+     Ausgabe: keine). Gemeinsame Pakete sind dort nur eine Hinweiszeile in der Merge-Zeile:
+     „gleiches Paket: <Pakete>“.
    - Jede Prüfung, die die Spec verlangt und die CI nicht fährt, steht mit Ausgabe im PR-Text.
      Meldet der PR eine solche Prüfung als lokal ungeprüft, geht er unter „Wartet auf dich“. Diese
      Bedingung gilt auch unter dem Dauerauftrag für jeden PR einzeln.

@@ -6,13 +6,17 @@
 #         paket.sh <Quelle> --gemeinsam <Datei> < Pfade
 #           <Datei>: Pfade des PRs, stdin: seit der Basis auf dem Ziel geänderte Pfade (je Zeile
 #           einer); raus: die gemeinsamen Pakete, je Zeile eines, sortiert
+#         paket.sh - --dateien <Datei> < Pfade
+#           wie --gemeinsam, aber auf Dateiebene (belebtes Repo); raus: die überschneidenden Pfade
+#           des PRs, je Zeile einer, sortiert, dazu „(unvollständig)“ bei gekürzter Liste des Ziels
 #   <Quelle>: Repo-Ordner (oberste Ebene eines Git-Arbeitsbaums): Workspace-Angaben aus
 #     origin/<Default-Branch> (git show; ohne origin/HEAD aus HEAD). Anderer Ordner: aus den Dateien
 #     darin. Kein Ordner: Ref im Git-Repo des aktuellen Ordners (z. B. origin/main). „-“: ohne
 #     Workspace-Angaben.
 # Als Bibliothek: source paket.sh, dann paket_globs_laden <Quelle> [<Repo-Ordner für einen Ref>] oder
 #   paket_globs_aus_text "<pnpm-workspace.yaml>" "<package.json>", danach paket <Pfad> bzw.
-#   paket_gemeinsam "<Pfade des PRs>" "<Pfade des Ziels>"; dazu paket_ziel_pfade (unten).
+#   paket_gemeinsam "<Pfade des PRs>" "<Pfade des Ziels>"; dazu paket_ueberschneidung (gleiche
+#   Argumente, ohne Globs) und paket_ziel_pfade (unten).
 #
 # Paket eines Pfads, erste passende Regel gilt:
 #   1. der längste passende Workspace-Glob aus pnpm-workspace.yaml (packages, als Block- oder
@@ -30,6 +34,12 @@
 # supabase-weiter Pfad auf einer Seite berührt jeden Pfad unter supabase/functions/ und jeden
 # supabase-weiten Pfad der anderen Seite; gemeinsam ist dann das Paket des PR-Pfads. Steht
 # „(unvollständig)“ in den Pfaden des Ziels (gekürzte Liste), ist jedes Paket des PRs gemeinsam.
+#
+# Überschneidung auf Dateiebene (belebtes Repo): ein Pfad des PRs überschneidet sich, wenn er auch
+# in den Pfaden des Ziels steht, wenn die supabase-Regel ihn mit einem Pfad des Ziels berührt, oder
+# wenn er eine Migration ist und das Ziel auch eine hat. Migration ist ein Pfad mit einem Ordner
+# migration/ oder migrations/ (wie in abnahme.sh): zwei Migrationen in verschiedenen Dateien
+# hängen über das Schema zusammen, also läuft die CI nach dem Nachziehen noch einmal.
 # Exit (CLI): 0, 2 bei falschem Aufruf oder unlesbarem Ref. Test: bash test-paket.sh
 
 PAKET_GLOBS=()
@@ -203,6 +213,40 @@ paket_gemeinsam() { # $1 Pfade des PRs, $2 Pfade des Ziels (je Zeile einer): gem
   { comm -12 <(printf '%s\n' "$pr") <(printf '%s' "$ziel" | sort -u); printf '%s' "$dazu"; } | grep -v '^$' | sort -u || true
 }
 
+_paket_migration() { # $1 Pfad: Exit 0, wenn er eine Migration ist (Kopf dieser Datei)
+  [[ $1 =~ (^|/)migrations?/ ]]
+}
+
+paket_ueberschneidung() { # $1 Pfade des PRs, $2 Pfade des Ziels (je Zeile einer): überschneidende
+  # Pfade des PRs nach dem Kopf dieser Datei, je Zeile einer, sortiert; „(unvollständig)“ dazu,
+  # wenn es in den Pfaden des Ziels steht
+  local f ziel="" ziel_supa=false ziel_weit=false ziel_migration=false unvollstaendig=false
+  while IFS= read -r f; do
+    if [[ -z $f ]]; then
+      continue
+    elif [[ $f == "(unvollständig)" ]]; then
+      unvollstaendig=true
+    else
+      ziel+=$f$'\n'
+      if _paket_supabase "$f"; then ziel_supa=true; fi
+      if _paket_supabase_weit "$f"; then ziel_weit=true; fi
+      if _paket_migration "$f"; then ziel_migration=true; fi
+    fi
+  done <<<"$2"
+  {
+    while IFS= read -r f; do
+      [[ -z $f ]] && continue
+      if [[ $'\n'$ziel == *$'\n'"$f"$'\n'* ]] ||
+        { $ziel_weit && _paket_supabase "$f"; } ||
+        { $ziel_supa && _paket_supabase_weit "$f"; } ||
+        { $ziel_migration && _paket_migration "$f"; }; then
+        printf '%s\n' "$f"
+      fi
+    done <<<"$1"
+    if $unvollstaendig; then echo "(unvollständig)"; fi
+  } | sort -u
+}
+
 paket_ziel_pfade() { # $1 Repo-Ordner, $2 PR-Kopf, $3 Stand des Ziels: seit der gemeinsamen Basis auf
   # dem Ziel geänderte Pfade, je Zeile einer, Umbenennung mit beiden Pfaden, Umlaute unverändert;
   # Exit 1, wenn ein Commit lokal fehlt
@@ -217,10 +261,13 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
   set -euo pipefail
   if [[ $# -eq 1 ]]; then
     pr_datei=""
+  elif [[ $# -eq 3 && $2 == --dateien && -r $3 ]]; then
+    paket_ueberschneidung "$(<"$3")" "$(cat)"
+    exit 0
   elif [[ $# -eq 3 && $2 == --gemeinsam && -r $3 ]]; then
     pr_datei=$3
   else
-    echo "Aufruf: $0 <Repo-Ordner oder Ref | -> [--gemeinsam <Datei mit den Pfaden des PRs>] < Pfade" >&2
+    echo "Aufruf: $0 <Repo-Ordner oder Ref | -> [--gemeinsam | --dateien <Datei mit den Pfaden des PRs>] < Pfade" >&2
     exit 2
   fi
   paket_globs_laden "$1" || exit 2
