@@ -59,8 +59,11 @@ Fertig, wenn jede Kategorie einen Befund oder ein ausdrückliches „nichts“ h
 
 ## 4. Vorlegen
 
-Die Kandidaten nach Schwere geordnet zeigen, je einer mit Beleg (Session, Stelle) und dem
-vorgeschlagenen Eingriff. Der Mensch wählt: **Meldung** `SPRECHWUNSCH`.
+Die Kandidaten nach Schwere geordnet zeigen, in der Form aus **Nachrichten an den Menschen**
+(`gemeinsam.md`): je einer eine Frage mit dem vorgeschlagenen Eingriff als Titel, ➡️ die Empfehlung
+(umsetzen oder zurückstellen), darunter der Beleg (Session, Stelle). Über der ersten Frage steht
+➡️ `ja` (setzt die empfohlenen um) oder die Nummern, etwa `1–3 umsetzen`. Der Mensch wählt:
+**Meldung** `SPRECHWUNSCH`.
 
 ## 5. Umsetzen
 
