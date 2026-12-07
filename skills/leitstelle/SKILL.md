@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -79,6 +79,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Tracker steht. In jedem Lagebild steht dann „Merge mit Jev: ausgesetzt seit <Zeitpunkt>“.
   **`Jev weiter`** hebt das auf, mit Kommentar „Merge mit Jev wieder an (<Zeitpunkt>)“ an
   denselben Tickets.
+  Binden die Repo-Regeln Pushes oder Tags an ein Stopp-Wort des Menschen, schickt `stopp` außerdem
+  jedem laufenden Trupp per `SendMessage`: „Kein Push, kein Tag bis zur Freigabe.“ Dasselbe geht an
+  jeden Trupp, der bis zur Freigabe startet. Im Lagebild steht „Push-Stopp seit <Zeitpunkt>“.
+- **`weiter frei`:** hebt den Push-Stopp auf: jedem dieser Trupps „Push und Tag wieder frei.“
+  Dauerauftrag und Merge mit Jev bleiben aus, bis der Mensch sie neu gibt bzw. `Jev weiter` schreibt.
 - **`Grenze` / `Schwelle` / `Schwelle Woche`:** Wert übernehmen.
 - **`weiter` oder kein Text:** nur Abgleich.
 
