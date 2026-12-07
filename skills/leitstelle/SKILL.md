@@ -185,9 +185,9 @@ In Reihenfolge der Tracker-Priorität, je Start:
    dagegen prüfen. Sonst entfällt der Schritt.
 3. **Verbrauch:** `get_usage`: 5-Stunden-Limit unter der Schwelle, Wochenlimit (alle Modelle) unter
    der Schwelle Woche.
-4. **Exklusiv:** Trägt die Beschreibung des Tickets die Zeile „Exklusiv: <Ressource>“, darf kein
-   anderes Ticket mit derselben Ressource gerade `In Progress` stehen oder eine laufende
-   Untersession mit `working` haben.
+4. **Exklusiv:** Trägt die Beschreibung des Tickets die Zeile „Exklusiv: <Ressource>“, hält kein
+   anderes Ticket dieselbe Ressource. Es hält sie, wenn es `In Progress` steht, eine Untersession
+   mit `working` hat, in diesem Zug gestartet wurde oder eine offene Startkarte hat.
 5. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
 Scheitert 1–4, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
@@ -225,9 +225,10 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
     (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“, „Jev: nicht gesendet
-    (<Grund>)“). Löst ein Merge im Repo einen Deploy oder Datenbank-Push aus („Was ein Merge auslöst“
-    in Schritt 2) und berührt der PR die Pfade dafür (etwa Migrationsdateien), nennt die Zeile es,
-    z. B. „Merge = Datenbank-Push auf <Umgebung> (<Workflow>)“ oder „Merge = Deploy auf <Umgebung>“.
+    (<Grund>)“). Spielt ein Merge im Repo Datenbank-Änderungen ein („Was ein Merge auslöst“ in Schritt 2)
+    und enthält der PR solche Änderungen (etwa Migrationsdateien), nennt die Zeile es, samt dem
+    Deploy, der sie trägt: „Merge = Datenbank-Push auf <Umgebung> (<Workflow>)“. Sonst bleibt die
+    Zeile wie sie ist.
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
