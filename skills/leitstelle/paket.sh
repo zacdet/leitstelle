@@ -38,7 +38,8 @@
 # Überschneidung auf Dateiebene (belebtes Repo): ein Pfad des PRs überschneidet sich, wenn er auch
 # in den Pfaden des Ziels steht, wenn die supabase-Regel ihn mit einem Pfad des Ziels berührt, oder
 # wenn er eine Migration ist und das Ziel auch eine hat. Migration ist ein Pfad mit einem Ordner
-# migration/ oder migrations/ (wie in abnahme.sh): zwei Migrationen in verschiedenen Dateien
+# migration/ oder migrations/ (wie in abnahme.sh), alembic/versions/ oder db/migrate/ (Rails): zwei
+# Migrationen in verschiedenen Dateien
 # hängen über das Schema zusammen, also läuft die CI nach dem Nachziehen noch einmal.
 # Exit (CLI): 0, 2 bei falschem Aufruf oder unlesbarem Ref. Test: bash test-paket.sh
 
@@ -214,7 +215,7 @@ paket_gemeinsam() { # $1 Pfade des PRs, $2 Pfade des Ziels (je Zeile einer): gem
 }
 
 _paket_migration() { # $1 Pfad: Exit 0, wenn er eine Migration ist (Kopf dieser Datei)
-  [[ $1 =~ (^|/)migrations?/ ]]
+  [[ $1 =~ (^|/)(migrations?|alembic/versions|db/migrate)/ ]]
 }
 
 paket_ueberschneidung() { # $1 Pfade des PRs, $2 Pfade des Ziels (je Zeile einer): überschneidende

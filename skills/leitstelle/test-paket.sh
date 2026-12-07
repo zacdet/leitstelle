@@ -136,6 +136,8 @@ dateien "Migration gegen fremde Migration" "supabase/migrations/20260102000000_w
 dateien "Migration außerhalb supabase" "db/migrations/002_wir.sql" "prisma/migrations/001_fremd/migration.sql" \
   "db/migrations/002_wir.sql"
 dateien "Ordner migration/" "server/migration/b.ts" "server/migration/a.ts" "server/migration/b.ts"
+dateien "Alembic" "alembic/versions/b2_wir.py" "alembic/versions/c3_fremd.py" "alembic/versions/b2_wir.py"
+dateien "Rails" "db/migrate/2_wir.rb" "db/migrate/1_fremd.rb" "db/migrate/2_wir.rb"
 dateien "Migration gegen Code" "supabase/migrations/20260102000000_wir.sql" "apps/web/a.ts" ""
 dateien "nur Name enthält migration" "docs/migrations.md" "supabase/migrations/1_x.sql" ""
 dateien "Ziel Migration → Funktion" "supabase/functions/f/i.ts" "supabase/migrations/1_x.sql" \
