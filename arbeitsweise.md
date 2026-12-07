@@ -74,7 +74,8 @@ Kennung kleingeschrieben.
 ## Merge und Abschluss
 
 - Der Mensch merged oder sagt ausdrücklich „merge es“ (in der Leitstelle: `merge <TICKET>`). Dann
-  `gh pr merge <n> --squash --delete-branch`.
+  `gh pr merge <n> --squash --delete-branch`. Einzige Ausnahme: „Merge mit Jev“ in `lokal.md`, nur in
+  der Leitstelle und nur, wo die Regeln des Repos den Merge nicht an das Wort des Menschen binden.
 - Fertig ist ein Ticket, wenn die Prüfungen mit Ausgabe im PR stehen, der PR gemergt ist, das Ticket auf
   `Done` steht (mit Abschluss-Kommentar und PR-Link) und der Branch remote und lokal gelöscht ist.
   Verlangt das Repo mehr (z. B. Deploy und Live-Prüfung vor `Done`), gilt das Repo.

@@ -83,6 +83,12 @@ Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
 4. **Menschenfragen,** nummeriert, je mit Empfehlung und Gegenvariante, so formuliert, dass „ja“ die
    Empfehlung annimmt. Das Zielbild ist immer eine davon, außer der Alarm nennt das sichtbare
    Ergebnis schon.
+   Steht in `lokal.md` unter **Jev** „Jev bei Menschenfragen: an“: je Frage eine Zeile mit Jevs
+   Zahlen darunter. Aufruf: `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh frage choice
+   "<Frage>" empfehlung="<Empfehlung>" gegenvariante="<Gegenvariante>"`, auf stdin die Frage mit
+   eigener Fassung des Zielbilds, ohne Kundennamen und ohne Lastenheft-Text. Zeile: „Jev:
+   Empfehlung <p> · Gegenvariante <q>“ bzw. „Jev: nicht erreicht“ / „Jev: nicht gesendet (<Grund>)“.
+   Jev ändert weder Frage noch Empfehlung (`gemeinsam.md`, **Umgebung und Jev**).
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur
    groß: nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von Ende zu Ende liefert;
    Schnittregeln in `~/.claude/leitstelle/skills/erkundung/vorlagen.md`), die Liste Angenommen.

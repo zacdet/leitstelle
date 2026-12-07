@@ -19,11 +19,11 @@ words.
 
 | File | Purpose |
 | --- | --- |
-| `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. Also holds the acceptance step (`abnahme.md`) and its read-only signal script (`abnahme.sh`, needs `gh` and `jq`). |
+| `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. Also holds the acceptance step (`abnahme.md`), its read-only signal script (`abnahme.sh`, needs `gh` and `jq`; `--offen` checks an open PR) and `jev.sh`, the optional second opinion (below). |
 | `skills/erkundung/` | Planning: triage, one job brief (Einsatzauftrag: goal, acceptance criteria, numbered questions), spec and tickets in one session. |
 | `skills/umsetzen/` | Implementation: one ticket up to an open, green PR. |
 | `skills/nachbesprechung/` | Retro over all sessions of a finished spec. |
-| `skills/leitstelle-einrichten/` | Setup helper (`/leitstelle-einrichten`): asks for your tracker, repos and starting values, writes `lokal.md` and checks the setup. |
+| `skills/leitstelle-einrichten/` | Setup helper (`/leitstelle-einrichten`): asks for your tracker, repos, starting values, environment (local or SSH server, browser) and Jev, writes `lokal.md` and checks the setup. |
 | `arbeitsweise.md` | The rules for the agent (German): the flow, branches, review, finishing work, and what replaces superpowers. |
 | `spickzettel.md` | Cheat sheet for you (German): what to type when. |
 | `arbeitsweise_en.md`, `spickzettel_en.md` | The same two files in English. |

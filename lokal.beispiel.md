@@ -54,3 +54,29 @@ der Leitstelle lassen sich die Zahlen für die laufende Sitzung ändern (`Grenze
 - Schwelle Woche: 95 % (ab diesem Anteil des Wochenlimits über alle Modelle startet kein Trupp mehr)
 - Modell der Untersessions: claude-opus-5-5 (ausdrücklich eintragen; leer erbt jede Untersession das
   Modell, das beim Start gerade im Picker der Leitstelle steht)
+
+## Umgebung (optional)
+
+Wo die Sessions laufen und was sie außerhalb des Terminals erreichen. Kurz halten: Diese Datei lädt
+jede Session.
+
+- Rechner: <z. B. „Linux-Server, per SSH aus der Desktop-App verbunden“ oder „dieser Laptop“>.
+  Bei SSH: `localhost` im Browser ist der eigene PC, nicht der Server. Ein Dev-Server auf dem Server
+  ist im Browser nur über eine Weiterleitung oder die Deploy-Adresse zu sehen.
+- Browser: <„Claude in Chrome auf meinem PC, wenn ich ihn verbunden habe“ oder „keiner“>. Ob er
+  gerade verbunden ist, prüft die Session selbst (`ToolSearch` nach `claude-in-chrome`).
+- Computer-Use: <„nur nach Freigabe je App“ oder „nein“>.
+
+## Jev (optional)
+
+Jev (TypeSafe) als zweite Stimme. Fehlt der Abschnitt, gilt „aus“. Der Schlüssel steht nie hier,
+sondern in einer Datei mit `TYPESAFE_API_KEY=…` (Rechte 600).
+
+- Schlüssel: ~/.config/leitstelle/jev.env (Standard; sonst Pfad nennen)
+- Sperrliste: ~/.config/leitstelle/sperrliste (ein Name je Zeile, etwa Kunden; ohne Liste sendet
+  `jev.sh` nichts)
+- Jev bei Menschenfragen: aus (an: Jevs Zahlen unter jeder Frage im Einsatzauftrag)
+- Merge mit Jev: aus (sonst Repos und Mindestwert, z. B. „mein-repo ab 0.9“: Die Leitstelle merged
+  dort einen kleinen PR ohne Signale ohne dein `merge`-Wort, wenn Jev mindestens diesen Wert gibt.
+  Wirkt nicht, wo die Regeln des Repos den Merge an dein Wort binden, und nie, wenn ein Merge Kunden
+  erreicht)

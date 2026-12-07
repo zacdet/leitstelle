@@ -25,6 +25,7 @@ direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:
   Skript liest nur. Es meldet je PR die Basis beim Merge, die CI am PR-Kopf, gelöschte oder
   abgeschaltete Tests, neue Lint- und Typ-Ausnahmen, geänderte Abhängigkeiten, die PR-Abschnitte
   „Abweichungen“, „Zur Abnahme“, „Nicht geprüft“ und eine Schattenstufe.
+- **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ an den Tickets des Einsatzes.
 
 ## 2. Seite
 
@@ -36,12 +37,15 @@ Nacharbeit, die seit der letzten Seite fertig wurde, steht mit ihren PRs darin:
    2. Abweichungen vom Einsatzauftrag: Umfangserweiterungen, Einträge unter „Abweichungen“ und
       „Zur Abnahme“,
    3. was weder lokal noch in der CI geprüft wurde („Nicht geprüft“),
-   4. die Signale des Skripts,
+   4. die Signale des Skripts und jeder mit Jev gemergte PR (mit seinem Wert),
    5. geändertes Verhalten; Stellen an Rechten, Mandanten oder Daten zuerst.
 
    Jede Zeile nennt ihre Quelle (PR, Kommentar, Skript). Grün gibt es nur mit Beleg aus CI oder `gh`.
 2. **So probierst du es aus:** die Kriterien „erst nach dem Deploy prüfbar“ als höchstens drei
-   Schritte mit Adresse. Ist der Deploy nicht belegt: „Deploy nicht geprüft“.
+   Schritte mit Adresse. Ist der Deploy nicht belegt: „Deploy nicht geprüft“. Gibt es einen Browser
+   (`gemeinsam.md`, **Umgebung und Jev**): jeden Schritt vor dem Vorlegen selbst ansehen und je
+   Schritt nennen, was zu sehen war („im Browser gesehen: …“). Verlangt die Seite eine Anmeldung,
+   die kein Testzugang des Repos deckt: „Anmeldung nötig, nicht angesehen“.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 4. Schlusszeile: „Antwort hier im Chat, Linear nur zum Nachlesen: `abgenommen <TICKET>`,
    `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen.“

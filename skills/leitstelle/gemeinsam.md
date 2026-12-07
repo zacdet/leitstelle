@@ -57,7 +57,7 @@ Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
 `<STATUS> <TICKET>: <ein Satz>`
 
 - `LAGEMELDUNG`: Der Zug endet, während eigene Hintergrundarbeit noch läuft (Subagents, etwa die
-  Review-Agenten; CI). Sagen, worauf gewartet wird. Diese Meldung geht nie per `send_message` an die
+  Review-Agenten). Sagen, worauf gewartet wird. Diese Meldung geht nie per `send_message` an die
   Leitstelle; die Arbeit geht im nächsten Zug von selbst weiter.
 - `FEUER AUS`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Nachbesprechung
   vorgelegt). Link dazu.
@@ -89,7 +89,8 @@ im Chat der Leitstelle oder als Antwort auf die Frage der Session, die danach fr
 Leitstelle: in dieser Session). Unter einer Leitstelle gibt es den Merge nur in ihrem Chat.
 
 1. das Zielbild eines Einsatzes,
-2. der Merge in den Default-Branch,
+2. der Merge in den Default-Branch (einzige Form des Worts vorab: „Merge mit Jev“ in `lokal.md`,
+   Abschnitt **Jev**),
 3. der Datenbank-Push und jede schreibende Datenbank-Aktion, auch per MCP,
 4. alles, was Kunden erreicht,
 5. mehr Autonomie: ein Tor abschalten, eine Freigabe ausweiten,
@@ -100,6 +101,22 @@ Leitstelle: in dieser Session). Unter einer Leitstelle gibt es den Merge nur in 
 Wer einen PR öffnet, endet dort; gemergt wird nur in der Leitstelle. Tracker-Schreibzugriffe, die
 dein Skill verlangt, machst du selbst. Schritte, die die Regeln des Repos oder des Rechners an ein
 OK des Menschen binden, sind eine Menschenfrage (`SPRECHWUNSCH`), bevor sie geschehen.
+
+## Umgebung und Jev
+
+`lokal.md` kann zwei Abschnitte haben; fehlen sie, gibt es beides nicht.
+
+- **Umgebung:** wo die Sessions laufen und welcher Browser erreichbar ist. Ob er gerade verbunden
+  ist, zeigt erst die Suche nach seinen Werkzeugen per `ToolSearch` (z. B. `claude-in-chrome`);
+  findet sie keine, gibt es in dieser Session keinen Browser. Der Browser dient zum Ansehen
+  (Deploy-Adresse, Abnahmekriterien „erst nach dem Deploy prüfbar“), nie zum Anmelden mit
+  echten Zugangsdaten.
+- **Jev:** eine zweite Stimme ohne Repo-Wissen, gefragt nur über
+  `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh`. Das Skript sendet nichts ohne Sperrliste
+  und nichts, was darauf steht. Jev streicht keine Frage und entscheidet nichts; einzige Ausnahme ist
+  „Merge mit Jev“ (`leitstelle`, **Merge**). Scheitert der Aufruf, steht „Jev: nicht erreicht“ bzw.
+  „Jev: nicht gesendet (<Grund>)“ da, und der Ablauf geht ohne Jev weiter. Nie Lastenheft-Text,
+  Kundennamen oder Zugangsdaten an Jev geben, auch nicht umschrieben.
 
 ## Worktree
 

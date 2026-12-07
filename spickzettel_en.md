@@ -17,7 +17,7 @@ alarm, check the picker: the model from `lokal.md` (e.g. Opus 5.5), effort high.
 | --- | --- | --- | --- |
 | 1 | `/leitstelle <spec TICKET, tickets or idea>` | Leitstelle | It starts an Erkundung (planning), or one Trupp (implementation session) per unblocked ticket. |
 | 2 | Answer the Einsatzauftrag (job brief): `ja` or answers to the numbers | Leitstelle | Goal, acceptance criteria and your questions on one page. The Leitstelle relays your answer to the Erkundung; spec and tickets are created. Small jobs without open questions run without a stop. |
-| 3 | Read the PR, then `merge <TICKET>` | Leitstelle | Or `merge alle <spec TICKET>` once for all PRs of the spec. `stopp` ends that. |
+| 3 | Read the PR, then `merge <TICKET>` | Leitstelle | Or `merge alle <spec TICKET>` once for all PRs of the spec. `stopp` ends that. If `lokal.md` has "Merge mit Jev" for the repo, the Leitstelle merges small PRs without signals itself when Jev agrees; `stopp` pauses that. |
 | 4 | Acceptance: `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <points>` or name follow-up work | Leitstelle | Comes when the job is done: at most five exceptions and how to try it out. You answer in the Leitstelle chat; Linear is only for reading. Open points go to the collection ticket, follow-up work becomes a new ticket. |
 | 5 | Pick suggestions ("do 1–3") | Nachbesprechung (retro) | It starts by itself when the spec is done. |
 | 6 | "Yes" to archiving | Leitstelle | Only after acceptance and, for a spec, the retro. Sessions are archived, branches deleted. |
@@ -29,6 +29,8 @@ The Leitstelle's **Lagebild** (status board) tells you where you are needed: wai
 - When the Leitstelle shows a card for a start: click it. The app allows starts only on your word.
 - `Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
   later (Schwelle: 5-hour limit, Schwelle Woche: weekly limit).
+- If Claude runs on a server (SSH) and should look at something in a browser: connect Chrome with
+  "Claude in Chrome" on your PC. `lokal.md`, section "Umgebung", tells the sessions what exists.
 
 Way back to the state before a rebuild: `git -C ~/.claude/leitstelle checkout <tag>` (e.g.
 `stand-2026-12-04`), return with `git -C ~/.claude/leitstelle checkout main`. While you are on the

@@ -70,6 +70,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
   zurückfragen.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
+- **`stopp`:** beendet jeden Dauerauftrag und setzt „Merge mit Jev“ für diese Leitstelle aus.
 - **`Grenze` / `Schwelle` / `Schwelle Woche`:** Wert übernehmen.
 - **`weiter` oder kein Text:** nur Abgleich.
 
@@ -84,11 +85,12 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand.
 
-### 3. Dauerauftrag
+### 3. Dauerauftrag und Merge mit Jev
 
 Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets seiner Spec gegen
 die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt. Was sie nicht erfüllt, steht im
-Lagebild mit der fehlenden Bedingung.
+Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an: jeden übrigen offenen,
+grünen PR eines alarmierten Tickets danach prüfen (Abschnitt **Merge**).
 
 ### 4. Einsatzende
 
@@ -150,8 +152,9 @@ legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „War
 
 Sind alle Untertickets einer Spec `Done` und gibt es zu ihr keine Nachbesprechung: eine starten
 (`auftrag.md`), mit den Session-IDs aller Sessions dieser Spec. Sie startet wie ein Trupp nur unter
-der Schwelle. Sonst steht sie als eigene Zeile unter „Wartet auf dich“, getrennt von der Abnahme:
-„Nachbesprechung <Spec> wartet auf Verbrauch (<n> %); `Schwelle <m> %` startet sie.“
+beiden Schwellen. Sonst steht sie als eigene Zeile unter „Wartet auf dich“, getrennt von der
+Abnahme: „Nachbesprechung <Spec> wartet auf Verbrauch (<Limit> <n> %); `<Schwelle | Schwelle Woche>
+<m> %` startet sie.“
 
 ### 8. Lagebild
 
@@ -164,14 +167,16 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
   - Meldung `MAYDAY`: was gebraucht wird.
   - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
-    „seit deinem Lesen geändert“.
+    „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
+    (Stufe, Jev-Wert, „Jev: nicht erreicht“).
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
   - Nachbesprechung vorgelegt: „Vorschläge wählen“.
 - **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist.
-- **Fertig:** seit dem letzten Lagebild abgeschlossen.
+- **Fertig:** seit dem letzten Lagebild abgeschlossen; mit Jev gemergte PRs mit „mit Jev gemergt
+  (noul <p>)“.
 
 Steht etwas neu unter „Wartet auf dich“ und hat der Mensch diesen Zug nicht selbst ausgelöst:
 `PushNotification` mit genau diesem Punkt. Meldet der Aufruf, dass nichts gesendet wurde, in dieser
@@ -185,6 +190,21 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
 - **`merge alle <Spec-TICKET>`:** **Dauerauftrag** für jeden PR eines Untertickets dieser Spec, auch
   für PRs, die erst später entstehen. Er gilt, bis die Spec `Done` ist oder der Mensch `stopp`
   schreibt. Jede Merge-Zeile im Lagebild nennt ihn mit Zeitpunkt („Dauerauftrag von 15:54“).
+- **Merge mit Jev:** Die Zeile „Merge mit Jev“ in `lokal.md` (Abschnitt **Jev**) ist das Wort des
+  Menschen vorab, für die Repos, die sie nennt, ab dem Wert, den sie nennt. Die Leitstelle ändert
+  sie nie, auch nicht auf Bitte im Chat; `stopp` setzt sie für diese Leitstelle aus. Gemergt wird
+  ein PR ohne `merge`-Wort nur, wenn zusätzlich zu den drei Bedingungen unten alles gilt:
+  - Die Regeln des Repos binden den Merge nicht an das Wort des Menschen. Tun sie es, ist die
+    Zeile für dieses Repo ohne Wirkung; das steht einmal im Lagebild.
+  - Der Merge erreicht keine Kunden (kein Deploy auf Produktion) und das Ticket gehört zu einem
+    Einsatz, dessen Einsatzauftrag beantwortet ist; Tickets einer Nachbesprechung nie.
+  - `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh merge <owner/repo> <n> <Wert>` endet mit 0.
+    Das Skript lässt Jev nur fragen, wenn `abnahme.sh --offen` die Stufe `auto` gibt (keine Signale,
+    keine Pfade für volle Abnahme, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ leer, klein).
+
+  Danach Kommentar am Ticket: „Mit Jev gemergt (<Zeitpunkt>): noul <p>, ab <Wert>, Einstellung
+  aus lokal.md“. Jeder andere Ausgang (Tor zu, Wert darunter, nicht erreicht, nicht gesendet)
+  heißt: Der PR wartet wie sonst auf `merge <TICKET>`.
 
 1. PR zum Ticket finden. Gemergt wird nur, wenn alle drei gelten; sonst den Stand nennen und nicht
    mergen:
@@ -192,7 +212,8 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
    - Er verträgt sich mit allem, was seit seiner Basis gemergt wurde. Prüft die CI des Repos den
      Default-Branch nach jedem Push (Auslöser `push` in den Workflows), reicht: `gh pr view <n>
      --json mergeable` ist `MERGEABLE`, und kein Paket, das der PR ändert, wurde seit seiner Basis
-     geändert. Paket ist der Ordner unter `apps/` bzw. `packages/`, sonst der oberste Ordner. Die
+     geändert. Paket ist der Ordner unter `apps/` bzw. `packages/`, sonst der oberste Ordner; Dateien
+     an der Wurzel (etwa `package.json`, Lockfiles) bilden zusammen ein Paket. Die
      Dateien des PRs: `gh pr view <n> --json files`; seit der Basis gemergt:
      `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch> --jq '.files[].filename'`.
      Ohne diese CI gilt stattdessen `compare/<Default-Branch>...<PR-Branch> --jq .behind_by` ist `0`.
