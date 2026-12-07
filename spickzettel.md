@@ -16,10 +16,11 @@ Picker prüfen: das Modell aus `lokal.md` (z. B. Opus 5.5), Effort high.
 | --- | --- | --- | --- |
 | 1 | `/leitstelle <Spec-TICKET, Tickets oder Idee>` | Leitstelle | Sie startet eine Erkundung oder je freiem Ticket einen Trupp. |
 | 2 | Den Einsatzauftrag beantworten: `ja` oder Antworten zu den Nummern | Leitstelle | Zielbild, Abnahmekriterien und deine Fragen auf einer Seite. Die Leitstelle gibt die Antwort an die Erkundung; Spec und Tickets entstehen. Kleine Einsätze ohne offene Frage laufen ohne Halt. |
-| 3 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. Spielt der Merge eines PRs Datenbank-Änderungen ein, sagt das die Merge-Zeile, und er braucht immer `merge <TICKET>`. Steht in `lokal.md` „Merge mit Jev“ für das Repo, merged die Leitstelle kleine PRs ohne Signale selbst, wenn Jev zustimmt; `stopp` setzt das aus, `Jev weiter` schaltet es wieder an. |
-| 4 | Abnahme: `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen | Leitstelle | Kommt, wenn der Einsatz fertig ist: höchstens fünf Ausnahmen und wie du es ausprobierst. Du antwortest im Chat der Leitstelle; Linear nur zum Nachlesen. Offene Punkte landen im Sammel-Ticket, Nacharbeit wird ein neues Ticket. |
-| 5 | Vorschläge wählen („1–3 umsetzen“) | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
-| 6 | „Ja“ zum Einrücken | Leitstelle | Erst nach der Abnahme und, bei einer Spec, der Nachbesprechung. Sessions werden archiviert, Branches gelöscht. |
+| 3 | Übergabe: Seite lesen, ausprobieren, dann `übergeben <TICKET>` oder `nacharbeit <TICKET>: <Text>` | Leitstelle | Nur in Repos mit Übergabe (Zeile in `lokal.md`, oder dein Konto darf dort nicht mergen). Kommt, sobald jedes Ticket des Einsatzes einen grünen PR hat. Die Leitstelle schreibt den geprüften Kopf an PRs und Tickets. Ändert sich ein PR danach, ist die Übergabe veraltet und kommt kurz wieder, nur mit dem Neuen. |
+| 4 | PR lesen, dann `merge <TICKET>` | Leitstelle | Oder einmal `merge alle <Spec-TICKET>` für alle PRs der Spec. `stopp` beendet das. Vor dem Merge geht `nacharbeit <TICKET>: <Text>` an den Trupp, in denselben PR. Spielt der Merge eines PRs Datenbank-Änderungen ein, sagt das die Merge-Zeile, und er braucht immer `merge <TICKET>`. Mit Übergabe merged die Leitstelle erst nach `übergeben`, sonst nur auf `merge <TICKET> ohne Übergabe`; darf dein Konto nicht mergen, merged sie nie („merged durch andere“) und macht nach dem Merge von selbst weiter. Steht in `lokal.md` „Merge mit Jev“ für das Repo, merged die Leitstelle kleine PRs ohne Signale selbst, wenn Jev zustimmt; `stopp` setzt das aus, `Jev weiter` schaltet es wieder an. |
+| 5 | Abnahme: `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen | Leitstelle | Kommt, wenn der Einsatz fertig ist: höchstens fünf Ausnahmen und wie du es ausprobierst. Nach einer Übergabe nur, was sich seither geändert hat oder erst nach dem Deploy prüfbar ist; ist das nichts, trägt die Leitstelle die Abnahme selbst ein. Du antwortest im Chat der Leitstelle; Linear nur zum Nachlesen. Offene Punkte landen im Sammel-Ticket, Nacharbeit wird ein neues Ticket. |
+| 6 | Vorschläge wählen („1–3 umsetzen“) | Nachbesprechung | Sie startet von selbst, wenn die Spec fertig ist. |
+| 7 | „Ja“ zum Einrücken | Leitstelle | Erst nach der Abnahme und, bei einer Spec, der Nachbesprechung. Sessions werden archiviert, Branches gelöscht. |
 
 Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf dich“, „Läuft“, „Fertig“.
 
@@ -28,6 +29,8 @@ Das **Lagebild** der Leitstelle sagt dir, wo du gebraucht wirst: „Wartet auf d
 - `stopp` in einem Repo, dessen Regeln Pushes an dein Stopp-Wort binden: Die Trupps pushen und
   taggen nicht mehr. `weiter frei` gibt Push und Tag wieder frei.
 - Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
+- Binden die Regeln eines Repos `Done` an Deploy und Live-Prüfung, prüft der Trupp nach dem Merge
+  nur lesend nach (Nachweis); `Done` kommt danach. Braucht er dafür eine Anmeldung, fragt er dich.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
   oder später aufhören (Schwelle: 5-Stunden-Limit, Schwelle Woche: Wochenlimit).
 - Läuft Claude auf einem Server (SSH) und soll im Browser nachsehen: Chrome mit „Claude in Chrome“

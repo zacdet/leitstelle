@@ -23,7 +23,7 @@ words.
 | `skills/erkundung/` | Planning: triage, one job brief (Einsatzauftrag: goal, acceptance criteria, numbered questions), spec and tickets in one session. |
 | `skills/umsetzen/` | Implementation: one ticket up to an open, green PR. |
 | `skills/nachbesprechung/` | Retro over all sessions of a finished spec. |
-| `skills/leitstelle-einrichten/` | Setup helper (`/leitstelle-einrichten`): asks for your tracker, repos, starting values, environment (local or SSH server, browser) and Jev, writes `lokal.md` and checks the setup. |
+| `skills/leitstelle-einrichten/` | Setup helper (`/leitstelle-einrichten`): asks for your tracker, repos, starting values, hand-over repos, environment (local or SSH server, browser) and Jev, writes `lokal.md` and checks the setup. |
 | `arbeitsweise.md` | The rules for the agent (German): the flow, branches, review, finishing work, and what replaces superpowers. |
 | `spickzettel.md` | Cheat sheet for you (German): what to type when. |
 | `arbeitsweise_en.md`, `spickzettel_en.md` | The same two files in English. |
@@ -110,14 +110,24 @@ To let them look at a deployed page (for example during acceptance), connect Chr
 the "Claude in Chrome" extension. Sessions check for its tools themselves; without them, the acceptance
 page says "Deploy nicht geprüft".
 
+### Optional: hand-over before the merge (Übergabe)
+
+For repos where someone else merges or where a merge reaches customers, list them in `lokal.md`
+(section "Leitstelle", line "Übergabe: owner/repo, …"). Repos where your account may not merge get it
+automatically. Once every ticket of a job has a green PR, the Leitstelle shows a hand-over page; you try
+the change (on the PR's preview deployment, or a local dev server) and answer `übergeben <TICKET>`. The
+Leitstelle then comments the checked head commit on each PR and ticket. A later push makes the hand-over
+stale, and the next page shows only what is new. Where others merge, the Leitstelle never merges and picks
+up after their merge.
+
 ### Optional: Jev as a second opinion
 
 [Jev](https://docs.typesafe.ai) (TypeSafe) is a decision model: it returns probabilities, no prose, and
 knows nothing about your repo. `skills/leitstelle/jev.sh` asks it, and everything is off until you turn it on
 in `lokal.md` (section "Jev"):
 
-- **Jev bei Menschenfragen:** Jev's numbers under every question in a job brief. Jev never removes a
-  question and never decides.
+- **Jev bei Menschenfragen:** Jev's numbers under every question in a job brief, in every repo (`an`) or
+  only in the repos you list (`an für owner/repo, …`). Jev never removes a question and never decides.
 - **Merge mit Jev:** the Leitstelle merges a PR without your `merge` word, but only if all of these hold:
   the normal merge conditions are met, `abnahme.sh --offen` finds no signal and the PR is small, the repo's
   own rules do not tie merging to a human, the merge reaches no customers, and Jev's answer reaches your

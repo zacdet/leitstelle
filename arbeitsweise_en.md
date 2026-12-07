@@ -77,7 +77,8 @@ in lowercase.
   the Leitstelle and only where the repo's rules do not tie the merge to the human's word.
 - A ticket is done when the checks with their output are in the PR, the PR is merged, the ticket is
   `Done` (with a closing comment and the PR link), and the branch is deleted remotely and locally.
-  If the repo asks for more (e.g. deploy and a live check before `Done`), the repo wins.
+  If the repo asks for more (e.g. deploy and a live check before `Done`), the repo wins; that check
+  (Nachweis) is done by `umsetzen nachweis <TICKET>`.
 - After the last ticket of a job: for a spec close the spec ticket the same way, then the acceptance
   step (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`), for a spec then the Nachbesprechung.
 
