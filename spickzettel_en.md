@@ -27,7 +27,7 @@ The Leitstelle's **Lagebild** (status board) tells you where you are needed: wai
 - `weiter`: repeat the reconcile pass when something seems stuck, or after you answered in a
   sub-session after all.
 - When the Leitstelle shows a card for a start: click it. The app allows starts only on your word.
-- `Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
+- `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
   later (Schwelle: 5-hour limit, Schwelle Woche: weekly limit).
 - If Claude runs on a server (SSH) and should look at something in a browser: connect Chrome with
   "Claude in Chrome" on your PC. `lokal.md`, section "Umgebung", tells the sessions what exists.

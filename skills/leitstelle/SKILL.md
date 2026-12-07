@@ -34,10 +34,10 @@ Auf die CI wartet der Trupp.
 - **Grenze:** so viele Trupps laufen höchstens gleichzeitig. **Schwelle:** ab diesem Anteil des
   5-Stunden-Limits startet kein Trupp mehr. **Schwelle Woche:** ab diesem Anteil des Wochenlimits
   (alle Modelle) startet kein Trupp mehr; am Wochenlimit gibt es kein automatisches Weitermachen.
-  Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten 5, 80 % und 95 %.
+  Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten 5, 90 % und 95 %.
   Fehlt nur „Schwelle Woche“, gilt der Wert von „Schwelle“ auch für die Woche (frühere Form der
   Datei); das steht einmal unter „Wartet auf dich“ mit dem Hinweis `/leitstelle-einrichten`.
-  Der Mensch ändert sie im Chat (`Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`); das gilt ab
+  Der Mensch ändert sie im Chat (`Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`); das gilt ab
   sofort, nur für diese Leitstelle, und ändert `lokal.md` nicht.
 - **Modell:** Untersessions starten mit „Modell der Untersessions“ aus `lokal.md`. Die App startet sie
   höchstens mit dem Modell der Leitstelle. Läuft die Leitstelle auf einem anderen Modell als diesem
