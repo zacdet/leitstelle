@@ -55,6 +55,10 @@ der Leitstelle lassen sich die Zahlen für die laufende Sitzung ändern (`Grenze
   fehlt die Zeile, gilt „Schwelle“ auch für die Woche)
 - Modell der Untersessions: claude-opus-5-5 (ausdrücklich eintragen; leer erbt jede Untersession das
   Modell, das beim Start gerade im Picker der Leitstelle steht)
+- Übergabe: owner/kunden-app (Repos, in denen du offene PRs vor dem Merge prüfst und an den
+  übergibst, der merged; hier, weil ein Merge Kunden erreicht: das Repo deployt per Release-Tag vom
+  Default-Branch auf Produktion. Repos, in denen das Konto der Sessions nicht mergen darf, gelten
+  von selbst. Fehlt die Zeile: nur diese)
 
 ## Umgebung (optional)
 
@@ -75,5 +79,7 @@ als `TYPESAFE_API_KEY=…` in `~/.config/leitstelle/jev.env` (Rechte 600, nie hi
 `~/.config/leitstelle/sperrliste` (ein Name je Zeile, etwa Kunden; ohne Liste sendet `jev.sh`
 nichts). Mehr im README.
 
-- Jev bei Menschenfragen: aus (an: Jevs Zahlen unter jeder Frage im Einsatzauftrag)
+- Jev bei Menschenfragen: aus (an: Jevs Zahlen unter jeder Frage im Einsatzauftrag, in jedem Repo;
+  „an für owner/mein-repo, owner/anderes-repo“: nur dort. Vorher die Kunden- und Mandantennamen
+  dieser Repos in die Sperrliste)
 - Merge mit Jev: aus (sonst je Repo Name und Mindestwert, z. B. „owner/mein-repo ab 0.9“)

@@ -1,6 +1,6 @@
 ---
 name: leitstelle-einrichten
-description: "Richtet den persönlichen Teil der Leitstelle ein: fragt Tracker je Repo, Assignee, Startwerte, Umgebung und Jev ab, schreibt `lokal.md` und prüft die Voraussetzungen."
+description: "Richtet den persönlichen Teil der Leitstelle ein: fragt Tracker je Repo, Assignee, Startwerte, Übergabe, Umgebung und Jev ab, schreibt `lokal.md` und prüft die Voraussetzungen."
 argument-hint: "optional: prüfen (nur prüfen, nichts ändern)"
 disable-model-invocation: true
 ---
@@ -24,6 +24,9 @@ Dann prüfen und je Prüfung Befehl und Ergebnis nennen:
   `arbeitsweise_en.md`) und `lokal.md`.
 - **Plugins:** In `~/.claude/settings.json` ist `mattpocock-skills` an und `superpowers` aus.
 - **Werkzeuge:** `git` und `jq`; `gh` mit `gh auth status`, wenn ein Repo GitHub nutzt.
+- **Merge-Rechte:** je GitHub-Repo der Tabelle `gh api repos/<owner/repo> --jq .permissions`. Ist
+  keins von `push`, `maintain`, `admin` `true`, gilt dort die Übergabe von selbst (`leitstelle`,
+  Begriffe); das in Schritt 2 bei Frage 4 nennen.
 - **`schwer`:** `command -v schwer`. Fehlt es, laufen schwere Befehle direkt; das ist kein Mangel.
 - **Umgebung:** `hostname`, ob die Session per SSH läuft (`$SSH_CONNECTION` gesetzt), und per
   `ToolSearch` die Werkzeuge `claude-in-chrome` und `computer-use`; gibt es `claude-in-chrome`, mit
@@ -59,11 +62,16 @@ nach, statt den Menschen zu fragen: Teams und Projekte im Tracker, Repo-Namen, `
    Schwelle (Empfehlung 90 %, 5-Stunden-Limit), Schwelle Woche (Empfehlung 95 %), Modell der
    Untersessions (Empfehlung: das Modell, mit dem die Leitstelle laufen soll, ausdrücklich, z. B.
    `claude-opus-5-5`; leer erbt jede Untersession, was beim Start im Picker der Leitstelle steht).
+   Übergabe je Repo: Merged dort jemand anderes? Kann ein Merge Kunden erreichen (das Repo deployt
+   vom Default-Branch auf Produktion, automatisch oder per Release-Tag)? Ist eins davon ja:
+   Empfehlung Übergabe für das Repo (Zeile „Übergabe: owner/repo, …“).
 5. **Umgebung:** Rechner und Browser so, wie die Prüfung sie fand (Empfehlung); der Mensch
    ergänzt, was sie nicht sehen kann (etwa „Browser nur, wenn ich ihn verbinde“).
 6. **Jev:** an oder aus (Empfehlung: aus). Bei an: Sperrliste (Empfehlung: Namen aller Kunden; die
    Datei schreibt der Mensch oder diese Session nach seinem Diktat, nie ins Repo), Jev bei
-   Menschenfragen (Empfehlung: aus bis zu einem Vergleich gegen einen Subagent), Merge mit Jev
+   Menschenfragen je Repo (Empfehlung: aus bis zu einem Vergleich gegen einen Subagent; an für ein
+   Repo erst, wenn dessen Kunden- und Mandantennamen in der Sperrliste stehen; Zeile „an für
+   owner/repo, …“, ein bloßes „an“ gilt für alle Repos), Merge mit Jev
    (Empfehlung: aus; sonst je Repo `owner/repo` und Mindestwert, nur Repos, deren Regeln den Merge
    nicht an das Wort des Menschen binden und deren Merge keine Kunden erreicht).
 7. **Sprache der Regeln:** Deutsch oder Englisch.

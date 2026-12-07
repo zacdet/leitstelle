@@ -84,10 +84,12 @@ Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
 4. **Menschenfragen,** nummeriert, je mit Empfehlung und Gegenvariante, so formuliert, dass „ja“ die
    Empfehlung annimmt. Das Zielbild ist immer eine davon, außer der Alarm nennt das sichtbare
    Ergebnis schon.
-   Steht in `lokal.md` unter **Jev** „Jev bei Menschenfragen: an“: je Frage eine Zeile mit Jevs
-   Zahlen darunter. Aufruf mit Heredoc in einfachen Anführungszeichen, damit die Shell nichts
-   ersetzt; der Zustand ist die eigene Fassung des Zielbilds und der Fragetext, ohne Kundennamen
-   und ohne Lastenheft-Text:
+   Gilt „Jev bei Menschenfragen“ in `lokal.md` (Abschnitt **Jev**) für dieses Repo: je Frage eine
+   Zeile mit Jevs Zahlen darunter. Sie gilt bei „an“ für jedes Repo, bei „an für owner/repo, …“ nur
+   für die genannten; vor dem ersten Aufruf das Repo mit `gh repo view --json nameWithOwner --jq
+   .nameWithOwner` gegen die Liste prüfen. Aufruf mit Heredoc in einfachen Anführungszeichen,
+   damit die Shell nichts ersetzt; der Zustand ist die eigene Fassung des Zielbilds und der
+   Fragetext, ohne Kundennamen und ohne Lastenheft-Text:
 
    ```bash
    bash ~/.claude/leitstelle/skills/leitstelle/jev.sh frage choice <<'EOF'
