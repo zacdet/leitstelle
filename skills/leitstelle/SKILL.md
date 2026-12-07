@@ -206,7 +206,7 @@ für einen PR, den andere gemergt haben. Der gemergte PR einer Spec (etwa der Do
 steht nur unter „Fertig“; die Spec schließt die Regel zum letzten Unterticket unten.
 
 Gilt im Repo **Nachweis**, wartet `Done` darauf. Es zählt der jüngste der Kommentare „Nachweis
-angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“ am Ticket:
+angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“, „Nachweis offen …“ am Ticket:
 
 - keiner (oder `nachweis <TICKET>` vom Menschen): „Nachweis angefordert (<Zeitpunkt>): #<n> gemergt
   als <Merge-SHA>, <PR-Link>“ kommentieren und per `SendMessage` an den Trupp des Tickets: „Rufe
@@ -216,6 +216,8 @@ angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“ 
 - „erbracht“: `Done`.
 - „gescheitert“: steht unter „Wartet auf dich“, bis der Mensch `nachweis <TICKET>` schreibt (etwa
   nach einer Behebung).
+- „offen“ (Deploy-Stand nicht prüfbar, `gemeinsam.md`): steht unter „Wartet auf dich“ mit ➡️
+  selbst nachsehen, dann `nachweis <TICKET>`; kein Fehlschlag.
 
 Tickets, die es blockiert, sind schon mit dem Merge frei (Begriffe).
 

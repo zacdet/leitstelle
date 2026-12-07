@@ -156,9 +156,10 @@ Auslöser: die Leitstelle schickt nach dem Merge `nachweis <TICKET>`, weil die R
 Deploy und Live-Prüfung binden. Der Nachweis liest nur.
 
 1. Merge-Commit: `gh pr view <n> --json mergeCommit --jq .mergeCommit.oid`.
-2. Den Deploy-Lauf abwarten, den der Merge auslöste: `gh run list --commit <Merge-SHA> --json
-   databaseId,workflowName,event,status,conclusion`, darin der Push-Workflow, der laut Repo-Regeln
-   deployt; erscheint er noch nicht, erneut abfragen. Dann `gh run watch <id>` im Vordergrund mit
+2. Den Deploy-Stand belegen (`gemeinsam.md`, **Deploy-Stand**). Deployt laut Repo-Regeln ein
+   Workflow: den Lauf abwarten, den der Merge auslöste: `gh run list --commit <Merge-SHA> --json
+   databaseId,workflowName,event,status,conclusion`, darin dieser Push-Workflow; erscheint er noch
+   nicht, erneut abfragen. Dann `gh run watch <id>` im Vordergrund mit
    dem größten Timeout. Endet er `cancelled` (ein späterer Merge hat ihn in seiner
    Concurrency-Gruppe abgelöst): den nächsten abgeschlossenen Lauf desselben Workflows auf dem
    Default-Branch nehmen, dessen Commit den Merge enthält (`gh run list --workflow <Datei> --branch
@@ -166,14 +167,16 @@ Deploy und Live-Prüfung binden. Der Nachweis liest nur.
    <Default-Branch>` `git merge-base --is-ancestor <Merge-SHA> <headSha>`). Das Urteil geben die
    Deploy-Jobs, die die Repo-Regeln nennen (`gh run view <id> --json jobs`), sonst alle Jobs, nicht
    das Gesamtergebnis des Laufs. Rot: weiter mit 4 als „gescheitert“, mit Lauf-Link und Fehlerzeile.
+   Ohne solchen Workflow gelten die Wege 2 und 3 aus **Deploy-Stand**.
 3. Live prüfen, wie die Abschluss-Regeln des Repos es verlangen, nur lesend: API-GETs, Logs,
    lesende MCP-Abfragen, der Browser nach **Umgebung und Jev** (`gemeinsam.md`). Braucht ein
    Schritt eine Anmeldung oder eine Schreibaktion: **Meldung** `SPRECHWUNSCH` mit diesem Schritt.
    Der Dev-Deploy reicht, außer die Repo-Regeln verlangen ausdrücklich Produktion.
 4. Ergebnis als Kommentar am Ticket, mit der tatsächlichen Ausgabe: „Nachweis erbracht
-   (<Zeitpunkt>): Deploy <Lauf-Link> grün; <Prüfung>: <Ausgabe>“ bzw. „Nachweis gescheitert
-   (<Zeitpunkt>): …“.
+   (<Zeitpunkt>): Deploy <Beleg>; <Prüfung>: <Ausgabe>“, „Nachweis gescheitert (<Zeitpunkt>): …“
+   oder, wenn die Änderung bei unbekanntem Deploy-Stand nicht zu sehen war, „Nachweis offen
+   (<Zeitpunkt>): Deploy-Stand nicht prüfbar, Änderung nicht gesehen; <Ausgabe>“.
 
 Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
-`MAYDAY`). `Done` setzt die Leitstelle; ohne Leitstelle setzt der Trupp es selbst, mit
+`MAYDAY`; offen: `SPRECHWUNSCH`). `Done` setzt die Leitstelle; ohne Leitstelle setzt der Trupp es selbst, mit
 Abschluss-Kommentar und PR-Link.

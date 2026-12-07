@@ -63,8 +63,8 @@ ihren PRs darin):
 
    Jede Zeile nennt ihre Quelle (PR, Kommentar, Skript). Grün gibt es nur mit Beleg aus CI oder `gh`.
 2. **So probierst du es aus:** die Kriterien „erst nach dem Deploy prüfbar“ als höchstens drei
-   Schritte mit Adresse. Ist der Deploy nicht belegt: „Deploy nicht geprüft“. Ist ein Browser
-   verbunden: jeden Schritt, den die Browser-Regel (`gemeinsam.md`, **Umgebung und Jev**) erlaubt,
+   Schritte mit Adresse, darüber je PR der Deploy-Stand (`gemeinsam.md`, **Deploy-Stand**) mit
+   seinem Beleg bzw. „Deploy-Stand nicht prüfbar“. Ist ein Browser verbunden: jeden Schritt, den die Browser-Regel (`gemeinsam.md`, **Umgebung und Jev**) erlaubt,
    vor dem Vorlegen selbst öffnen und nennen, was zu sehen war („im Browser gesehen: …“); jeden
    anderen mit „ändert Daten bzw. braucht Anmeldung, nicht angesehen“.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.

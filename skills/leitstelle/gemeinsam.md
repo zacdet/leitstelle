@@ -199,6 +199,27 @@ OK des Menschen binden, sind eine Menschenfrage (`SPRECHWUNSCH`), bevor sie gesc
   „Jev: nicht gesendet (<Grund>)“ da, und der Ablauf geht ohne Jev weiter. Nie Lastenheft-Text,
   Kundennamen oder Zugangsdaten an Jev geben, auch nicht umschrieben.
 
+## Deploy-Stand
+
+Vor jeder Sichtprüfung nach einem Merge (Abnahme, Nachweis) belegen, dass der Merge-Commit live ist
+(`gh pr view <n> --json mergeCommit --jq .mergeCommit.oid`), in dieser Folge:
+
+1. **GitHub:** ein erfolgreicher Deploy-Lauf (`gh run list --commit <sha> --json
+   workflowName,event,status,conclusion`, der Workflow, der laut Repo-Regeln deployt), ein
+   Deployment mit jüngstem Status `success` (`gh api "repos/{owner}/{repo}/deployments?sha=<sha>"`)
+   oder ein erfolgreicher Commit-Status eines Deploys (`gh api
+   repos/{owner}/{repo}/commits/<sha>/status`), für den Merge-Commit oder einen späteren Commit, der
+   ihn enthält (nach `git fetch origin <Default-Branch>`: `git merge-base --is-ancestor <Merge-SHA>
+   <sha>`).
+2. **Endpunkt:** Nennt die Repo-Doku einen Versions- oder Commit-Endpunkt der App, zeigt er den
+   Merge-Commit oder einen späteren, der ihn enthält.
+3. **Sonst:** die Sichtprüfung einige Male über einige Minuten wiederholen (etwa alle zwei Minuten,
+   bis zu zehn Minuten), bis die Änderung zu sehen ist, und beim Ergebnis „Deploy-Stand nicht
+   prüfbar“ vermerken.
+
+Solange der Deploy-Stand unbekannt ist, ist eine Prüfung, die die Änderung nicht zeigt, kein
+Fehlschlag: Sie heißt „Deploy-Stand nicht prüfbar, Änderung nicht gesehen“ und bleibt offen.
+
 ## Worktree
 
 Eine Untersession startet in einem frischen Worktree ohne installierte Abhängigkeiten, auf einem

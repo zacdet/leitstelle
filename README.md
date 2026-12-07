@@ -113,8 +113,11 @@ If you don't work in German, switch to the English rules. In `~/.claude/CLAUDE.m
 If Claude runs on a server you reach over SSH from the desktop app, say so in `lokal.md` (section
 "Umgebung"). Sessions then know that `localhost` in your browser is your own computer, not the server.
 To let them look at a deployed page (for example during acceptance), connect Chrome on your computer with
-the "Claude in Chrome" extension. Sessions check for its tools themselves; without them, the acceptance
-page says "Deploy nicht geprüft".
+the "Claude in Chrome" extension. Sessions check for its tools themselves; without them, the page lists
+the steps for you to try. Before looking after a merge, a session confirms the merge commit is live (a
+GitHub deploy run, deployment or status, or a version endpoint named in the repo docs); where nothing
+shows that, it retries for a few minutes and notes "Deploy-Stand nicht prüfbar" instead of reporting a
+failure.
 
 ### Optional: hand-over before the merge (Übergabe)
 
