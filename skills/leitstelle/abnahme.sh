@@ -6,6 +6,7 @@
 # Grenzen der Schattenstufe per Umgebung: ABNAHME_ZEILEN_AUTO (Standard 150).
 # CI am PR-Kopf: je Prüfung zählt nur der jüngste Lauf. Ein roter Check, der nicht aus einem
 # Actions-Workflow kommt (externe App) und nicht required ist, ist nur ein Hinweis (Stufe kurz).
+# Required: aus gh pr checks --required (geht mit Leserecht), sonst aus Branch-Schutz und Rulesets.
 # Merge-Arten: Merge-Commit, Squash und Rebase. Rebase gilt nur, wenn der Merge-Commit die Kopfzeile
 # des letzten PR-Commits trägt, kein „(#n)“ enthält und der PR mehr als einen Commit hat.
 # Rückstand beim Merge ist nur dann ein Signal, wenn seither gemergte Dateien ein Paket des PRs
@@ -124,6 +125,26 @@ jq_pruefungen='def ergebnis: if (.conclusion // "") != "" then .conclusion elif 
 alle_pflicht="(alle)"
 pflicht_fuer=""    # Ziel-Branch, für den pflicht_wert gilt (ein Branch je Lauf genügt fast immer)
 pflicht_wert=""
+pflicht=""         # von pflicht_am_pr gesetzt
+pflicht_am_pr() { # $1 PR-Nummer, $2 Ziel-Branch: setzt pflicht auf die Required Checks des PRs, eine
+  # Zeile je Name, leer wenn keiner required ist, „(alle)“ wenn unbekannt. Ein JSON-Array von
+  # gh pr checks --required ist die Antwort, gleich mit welchem Exit; „no required checks reported“
+  # heißt keiner; alles andere fällt auf pflicht_kontexte zurück (einmal je Ziel-Branch). Nicht in
+  # einer Subshell aufrufen, sonst geht der Rückfall-Wert verloren.
+  local antwort
+  antwort=$(gh pr checks "$1" -R "$repo" --required --json name 2>&1 || true)
+  if jq -e 'type == "array"' <<<"$antwort" >/dev/null 2>&1; then
+    pflicht=$(jq -r '.[].name' <<<"$antwort")
+  elif grep -qF 'no required checks reported' <<<"$antwort"; then
+    pflicht=""
+  else
+    if [[ $pflicht_fuer != "$2" ]]; then
+      pflicht_wert=$(pflicht_kontexte "$2" || echo "$alle_pflicht")
+      pflicht_fuer=$2
+    fi
+    pflicht=$pflicht_wert
+  fi
+}
 pflicht_kontexte() { # $1 Ziel-Branch: Required Checks aus Branch-Schutz und Rulesets, eine Zeile je
   # Name, leer wenn keiner required ist. 404 „Branch not protected“ und eine leere Ruleset-Liste
   # heißen: nichts required. Exit 1 bei jedem anderen Fehler einer der beiden Abfragen (403, Branch
@@ -227,12 +248,7 @@ for n in "$@"; do
   extern_rot=$(jq -r '.[] | select(.rot and .workflow == "") | .name' <<<"$pruefungen")
   extern_frei=()
   if [[ -n $extern_rot ]]; then
-    ziel_pflicht=$(jq -r .baseRefName <<<"$pr")
-    if [[ $pflicht_fuer != "$ziel_pflicht" ]]; then
-      pflicht_wert=$(pflicht_kontexte "$ziel_pflicht" || echo "$alle_pflicht")
-      pflicht_fuer=$ziel_pflicht
-    fi
-    pflicht=$pflicht_wert
+    pflicht_am_pr "$n" "$(jq -r .baseRefName <<<"$pr")"
     while IFS= read -r name; do
       if [[ $pflicht == "$alle_pflicht" ]] || grep -qxF -- "$name" <<<"$pflicht"; then
         ci_rot=$((ci_rot + 1))
