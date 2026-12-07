@@ -87,6 +87,12 @@ mv ~/.claude/matt ~/.claude/leitstelle
 bash ~/.claude/leitstelle/einrichten.sh
 ```
 
+GitHub forwards the old address, so an existing clone keeps updating. To point it at the new name:
+
+```bash
+git -C ~/.claude/leitstelle remote set-url origin https://github.com/zacdet/leitstelle.git
+```
+
 The tag `prod-2026-12-03` is the last state of the old flow, where you start every step yourself.
 
 ### Switch to English
