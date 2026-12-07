@@ -24,6 +24,7 @@ for werkzeug in gh jq; do
   command -v "$werkzeug" >/dev/null || { echo "$werkzeug fehlt" >&2; exit 2; }
 done
 
+hier=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=$1
 shift
 zeilen_auto=${ABNAHME_ZEILEN_AUTO:-150}
@@ -63,22 +64,8 @@ paket() { # $1 Pfad: Paket nach der Merge-Regel der Leitstelle
   fi
 }
 
-abschnitt_aus() { # $1 Text, $2 Überschrift (Ebene 2 oder 3): Inhalt bis zur nächsten Überschrift
-  # gleicher oder höherer Ebene; Zeilen in Code-Blöcken zählen nie als Überschrift.
-  awk -v kopf="$2" '
-    BEGIN { kopf = tolower(kopf) }
-    /^[[:space:]]*```/ { zaun = !zaun }
-    !zaun && /^##+[[:space:]]/ {
-      match($0, /^#+/); ebene_jetzt = RLENGTH
-      h = tolower($0); sub(/^#+[[:space:]]+/, "", h); sub(/[[:space:]]+$/, "", h)
-      if (drin && ebene_jetzt <= ebene) exit
-      if (!drin && (ebene_jetzt == 2 || ebene_jetzt == 3) && h == kopf) {
-        drin = 1; ebene = ebene_jetzt; gefunden = 1; next
-      }
-    }
-    drin { print }
-    END { if (!gefunden) print "__FEHLT__" }
-  ' <<<"$1"
+abschnitt_aus() { # $1 Text, $2 Überschrift: siehe abschnitt.awk
+  awk -v kopf="$2" -f "$hier/abschnitt.awk" <<<"$1"
 }
 
 basis_beim_merge() { # $1 Merge-SHA, $2 PR-Nummer, $3 Zahl der PR-Commits, $4 Kopfzeile des letzten
