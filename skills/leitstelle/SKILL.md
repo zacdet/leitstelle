@@ -94,7 +94,22 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand.
   Ein PR gehört zur Leitstelle, wenn die Kennung eines alarmierten Tickets im Branch oder im Titel
   steht. Nachziehen, Dauerauftrag und Merge mit Jev betrachten nur solche PRs; fremde PRs übergeht
-  die Leitstelle.
+  die Leitstelle. Trägt einer ihrer offenen PRs `autoMergeRequest` (`gh pr view <n> --json
+  autoMergeRequest` nicht `null`): Warnung wie bei **Selbst-Merge** unten.
+- **Einmal je Repo,** im ersten Zug der Leitstelle:
+  - **Stand des Ordners:** `git fetch origin <Default-Branch>`, dann `git rev-list --count
+    <Default-Branch>..origin/<Default-Branch>`. Ist die Zahl größer als 0, steht unter „Wartet auf
+    dich“: „Leitstelle läuft <n> Commits hinter origin/<Default-Branch>, ihre Repo-Regeln können
+    veraltet sein: Leitstelle aus einem aktuellen Checkout neu starten.“ Den geteilten Ordner zieht
+    die Leitstelle nie selbst nach (kein `pull`, `merge`, `checkout`).
+  - **Was ein Merge auslöst:** die Workflows mit Auslöser `push` auf den Default-Branch lesen
+    (`git show origin/<Default-Branch>:.github/workflows/<Datei>`, samt der Workflows, die sie per
+    `uses:` einbinden), dazu die Repo-Regeln. Festhalten, ob ein Merge deployt und ob er
+    Datenbank-Änderungen einspielt (`db push`, Migrationen), und für welche Pfade.
+  - **Selbst-Merge:** Hat das Repo einen aktiven Workflow (`gh workflow list --json name,path,state`,
+    `state` ist `active`), dessen Inhalt PRs merged (`gh pr merge`, `pulls/<n>/merge`,
+    `enablePullRequestAutoMerge`), steht unter „Wartet auf dich“: „Workflow <Name> merged PRs
+    selbst; Trupp-PRs können ohne dein Wort gemergt werden.“ Sonst ändert sich nichts.
 
 ### 3. Dauerauftrag und Merge mit Jev
 
