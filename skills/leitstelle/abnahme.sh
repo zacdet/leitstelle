@@ -36,12 +36,16 @@ re_ausnahme='eslint-disable|@ts-ignore|@ts-expect-error|@ts-nocheck|#[[:space:]]
 re_abschalten='(^|[^[:alnum:]_])(it|test|describe)(\.(describe|concurrent|serial|parallel|each))?\.(skip|only|fixme|todo|skipIf|runIf)[.(]|(^|[^[:alnum:]_])[xf](it|test|describe)\('
 # Lockfiles; in JSON-Manifesten Zeilen mit Versionsangabe (ohne die eigenen Felder version/engines).
 # Andere Manifeste deckt die Lockfile-Erkennung ab.
-re_lock='(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|poetry\.lock|Pipfile\.lock|go\.sum|Cargo\.lock|Gemfile\.lock|composer\.lock)$'
-re_manifest='(^|/)(package\.json|composer\.json)$'
-re_version_zeile='^\+[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*"(\^|~|>|<|=|\*|[0-9]|workspace:|npm:|file:|link:|git|catalog:|latest)'
-re_eigenes_feld='^\+[[:space:]]*"(version|node|npm|pnpm|yarn|bun|php)"[[:space:]]*:'
-# Pfade, die nie ohne volle Abnahme durchgehen (Schattenstufe "voll"): Daten, Leitplanken, Tore.
-re_voll='(^|/)(\.github|\.claude|\.husky|\.lefthook|\.githooks|supabase|migrations?|docs/adr|docs/agents)/|^(hooks|skills)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|\.eslintignore|\.prettierrc[^/]*|prettier\.config\.[^/]+|biome\.jsonc?|turbo\.json|lefthook\.ya?ml|\.pre-commit-config\.ya?ml|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml)$'
+re_lock='(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|deno\.lock|poetry\.lock|Pipfile\.lock|go\.sum|Cargo\.lock|Gemfile\.lock|composer\.lock)$'
+re_manifest='(^|/)(package\.json|composer\.json|deno\.jsonc?|import_map\.json)$'
+# Deno-Manifeste: dort sind auch jsr:- und https:-Adressen Versionsangaben.
+re_deno_manifest='(^|/)(deno\.jsonc?|import_map\.json)$'
+re_version_zeile='^\+[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*"(\^|~|>|<|=|\*|[0-9]|workspace:|npm:|jsr:|file:|link:|git|catalog:|latest)'
+re_version_zeile_deno='^\+[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*"(npm:|jsr:|https?:)'
+re_eigenes_feld='^\+[[:space:]]*"(version|node|npm|pnpm|yarn|bun|php|\$schema)"[[:space:]]*:'
+# Pfade, die nie ohne volle Abnahme durchgehen (Schattenstufe "voll"): Daten, Leitplanken (auch
+# docs/agent*/, Baselines und Ausnahmelisten der Scanner), Tore.
+re_voll='(^|/)(\.github|\.claude|\.husky|\.lefthook|\.githooks|supabase|migrations?|docs/adr|docs/agent[^/]*)/|^(hooks|skills)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|\.eslintignore|\.prettierrc[^/]*|prettier\.config\.[^/]+|biome\.jsonc?|turbo\.json|lefthook\.ya?ml|\.pre-commit-config\.ya?ml|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml|[^/]*baseline[^/]*\.json|\.gitleaksignore|\.trivyignore[^/]*|\.?osv-scanner[^/]*\.(toml|ya?ml|json))$'
 # Nur für --offen: was ohne Menschen gemergt werden darf (Quellcode), und was darin trotzdem voll ist.
 re_quelle='^(apps/[^/]+/(src|app|components|lib|pages)|packages/[^/]+/src)/'
 re_offen_voll='(^|/)\.|(^|/)scripts/|(^|/)[^/]*\.config\.[^/]+$|(^|/)[^/]*(setup|workspace|projects)[^/]*\.[cm]?[jt]sx?$'
@@ -201,7 +205,9 @@ for n in "$@"; do
     while IFS= read -r zeile; do
       signale+=("#$n: Test abgeschaltet in $name: $(sed -E 's/^\+[[:space:]]*//' <<<"$zeile" | kuerzen)")
     done < <(grep -E "$re_abschalten" <<<"$neu" || true)
-    if [[ $name =~ $re_manifest ]] && grep -vE "$re_eigenes_feld" <<<"$neu" | grep -qE "$re_version_zeile"; then
+    re_version=$re_version_zeile
+    [[ $name =~ $re_deno_manifest ]] && re_version="$re_version_zeile|$re_version_zeile_deno"
+    if [[ $name =~ $re_manifest ]] && grep -vE "$re_eigenes_feld" <<<"$neu" | grep -qE "$re_version"; then
       signale+=("#$n: Abhängigkeit neu oder geändert in $name")
     fi
   done < <(jq -c '.[]' <<<"$dateien")
