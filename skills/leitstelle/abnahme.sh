@@ -4,6 +4,8 @@
 # --offen: offene PRs vor dem Merge (Tor für „Merge mit Jev“); ohne: gemergte PRs nach dem Merge.
 # Ausgabe: Markdown auf stdout. Exit 0 nach vollem Lauf, 2 bei falschem Aufruf, sonst Fehler von gh.
 # Grenzen der Schattenstufe per Umgebung: ABNAHME_ZEILEN_AUTO (Standard 150).
+# CI am PR-Kopf: je Prüfung zählt nur der jüngste Lauf. Ein roter Check, der nicht aus einem
+# Actions-Workflow kommt (externe App) und nicht required ist, ist nur ein Hinweis (Stufe kurz).
 # Merge-Arten: Merge-Commit, Squash und Rebase. Rebase gilt nur, wenn der Merge-Commit die Kopfzeile
 # des letzten PR-Commits trägt, kein „(#n)“ enthält und der PR mehr als einen Commit hat.
 # Rückstand beim Merge ist nur dann ein Signal, wenn seither gemergte Dateien ein Paket des PRs
@@ -58,6 +60,7 @@ signale=()
 koepfe=()
 voll_gruende=()
 kurz_gruende=()
+hinweise=()
 zeilen_gesamt=0
 tabelle=""
 abschnitt_text=""
@@ -72,6 +75,33 @@ paket() { # $1 Pfad: Paket nach der Merge-Regel der Leitstelle
   else
     echo "(Wurzel)"
   fi
+}
+
+# Prüfungen am PR-Kopf aus statusCheckRollup: je (Workflow, Name bzw. Kontext) der zuletzt gestartete
+# Lauf. Ergebnis: conclusion, sonst state (Commit-Status), sonst status (läuft noch: rot).
+jq_pruefungen='def ergebnis: if (.conclusion // "") != "" then .conclusion elif (.state // "") != "" then .state else (.status // "UNBEKANNT") end;
+  [.statusCheckRollup[]?]
+  | group_by([(.workflowName // ""), (.name // .context // "")])
+  | map(max_by([(.startedAt // .createdAt // ""), (.completedAt // "")])
+        | {name: (.name // .context // ""), workflow: (.workflowName // ""), e: ergebnis}
+        | .rot = (.e != "SUCCESS" and .e != "SKIPPED" and .e != "NEUTRAL"))'
+
+alle_pflicht="(alle)"
+declare -A pflicht_cache=()
+pflicht_kontexte() { # $1 Ziel-Branch: Required Checks aus Branch-Schutz und Rulesets, eine Zeile je
+  # Name. Exit 1, wenn der Branch-Schutz nicht lesbar ist und kein Ruleset welche nennt (dann gelten
+  # alle Prüfungen als required).
+  local klassisch="" regeln="" ok=false
+  if klassisch=$(gh api "repos/$repo/branches/$1/protection/required_status_checks" --jq '.contexts[]' 2>/dev/null); then
+    ok=true
+  else
+    klassisch=""
+  fi
+  regeln=$(gh api "repos/$repo/rules/branches/$1" \
+    --jq '.[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context' 2>/dev/null) || regeln=""
+  [[ -n $regeln ]] && ok=true
+  $ok || return 1
+  printf '%s\n%s\n' "$klassisch" "$regeln" | grep -v '^$' | sort -u || true
 }
 
 abschnitt_aus() { # $1 Text, $2 Überschrift: siehe abschnitt.awk
@@ -152,13 +182,36 @@ for n in "$@"; do
     fi
   fi
 
-  # CI am PR-Kopf.
-  ci=$(jq -r '[.statusCheckRollup[]? | (.conclusion // .state // "UNBEKANNT")] | if length == 0 then "keine" else (group_by(.) | map("\(.[0]) \(length)") | join(", ")) end' <<<"$pr")
-  ci_rot=$(jq -r '[.statusCheckRollup[]? | (.conclusion // .state // "UNBEKANNT") | select(. != "SUCCESS" and . != "SKIPPED" and . != "NEUTRAL")] | length' <<<"$pr")
+  # CI am PR-Kopf: je Prüfung (Workflow, Name) nur der jüngste Lauf; ein überholter CANCELLED zählt
+  # nicht. Rot aus einem Actions-Workflow ist immer „CI nicht grün“. Rot von außerhalb (leerer
+  # Workflow, etwa eine App) nur, wenn die Prüfung required ist; sonst ein Hinweis.
+  pruefungen=$(jq -c "$jq_pruefungen" <<<"$pr")
+  ci=$(jq -r 'if length == 0 then "keine" else ([.[].e] | group_by(.) | map("\(.[0]) \(length)") | join(", ")) end' <<<"$pruefungen")
+  ci_rot=$(jq -r '[.[] | select(.rot and .workflow != "")] | length' <<<"$pruefungen")
+  extern_rot=$(jq -r '.[] | select(.rot and .workflow == "") | .name' <<<"$pruefungen")
+  extern_frei=()
+  if [[ -n $extern_rot ]]; then
+    ziel_pflicht=$(jq -r .baseRefName <<<"$pr")
+    if [[ -z ${pflicht_cache[$ziel_pflicht]+x} ]]; then
+      pflicht_cache[$ziel_pflicht]=$(pflicht_kontexte "$ziel_pflicht" || echo "$alle_pflicht")
+    fi
+    pflicht=${pflicht_cache[$ziel_pflicht]}
+    while IFS= read -r name; do
+      if [[ $pflicht == "$alle_pflicht" ]] || grep -qxF -- "$name" <<<"$pflicht"; then
+        ci_rot=$((ci_rot + 1))
+      else
+        extern_frei+=("$name")
+      fi
+    done <<<"$extern_rot"
+  fi
   if [[ $ci == keine ]]; then
     signale+=("#$n: keine CI-Prüfung am PR-Kopf")
   elif [[ $ci_rot != 0 ]]; then
     signale+=("#$n: CI am PR-Kopf nicht grün ($ci)")
+  fi
+  if [[ ${#extern_frei[@]} -gt 0 ]]; then
+    hinweise+=("#$n: externer Check rot, nicht required: $(printf '%s, ' "${extern_frei[@]}" | sed 's/, $//')")
+    kurz_gruende+=("#$n externer Check rot")
   fi
   tabelle+="| #$n | $titel | $basis | $ci | $zeilen |"$'\n'
 
@@ -251,6 +304,12 @@ else
   printf -- '- %s\n' "${signale[@]}"
 fi
 echo
+if [[ ${#hinweise[@]} -gt 0 ]]; then
+  echo "## Hinweise (${#hinweise[@]})"
+  echo
+  printf -- '- %s\n' "${hinweise[@]}"
+  echo
+fi
 echo "## Abschnitte aus den PRs"
 echo
 if [[ -z $abschnitt_text ]]; then
