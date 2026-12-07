@@ -11,7 +11,7 @@ Kontextfenster. Vorn steht genau ein Gespräch mit dem Menschen: der **Einsatzau
 `$ARGUMENTS`
 
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
-Angenommen, Meldung, Vorbehalte des Menschen, Worktree, Prüfen).
+Angenommen, Meldung, Nachrichten an den Menschen, Vorbehalte des Menschen, Worktree, Prüfen).
 
 **Unter einer Leitstelle** antwortet der Mensch in ihrem Chat, nicht hier. Sie gibt seine Antwort
 wörtlich mit Zeitpunkt als Nachricht an dich weiter. Jede Frage an ihn endet deshalb mit **Meldung**
@@ -71,19 +71,14 @@ Fertig, wenn jede Entscheidung im Baum in der Liste steht oder eine nummerierte 
 
 ## 5. Einsatzauftrag
 
-Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
+Eine Seite in der Form aus **Nachrichten an den Menschen** (`gemeinsam.md`), kurz genug zum
+Überfliegen. Unter der Kopfzeile `Einsatzauftrag v<n>` steht ➡️ `ja` oder Antworten zu den Nummern,
+dann in dieser Folge:
 
-1. **Zielbild:** der Text des Alarms bzw. Tickets wörtlich, daneben die eigene Fassung als sichtbares
-   Ergebnis aus Sicht des Nutzers. Was darüber hinausgeht, ist als **Umfangserweiterung** markiert.
-2. **Abnahmekriterien** in zwei Klassen:
-   - **bis zum PR prüfbar:** je Kriterium ein Prüfbefehl des Repos für den **Ausschnitt**
-     (`gemeinsam.md`, Prüfen), ein Test oder die CI. Nur diese zählen für den Merge.
-   - **erst nach dem Deploy prüfbar:** Adresse und Klickpfad. Sie kommen in die Abnahme.
-3. **Rahmen:** Nicht-Umfang; Abdeckung des Lastenhefts, wenn das Repo eines kennt; Leitlinien nur als
-   Verweis.
-4. **Menschenfragen,** nummeriert, je mit Empfehlung und Gegenvariante, so formuliert, dass „ja“ die
-   Empfehlung annimmt. Das Zielbild ist immer eine davon, außer der Alarm nennt das sichtbare
-   Ergebnis schon.
+1. **Menschenfragen,** nummeriert, je `❓ **<Nr> – <Titel>**` mit der Frage, darunter ➡️ die
+   Empfehlung, die `ja` annimmt, darunter die Gegenvariante. Das Zielbild ist immer die erste, außer
+   der Alarm nennt das sichtbare Ergebnis schon. Als Frage trägt es seine beiden Fassungen (Punkt 2)
+   unter sich.
    Gilt „Jev bei Menschenfragen“ in `lokal.md` (Abschnitt **Jev**) für dieses Repo: je Frage eine
    Zeile mit Jevs Zahlen darunter. Sie gilt bei „an“ für jedes Repo, bei „an für owner/repo, …“ nur
    für die genannten; vor dem ersten Aufruf das Repo mit `gh repo view --json nameWithOwner --jq
@@ -105,6 +100,15 @@ Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
    erreicht“ (Ausgang 4 oder 8) / „Jev: nicht gesendet (<Grund>)“ (Ausgang 2 oder 3). Die Zeilen
    `Frage:`, `Option`, `---` und `EOF` beginnen in der ersten Spalte. Jev ändert weder Frage noch Empfehlung
    (`gemeinsam.md`, **Umgebung und Jev**).
+2. **Zielbild,** sofern keine Frage es trägt: der Text des Alarms bzw. Tickets wörtlich, daneben die
+   eigene Fassung als sichtbares Ergebnis aus Sicht des Nutzers. Was darüber hinausgeht, ist als
+   **Umfangserweiterung** markiert.
+3. **Abnahmekriterien** in zwei Klassen:
+   - **bis zum PR prüfbar:** je Kriterium ein Prüfbefehl des Repos für den **Ausschnitt**
+     (`gemeinsam.md`, Prüfen), ein Test oder die CI. Nur diese zählen für den Merge.
+   - **erst nach dem Deploy prüfbar:** Adresse und Klickpfad. Sie kommen in die Abnahme.
+4. **Rahmen:** Nicht-Umfang; Abdeckung des Lastenhefts, wenn das Repo eines kennt; Leitlinien nur als
+   Verweis.
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur
    groß: nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von Ende zu Ende liefert;
    Schnittregeln in `~/.claude/leitstelle/skills/erkundung/vorlagen.md`), die Liste Angenommen.
