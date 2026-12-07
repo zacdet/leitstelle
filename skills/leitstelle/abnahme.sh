@@ -41,7 +41,7 @@ re_manifest='(^|/)(package\.json|composer\.json)$'
 re_version_zeile='^\+[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*"(\^|~|>|<|=|\*|[0-9]|workspace:|npm:|file:|link:|git|catalog:|latest)'
 re_eigenes_feld='^\+[[:space:]]*"(version|node|npm|pnpm|yarn|bun|php)"[[:space:]]*:'
 # Pfade, die nie ohne volle Abnahme durchgehen (Schattenstufe "voll"): Daten, Leitplanken, Tore.
-re_voll='(^|/)(\.github|\.claude|\.husky|\.lefthook|hooks|skills|supabase|migrations?|docs/adr|docs/agents)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|\.eslintignore|\.prettierrc[^/]*|prettier\.config\.[^/]+|biome\.jsonc?|turbo\.json|lefthook\.ya?ml|\.pre-commit-config\.ya?ml|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml)$'
+re_voll='(^|/)(\.github|\.claude|\.husky|\.lefthook|\.githooks|supabase|migrations?|docs/adr|docs/agents)/|^(hooks|skills)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|\.eslintignore|\.prettierrc[^/]*|prettier\.config\.[^/]+|biome\.jsonc?|turbo\.json|lefthook\.ya?ml|\.pre-commit-config\.ya?ml|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml)$'
 # Nur für --offen: was ohne Menschen gemergt werden darf (Quellcode), und was darin trotzdem voll ist.
 re_quelle='^(apps/[^/]+/(src|app|components|lib|pages)|packages/[^/]+/src)/'
 re_offen_voll='(^|/)\.|(^|/)scripts/|(^|/)[^/]*\.config\.[^/]+$|(^|/)[^/]*(setup|workspace|projects)[^/]*\.[cm]?[jt]sx?$'
