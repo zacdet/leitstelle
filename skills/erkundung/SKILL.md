@@ -84,11 +84,23 @@ Eine Seite, kurz genug zum Überfliegen, in dieser Folge:
    Empfehlung annimmt. Das Zielbild ist immer eine davon, außer der Alarm nennt das sichtbare
    Ergebnis schon.
    Steht in `lokal.md` unter **Jev** „Jev bei Menschenfragen: an“: je Frage eine Zeile mit Jevs
-   Zahlen darunter. Aufruf: `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh frage choice
-   "<Frage>" empfehlung="<Empfehlung>" gegenvariante="<Gegenvariante>"`, auf stdin die Frage mit
-   eigener Fassung des Zielbilds, ohne Kundennamen und ohne Lastenheft-Text. Zeile: „Jev:
-   Empfehlung <p> · Gegenvariante <q>“ bzw. „Jev: nicht erreicht“ / „Jev: nicht gesendet (<Grund>)“.
-   Jev ändert weder Frage noch Empfehlung (`gemeinsam.md`, **Umgebung und Jev**).
+   Zahlen darunter. Aufruf mit Heredoc in einfachen Anführungszeichen, damit die Shell nichts
+   ersetzt; der Zustand ist die eigene Fassung des Zielbilds und der Fragetext, ohne Kundennamen
+   und ohne Lastenheft-Text:
+
+   ```bash
+   bash ~/.claude/leitstelle/skills/leitstelle/jev.sh frage choice <<'EOF'
+   Frage: <Frage in einer Zeile>
+   Option empfehlung: <Empfehlung>
+   Option gegenvariante: <Gegenvariante>
+   ---
+   <Zustand>
+   EOF
+   ```
+
+   Zeile: „Jev: Empfehlung <p> · Gegenvariante <q>“ (aus `probabilities`) bzw. „Jev: nicht
+   erreicht“ / „Jev: nicht gesendet (<Grund>)“. Jev ändert weder Frage noch Empfehlung
+   (`gemeinsam.md`, **Umgebung und Jev**).
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur
    groß: nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von Ende zu Ende liefert;
    Schnittregeln in `~/.claude/leitstelle/skills/erkundung/vorlagen.md`), die Liste Angenommen.

@@ -51,7 +51,8 @@ der Leitstelle lassen sich die Zahlen für die laufende Sitzung ändern (`Grenze
 
 - Grenze: 5 (so viele Trupps laufen höchstens gleichzeitig; hängt am Rechner)
 - Schwelle: 80 % (ab diesem Anteil des 5-Stunden-Limits startet kein Trupp mehr; hängt am Tarif)
-- Schwelle Woche: 95 % (ab diesem Anteil des Wochenlimits über alle Modelle startet kein Trupp mehr)
+- Schwelle Woche: 95 % (ab diesem Anteil des Wochenlimits über alle Modelle startet kein Trupp mehr;
+  fehlt die Zeile, gilt „Schwelle“ auch für die Woche)
 - Modell der Untersessions: claude-opus-5-5 (ausdrücklich eintragen; leer erbt jede Untersession das
   Modell, das beim Start gerade im Picker der Leitstelle steht)
 
@@ -64,19 +65,15 @@ jede Session.
   Bei SSH: `localhost` im Browser ist der eigene PC, nicht der Server. Ein Dev-Server auf dem Server
   ist im Browser nur über eine Weiterleitung oder die Deploy-Adresse zu sehen.
 - Browser: <„Claude in Chrome auf meinem PC, wenn ich ihn verbunden habe“ oder „keiner“>. Ob er
-  gerade verbunden ist, prüft die Session selbst (`ToolSearch` nach `claude-in-chrome`).
+  gerade verbunden ist, prüft die Session selbst (`list_connected_browsers`).
 - Computer-Use: <„nur nach Freigabe je App“ oder „nein“>.
 
 ## Jev (optional)
 
-Jev (TypeSafe) als zweite Stimme. Fehlt der Abschnitt, gilt „aus“. Der Schlüssel steht nie hier,
-sondern in einer Datei mit `TYPESAFE_API_KEY=…` (Rechte 600).
+Jev (TypeSafe) als zweite Stimme. Fehlt der Abschnitt, gilt „aus“. Die Pfade sind fest: Schlüssel
+als `TYPESAFE_API_KEY=…` in `~/.config/leitstelle/jev.env` (Rechte 600, nie hier), Sperrliste in
+`~/.config/leitstelle/sperrliste` (ein Name je Zeile, etwa Kunden; ohne Liste sendet `jev.sh`
+nichts). Mehr im README.
 
-- Schlüssel: ~/.config/leitstelle/jev.env (Standard; sonst Pfad nennen)
-- Sperrliste: ~/.config/leitstelle/sperrliste (ein Name je Zeile, etwa Kunden; ohne Liste sendet
-  `jev.sh` nichts)
 - Jev bei Menschenfragen: aus (an: Jevs Zahlen unter jeder Frage im Einsatzauftrag)
-- Merge mit Jev: aus (sonst Repos und Mindestwert, z. B. „mein-repo ab 0.9“: Die Leitstelle merged
-  dort einen kleinen PR ohne Signale ohne dein `merge`-Wort, wenn Jev mindestens diesen Wert gibt.
-  Wirkt nicht, wo die Regeln des Repos den Merge an dein Wort binden, und nie, wenn ein Merge Kunden
-  erreicht)
+- Merge mit Jev: aus (sonst je Repo Name und Mindestwert, z. B. „owner/mein-repo ab 0.9“)

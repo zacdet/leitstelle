@@ -40,12 +40,15 @@ re_lock='(^|/)(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?|poetry\
 re_manifest='(^|/)(package\.json|composer\.json)$'
 re_version_zeile='^\+[[:space:]]*"[^"]+"[[:space:]]*:[[:space:]]*"(\^|~|>|<|=|\*|[0-9]|workspace:|npm:|file:|link:|git|catalog:|latest)'
 re_eigenes_feld='^\+[[:space:]]*"(version|node|npm|pnpm|yarn|bun|php)"[[:space:]]*:'
-# Pfade, die nie ohne volle Abnahme durchgehen (Schattenstufe "voll").
-re_voll='(^|/)(\.github|\.claude|supabase|migrations?|docs/adr|docs/agents)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml)$'
+# Pfade, die nie ohne volle Abnahme durchgehen (Schattenstufe "voll"): Daten, Leitplanken, Tore.
+re_voll='(^|/)(\.github|\.claude|\.husky|\.lefthook|hooks|skills|supabase|migrations?|docs/adr|docs/agents)/|\.sql$|(^|/)(CLAUDE|AGENTS)\.md$|(^|/)(eslint\.config\.[^/]+|\.eslintrc[^/]*|\.eslintignore|\.prettierrc[^/]*|prettier\.config\.[^/]+|biome\.jsonc?|turbo\.json|lefthook\.ya?ml|\.pre-commit-config\.ya?ml|tsconfig[^/]*\.json|vitest\.config\.[^/]+|jest\.config\.[^/]+|playwright\.config\.[^/]+|Dockerfile|docker-compose[^/]*\.ya?ml)$'
+# Zeilen in Manifesten, die einen Prüfbefehl ändern (hinzugefügt oder entfernt).
+re_skript_zeile='^[+-][[:space:]]*"(lint|test|type-?check|typecheck|check|build|ci|e2e|verify|(pre|post)(install|test|build|lint|commit|push|pare|pack|publish))(:[^"]*)?"[[:space:]]*:'
 # Feste PR-Abschnitte, die die Abnahme liest.
 abschnitte=("Abweichungen" "Zur Abnahme" "Nicht geprüft")
 
 signale=()
+koepfe=()
 voll_gruende=()
 kurz_gruende=()
 zeilen_gesamt=0
@@ -108,6 +111,7 @@ for n in "$@"; do
   if $offen; then
     # Vor dem Merge prüft die Leitstelle die Basis selbst (Merge-Bedingung 2).
     basis="offen"
+    koepfe+=("#$n: $(jq -r .headRefOid <<<"$pr")")
   else
     # Basis beim Merge: Stand des Ziel-Branches direkt vor dem Merge (basis_beim_merge).
     # behind_by > 0 heißt: der PR-Kopf kannte diesen Stand nicht.
@@ -121,9 +125,16 @@ for n in "$@"; do
       basis="aktuell"
     else
       # Was seit der gemeinsamen Basis auf dem Ziel dazukam, gegen die Pakete des PRs.
-      pr_pakete=$(jq -r '.[].filename' <<<"$dateien" | while IFS= read -r f; do paket "$f"; done | sort -u)
-      ziel_pakete=$(gh api "repos/$repo/compare/$kopf_sha...$eltern" --jq '.files[]?.filename' |
+      # Umbenennungen zählen mit beiden Pfaden; ab 300 Dateien kürzt GitHub die Liste: dann
+      # gilt alles als gemeinsam.
+      pr_pakete=$(jq -r '.[] | .filename, (.previous_filename // empty)' <<<"$dateien" |
         while IFS= read -r f; do paket "$f"; done | sort -u)
+      ziel_pakete=$(gh api "repos/$repo/compare/$kopf_sha...$eltern" \
+        --jq '.files as $f | if ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename, (.previous_filename // empty)) end' |
+        while IFS= read -r f; do if [[ $f == "(unvollständig)" ]]; then echo "$f"; else paket "$f"; fi; done | sort -u)
+      if grep -qx '(unvollständig)' <<<"$ziel_pakete"; then
+        ziel_pakete=$pr_pakete$'\n(unvollständig)'
+      fi
       gemeinsam=$(comm -12 <(printf '%s\n' "$pr_pakete") <(printf '%s\n' "$ziel_pakete") | grep -v '^$' | paste -sd, - || true)
       if [[ -n $gemeinsam ]]; then
         basis="**$hinter hinter $ziel, gemeinsam: $gemeinsam**"
@@ -156,12 +167,18 @@ for n in "$@"; do
     fi
     if [[ $name =~ $re_voll ]]; then
       voll_gruende+=("#$n $name")
+    elif $offen && [[ $name != */* || $name == .* ]]; then
+      # Vor einem Merge ohne Menschen: jede Datei an der Wurzel und jede Punktdatei voll.
+      voll_gruende+=("#$n $name (Wurzel)")
     fi
     if ! jq -e 'has("patch")' <<<"$datei" >/dev/null; then
       if [[ $status != removed ]]; then
         voll_gruende+=("#$n $name: Diff nicht lesbar")
       fi
       continue
+    fi
+    if [[ $name =~ $re_manifest ]] && jq -r .patch <<<"$datei" | grep -qE "$re_skript_zeile"; then
+      voll_gruende+=("#$n $name: Prüfbefehl unter scripts geändert")
     fi
     neu=$(jq -r .patch <<<"$datei" | grep -E '^\+' | grep -vE '^\+\+\+' || true)
     [[ -z $neu ]] && continue
@@ -203,6 +220,10 @@ echo "| PR | Titel | Basis beim Merge | CI am PR-Kopf | Zeilen |"
 echo "| --- | --- | --- | --- | --- |"
 printf '%s' "$tabelle"
 echo
+if [[ ${#koepfe[@]} -gt 0 ]]; then
+  printf -- '- Kopf %s\n' "${koepfe[@]}"
+  echo
+fi
 echo "## Signale (${#signale[@]})"
 echo
 if [[ ${#signale[@]} -eq 0 ]]; then

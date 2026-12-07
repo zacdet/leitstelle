@@ -107,12 +107,12 @@ OK des Menschen binden, sind eine Menschenfrage (`SPRECHWUNSCH`), bevor sie gesc
 `lokal.md` kann zwei Abschnitte haben; fehlen sie, gibt es beides nicht.
 
 - **Umgebung:** wo die Sessions laufen und welcher Browser erreichbar ist. Ob er gerade verbunden
-  ist, zeigt erst die Suche nach seinen Werkzeugen per `ToolSearch` (z. B. `claude-in-chrome`);
-  findet sie keine, gibt es in dieser Session keinen Browser. Der Browser dient zum Ansehen
-  (Deploy-Adresse, Abnahmekriterien „erst nach dem Deploy prüfbar“), nie zum Anmelden mit
-  echten Zugangsdaten.
+  ist, zeigt erst `list_connected_browsers` (Werkzeuge `claude-in-chrome`, per `ToolSearch`
+  laden); fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
+  dient nur zum Ansehen: Adresse öffnen, Seite lesen. Nichts absenden, speichern, löschen und sich
+  nicht anmelden; ein Schritt, der das verlangt, bleibt dem Menschen.
 - **Jev:** eine zweite Stimme ohne Repo-Wissen, gefragt nur über
-  `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh`. Das Skript sendet nichts ohne Sperrliste
+  `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh` (Aufruf im Kopf des Skripts). Das Skript sendet nichts ohne Sperrliste
   und nichts, was darauf steht. Jev streicht keine Frage und entscheidet nichts; einzige Ausnahme ist
   „Merge mit Jev“ (`leitstelle`, **Merge**). Scheitert der Aufruf, steht „Jev: nicht erreicht“ bzw.
   „Jev: nicht gesendet (<Grund>)“ da, und der Ablauf geht ohne Jev weiter. Nie Lastenheft-Text,

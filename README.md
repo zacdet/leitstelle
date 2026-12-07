@@ -115,11 +115,14 @@ in `lokal.md` (section "Jev"):
 - **Merge mit Jev:** the Leitstelle merges a PR without your `merge` word, but only if all of these hold:
   the normal merge conditions are met, `abnahme.sh --offen` finds no signal and the PR is small, the repo's
   own rules do not tie merging to a human, the merge reaches no customers, and Jev's answer reaches your
-  threshold. Each such merge leaves a comment on the ticket and shows up at acceptance.
+  threshold. Jev is asked once per PR head, the merge is pinned to that head, and a PR that touches a
+  guardrail, a gate or a file at the repo root never qualifies. Each such merge leaves a comment on the
+  ticket and shows up at acceptance. `stopp` in the Leitstelle pauses it, `Jev weiter` resumes it.
 
-Put the key in a file (default `~/.config/leitstelle/jev.env`, mode 600) as `TYPESAFE_API_KEY=…`. Never put
-it in `lokal.md`. `jev.sh` sends nothing without a block list (default `~/.config/leitstelle/sperrliste`,
-one name per line, e.g. your customers), and nothing that contains an entry from it. TypeSafe is a US
+Put the key in `~/.config/leitstelle/jev.env` (mode 600) as `TYPESAFE_API_KEY=…`. Never put it in
+`lokal.md`. `jev.sh` sends nothing without a block list in `~/.config/leitstelle/sperrliste` (one name per
+line, e.g. your customers), and nothing that contains an entry from it, in any case and also as part of a
+word. For a pull request it sends only the title and the file list. TypeSafe is a US
 service; read its terms before you send it anything.
 
 ## Keep up to date

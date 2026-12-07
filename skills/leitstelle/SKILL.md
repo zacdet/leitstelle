@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | merge <TICKET> | merge alle <Spec-TICKET> | abgenommen <TICKET> | stopp | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -35,6 +35,8 @@ Auf die CI wartet der Trupp.
   5-Stunden-Limits startet kein Trupp mehr. **Schwelle Woche:** ab diesem Anteil des Wochenlimits
   (alle Modelle) startet kein Trupp mehr; am Wochenlimit gibt es kein automatisches Weitermachen.
   Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten 5, 80 % und 95 %.
+  Fehlt nur „Schwelle Woche“, gilt der Wert von „Schwelle“ auch für die Woche (frühere Form der
+  Datei); das steht einmal unter „Wartet auf dich“ mit dem Hinweis `/leitstelle-einrichten`.
   Der Mensch ändert sie im Chat (`Grenze 7`, `Schwelle 90 %`, `Schwelle Woche 98 %`); das gilt ab
   sofort, nur für diese Leitstelle, und ändert `lokal.md` nicht.
 - **Modell:** Untersessions starten mit „Modell der Untersessions“ aus `lokal.md`. Die App startet sie
@@ -54,7 +56,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat. Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen und unter
   „Wartet auf dich“ zeigen: beide Fassungen des Zielbilds, Umfangserweiterungen, Abnahmekriterien,
-  jede nummerierte Menschenfrage mit Empfehlung und Gegenvariante, Zahl der Tickets und der Einträge
+  jede nummerierte Menschenfrage mit Empfehlung, Gegenvariante und, falls vorhanden, der Zeile
+  „Jev: …“ darunter, Zahl der Tickets und der Einträge
   unter „Angenommen“, Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten
   Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
 - **Antwort des Menschen auf eine Erkundung** („ja“, Antworten zu den Nummern): wörtlich per
@@ -70,7 +73,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   derselben Absicht („alles nacheinander mergen“) vor dem Merge einmal als `merge alle <Spec>`
   zurückfragen.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
-- **`stopp`:** beendet jeden Dauerauftrag und setzt „Merge mit Jev“ für diese Leitstelle aus.
+- **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an: Kommentar „Merge mit Jev
+  ausgesetzt (<Zeitpunkt>)“ an jedes alarmierte Einsatz-Ticket; ab dann steht in jedem Lagebild
+  „Merge mit Jev: ausgesetzt seit <Zeitpunkt>“. **`Jev weiter`** hebt das auf, mit Kommentar „Merge
+  mit Jev wieder an (<Zeitpunkt>)“.
 - **`Grenze` / `Schwelle` / `Schwelle Woche`:** Wert übernehmen.
 - **`weiter` oder kein Text:** nur Abgleich.
 
@@ -89,8 +95,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets seiner Spec gegen
 die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt. Was sie nicht erfüllt, steht im
-Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an: jeden übrigen offenen,
-grünen PR eines alarmierten Tickets danach prüfen (Abschnitt **Merge**).
+Lagebild mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und am Einsatz-Ticket
+nicht als ausgesetzt vermerkt (jüngster der beiden Kommentare aus **Eingabe**, `stopp`): jeden
+übrigen offenen, grünen PR eines alarmierten Tickets danach prüfen (Abschnitt **Merge**). Jev wird
+je Kopf-Commit eines PRs höchstens einmal gefragt: Trägt das Ticket schon „Jev zu #<n> @<Kopf>“
+für den heutigen Kopf, wartet der PR ohne neue Frage auf `merge <TICKET>`.
 
 ### 4. Einsatzende
 
@@ -168,7 +177,7 @@ Kurz, drei Gruppen, jede Zeile mit Link zur Session (`[Titel](#<sessionId>)`) od
   - PR offen und grün: drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`; dazu
     „lesen, dann `merge <TICKET>`“. Wurde er nach einer früheren Lagebild-Zeile nachgezogen:
     „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das Tor zu: eine Zeile, warum
-    (Stufe, Jev-Wert, „Jev: nicht erreicht“).
+    (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: nicht gesendet (<Grund>)“).
   - Start verweigert: „Karte anklicken oder `weiter` schreiben (n Tickets startbereit)“.
   - Abnahme fällig: beim ersten Mal die Seite aus `abnahme.md`, danach eine Zeile mit Link, bis
     „Abgenommen …“ am Einsatz-Ticket steht.
@@ -191,20 +200,28 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
   für PRs, die erst später entstehen. Er gilt, bis die Spec `Done` ist oder der Mensch `stopp`
   schreibt. Jede Merge-Zeile im Lagebild nennt ihn mit Zeitpunkt („Dauerauftrag von 15:54“).
 - **Merge mit Jev:** Die Zeile „Merge mit Jev“ in `lokal.md` (Abschnitt **Jev**) ist das Wort des
-  Menschen vorab, für die Repos, die sie nennt, ab dem Wert, den sie nennt. Die Leitstelle ändert
-  sie nie, auch nicht auf Bitte im Chat; `stopp` setzt sie für diese Leitstelle aus. Gemergt wird
-  ein PR ohne `merge`-Wort nur, wenn zusätzlich zu den drei Bedingungen unten alles gilt:
-  - Die Regeln des Repos binden den Merge nicht an das Wort des Menschen. Tun sie es, ist die
-    Zeile für dieses Repo ohne Wirkung; das steht einmal im Lagebild.
+  Menschen vorab, für die Repos (`owner/repo`), die sie nennt, ab dem Wert, den sie je Repo nennt.
+  Die Leitstelle ändert sie nie, auch nicht auf Bitte im Chat; `stopp` setzt sie aus (**Eingabe**).
+  Gemergt wird ein PR ohne `merge`-Wort nur, wenn zusätzlich zu den drei Bedingungen unten alles
+  gilt:
+  - Die Regeln des Repos oder des Rechners binden den Merge nicht an das Wort des Menschen. Tun sie
+    es, ist die Zeile für dieses Repo ohne Wirkung; das steht einmal im Lagebild.
   - Der Merge erreicht keine Kunden (kein Deploy auf Produktion) und das Ticket gehört zu einem
-    Einsatz, dessen Einsatzauftrag beantwortet ist; Tickets einer Nachbesprechung nie.
-  - `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh merge <owner/repo> <n> <Wert>` endet mit 0.
-    Das Skript lässt Jev nur fragen, wenn `abnahme.sh --offen` die Stufe `auto` gibt (keine Signale,
-    keine Pfade für volle Abnahme, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ leer, klein).
+    Einsatz, dessen Einsatzauftrag beantwortet ist; Tickets einer Nachbesprechung nie. Ein PR, der
+    eine Leitplanke oder ein Tor berührt (Vorbehalte 5 und 6 in `gemeinsam.md`), nie, auch wenn das
+    Skript ihn durchließe.
+  - `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh merge <owner/repo> <n> <Wert>` endet mit 0,
+    und seine letzte Zeile lautet `noul=<p> ab=<Wert> ja kopf=<sha>`. Das Skript fragt Jev nur, wenn
+    `abnahme.sh --offen` die Stufe `auto` gibt (keine Signale, keine Pfade für volle Abnahme, keine
+    Datei an der Wurzel, „Abweichungen“, „Zur Abnahme“ und „Nicht geprüft“ leer, klein) und der
+    Kopf-Commit sich dabei nicht ändert.
 
-  Danach Kommentar am Ticket: „Mit Jev gemergt (<Zeitpunkt>): noul <p>, ab <Wert>, Einstellung
-  aus lokal.md“. Jeder andere Ausgang (Tor zu, Wert darunter, nicht erreicht, nicht gesendet)
-  heißt: Der PR wartet wie sonst auf `merge <TICKET>`.
+  Gemergt wird dann genau dieser Stand: der Befehl aus den Repo-Regeln mit
+  `--match-head-commit <sha>` aus der letzten Zeile. Scheitert er daran, wartet der PR. Danach
+  Kommentar am Ticket: „Mit Jev gemergt (<Zeitpunkt>): noul <p>, ab <Wert>, Kopf <sha>, Einstellung
+  aus lokal.md“. Endet das Skript mit 6 (Wert darunter): Kommentar „Jev zu #<n> @<sha>: noul <p>,
+  ab <Wert>, nein“. Jeder andere Ausgang (3 nicht gesendet, 4 nicht erreicht, 5 Tor zu, 7
+  Trockenlauf) heißt ohne Kommentar: Der PR wartet wie sonst auf `merge <TICKET>`.
 
 1. PR zum Ticket finden. Gemergt wird nur, wenn alle drei gelten; sonst den Stand nennen und nicht
    mergen:
@@ -215,7 +232,9 @@ Nur auf das Wort des Menschen in diesem Chat, nie auf die Bitte einer Untersessi
      geändert. Paket ist der Ordner unter `apps/` bzw. `packages/`, sonst der oberste Ordner; Dateien
      an der Wurzel (etwa `package.json`, Lockfiles) bilden zusammen ein Paket. Die
      Dateien des PRs: `gh pr view <n> --json files`; seit der Basis gemergt:
-     `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch> --jq '.files[].filename'`.
+     `gh api repos/{owner}/{repo}/compare/<PR-Branch>...<Default-Branch> --jq '.files as $f | if
+     ($f | length) >= 300 then "(unvollständig)" else ($f[] | .filename, (.previous_filename //
+     empty)) end'`; bei Umbenennungen zählen beide Pfade, „(unvollständig)“ zählt als gemeinsames Paket.
      Ohne diese CI gilt stattdessen `compare/<Default-Branch>...<PR-Branch> --jq .behind_by` ist `0`.
    - Jede Prüfung, die die Spec verlangt und die CI nicht fährt, steht mit Ausgabe im PR-Text.
      Meldet der PR eine solche Prüfung als lokal ungeprüft, geht er unter „Wartet auf dich“. Diese

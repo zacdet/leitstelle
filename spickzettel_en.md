@@ -17,7 +17,7 @@ alarm, check the picker: the model from `lokal.md` (e.g. Opus 5.5), effort high.
 | --- | --- | --- | --- |
 | 1 | `/leitstelle <spec TICKET, tickets or idea>` | Leitstelle | It starts an Erkundung (planning), or one Trupp (implementation session) per unblocked ticket. |
 | 2 | Answer the Einsatzauftrag (job brief): `ja` or answers to the numbers | Leitstelle | Goal, acceptance criteria and your questions on one page. The Leitstelle relays your answer to the Erkundung; spec and tickets are created. Small jobs without open questions run without a stop. |
-| 3 | Read the PR, then `merge <TICKET>` | Leitstelle | Or `merge alle <spec TICKET>` once for all PRs of the spec. `stopp` ends that. If `lokal.md` has "Merge mit Jev" for the repo, the Leitstelle merges small PRs without signals itself when Jev agrees; `stopp` pauses that. |
+| 3 | Read the PR, then `merge <TICKET>` | Leitstelle | Or `merge alle <spec TICKET>` once for all PRs of the spec. `stopp` ends that. If `lokal.md` has "Merge mit Jev" for the repo, the Leitstelle merges small PRs without signals itself when Jev agrees; `stopp` pauses that, `Jev weiter` resumes it. |
 | 4 | Acceptance: `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <points>` or name follow-up work | Leitstelle | Comes when the job is done: at most five exceptions and how to try it out. You answer in the Leitstelle chat; Linear is only for reading. Open points go to the collection ticket, follow-up work becomes a new ticket. |
 | 5 | Pick suggestions ("do 1–3") | Nachbesprechung (retro) | It starts by itself when the spec is done. |
 | 6 | "Yes" to archiving | Leitstelle | Only after acceptance and, for a spec, the retro. Sessions are archived, branches deleted. |

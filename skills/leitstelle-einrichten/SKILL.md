@@ -28,9 +28,11 @@ Dann prüfen und je Prüfung Befehl und Ergebnis nennen:
 - **Umgebung:** `hostname`, ob die Session per SSH läuft (`$SSH_CONNECTION` gesetzt), und per
   `ToolSearch` die Werkzeuge `claude-in-chrome` und `computer-use`; gibt es `claude-in-chrome`, mit
   `list_connected_browsers` nachsehen, ob ein Browser verbunden ist.
-- **Jev:** Datei aus „Schlüssel“ (Standard `~/.config/leitstelle/jev.env`) vorhanden, Rechte 600,
-  enthält eine Zeile `TYPESAFE_API_KEY=` (nur so prüfen, nie den Wert zeigen); Sperrliste vorhanden
-  und nicht leer.
+- **Schwellen:** Hat `lokal.md` „Schwelle“, aber keine Zeile „Schwelle Woche“: melden („bisher galt
+  Schwelle für beide Limits“) und in Schritt 2 die Zeile vorschlagen.
+- **Jev** (nur wenn `lokal.md` einen Abschnitt „Jev“ hat): `~/.config/leitstelle/jev.env`
+  vorhanden, Rechte 600, enthält eine Zeile `TYPESAFE_API_KEY=` (nur so prüfen, nie den Wert
+  zeigen); `~/.config/leitstelle/sperrliste` vorhanden und nicht leer.
 - **Bauart:** Per `ToolSearch` nach `mcp__ccd_session__start_session` suchen. Gibt es das Werkzeug,
   läuft `/leitstelle` hier. Sonst gilt der Weg ohne Leitstelle aus
   `~/.claude/leitstelle/spickzettel.md`.
@@ -62,8 +64,8 @@ nach, statt den Menschen zu fragen: Teams und Projekte im Tracker, Repo-Namen, `
 6. **Jev:** an oder aus (Empfehlung: aus). Bei an: Sperrliste (Empfehlung: Namen aller Kunden; die
    Datei schreibt der Mensch oder diese Session nach seinem Diktat, nie ins Repo), Jev bei
    Menschenfragen (Empfehlung: aus bis zu einem Vergleich gegen einen Subagent), Merge mit Jev
-   (Empfehlung: aus; sonst Repos und Mindestwert, nur Repos, deren Regeln den Merge nicht an das
-   Wort des Menschen binden und deren Merge keine Kunden erreicht).
+   (Empfehlung: aus; sonst je Repo `owner/repo` und Mindestwert, nur Repos, deren Regeln den Merge
+   nicht an das Wort des Menschen binden und deren Merge keine Kunden erreicht).
 7. **Sprache der Regeln:** Deutsch oder Englisch.
 
 Fertig, wenn jede Frage eine Antwort hat.
@@ -74,18 +76,18 @@ Fertig, wenn jede Frage eine Antwort hat.
 Repo-Tabelle, der Assignee, die Abschnitte „Leitstelle“, „Umgebung“ und, wenn gewählt, „Jev“. Vorher zeigen, was sich gegenüber der alten
 Datei ändert, und auf ein Ja warten.
 
-- Zugangsschlüssel kommen nie in `lokal.md`. Jevs Schlüssel trägt der Mensch selbst in die Datei
-  aus „Schlüssel“ ein (`chmod 600`); dafür `mattpocock-skills:wizard` aufrufen. Den Wert nie
-  im Chat erfragen oder zeigen.
+- Zugangsschlüssel kommen nie in `lokal.md`. Jevs Schlüssel trägt der Mensch selbst in
+  `~/.config/leitstelle/jev.env` ein (`chmod 600`); dafür `mattpocock-skills:wizard` aufrufen.
+  Den Wert nie im Chat erfragen oder zeigen.
 - Englische Regeln: in `~/.claude/CLAUDE.md` die Zeile `@~/.claude/leitstelle/arbeitsweise.md` durch
   `@~/.claude/leitstelle/arbeitsweise_en.md` ersetzen, für Deutsch umgekehrt.
 
 ## 4. Prüfen
 
 - `git -C ~/.claude/leitstelle status --short` zeigt `lokal.md` nicht.
-- Bei Jev an: `JEV_TROCKEN=1 bash ~/.claude/leitstelle/skills/leitstelle/jev.sh frage noul "Is
-  this a test?" <<<"test"` zeigt die Anfrage, ohne zu senden; danach dieselbe Zeile ohne
-  `JEV_TROCKEN` endet mit 0.
+- Bei Jev an: `printf 'Frage: Is this a test?\n---\ntest\n' | JEV_TROCKEN=1 bash
+  ~/.claude/leitstelle/skills/leitstelle/jev.sh frage noul` zeigt die Anfrage, ohne zu senden;
+  danach derselbe Aufruf ohne `JEV_TROCKEN=1` endet mit 0.
 - Je Repo der Tabelle, das auf diesem Rechner liegt: ein lesender Aufruf am Tracker gelingt (ein
   Ticket listen, `gh issue list --limit 1`, oder der Ordner `.scratch/` lässt sich anlegen).
 
