@@ -1,14 +1,23 @@
 #!/usr/bin/env bash
 # abnahme.sh: mechanische Signale gemergter PRs für die Abnahme eines Einsatzes.
-# Nur lesend (gh, jq). Aufruf: abnahme.sh <owner/repo> <PR-Nummer> [<PR-Nummer> ...]
+# Nur lesend (gh, jq). Aufruf: abnahme.sh [--offen] <owner/repo> <PR-Nummer> [<PR-Nummer> ...]
+# --offen: offene PRs vor dem Merge (Tor für „Merge mit Jev“); ohne: gemergte PRs nach dem Merge.
 # Ausgabe: Markdown auf stdout. Exit 0 nach vollem Lauf, 2 bei falschem Aufruf, sonst Fehler von gh.
 # Grenzen der Schattenstufe per Umgebung: ABNAHME_ZEILEN_AUTO (Standard 150).
 # Merge-Arten: Merge-Commit, Squash und Rebase. Rebase gilt nur, wenn der Merge-Commit die Kopfzeile
 # des letzten PR-Commits trägt, kein „(#n)“ enthält und der PR mehr als einen Commit hat.
+# Rückstand beim Merge ist nur dann ein Signal, wenn seither gemergte Dateien ein Paket des PRs
+# berühren (Paket: apps/<x> bzw. packages/<x>, sonst der oberste Ordner, Dateien an der Wurzel
+# zusammen als „(Wurzel)“), wie die Merge-Regel der Leitstelle.
 set -euo pipefail
 
+offen=false
+if [[ ${1:-} == --offen ]]; then
+  offen=true
+  shift
+fi
 if [[ $# -lt 2 ]]; then
-  echo "Aufruf: $0 <owner/repo> <PR-Nummer> [<PR-Nummer> ...]" >&2
+  echo "Aufruf: $0 [--offen] <owner/repo> <PR-Nummer> [<PR-Nummer> ...]" >&2
   exit 2
 fi
 for werkzeug in gh jq; do
@@ -43,6 +52,16 @@ tabelle=""
 abschnitt_text=""
 
 kuerzen() { cut -c1-120; }
+
+paket() { # $1 Pfad: Paket nach der Merge-Regel der Leitstelle
+  if [[ $1 =~ ^(apps|packages)/[^/]+/ ]]; then
+    echo "${BASH_REMATCH[0]%/}"
+  elif [[ $1 == */* ]]; then
+    echo "${1%%/*}"
+  else
+    echo "(Wurzel)"
+  fi
+}
 
 abschnitt_aus() { # $1 Text, $2 Überschrift (Ebene 2 oder 3): Inhalt bis zur nächsten Überschrift
   # gleicher oder höherer Ebene; Zeilen in Code-Blöcken zählen nie als Überschrift.
@@ -89,25 +108,43 @@ for n in "$@"; do
   zeilen=$(jq -r '.additions + .deletions' <<<"$pr")
   zeilen_gesamt=$((zeilen_gesamt + zeilen))
 
-  if [[ $zustand != MERGED ]]; then
-    signale+=("#$n: nicht gemergt ($zustand)")
+  soll=MERGED
+  $offen && soll=OPEN
+  if [[ $zustand != "$soll" ]]; then
+    signale+=("#$n: Zustand $zustand statt $soll")
     tabelle+="| #$n | $titel | – | – | $zeilen |"$'\n'
     continue
   fi
 
-  # Basis beim Merge: Stand des Ziel-Branches direkt vor dem Merge (basis_beim_merge).
-  # behind_by > 0 heißt: der PR-Kopf kannte diesen Stand nicht.
-  merge_sha=$(jq -r .mergeCommit.oid <<<"$pr")
-  kopf_sha=$(jq -r .headRefOid <<<"$pr")
-  ziel=$(jq -r .baseRefName <<<"$pr")
-  eltern=$(basis_beim_merge "$merge_sha" "$n" "$(jq -r '.commits | length' <<<"$pr")" \
-    "$(jq -r '.commits[-1].messageHeadline // ""' <<<"$pr")")
-  hinter=$(gh api "repos/$repo/compare/$eltern...$kopf_sha" --jq .behind_by)
-  if [[ $hinter == 0 ]]; then
-    basis="aktuell"
+  dateien=$(gh api --paginate "repos/$repo/pulls/$n/files?per_page=100" --jq '.[]' | jq -s '.')
+
+  if $offen; then
+    # Vor dem Merge prüft die Leitstelle die Basis selbst (Merge-Bedingung 2).
+    basis="offen"
   else
-    basis="**$hinter hinter $ziel**"
-    signale+=("#$n: gemergt ohne aktuelle Basis ($hinter Commit(s) hinter $ziel beim Merge)")
+    # Basis beim Merge: Stand des Ziel-Branches direkt vor dem Merge (basis_beim_merge).
+    # behind_by > 0 heißt: der PR-Kopf kannte diesen Stand nicht.
+    merge_sha=$(jq -r .mergeCommit.oid <<<"$pr")
+    kopf_sha=$(jq -r .headRefOid <<<"$pr")
+    ziel=$(jq -r .baseRefName <<<"$pr")
+    eltern=$(basis_beim_merge "$merge_sha" "$n" "$(jq -r '.commits | length' <<<"$pr")" \
+      "$(jq -r '.commits[-1].messageHeadline // ""' <<<"$pr")")
+    hinter=$(gh api "repos/$repo/compare/$eltern...$kopf_sha" --jq .behind_by)
+    if [[ $hinter == 0 ]]; then
+      basis="aktuell"
+    else
+      # Was seit der gemeinsamen Basis auf dem Ziel dazukam, gegen die Pakete des PRs.
+      pr_pakete=$(jq -r '.[].filename' <<<"$dateien" | while IFS= read -r f; do paket "$f"; done | sort -u)
+      ziel_pakete=$(gh api "repos/$repo/compare/$kopf_sha...$eltern" --jq '.files[]?.filename' |
+        while IFS= read -r f; do paket "$f"; done | sort -u)
+      gemeinsam=$(comm -12 <(printf '%s\n' "$pr_pakete") <(printf '%s\n' "$ziel_pakete") | grep -v '^$' | paste -sd, - || true)
+      if [[ -n $gemeinsam ]]; then
+        basis="**$hinter hinter $ziel, gemeinsam: $gemeinsam**"
+        signale+=("#$n: gemergt ohne aktuelle Basis ($hinter Commit(s) hinter $ziel), gemeinsames Paket: $gemeinsam")
+      else
+        basis="$hinter hinter $ziel, Pakete getrennt"
+      fi
+    fi
   fi
 
   # CI am PR-Kopf.
@@ -121,7 +158,6 @@ for n in "$@"; do
   tabelle+="| #$n | $titel | $basis | $ci | $zeilen |"$'\n'
 
   # Dateien und neue Zeilen.
-  dateien=$(gh api --paginate "repos/$repo/pulls/$n/files?per_page=100" --jq '.[]' | jq -s '.')
   while IFS= read -r datei; do
     name=$(jq -r .filename <<<"$datei")
     status=$(jq -r .status <<<"$datei")
@@ -170,7 +206,11 @@ for n in "$@"; do
   done
 done
 
-echo "# Abnahme-Signale: $repo, PR $*"
+if $offen; then
+  echo "# Merge-Signale (offen): $repo, PR $*"
+else
+  echo "# Abnahme-Signale: $repo, PR $*"
+fi
 echo
 echo "| PR | Titel | Basis beim Merge | CI am PR-Kopf | Zeilen |"
 echo "| --- | --- | --- | --- | --- |"
@@ -200,7 +240,11 @@ elif [[ ${#kurz_gruende[@]} -gt 0 || $zeilen_gesamt -gt $zeilen_auto ]]; then
 else
   stufe=auto
 fi
-echo "## Schattenstufe: $stufe (nur zur Messung, ändert nichts)"
+if $offen; then
+  echo "## Stufe: $stufe (Tor für „Merge mit Jev“: nur auto)"
+else
+  echo "## Schattenstufe: $stufe (nur zur Messung, ändert nichts)"
+fi
 echo
 echo "- Zeilen gesamt: $zeilen_gesamt (auto bis $zeilen_auto)"
 if [[ ${#voll_gruende[@]} -gt 0 ]]; then
