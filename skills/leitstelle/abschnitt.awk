@@ -2,9 +2,14 @@
 # Aufruf: awk -v kopf="<Überschrift>" -f abschnitt.awk <<<"$text"
 # Gibt die Zeilen unter der Überschrift (Ebene 2 oder 3, Groß-/Kleinschreibung egal) bis zur
 # nächsten Überschrift gleicher oder höherer Ebene aus; Zeilen in Code-Blöcken zählen nie als
-# Überschrift. Fehlt der Abschnitt: genau die Zeile __FEHLT__.
+# Überschrift. Außerhalb von Code-Blöcken endet der Abschnitt auch an der Fußzeile von Claude Code
+# („🤖 Generated with [Claude Code]…“) und an einer Zeile „Co-Authored-By:“; eine Trennlinie
+# („---“) beendet ihn nicht. Fehlt der Abschnitt: genau die Zeile __FEHLT__.
+# Test: bash test-abschnitt.sh
 BEGIN { kopf = tolower(kopf) }
 /^[[:space:]]*```/ { zaun = !zaun }
+!zaun && drin && /^[[:space:]]*(🤖[[:space:]]*)?Generated with \[?Claude Code/ { exit }
+!zaun && drin && /^Co-Authored-By:/ { exit }
 !zaun && /^##+[[:space:]]/ {
   match($0, /^#+/); ebene_jetzt = RLENGTH
   h = tolower($0); sub(/^#+[[:space:]]+/, "", h); sub(/[[:space:]]+$/, "", h)
