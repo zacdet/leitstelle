@@ -92,6 +92,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
   `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand.
+  Ein PR gehört zur Leitstelle, wenn die Kennung eines alarmierten Tickets im Branch oder im Titel
+  steht. Nachziehen, Dauerauftrag und Merge mit Jev betrachten nur solche PRs; fremde PRs übergeht
+  die Leitstelle.
 
 ### 3. Dauerauftrag und Merge mit Jev
 
