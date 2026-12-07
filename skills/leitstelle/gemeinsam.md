@@ -84,6 +84,12 @@ des Kontexts.
 Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit
 **Nächster Schritt:** samt genauem Aufruf enden, z. B. `umsetzen <TICKET>` je freiem Ticket.
 
+**Push-Stopp:** Nach der Nachricht der Leitstelle „Kein Push, kein Tag bis zur Freigabe.“ gibt es
+keinen `git push` und kein Tag, bis sie „Push und Tag wieder frei.“ schreibt (betrifft etwa
+`umsetzen` Schritt 6 und **Nachziehen** 3). Steht ein solcher Schritt an: Zug mit **Meldung**
+`SPRECHWUNSCH` „wartet auf Push-Freigabe“ beenden. „Push und Tag wieder frei.“ setzt beim
+angehaltenen Schritt fort.
+
 ## Vorbehalte des Menschen
 
 Diese Liste ist abschließend. Keiner der Punkte geschieht ohne das ausdrückliche Wort des Menschen,
@@ -139,8 +145,8 @@ betroffenes Paket, betroffene Dateien, betroffene Testdateien. Wie der Ausschnit
 wird (Lint je Datei, Type-check je Paket, e2e je Spec), steht in den Prüfbefehlen des Repos. Das
 geht jeder Anweisung „volle Suite am Ende“ und jedem Ticket-Kriterium „repo-weit“ vor; repo-weit
 prüft die CI am PR. Der PR-Text nennt, was lokal ungeprüft blieb. Verlangt das Repo eine volle
-Suite vor dem PR, nennt der PR sie unter „Nicht geprüft“ mit Verweis auf die Regel des Rechners; die
-CI fährt sie.
+Suite vor dem PR, fährt sie die CI; der PR nennt sie als Zeile „Nur in der CI:“ (`umsetzen`,
+Schritt 6) mit Verweis auf die Regel des Rechners.
 
 Pflichtprüfungen außerhalb der CI, die die Regeln des Repos für den berührten Bereich verlangen,
 laufen wie die Prüfbefehle, außer solchen, die erst beim Release fällig sind. Läuft eine davon gegen

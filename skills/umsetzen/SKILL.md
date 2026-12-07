@@ -64,14 +64,17 @@ Commit-Betreff nach Repo-Regel, Push, PR gegen den Default-Branch. Den Text mit
 oder `.github/PULL_REQUEST_TEMPLATE/`), ist sie das Gerüst: ihre Pflichtabschnitte ausfüllen, die
 Ausgaben der Prüfungen in ihren Prüf-Abschnitt, falls sie einen hat; danach die vier Abschnitte
 unten. Der Text enthält die Ausgabe jeder Prüfung, das Ergebnis des Reviews und diese Abschnitte
-mit genau diesen Überschriften; ein leerer Abschnitt enthält nur das Wort `keine` (die Abnahme liest
-sie maschinell):
+mit genau diesen Überschriften; ein Abschnitt ohne Einträge enthält das Wort `keine` (die Abnahme
+liest sie maschinell):
 
 - `## Angenommen`: die Liste aus Spec, Ticket und unterwegs.
 - `## Abweichungen`: wo der PR vom Ticket oder vom Einsatzauftrag abweicht.
 - `## Zur Abnahme`: was der Trupp nach **Angenommen** (`gemeinsam.md`) selbst entschieden hat und
   Umfang oder Verhalten betrifft.
-- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde.
+- `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde. Dazu, je auf eigener Zeile und
+  von der Abnahme nicht als Eintrag gezählt: `Nur in der CI: <Prüfung>` für eine Prüfung, die nur
+  die CI fuhr (etwa die volle Suite, **Prüfen** in `gemeinsam.md`), und `Hinweis: <Name> <Link>`
+  für einen roten externen Check, der nicht required ist (**CI grün** unten).
 
 Ticket auf
 `In Review`. Dann einmal `gh pr checks <n> --required`: Ein roter Check, der nur den PR-Text liest
@@ -81,10 +84,11 @@ Ticket auf
 direkt nach dem Push „no checks reported“: kurz warten, erneut. `mcp__ccd_pr__bind_pr` erkennt das
 Repo aus einem Worktree nicht; nicht aufrufen.
 
-**CI grün** heißt: jede Prüfung aus einem Actions-Workflow grün, je Prüfung der jüngste Lauf. Ein
-roter Check, der nicht aus einem Actions-Workflow kommt (externe App: leeres `workflow` in
-`gh pr checks <n> --json name,workflow,bucket,link`) und nicht required ist (fehlt in
-`gh pr checks <n> --required`), zählt nicht: Er kommt mit Name und Link unter „Nicht geprüft“.
+**CI grün** heißt: jede Prüfung aus einem Actions-Workflow und jeder required Check grün (je
+Prüfung der jüngste Lauf). Ein roter Check, der nicht aus einem Actions-Workflow kommt (externe App:
+leeres `workflow` in `gh pr checks <n> --json name,workflow,bucket,link`) und nicht required ist
+(fehlt in `gh pr checks <n> --required`), zählt nicht: Er kommt als Zeile `Hinweis:` unter „Nicht
+geprüft“.
 
 Fertig, wenn die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
 wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“. Senden nach

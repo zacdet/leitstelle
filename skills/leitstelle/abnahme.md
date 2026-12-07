@@ -25,7 +25,8 @@ direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:
   Skript liest nur. Es meldet je PR die Basis beim Merge, die CI am PR-Kopf, gelöschte oder
   abgeschaltete Tests, neue Lint- und Typ-Ausnahmen, geänderte Abhängigkeiten, die PR-Abschnitte
   „Abweichungen“, „Zur Abnahme“, „Nicht geprüft“ und eine Schattenstufe. Unter „Hinweise“ stehen
-  rote externe Checks, die nicht required sind; sie zählen auf der Seite unter 4.
+  rote externe Checks, die nicht required sind; sie zählen auf der Seite unter 1.4 (Ausnahmen,
+  Signale des Skripts).
 - **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ und „Jev zu … ja“ an den Tickets des
   Einsatzes und an den Tickets aus „Nacharbeit statt Abnahme“.
 
@@ -39,7 +40,8 @@ Nacharbeit, die seit der letzten Seite fertig wurde, steht mit ihren PRs darin:
       schon der Merge auf `merge <TICKET>` auslöste (`SKILL.md`, **Merge**), ist nicht offen,
    2. Abweichungen vom Einsatzauftrag: Umfangserweiterungen, Einträge unter „Abweichungen“ und
       „Zur Abnahme“,
-   3. was weder lokal noch in der CI geprüft wurde („Nicht geprüft“),
+   3. was weder lokal noch in der CI geprüft wurde (die Einträge unter „Nicht geprüft“, ohne die
+      Zeilen „Nur in der CI:“ und „Hinweis:“, `umsetzen` Schritt 6),
    4. die Signale des Skripts und jeder mit Jev gemergte PR (mit seinem Wert),
    5. geändertes Verhalten; Stellen an Rechten, Mandanten oder Daten zuerst.
 
