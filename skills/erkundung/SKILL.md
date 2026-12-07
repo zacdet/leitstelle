@@ -110,8 +110,9 @@ dann in dieser Folge:
 4. **Rahmen:** Nicht-Umfang; Abdeckung des Lastenhefts, wenn das Repo eines kennt; Leitlinien nur als
    Verweis.
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur
-   groß: nummerierte Tickets mit Titel, „Blockiert von“ und was das Ticket von Ende zu Ende liefert;
-   Schnittregeln in `~/.claude/leitstelle/skills/erkundung/vorlagen.md`), die Liste Angenommen.
+   groß: nummerierte Tickets mit Titel, „Blockiert von“, Zeile „Berührt:“ und was das Ticket von
+   Ende zu Ende liefert; Schnittregeln in `~/.claude/leitstelle/skills/erkundung/vorlagen.md`;
+   klein: nur die Zeile „Berührt:“), die Liste Angenommen.
    Der Anhang steht eingeklappt (`+++ Anhang` … `+++`), damit die Punkte 1–4 auf eine
    Bildschirmseite passen.
 
@@ -156,12 +157,15 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
    gegen den Default-Branch, in der Spec verlinkt.
 
 Fertig, wenn die Spec `ready-for-agent` trägt und jedes Ticket Parent, Assignee, `ready-for-agent`,
-seine Blocker und Abnahmekriterien als Prüfungen mit sichtbarer Ausgabe hat. Dann **Meldung**
+seine Blocker, die Zeile „Berührt:“ und Abnahmekriterien als Prüfungen mit sichtbarer Ausgabe hat. Dann **Meldung**
 `FEUER AUS` mit Spec-Kennung, der Liste der Tickets und, falls vorhanden, dem Docs-PR.
 
 ## 8. Umsetzen (klein)
 
-Das Einsatz-Ticket wird das Umsetzungs-Ticket: Zielbild, Abschnitt „Angenommen“ und
-Abnahmekriterien ergänzen (Ticket-Vorlage in `vorlagen.md`), `needs-triage` entfernen und
-`ready-for-agent` hinzufügen. Dann in dieser Session das Skill-Werkzeug mit `umsetzen` und der
-Ticket-Kennung aufrufen. Dessen Meldung beendet die Session.
+Das Einsatz-Ticket wird das Umsetzungs-Ticket: Zielbild, Zeile „Berührt:“, Abschnitt „Angenommen“
+und Abnahmekriterien ergänzen (Ticket-Vorlage in `vorlagen.md`), `needs-triage` entfernen und
+`ready-for-agent` hinzufügen. Hält ein Blocker das Ticket noch auf (`leitstelle`, Begriffe,
+**Frei**; etwa von der Leitstelle nach `später`): **Meldung** `FEUER AUS` „bereit, wartet auf
+<Blocker>“ und Ende; den Trupp startet die Leitstelle, sobald das Ticket frei ist. Sonst in dieser
+Session das Skill-Werkzeug mit `umsetzen` und der Ticket-Kennung aufrufen. Dessen Meldung beendet
+die Session.

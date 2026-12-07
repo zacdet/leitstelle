@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | nachweis <TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | später <TICKET> | nachweis <TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -74,8 +74,21 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Menschenfrage wörtlich, mit Empfehlung, Gegenvariante
   und, falls vorhanden, der Zeile „Jev: …“; dann beide Fassungen des Zielbilds, sofern keine Frage
   sie trägt, Umfangserweiterungen, Abnahmekriterien, Zahl der Tickets und der Einträge unter
-  „Angenommen“, Link zum Kommentar. Eine andere Frage (etwa aus der Triage) aus der letzten
-  Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`) und wörtlich zeigen.
+  „Angenommen“, Link zum Kommentar, die Zeilen des **Berührt-Abgleichs**. Eine andere Frage (etwa
+  aus der Triage) aus der letzten Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`)
+  und wörtlich zeigen.
+- **Berührt-Abgleich** (beim Einsatzauftrag, und vor dem Start eines alarmierten Tickets ohne
+  Einsatzauftrag): die Zeilen „Berührt:“ des Einsatzauftrags bzw. Tickets gegen die jedes anderen
+  alarmierten Tickets, das nicht `Done` ist; ein Ticket ohne die Zeile zählt mit den Dateien seines
+  offenen PRs. Überschneidung heißt: dieselbe Datei, eine Angabe enthält die andere (Ordner,
+  Bereich), oder dieselbe Funktion oder Komponente. Je Überschneidung eine Zeile: „überschneidet
+  sich mit ABC-12 in <Datei>; Vorschlag: nach ABC-12 mergen“. Die Trupps laufen trotzdem parallel.
+  Nur bei derselben Funktion oder Komponente kommt im Einsatzauftrag dazu: „Vorschlag: erst nach
+  dem Merge von ABC-12 starten“, mit ➡️ `später <TICKET>` vor `ja <TICKET>`.
+- **`später <TICKET>`:** Kommentar am Einsatz-Ticket „Später (<Zeitpunkt>): nach <ABC-12>,
+  <Funktion oder Komponente>“; Schritt 6 setzt daraus die Blocker. Steht ein Ticket, das er
+  betrifft, schon auf `In Progress`: Antwort „zu spät, der Trupp läuft; nur die Merge-Reihenfolge
+  gilt“.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
   v<n> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei
@@ -273,7 +286,13 @@ Welche Session ein alarmierter Einsatz bekommt:
 - **Freies Ticket ohne Untertickets:** ein Trupp (`umsetzen`).
 - **Idee, Ticket mit `needs-triage` oder ohne Triage-Label:** eine Erkundung (`erkundung`), sofern
   noch keine dazu läuft. Einen kleinen Einsatz setzt sie selbst um (`erkundung` Schritt 8): Steht
-  ihr Ticket auf `In Progress`, zählt sie als Trupp, und es startet kein zweiter dazu.
+  ihr Ticket auf `In Progress`, zählt sie als Trupp, und es startet kein zweiter dazu. Meldet sie
+  „bereit, wartet auf <Blocker>“, startet ein Trupp, sobald das Ticket frei ist; ihre Session
+  zählt dann nicht als laufend.
+
+Vor den Starts: Trägt ein Einsatz-Ticket „Später …“ (Schritt 1), bekommt jedes betroffene Ticket den
+dort genannten Blocker als native Relation, falls er fehlt: bei einer Spec jedes Unterticket, dessen
+Zeile „Berührt:“ die genannte Funktion oder Komponente nennt, sonst das Einsatz-Ticket selbst.
 
 In Reihenfolge der Tracker-Priorität, je Start:
 
@@ -285,7 +304,9 @@ In Reihenfolge der Tracker-Priorität, je Start:
 4. **Exklusiv:** Trägt die Beschreibung des Tickets die Zeile „Exklusiv: <Ressource>“, hält kein
    anderes Ticket dieselbe Ressource. Es hält sie, wenn es `In Progress` steht, eine Untersession
    mit `working` hat, in diesem Zug gestartet wurde oder eine offene Startkarte hat.
-5. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
+5. Ohne Einsatzauftrag: **Berührt-Abgleich** (Schritt 1); seine Zeilen stehen bei der Session im
+   Lagebild.
+6. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
 
 Scheitert 1–4, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
 Starten (`user_asked`) darf die Leitstelle in einem Zug, den der Mensch ausgelöst hat (auch per
@@ -320,7 +341,9 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     antworten. Wartet sie auf die Push-Freigabe (`gemeinsam.md`, **Push-Stopp**): ➡️ `weiter frei`
     gibt Push und Tag frei.
   - Meldung `MAYDAY`: 🚨 mit dem, was gebraucht wird.
-  - PR offen und grün: Frage „<TICKET> mergen?“ mit ➡️ lesen, dann `merge <TICKET>`; darunter
+  - PR offen und grün: Frage „<TICKET> mergen?“ mit ➡️ lesen, dann `merge <TICKET>`. Überschneiden
+    sich zwei solche Tickets (**Berührt-Abgleich**, Schritt 1, in jedem Abgleich neu), steht das
+    früher angelegte zuerst und das andere mit „nach <TICKET> mergen“. Darunter
     drei Zeilen Kurzfassung aus der Meldung, geprüft gegen `gh`. Wurde er nach einer früheren
     Lagebild-Zeile nachgezogen: „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das
     Tor zu: eine Zeile, warum (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“,

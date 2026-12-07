@@ -31,6 +31,9 @@ to you have the same form; only questions you answer by number carry a number (j
 - Buttons (desktop app): under every turn of the Leitstelle there are up to two buttons with exactly
   the word you would otherwise type; a click counts as typed, `merge` included. `Fragen <TICKET>`
   shows the questions of a job brief as cards to click. Without the app you type the same words.
+- If a job overlaps an open one ("Berührt:" in the ticket), the Leitstelle names the merge order. If
+  both touch the same function or component, it proposes a later start: `später <TICKET>` before
+  `ja <TICKET>`.
 - `weiter`: repeat the reconcile pass when something seems stuck, or after you answered in a
   sub-session after all.
 - `stopp` in a repo whose rules tie pushes to your stop word: the Trupps stop pushing and tagging.
