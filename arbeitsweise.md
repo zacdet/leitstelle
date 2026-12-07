@@ -90,9 +90,10 @@ Abgeschaltet. Verlangt ein Repo superpowers-Skills, gilt die Absicht der Regel m
 | Repo verlangt | Stattdessen |
 | --- | --- |
 | `brainstorming`, `writing-plans` | `erkundung` |
-| `subagent-driven-development`, `executing-plans` | `umsetzen` je Ticket, über die Leitstelle oder von Hand |
+| `subagent-driven-development`, `executing-plans` | `umsetzen` je Ticket, über die Leitstelle oder von Hand: frische Session je Ticket; das zweiachsige `mattpocock-skills:code-review` erfüllt das Zwei-Stufen-Review |
 | `test-driven-development` | `/tdd` |
 | `systematic-debugging` | `/diagnosing-bugs` |
 | `verification-before-completion`, `requesting-code-review` | Prüfung mit Ausgabe, `mattpocock-skills:code-review` |
+| `finishing-a-development-branch` | Abschluss: **Merge und Abschluss** (oben) bzw. Einsatzende der Leitstelle |
 
 Taucht trotzdem ein `superpowers:`-Skill auf: nicht nutzen und dem Menschen melden.

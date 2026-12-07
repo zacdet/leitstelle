@@ -88,9 +88,10 @@ Turned off. If a repo asks for superpowers skills, follow the intent of that rul
 | Repo asks for | Instead |
 | --- | --- |
 | `brainstorming`, `writing-plans` | `erkundung` |
-| `subagent-driven-development`, `executing-plans` | `umsetzen` per ticket, through the Leitstelle or by hand |
+| `subagent-driven-development`, `executing-plans` | `umsetzen` per ticket, through the Leitstelle or by hand: a fresh session per ticket; the two-axis `mattpocock-skills:code-review` covers the two-stage review |
 | `test-driven-development` | `/tdd` |
 | `systematic-debugging` | `/diagnosing-bugs` |
 | `verification-before-completion`, `requesting-code-review` | Checks with output, `mattpocock-skills:code-review` |
+| `finishing-a-development-branch` | Finishing: **Merge and finishing** (above), or the Leitstelle's end of job (Einsatzende) |
 
 If a `superpowers:` skill shows up anyway: don't use it, and tell the human.
