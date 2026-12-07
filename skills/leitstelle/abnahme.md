@@ -10,10 +10,10 @@ Nacharbeits-Tickets und Tickets einer Nachbesprechung haben keine eigene Abnahme
 Nachbesprechung startet davon unabhängig.
 
 **Ohne Leitstelle** (der Mensch schreibt „Abnahme <TICKET>“): dieselben Schritte, die Seite geht
-direkt an den Menschen. Nacharbeits-Tickets anlegen und mit **Nächster Schritt:**
-`erkundung <TICKET>` enden; ist die Nacharbeit fertig, ist der nächste Schritt „Abnahme
-<Einsatz-TICKET>“ für das Ticket, das ihre Beschreibung nennt. Nach „abgenommen“ bei einer Spec
-**Nächster Schritt:** `nachbesprechung <Spec-TICKET>`.
+direkt an den Menschen, die Schlusszeile nach `gemeinsam.md`, **Meldung** (ohne Leitstelle). Nach
+Nacharbeit ist der nächste Schritt `erkundung <TICKET>` je Nacharbeits-Ticket; ist die Nacharbeit
+fertig, „Abnahme <Einsatz-TICKET>“ für das Ticket, das ihre Beschreibung nennt. Nach „abgenommen“
+bei einer Spec: `nachbesprechung <Spec-TICKET>`.
 
 ## 1. Material
 
@@ -63,10 +63,9 @@ ihren PRs darin):
    Jede Zeile nennt ihre Quelle (PR, Kommentar, Skript). Grün gibt es nur mit Beleg aus CI oder `gh`.
 2. **So probierst du es aus:** die Kriterien „erst nach dem Deploy prüfbar“ als höchstens drei
    Schritte mit Adresse. Ist der Deploy nicht belegt: „Deploy nicht geprüft“. Ist ein Browser
-   verbunden (`gemeinsam.md`, **Umgebung und Jev**): jeden Schritt, der nur Ansehen verlangt, vor
-   dem Vorlegen selbst öffnen und nennen, was zu sehen war („im Browser gesehen: …“), auch in einem
-   Tab, in dem der Mensch schon angemeldet ist. Ein Schritt, der Daten ändert oder eine Anmeldung
-   verlangt: „ändert Daten bzw. braucht Anmeldung, nicht angesehen“.
+   verbunden: jeden Schritt, den die Browser-Regel (`gemeinsam.md`, **Umgebung und Jev**) erlaubt,
+   vor dem Vorlegen selbst öffnen und nennen, was zu sehen war („im Browser gesehen: …“); jeden
+   anderen mit „ändert Daten bzw. braucht Anmeldung, nicht angesehen“.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 
 Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht

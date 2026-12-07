@@ -191,9 +191,10 @@ dort, dessen Merge scheiterte, wartet auf `merge <TICKET>`.
 
 ### 4. Einsatzende
 
-Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist: Abschluss nach den Repo-Regeln (Ticket
-`Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Das gilt auch für einen PR, den andere
-gemergt haben.
+Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist und keine Untertickets hat: Abschluss
+nach den Repo-Regeln (Ticket `Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Das gilt auch
+für einen PR, den andere gemergt haben. Der gemergte PR einer Spec (etwa der Docs-PR der Erkundung)
+steht nur unter „Fertig“; die Spec schließt die Regel zum letzten Unterticket unten.
 
 Gilt im Repo **Nachweis**, wartet `Done` darauf. Es zählt der jüngste der Kommentare „Nachweis
 angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“ am Ticket:
