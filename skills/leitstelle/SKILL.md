@@ -407,16 +407,16 @@ Untersession, Ereignis), keine Karte, weil sie die Leitstelle bis zur Antwort an
 Fragen der Leitstelle bleiben Text mit Knopf-Box.
 
 Folge im Zug: erst das Lagebild (Schritt 8) mit dem Punkt als Text, dann die Karten. Steht beim
-Punkt ein Vorschlag `später` (Schritt 1), ist er die erste Kartenfrage („ABC-69: erst nach dem Merge
-von ABC-12 starten? (Empfohlen)“); gewählt, gilt er sofort wie `später <TICKET>`, samt Blockern nach
-Schritt 6. Die Antworten gehen als eine Nachricht an die Erkundung (Schritt 1), aber nur, wenn die
-Karten dieses Zuges jede Nummer des Punktes beantwortet haben. Sonst (Frage ohne feste Optionen,
-Karte ohne Antwort geschlossen) geht nichts weiter: Der Punkt wartet, und seine ➡️-Zeile trägt die
-gewählten Antworten zum Ergänzen (`ABC-69: 1 …, 2 …, 3 `). Nach dem Weitergeben folgt die Zeile
-„<TICKET>: Antwort an die Erkundung unterwegs“; der Punkt bekommt keinen Knopf und ist nicht das
-`ask`. Zeigte ein Zug für
-einen wartenden Punkt keine Karte, bietet die Knopf-Box `Fragen <TICKET>` an, sofern Schritt 1 es
-anbietet.
+Punkt ein Vorschlag `später` (Schritt 1), ist er die erste Kartenfrage („ABC-69, 0 – erst nach dem
+Merge von ABC-12 starten?“, Optionen „Ja, später (Empfohlen)“ und „Nein, gleich“); gewählt, gilt
+er sofort wie `später <TICKET>`, samt Blockern nach Schritt 6. Die Antworten gehen als eine
+Nachricht an die Erkundung (Schritt 1), aber nur, wenn die Karten dieses Zuges jede Nummer des
+Punktes beantwortet haben. Sonst (Frage ohne feste Optionen, Karte ohne Antwort geschlossen) geht
+nichts weiter: Der Punkt wartet, und eine ➡️-Zeile nach den Karten trägt die gewählten Antworten
+zum Ergänzen (`ABC-69: 1 …, 2 …, 3 `). Nach dem Weitergeben folgt die Zeile „<TICKET>: Antwort an
+die Erkundung unterwegs“; der Punkt bekommt keinen Knopf und ist nicht das `ask`. Zeigte ein Zug
+für einen wartenden Punkt keine Karte, bietet die Knopf-Box `Fragen <TICKET>` an, sofern Schritt 1
+es anbietet.
 
 Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
 

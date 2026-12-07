@@ -228,9 +228,10 @@ Merge-Commit ist oder nach `git fetch origin <Default-Branch>` `git merge-base -
 
    Stand: `success` bzw. grüne Deploy-Jobs heißt live; `queued`, `waiting`, `in_progress`,
    `pending` heißt „Deploy läuft“, ebenso ein Deploy-Workflow aus den Repo-Regeln, dessen Lauf zum
-   Merge noch nicht gelistet ist; `failure`, `error` bzw. ein roter Deploy-Job heißt rot. Kein
-   solcher Lauf, kein Deployment und kein Deploy-Status ist kein Signal, ebenso der kombinierte
-   Status (`commits/<sha>/status`) `pending` mit `total_count: 0`.
+   Merge bis zehn Minuten nach `mergedAt` noch nicht gelistet ist; `failure`, `error` bzw. ein
+   roter Deploy-Job heißt rot. Kein solcher Lauf (auch nicht nach diesen zehn Minuten, etwa wegen
+   `paths:`-Filter oder abgeschaltetem Workflow), kein Deployment und kein Deploy-Status ist kein
+   Signal, ebenso der kombinierte Status (`commits/<sha>/status`) `pending` mit `total_count: 0`.
 2. **Endpunkt:** Nennt die Repo-Doku einen Versions- oder Commit-Endpunkt der App, zeigt er den
    Merge-Commit oder einen späteren, der ihn enthält.
 3. **Sonst** (kein Signal nach 1 oder 2): „Deploy-Stand nicht prüfbar“. Eine Sichtprüfung zählt dann
