@@ -60,9 +60,12 @@ beheben. Ab hier löst ein Subagent den Zug aus: Die Meldung am Ende von **6. PR
 ## 6. PR
 
 Commit-Betreff nach Repo-Regel, Push, PR gegen den Default-Branch. Den Text mit
-`mattpocock-skills:pr` formen. Er enthält die Ausgabe jeder Prüfung, das Ergebnis des Reviews und
-diese Abschnitte mit genau diesen Überschriften; ein leerer Abschnitt enthält nur das Wort `keine`
-(die Abnahme liest sie maschinell):
+`mattpocock-skills:pr` formen. Hat das Repo eine PR-Vorlage (`.github/pull_request_template*.md`
+oder `.github/PULL_REQUEST_TEMPLATE/`), ist sie das Gerüst: ihre Pflichtabschnitte ausfüllen, die
+Ausgaben der Prüfungen in ihren Prüf-Abschnitt, falls sie einen hat; danach die vier Abschnitte
+unten. Der Text enthält die Ausgabe jeder Prüfung, das Ergebnis des Reviews und diese Abschnitte
+mit genau diesen Überschriften; ein leerer Abschnitt enthält nur das Wort `keine` (die Abnahme liest
+sie maschinell):
 
 - `## Angenommen`: die Liste aus Spec, Ticket und unterwegs.
 - `## Abweichungen`: wo der PR vom Ticket oder vom Einsatzauftrag abweicht.
@@ -71,9 +74,17 @@ diese Abschnitte mit genau diesen Überschriften; ein leerer Abschnitt enthält 
 - `## Nicht geprüft`: was weder lokal noch in der CI geprüft wurde.
 
 Ticket auf
-`In Review`. Dann die CI am PR im selben Zug abwarten: `gh pr checks <n> --watch` im Vordergrund mit
-dem größten Timeout, bei Ablauf erneut. Meldet er direkt nach dem Push „no checks reported“: kurz
-warten, erneut. `mcp__ccd_pr__bind_pr` erkennt das Repo aus einem Worktree nicht; nicht aufrufen.
+`In Review`. Dann einmal `gh pr checks <n> --required`: Ein roter Check, der nur den PR-Text liest
+(er läuft bei `edited` neu, etwa für einen Pflichtabschnitt der Vorlage), wird mit
+`gh pr edit <n> --body-file <Datei>` behoben. Dann die CI am PR im selben Zug abwarten:
+`gh pr checks <n> --watch` im Vordergrund mit dem größten Timeout, bei Ablauf erneut. Meldet er
+direkt nach dem Push „no checks reported“: kurz warten, erneut. `mcp__ccd_pr__bind_pr` erkennt das
+Repo aus einem Worktree nicht; nicht aufrufen.
+
+**CI grün** heißt: jede Prüfung aus einem Actions-Workflow grün, je Prüfung der jüngste Lauf. Ein
+roter Check, der nicht aus einem Actions-Workflow kommt (externe App: leeres `workflow` in
+`gh pr checks <n> --json name,workflow,bucket,link`) und nicht required ist (fehlt in
+`gh pr checks <n> --required`), zählt nicht: Er kommt mit Name und Link unter „Nicht geprüft“.
 
 Fertig, wenn die CI grün ist. Dann **Meldung** `FEUER AUS` mit PR-Link und drei Zeilen: was gebaut
 wurde, Ergebnis der Prüfungen und des Reviews, Zahl der Einträge unter „Angenommen“. Senden nach
@@ -89,6 +100,10 @@ gebraucht wird. Der Branch bleibt gepusht, das Ticket auf `In Progress`.
 Scheitert ein CI-Job, bevor er den Diff prüft (Runner, Netz, Start eines Servers), ist ein
 `gh run rerun <id> --failed` kein Anlauf. Scheitert er erneut, zählt er als Anlauf. Jeden solchen
 Rerun im PR unter „Nicht geprüft“ nennen, mit Lauf-ID und Fehlerzeile.
+
+Kein Anlauf sind auch: eine Korrektur am PR-Text für einen Check, der nur den Text liest
+(`gh pr edit <n> --body-file <Datei>`), und ein roter externer Check, der nicht required ist
+(**CI grün** in Schritt 6).
 
 ## Nachziehen
 
