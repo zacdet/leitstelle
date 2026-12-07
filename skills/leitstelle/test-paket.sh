@@ -109,8 +109,17 @@ gemeinsam "Ziel Migration → jede Funktion" $'supabase/functions/versand/index.
 gemeinsam "Ziel _shared → jede Funktion" "supabase/functions/versand/index.ts" "supabase/functions/_shared/hilfe.ts" \
   "supabase/functions/versand"
 gemeinsam "Ziel andere Funktion" "supabase/functions/versand/index.ts" "supabase/functions/abruf/index.ts" ""
-gemeinsam "nur Ziel-Seite: PR Migration, Ziel Funktion" "supabase/migrations/20260101000000_neu.sql" \
-  "supabase/functions/versand/index.ts" ""
+gemeinsam "PR Migration, Ziel Funktion" "supabase/migrations/20260101000000_neu.sql" \
+  "supabase/functions/versand/index.ts" "migrations"
+gemeinsam "PR _shared, Ziel Funktion" "supabase/functions/_shared/x.ts" "supabase/functions/f/i.ts" \
+  "supabase/functions/_shared"
+gemeinsam "PR Funktion, Ziel import_map.json" "supabase/functions/f/i.ts" "supabase/functions/import_map.json" \
+  "supabase/functions/f"
+gemeinsam "PR deno.json, Ziel Funktion" "supabase/functions/deno.json" "supabase/functions/f/i.ts" "supabase"
+gemeinsam "PR Funktion, Ziel config.toml" "supabase/functions/f/i.ts" "supabase/config.toml" "supabase/functions/f"
+gemeinsam "PR config.toml, Ziel Migration" "supabase/config.toml" "supabase/migrations/20260101000000_neu.sql" \
+  "supabase"
+gemeinsam "PR Seed, Ziel Funktion" "supabase/seed.sql" "supabase/functions/f/i.ts" ""
 gemeinsam "unvollständig → alle des PRs" $'scripts/a.mjs\napps/web/a.ts\nliesmich.md' $'(unvollständig)\napps/admin/a.ts' \
   "(Wurzel),apps/web,scripts"
 

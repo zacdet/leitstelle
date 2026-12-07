@@ -24,10 +24,12 @@
 #      alles unter supabase/migrations/ ist das Paket „migrations“,
 #   4. der oberste Ordner; Dateien an der Wurzel bilden zusammen „(Wurzel)“.
 #
-# Gemeinsam ist ein Paket, das ein Pfad des PRs und ein Pfad des Ziels haben. Auf der Seite des Ziels
-# zählt ein Pfad unter supabase/functions/_shared/ oder supabase/migrations/ zusätzlich als Änderung
-# an jedem Paket supabase/functions/<x> (auch _shared). Steht „(unvollständig)“ in den Pfaden des
-# Ziels (gekürzte Liste), ist jedes Paket des PRs gemeinsam.
+# Gemeinsam ist ein Paket des PRs, das auch ein Pfad des Ziels hat. Dazu die supabase-Regel:
+# supabase-weit sind Pfade unter supabase/functions/_shared/ und supabase/migrations/, Dateien direkt
+# in supabase/functions/ (etwa deno.json, import_map.json) und supabase/config.toml. Ein
+# supabase-weiter Pfad auf einer Seite berührt jeden Pfad unter supabase/functions/ und jeden
+# supabase-weiten Pfad der anderen Seite; gemeinsam ist dann das Paket des PR-Pfads. Steht
+# „(unvollständig)“ in den Pfaden des Ziels (gekürzte Liste), ist jedes Paket des PRs gemeinsam.
 # Exit (CLI): 0, 2 bei falschem Aufruf oder unlesbarem Ref. Test: bash test-paket.sh
 
 PAKET_GLOBS=()
@@ -164,11 +166,24 @@ paket() { # $1 Pfad: sein Paket, nach den Regeln im Kopf dieser Datei
   fi
 }
 
+_paket_supabase_weit() { # $1 Pfad: Exit 0, wenn er nach der supabase-Regel supabase-weit ist
+  [[ $1 == supabase/functions/_shared/* || $1 == supabase/migrations/* || $1 == supabase/config.toml ||
+    $1 =~ ^supabase/functions/[^/]+$ ]]
+}
+
+_paket_supabase() { # $1 Pfad: Exit 0, wenn die supabase-Regel ihn berührt (unter supabase/functions/
+  # oder supabase-weit)
+  [[ $1 == supabase/functions/* ]] || _paket_supabase_weit "$1"
+}
+
 paket_gemeinsam() { # $1 Pfade des PRs, $2 Pfade des Ziels (je Zeile einer): gemeinsame Pakete nach
   # der Regel im Kopf dieser Datei, je Zeile eines, sortiert
-  local f pr="" ziel="" alle_funktionen=false unvollstaendig=false
+  local f pr="" ziel="" dazu="" pr_supa="" pr_weit="" ziel_supa=false ziel_weit=false unvollstaendig=false
   while IFS= read -r f; do
-    if [[ -n $f ]]; then pr+=$(paket "$f")$'\n'; fi
+    [[ -z $f ]] && continue
+    pr+=$(paket "$f")$'\n'
+    if _paket_supabase "$f"; then pr_supa+=$(paket "$f")$'\n'; fi
+    if _paket_supabase_weit "$f"; then pr_weit+=$(paket "$f")$'\n'; fi
   done <<<"$1"
   while IFS= read -r f; do
     if [[ -z $f ]]; then
@@ -177,18 +192,15 @@ paket_gemeinsam() { # $1 Pfade des PRs, $2 Pfade des Ziels (je Zeile einer): gem
       unvollstaendig=true
     else
       ziel+=$(paket "$f")$'\n'
-      if [[ $f == supabase/functions/_shared/* || $f == supabase/migrations/* ]]; then alle_funktionen=true; fi
+      if _paket_supabase "$f"; then ziel_supa=true; fi
+      if _paket_supabase_weit "$f"; then ziel_weit=true; fi
     fi
   done <<<"$2"
+  if $unvollstaendig; then dazu+=$pr; fi
+  if $ziel_weit; then dazu+=$pr_supa; fi
+  if $ziel_supa; then dazu+=$pr_weit; fi
   pr=$(printf '%s' "$pr" | sort -u)
-  if $unvollstaendig; then
-    ziel+=$pr$'\n'
-  elif $alle_funktionen; then
-    while IFS= read -r f; do
-      if [[ $f =~ ^supabase/functions/[^/]+$ ]]; then ziel+=$f$'\n'; fi
-    done <<<"$pr"
-  fi
-  comm -12 <(printf '%s\n' "$pr") <(printf '%s' "$ziel" | sort -u) | grep -v '^$' || true
+  { comm -12 <(printf '%s\n' "$pr") <(printf '%s' "$ziel" | sort -u); printf '%s' "$dazu"; } | grep -v '^$' | sort -u || true
 }
 
 paket_ziel_pfade() { # $1 Repo-Ordner, $2 PR-Kopf, $3 Stand des Ziels: seit der gemeinsamen Basis auf
