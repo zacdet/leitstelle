@@ -97,11 +97,12 @@ Der Mensch prüft offene PRs eines Einsatzes vor dem Merge und übergibt sie an 
 (`SKILL.md`, Begriffe). Nur in Repos mit Übergabe.
 
 **Fällig**, sobald ein offener PR des Einsatzes keine aktuelle Übergabe hat und jedes Ticket des
-Einsatzes (die Untertickets der Spec bzw. das eine Ticket) eines davon ist: gemergt, mit aktueller
-Übergabe, mit offenem PR nach Merge-Bedingung 1 (`SKILL.md`, **Merge**; `BLOCKED` reicht, wenn alle
-Prüfungen grün sind und `reviewDecision` `REVIEW_REQUIRED` ist), oder nur blockiert von Tickets des
-Einsatzes, die noch nicht gemergt sind. Steht schon „Übergabe vorgelegt …“ mit genau diesen Köpfen
-am Einsatz-Ticket, steht sie im Lagebild als eine Zeile mit Link.
+Einsatzes (die Untertickets der Spec bzw. das eine Ticket) eines davon ist: gemergt, `Canceled`,
+`Done` ohne PR, mit aktueller Übergabe, mit offenem PR nach Merge-Bedingung 1 (`SKILL.md`,
+**Merge**; `BLOCKED` reicht, wenn alle Prüfungen grün sind und `reviewDecision` `REVIEW_REQUIRED`
+ist), oder nur blockiert von Tickets des Einsatzes, die noch nicht gemergt sind. Steht schon
+„Übergabe vorgelegt …“ mit genau diesen Köpfen am Einsatz-Ticket, steht sie im Lagebild als eine
+Zeile mit Link.
 
 ### Material
 
@@ -132,7 +133,8 @@ Seite der Abnahme (Abschnitt 2, Punkte 1 bis 3, auch der Browser), mit diesen Un
   Session laut `lokal.md` (Umgebung) per SSH auf einem Server, dazu: „Port-Weiterleitung nötig:
   `ssh -L <Port>:localhost:<Port> <Rechner>`“.
 - Die Stufe aus dem Skript steht mit dem Zusatz „nur zur Messung“.
-- Schlusszeile: „Antwort hier im Chat: `übergeben <TICKET>` oder `nacharbeit <TICKET>: <Text>`.“
+- Schlusszeile: „Antwort hier im Chat: `übergeben <TICKET>` oder `nacharbeit <Ticket des PRs>:
+  <Text>`.“ Bei einer Spec nennt die Seite je PR sein Unterticket.
 
 Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @<Kopf>, …; Ausnahmen
 <n>, Stufe <Stufe>“.
@@ -140,16 +142,18 @@ Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @
 ### Antwort
 
 - **`übergeben <TICKET>`** (Einsatz-Ticket: alle PRs der letzten Seite; ein anderes Ticket: nur sein
-  PR): je PR zuerst `headRefOid` gegen den Kopf der Seite prüfen. Hat er sich bewegt: für diesen PR
-  nichts schreiben und die Seite kurz neu vorlegen (Material, **Veraltet**). Sonst an den PR
+  PR): Gibt es für diese PRs noch kein „Übergabe vorgelegt …“, zuerst die Seite vorlegen und auf
+  die Antwort warten. Sonst je PR `headRefOid` gegen den Kopf der Seite prüfen. Hat er sich bewegt:
+  für diesen PR nichts schreiben und die Seite kurz neu vorlegen (Material, **Veraltet**). Sonst an
+  den PR
   (`gh pr comment <n> --body-file <Datei>`) und an sein Ticket: „Übergabe: geprüft am Kopf <sha>
   (<gh-Konto>). <eine Zeile, was ausprobiert wurde>“, mit `gh api user --jq .login` als Konto und
   der Zeile aus „So probierst du es aus“ bzw. den Worten des Menschen. Bei einer Spec dazu an die
   Spec: „Übergabe: #<n> @<sha>, … (<gh-Konto>)“. Das Wort des Menschen ist die Zustimmung zu diesen
   Kommentaren.
 - **`nacharbeit <TICKET>: <Text>`** bei offenem PR (**Nacharbeit vor dem Merge**, in jedem Repo,
-  auch ohne Übergabe): Kommentar am
-  Ticket „Nacharbeit vor dem Merge (<Zeitpunkt>): <Wortlaut>“, dann per `SendMessage` an den Trupp
+  auch ohne Übergabe): Kommentar am Ticket „Nacharbeit vor dem Merge (<Zeitpunkt>): <Wortlaut>“,
+  dann per `SendMessage` an den Trupp
   des Tickets: „Rufe `umsetzen nacharbeit <TICKET>` auf.“ Läuft keine Session des Tickets mehr:
   Trupp nach `auftrag.md` mit `nacharbeit <TICKET>` starten (`SKILL.md`, Schritt 6). Kein neues
   Ticket; die Änderung landet im selben PR. Danach ist die Übergabe veraltet, und die Seite kommt

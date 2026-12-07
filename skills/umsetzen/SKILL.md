@@ -155,7 +155,8 @@ Deploy und Live-Prüfung binden. Der Nachweis liest nur.
 2. Den Deploy-Lauf abwarten, den der Merge auslöste: `gh run list --commit <Merge-SHA> --json
    databaseId,workflowName,event,status,conclusion`, darin der Push-Workflow, der laut Repo-Regeln
    deployt; erscheint er noch nicht, erneut abfragen. Dann `gh run watch <id> --exit-status` im
-   Vordergrund mit dem größten Timeout. Rot: **Meldung** `MAYDAY` mit Lauf-Link und Fehlerzeile.
+   Vordergrund mit dem größten Timeout. Rot: weiter mit 4 als „gescheitert“, mit Lauf-Link und
+   Fehlerzeile.
 3. Live prüfen, wie die Abschluss-Regeln des Repos es verlangen, nur lesend: API-GETs, Logs,
    lesende MCP-Abfragen, ein Browser-Tab, in dem der Mensch angemeldet ist (**Umgebung und Jev** in
    `gemeinsam.md`). Nie anmelden, nichts absenden, nichts schreiben. Braucht ein Schritt eine
