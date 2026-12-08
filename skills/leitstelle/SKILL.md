@@ -107,10 +107,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   (Schritt 2).
 - **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
   (Schritt 9); ohne `AskUserQuestion` noch einmal als Text.
-- **`ja <TICKET>` auf das Angebot zum Einrücken:** Abschnitt **Einrücken**.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
-  geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung,
-  Angebot zum Einrücken). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
+  geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
   nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `nachweis`) ist weder Antwort noch
   neuer Einsatz. Dann, und wenn es keinen oder mehr als einen solchen Punkt gibt oder unklar ist, ob
   ein Text eine Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller
@@ -544,9 +542,11 @@ einer Untersession:
 ## Einrücken
 
 Ist die Abnahme eines Einsatzes abgeschlossen („Abgenommen …“ am Einsatz-Ticket) und, bei einer
-Spec, auch die Nachbesprechung (Vorschläge gewählt und umgesetzt oder verworfen): dem Menschen
-anbieten, die übrigen Sessions dieses Einsatzes zu archivieren (➡️ `ja <TICKET>`). Erst auf sein
-Ja `mcp__ccd_session_mgmt__archive_session` je Session; läuft zu ihrem Ticket noch eine Vorschau
-(`umsetzen`, **Vorschau**), zuerst „Rufe `umsetzen vorschau aus <TICKET>` auf.“ an sie und die
-Session erst archivieren, wenn „Vorschau beendet …“ am Ticket steht. Danach übrig gebliebene lokale
-Branches gemergter PRs löschen und mit `git branch` prüfen.
+Spec, auch die Nachbesprechung (Vorschläge gewählt und umgesetzt oder verworfen): die übrigen
+Sessions dieses Einsatzes archivieren, ohne eigenes Ja des Menschen (Archivieren lässt sich in der
+App zurücknehmen). Je Session zuerst Kommentar ans Ticket „Session <sessionId> eingerückt
+(<Zeitpunkt>)“, dann `mcp__ccd_session_mgmt__archive_session`; läuft zu ihrem Ticket noch eine
+Vorschau (`umsetzen`, **Vorschau**), zuerst „Rufe `umsetzen vorschau aus <TICKET>` auf.“ an sie und
+die Session erst archivieren, wenn „Vorschau beendet …“ am Ticket steht. Danach übrig gebliebene
+lokale Branches gemergter PRs löschen und mit `git branch` prüfen. Das Lagebild nennt es unter
+✅ **Fertig** („<TICKET> eingerückt“).
