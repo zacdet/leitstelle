@@ -82,6 +82,18 @@ in lowercase.
 - After the last ticket of a job: for a spec close the spec ticket the same way, then the acceptance
   step (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`), for a spec then the Nachbesprechung.
 
+## Changing the guardrails
+
+Applies to changes to the skills, rules, hooks and scripts of this flow and to your own mods.
+
+- If the human leaves the scope open ("maybe", "could also"), that is first a scope question, with a
+  recommendation. Building starts only after the answer.
+- One commit and one review round per change. A fix round checks only the fix and the places it
+  affects; the next change starts after that.
+- Mechanics (states, API queries, case distinctions) go into a script with a test; judgement and
+  reasons go into the text. What a script decides is not repeated as prose.
+- Before every commit run `bash pruefe.sh` at the root of this repo; red is not committed.
+
 ## superpowers
 
 Turned off. If a repo asks for superpowers skills, follow the intent of that rule with these commands:

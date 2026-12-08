@@ -84,6 +84,18 @@ Kennung kleingeschrieben.
   Abnahme (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`), bei einer Spec danach die
   Nachbesprechung.
 
+## Leitplanken ändern
+
+Gilt für Änderungen an Skills, Regeln, Hooks und Skripten dieses Ablaufs und der eigenen Mods.
+
+- Lässt der Mensch den Umfang offen („vielleicht“, „könnte auch“), ist das zuerst eine Frage zum
+  Umfang, mit Empfehlung. Gebaut wird erst nach seiner Antwort.
+- Je Neuerung ein Commit und eine eigene Prüfrunde. Eine Nachbesserung prüft nur die Korrektur und
+  die Stellen, auf die sie wirkt; die nächste Neuerung beginnt erst danach.
+- Mechanik (Zustände, API-Abfragen, Fallunterscheidungen) gehört in ein Skript mit Test, Ermessen
+  und Gründe in den Text. Was ein Skript entscheidet, steht nicht zusätzlich als Prosa da.
+- Vor jedem Commit `bash pruefe.sh` an der Wurzel dieses Repos; rot wird nicht committet.
+
 ## superpowers
 
 Abgeschaltet. Verlangt ein Repo superpowers-Skills, gilt die Absicht der Regel mit diesen Befehlen:
