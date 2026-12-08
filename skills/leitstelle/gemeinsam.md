@@ -18,6 +18,9 @@
 - **Abnahme:** das Urteil des Menschen über einen fertigen Einsatz, gemessen am Einsatzauftrag. Sie
   kommt nach Merge und `Done` und gibt nichts frei.
 - **Nachbesprechung:** der Rückblick über alle Sessions einer abgeschlossenen Spec.
+- **Zeitpunkt:** `<Zeitpunkt>` in Kommentaren und Meldungen ist die Ausgabe von
+  `date -u '+%d.%m.%Y %H:%M UTC'`, im selben Zug abgefragt. Regeln lesen Kommentare nach dieser
+  Zeitfolge.
 
 ## Quellen
 

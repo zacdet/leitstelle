@@ -124,7 +124,7 @@ kollidiert oder dasselbe Paket berührt.
 2. Konflikte nach Absicht lösen: für jede Seite nachlesen, was ihr Commit bzw. Ticket wollte. Ist
    unklar, welche Absicht gilt: **Meldung** `SPRECHWUNSCH`.
 3. Betroffene Prüfungen nach **Prüfen** wiederholen, pushen.
-4. Gibt es schon einen PR: dort kommentieren „Nachgezogen <Datum Uhrzeit UTC>“ mit einer
+4. Gibt es schon einen PR: dort kommentieren „Nachgezogen <Zeitpunkt>“ mit einer
    Zusammenfassung, was sich am eigenen Diff geändert hat. Ohne PR entfällt der Kommentar.
 
 Fertig, wenn der PR wieder grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „nachgezogen“.
@@ -145,7 +145,7 @@ entsteht kein neues Ticket.
 3. Schritte 3 bis 5 für die Änderung. Ändert sie Zielbild, Abnahmekriterien oder Nicht-Umfang:
    **Meldung** `SPRECHWUNSCH`.
 4. Commit, Push, die vier Abschnitte des PR-Texts nachführen (`gh pr edit <n> --body-file <Datei>`),
-   Kommentar am PR „Nacharbeit <Datum Uhrzeit UTC>: <was sich geändert hat>“. Läuft eine Vorschau
+   Kommentar am PR „Nacharbeit <Zeitpunkt>: <was sich geändert hat>“. Läuft eine Vorschau
    (**Vorschau**), sie beenden wie bei `vorschau aus`. CI abwarten wie in Schritt 6.
 
 Fertig, wenn die CI grün ist. **Meldung** `FEUER AUS` mit dem Hinweis „Nacharbeit im PR“.
