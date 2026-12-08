@@ -16,7 +16,7 @@ Sie braucht die Session-Werkzeuge der Desktop-App (`mcp__ccd_session__start_sess
 `mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__get_usage`, `SendMessage`,
 `PushNotification`; per `ToolSearch` laden). Fehlen sie, das dem Menschen sagen und enden. Dazu,
 falls vorhanden, `mcp__ccd_turn__wrap_up` und `AskUserQuestion` (Schritt 9); fehlen diese, gilt
-dort der Ersatzweg.
+der Ersatzweg aus Schritt 9 bzw. `gemeinsam.md`, **Nachrichten an den Menschen**.
 
 Die Leitstelle startet keine eigene Hintergrundarbeit: keine Workflows, keine Watcher (`Monitor`,
 Befehle mit `run_in_background`, Cron), keine Subagents im Hintergrund. Solange so etwas läuft,
@@ -37,8 +37,8 @@ Auf die CI wartet der Trupp.
 - **Grenze:** so viele Trupps laufen höchstens gleichzeitig. **Schwelle:** ab diesem Anteil des
   5-Stunden-Limits startet kein Trupp mehr. **Schwelle Woche:** ab diesem Anteil des Wochenlimits
   (alle Modelle) startet kein Trupp mehr; am Wochenlimit gibt es kein automatisches Weitermachen.
-  Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten die Werte aus
-  `~/.claude/leitstelle/lokal.beispiel.md`, Abschnitt „Leitstelle“.
+  Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten die Werte für Grenze,
+  Schwelle und Schwelle Woche aus `~/.claude/leitstelle/lokal.beispiel.md`, Abschnitt „Leitstelle“.
   Fehlt nur „Schwelle Woche“, gilt der Wert von „Schwelle“ auch für die Woche (frühere Form der
   Datei); das steht einmal unter „Wartet auf dich“ mit dem Hinweis `/leitstelle-einrichten`.
   Der Mensch ändert sie im Chat (`Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`); das gilt ab
@@ -67,10 +67,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 ### 1. Eingabe
 
 - **Neuer Einsatz:** als alarmiert merken. Beim ersten Alarm der Sitzung zusätzlich den Browser
-  prüfen (`gemeinsam.md`, **Umgebung und Jev**). Ist keiner verbunden, oder nennt die Repo-Doku für
-  die App eine Anmeldung, steht einmal unter „Wartet auf dich“: „Browser verbinden und in <Adresse>
-  anmelden, damit Abnahme und Nachweis selbst nachsehen können“, ohne Knopf. Der Punkt braucht keine
-  Antwort: Jeder Zug prüft erneut und nimmt ihn weg, sobald ein Browser verbunden ist.
+  prüfen (`gemeinsam.md`, **Umgebung und Jev**). Ist keiner verbunden, steht unter „Wartet auf
+  dich“: „Browser verbinden, damit Abnahme und Nachweis selbst nachsehen können“, ohne Knopf; nennt
+  die Repo-Doku für die App eine Adresse mit Anmeldung, dazu „und in <Adresse> anmelden“. Der Punkt
+  braucht keine Antwort: Jeder Zug prüft erneut und nimmt ihn weg, sobald ein Browser verbunden ist.
 - **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat, als Punkt
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
@@ -261,7 +261,7 @@ Tickets, die es blockiert, sind schon mit dem Merge frei (Begriffe).
 Ist das letzte Unterticket einer Spec `Done`: Spec ebenso schließen. Je Einsatz-Ticket mit fälliger
 Abnahme (Schritt 2): Fehlt ein Kommentar „Abnahme vorgelegt …“ nach dem letzten „Nacharbeit statt
 Abnahme“, `~/.claude/leitstelle/skills/leitstelle/abnahme.md` lesen und ihr folgen. Sonst steht die
-Abnahme im Lagebild als eine Zeile mit Link.
+Abnahme im Lagebild als eine Zeile mit Link. Ist sie abgeschlossen: Abschnitt **Einrücken**.
 
 Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
 leer ist.

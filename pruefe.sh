@@ -460,7 +460,11 @@ fi
 cat "$befunde"
 summe=$(zaehle)
 if [[ $summe == 0 ]]; then
-  echo "Summe: grün, keine Befunde"
+  if [[ -z $muster ]]; then
+    echo "Summe: grün, keine Befunde (privat übersprungen)"
+  else
+    echo "Summe: grün, keine Befunde"
+  fi
   exit 0
 fi
 echo "Summe: $summe Befund(e)"

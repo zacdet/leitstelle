@@ -94,7 +94,8 @@ Gilt für Änderungen an Skills, Regeln, Hooks und Skripten dieses Ablaufs und d
   die Stellen, auf die sie wirkt; die nächste Neuerung beginnt erst danach.
 - Mechanik (Zustände, API-Abfragen, Fallunterscheidungen) gehört in ein Skript mit Test, Ermessen
   und Gründe in den Text. Was ein Skript entscheidet, steht nicht zusätzlich als Prosa da.
-- Vor jedem Commit `bash pruefe.sh` an der Wurzel dieses Repos; rot wird nicht committet.
+- Vor jedem Commit die Prüfung des Repos: hier `bash pruefe.sh` an der Wurzel, bei einem Mod
+  `schwer claude plugin test <Mod-Ordner>`. Rot wird nicht committet.
 
 ## superpowers
 

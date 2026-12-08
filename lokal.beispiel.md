@@ -45,7 +45,7 @@ steht `.scratch/` in dessen `.gitignore`.
 
 ## Leitstelle (optional, gilt mit jedem Tracker)
 
-Startwerte für `/leitstelle`. Fehlt der Abschnitt oder eine Zeile, gilt der Wert in Klammern. Im Chat
+Startwerte für `/leitstelle`. Fehlt der Abschnitt oder eine Zeile, gilt der Wert, der hier steht. Im Chat
 der Leitstelle lassen sich die Zahlen für die laufende Sitzung ändern (`Grenze 7`, `Schwelle 95 %`,
 `Schwelle Woche 98 %`).
 

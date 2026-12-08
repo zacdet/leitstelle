@@ -19,8 +19,9 @@
   kommt nach Merge und `Done` und gibt nichts frei.
 - **Nachbesprechung:** der Rückblick über alle Sessions einer abgeschlossenen Spec.
 - **Zeitpunkt:** `<Zeitpunkt>` in Kommentaren und Meldungen ist die Ausgabe von
-  `date -u '+%d.%m.%Y %H:%M UTC'`, im selben Zug abgefragt. Regeln lesen Kommentare nach dieser
-  Zeitfolge.
+  `date -u '+%d.%m.%Y %H:%M UTC'`, im selben Zug abgefragt. Nennt ein Text einen früheren
+  Zeitpunkt („Frage vom <Zeitpunkt>“, „seit <Zeitpunkt>“), wird er wörtlich aus dem Kommentar
+  übernommen, auf den er sich bezieht. Regeln lesen Kommentare nach dieser Zeitfolge.
 
 ## Quellen
 
@@ -61,7 +62,7 @@ Die Liste wandert mit: Einsatzauftrag → Abschnitt „Angenommen“ in Spec bzw
 ## Meldung
 
 Die letzte Nachricht jedes Zuges beginnt mit einer Kurzfassung in höchstens 400 Zeichen, weil die
-Leitstelle nur diesen Anfang sieht. Ruft die Session `mcp__ccd_turn__wrap_up` auf, gibt die App
+Leitstelle nur diesen Anfang sieht. Ruft eine Untersession `mcp__ccd_turn__wrap_up` auf, gibt die App
 dessen `recap` vor der letzten Nachricht weiter; dann beginnt auch `recap` mit derselben ersten
 Zeile. Erste Zeile, auf Deutsch:
 

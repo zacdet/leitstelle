@@ -92,7 +92,8 @@ Applies to changes to the skills, rules, hooks and scripts of this flow and to y
   affects; the next change starts after that.
 - Mechanics (states, API queries, case distinctions) go into a script with a test; judgement and
   reasons go into the text. What a script decides is not repeated as prose.
-- Before every commit run `bash pruefe.sh` at the root of this repo; red is not committed.
+- Before every commit run the repo's check: here `bash pruefe.sh` at the root, for a mod
+  `schwer claude plugin test <mod folder>`. Red is not committed.
 
 ## superpowers
 

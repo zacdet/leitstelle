@@ -68,7 +68,8 @@ ihren PRs darin):
    wartet“: Abnahme). Ist ein Browser verbunden und lässt der Deploy-Stand eine Sichtprüfung zu:
    jeden Schritt, den die Browser-Regel (`gemeinsam.md`, **Umgebung und Jev**) erlaubt, vor dem
    Vorlegen einmal selbst öffnen und nennen, was zu sehen war („im Browser gesehen: …“); jeden
-   anderen mit „ändert Daten bzw. braucht Anmeldung, nicht angesehen“.
+   anderen mit „ändert Daten bzw. braucht Anmeldung, nicht angesehen“ (ein Tab, in dem der Mensch
+   schon angemeldet ist, braucht keine).
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 
 Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht
