@@ -19,7 +19,7 @@ words.
 
 | File | Purpose |
 | --- | --- |
-| `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. Also holds the acceptance step (`abnahme.md`), its read-only signal script (`abnahme.sh`, needs `gh` and `jq`; `--offen` checks an open PR), `paket.sh` (which package a path belongs to and which packages a PR shares with its target branch, from the repo's workspace globs; used by `abnahme.sh` and merge condition 2), `abschnitt.awk` (reads a PR section), their tests (`bash test-abschnitt.sh`, `bash test-paket.sh`) and `jev.sh`, the optional second opinion (below). |
+| `skills/leitstelle/` | The dispatcher (`/leitstelle`). Needs the session tools of the Claude desktop app. Also holds the acceptance step (`abnahme.md`), its read-only signal script (`abnahme.sh`, needs `gh` and `jq`; `--offen` checks an open PR), `paket.sh` (which package a path belongs to and which packages a PR shares with its target branch, from the repo's workspace globs; used by `abnahme.sh` and merge condition 2), `abschnitt.awk` (reads a PR section), their tests (`bash test-abschnitt.sh`, `bash test-paket.sh`, `bash test-jev.sh`) and `jev.sh`, the optional second opinion (below). |
 | `skills/erkundung/` | Planning: triage, one job brief (Einsatzauftrag: goal, acceptance criteria, numbered questions), spec and tickets in one session. |
 | `skills/umsetzen/` | Implementation: one ticket up to an open, green PR. |
 | `skills/nachbesprechung/` | Retro over all sessions of a finished spec. |
@@ -171,8 +171,11 @@ If `einrichten.sh` changes or a skill is added, run it again. It only adds what 
 
 ## Change the rules
 
-Edit the files in `~/.claude/leitstelle`, then commit and push. Your other machines pick up the change at
-their next session start.
+Edit the files in `~/.claude/leitstelle`, run `bash pruefe.sh` (syntax, bash 3.2 constructs, all
+tests, section references, fixed words in the cheat sheets, DE/EN twins, and an optional private-name
+pattern from `pruefe-privat.txt` or `PRUEFE_PRIVAT`), then commit and push. Red is not committed. Your
+other machines pick up the change at their next session start. Scripts must run on macOS `/bin/bash`
+3.2 with BSD tools; `pruefe.sh` checks the known constructs, but nothing here runs a real bash 3.2.
 
 ## Undo
 

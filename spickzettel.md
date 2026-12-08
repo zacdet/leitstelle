@@ -84,4 +84,5 @@ Claude nennt nach jedem Schritt den nächsten Befehl. Ein kleiner Einsatz ist na
 ## Neues Repo
 
 `/leitstelle-einrichten` tippen, oder in `lokal.md` eine Zeile in die Tabelle „Projekt je Repo“
-eintragen. Sonst nichts.
+eintragen. Sonst nichts. `/leitstelle-einrichten prüfen` prüft nur die Voraussetzungen und ändert
+nichts.
