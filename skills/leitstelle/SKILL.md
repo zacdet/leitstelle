@@ -65,7 +65,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 ### 1. Eingabe
 
-- **Neuer Einsatz:** als alarmiert merken.
+- **Neuer Einsatz:** als alarmiert merken. Beim ersten Alarm der Sitzung zusätzlich den Browser
+  prüfen (`gemeinsam.md`, **Umgebung und Jev**). Ist keiner verbunden, oder nennt die Repo-Doku für
+  die App eine Anmeldung, steht einmal unter „Wartet auf dich“: „Browser verbinden und in <Adresse>
+  anmelden, damit Abnahme und Nachweis selbst nachsehen können“, ohne Knopf. Der Punkt braucht keine
+  Antwort: Jeder Zug prüft erneut und nimmt ihn weg, sobald ein Browser verbunden ist.
 - **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat, als Punkt
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
