@@ -37,7 +37,8 @@ Auf die CI wartet der Trupp.
 - **Grenze:** so viele Trupps laufen höchstens gleichzeitig. **Schwelle:** ab diesem Anteil des
   5-Stunden-Limits startet kein Trupp mehr. **Schwelle Woche:** ab diesem Anteil des Wochenlimits
   (alle Modelle) startet kein Trupp mehr; am Wochenlimit gibt es kein automatisches Weitermachen.
-  Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten 5, 90 % und 95 %.
+  Die Startwerte stehen in `lokal.md` unter „Leitstelle“; fehlen sie dort, gelten die Werte aus
+  `~/.claude/leitstelle/lokal.beispiel.md`, Abschnitt „Leitstelle“.
   Fehlt nur „Schwelle Woche“, gilt der Wert von „Schwelle“ auch für die Woche (frühere Form der
   Datei); das steht einmal unter „Wartet auf dich“ mit dem Hinweis `/leitstelle-einrichten`.
   Der Mensch ändert sie im Chat (`Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`); das gilt ab
@@ -400,8 +401,8 @@ Session nicht wiederholen.
 
 ### 9. Frage-Karten und Knopf-Box
 
-**Frage-Karten** (`gemeinsam.md`, **Nachrichten an den Menschen**) zeigt die Leitstelle nur mit
-geladenem `AskUserQuestion` und nur in einem Zug, den der Mensch ausgelöst hat (seine Nachricht oder
+**Frage-Karten** (Form: `gemeinsam.md`, **Nachrichten an den Menschen**) zeigt die Leitstelle nur in
+einem Zug, den der Mensch ausgelöst hat (seine Nachricht oder
 ein Klick): für jeden Einsatzauftrag und jede Frage einer Erkundung mit festen Optionen, die in
 diesem Zug neu unter „Wartet auf dich“ steht, und auf `Fragen <TICKET>` für die Fragen dieses
 Tickets. In jedem Zug, den nicht der Mensch ausgelöst hat (Weckruf der App, Nachricht einer

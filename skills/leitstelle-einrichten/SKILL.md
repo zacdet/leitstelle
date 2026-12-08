@@ -59,8 +59,8 @@ nach, statt den Menschen zu fragen: Teams und Projekte im Tracker, Repo-Namen, `
 2. **Repos:** Welche Repo-Ordner, und je Repo welches Projekt bzw. welcher Tracker? Das Repo dieser
    Session vorschlagen.
 3. **Assignee:** ein Name oder „keiner“.
-4. **Leitstelle:** Grenze (Empfehlung 5; auf einem geteilten oder schwachen Rechner weniger),
-   Schwelle (Empfehlung 90 %, 5-Stunden-Limit), Schwelle Woche (Empfehlung 95 %), Modell der
+4. **Leitstelle:** Grenze, Schwelle (5-Stunden-Limit) und Schwelle Woche, Empfehlung jeweils der
+   Wert aus `lokal.beispiel.md` (Grenze auf einem geteilten oder schwachen Rechner weniger), Modell der
    Untersessions (Empfehlung: das Modell, mit dem die Leitstelle laufen soll, ausdrücklich, z. B.
    `claude-opus-5-5`; leer erbt jede Untersession, was beim Start im Picker der Leitstelle steht).
    Übergabe je Repo: Merged dort jemand anderes? Kann ein Merge Kunden erreichen (das Repo deployt
