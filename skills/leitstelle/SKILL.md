@@ -552,8 +552,9 @@ einer Untersession:
 Ist die Abnahme eines Einsatzes abgeschlossen („Abgenommen …“ am Einsatz-Ticket) und, bei einer
 Spec, auch die Nachbesprechung (Vorschläge gewählt und umgesetzt oder verworfen): die übrigen
 Sessions dieses Einsatzes archivieren, ohne eigenes Ja des Menschen (Archivieren lässt sich in der
-App zurücknehmen). Je Session zuerst Kommentar ans Ticket „Session <sessionId> eingerückt
-(<Zeitpunkt>)“, dann `mcp__ccd_session_mgmt__archive_session`; läuft zu ihrem Ticket noch eine
+App zurücknehmen), aber nur Sessions im Zustand `idle`; die übrigen kommen in einem späteren Zug
+dran. Je Session zuerst Kommentar ans Ticket „Session <sessionId> eingerückt (<Zeitpunkt>)“, falls
+er dort noch nicht steht, dann `mcp__ccd_session_mgmt__archive_session`; läuft zu ihrem Ticket noch eine
 Vorschau (`umsetzen`, **Vorschau**), zuerst „Rufe `umsetzen vorschau aus <TICKET>` auf.“ an sie und
 die Session erst archivieren, wenn „Vorschau beendet …“ am Ticket steht. Danach übrig gebliebene
 lokale Branches gemergter PRs löschen und mit `git branch` prüfen. Das Lagebild nennt es unter
