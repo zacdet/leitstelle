@@ -17,11 +17,13 @@
 #   nicht prüfbar <grund>
 # Ein Beleg nennt Art, Kennung und Link (Lauf <id> für gh run watch, Deployment <id>, Status <context>).
 # live nennt je Ziel einen Beleg; läuft und rot nennen das erste Ziel mit diesem Urteil (Läufe vor
-# Deployments vor Status) und bei mehr als einem Ziel jedes Ziel mit seinem Urteil.
+# Deployments vor Status; bei läuft ein laufender Lauf zuerst, damit die Zeile mit „Lauf <id>“
+# beginnt, wenn es einen gibt) und bei mehr als einem Ziel jedes Ziel mit seinem Urteil.
 # Exit 0 bei jedem dieser Ergebnisse, 2 bei falschem Aufruf oder fehlendem gh/jq. Gescheiterte
-# gh-Aufrufe melden sich auf stderr und stehen kurz in der Zeile.
+# gh-Aufrufe melden sich auf stderr und stehen kurz in der Zeile („nicht abgefragt: …“). Wäre ohne
+# sie alles live, heißt das Ergebnis „nicht prüfbar“, denn ein nicht abgefragtes Ziel kann rot sein.
 #
-# Weg 2 (Versions- oder Commit-Endpunkt der App) prüft das Skript nicht; den prüft der Aufrufer.
+# Einen Versions- oder Commit-Endpunkt der App prüft das Skript nicht; den prüft der Aufrufer.
 # Warten ist ebenfalls Sache des Aufrufers: das Skript fragt einmal ab.
 #
 # Auslegung:
@@ -38,16 +40,19 @@
 # - Deploy-Jobs: rot, wenn einer mit failure, timed_out, startup_failure, cancelled oder
 #   action_required endet; läuft, wenn einer nicht fertig ist; live, wenn einer success ist.
 #   Übersprungene Deploy-Jobs sind nie live: ist dann ein anderer Job des Laufs rot, ist das Ergebnis
-#   rot (Deploy verhindert), sonst kein Signal. Läuft der Lauf noch ohne Deploy-Job: läuft.
+#   rot (Deploy verhindert), sonst kein Signal. Ein Lauf, der noch nicht fertig ist, ist nie live,
+#   sondern läuft (ein Deploy-Job kann noch nicht gelistet sein). Endet ein Lauf ohne Signal seiner
+#   Jobs mit failure, timed_out, startup_failure oder action_required: rot.
 # - Zehn Minuten: Ist zu einer Workflow-Datei kein Lauf gelistet (oder nur abgebrochene), heißt das
 #   bis mergedAt + 10 min läuft, danach kein Signal.
-# - Deployments und Commit-Status: am Merge-Commit und an bis zu 10 späteren Commits des
-#   Default-Branchs (ältester zuerst, jeder per compare geprüft), immer an allen, denn ein Ziel kann
-#   erst an einem späteren Commit auftauchen.
-#   Deployment: je Umgebung das jüngste am Commit, sein jüngster Status; success live, queued,
+# - Deployments und Commit-Status: am Merge-Commit und an den ersten 10 späteren Commits des
+#   Default-Branchs, die den Merge enthalten (ältester zuerst, jeder per compare geprüft; gelistet
+#   werden bis zu 100 Commits ab mergedAt − 2 min), immer an allen, denn ein Ziel kann erst an einem
+#   späteren Commit auftauchen.
+#   Deployment: jedes am Commit mit seinem jüngsten Status; success live, queued,
 #   pending, in_progress, waiting läuft, failure, error rot, inactive (abgelöst) kein Signal. Ein
 #   Deployment ohne Status heißt bis mergedAt + 10 min läuft, danach kein Signal. Ebenso eine Umgebung
-#   nach --umgebung ohne Deployment an einem dieser Commits.
+#   nach --umgebung ohne Deployment an einem dieser Commits (Name ohne Unterschied der Schreibung).
 #   Commit-Status: kombinierter Status (je context der jüngste), nur Kontexte nach --kontext;
 #   success live, pending läuft, failure, error rot; total_count 0 ist kein Signal.
 # - Urteil je Ziel: live, wenn ein Deploy eines Commits mit dem Merge grün ist; ein anderer roter
@@ -173,9 +178,10 @@ def istrot: (.conclusion // "") as $c
 | ([$alle[] | select(istrot)] | .[0]) as $a
 | if $r != null then ["rot", ($r.url // "-"), "Job \($r.name) \($r.conclusion)"]
   elif $o != null then ["laeuft", "-", "Job \($o.name) \($o.status)"]
+  elif $lauf != "completed" then ["laeuft", "-", "Lauf \($lauf), noch nicht fertig"]
   elif ($g | length) > 0 then ["live", "-", "Job \($g | join(", ")) success"]
-  elif $lauf != "completed" then ["laeuft", "-", "Lauf \($lauf), noch kein Deploy-Job"]
   elif $a != null then ["rot", ($a.url // "-"), "Deploy-Job übersprungen, Job \($a.name) \($a.conclusion)"]
+  elif ({conclusion: $fazit} | istrot) then ["rot", "-", "Lauf \($fazit)"]
   else ["keins", "-", "-"] end
 | join("\t")'
 
@@ -186,7 +192,7 @@ werte_laeufe() { # $1 Läufe (JSON-Liste von gh run list), $2 Anzeigename, $3 1 
     if [[ $st == completed && $co == cancelled ]]; then continue; fi
     gelistet=1
     hole jobs run view "$id" -R "$repo" --json jobs || continue
-    IFS=$'\t' read -r art link text < <(jq -r --arg re "$job_re" --arg lauf "$st" "$jobs_jq" <<<"$jobs") || art=keins
+    IFS=$'\t' read -r art link text < <(jq -r --arg re "$job_re" --arg lauf "$st" --arg fazit "$co" "$jobs_jq" <<<"$jobs") || art=keins
     if [[ $link == - ]]; then link=$url; fi
     case $art in
       rot) merke "Workflow $name" rot "$link (Lauf $id $name: $text)" ;;
@@ -243,7 +249,7 @@ deployments_am() { # $1 SHA
     i=$((i + 1))
     while IFS=$'\t' read -r id umg; do
       [[ -n $id ]] || continue
-      umg_gesehen="$umg_gesehen$umg|"
+      umg_gesehen="$umg_gesehen$(klein "$umg")|"
       hole st api "repos/$repo/deployments/$id/statuses?per_page=1" || continue
       zeile=$(jq -r '.[0] // {} | [(.state // "-"),
         ([.log_url, .target_url, .environment_url] | map(select(. != null and . != "")) | .[0] // "-")]
@@ -256,7 +262,7 @@ deployments_am() { # $1 SHA
         failure | error) merke "Umgebung $umg" rot "$link (Deployment $id ($umg) $state)" ;;
         -) if [[ $jetzt -lt $frist ]]; then merke "Umgebung $umg" laeuft "Deployment $id ($umg) ohne Status $link"; fi ;;
       esac
-    done < <(jq -r 'group_by(.environment) | map(max_by(.created_at)) | .[]
+    done < <(jq -r 'sort_by(.environment // "?", .created_at) | .[]
       | [(.id | tostring), (.environment // "?")] | join("\t")' <<<"$liste")
   done
   return 0
@@ -282,17 +288,19 @@ status_am() { # $1 SHA
 }
 
 commits_pruefen() { # Deployments und Commit-Status: Merge-Commit, dann alle späteren Commits mit dem Merge
-  local seit liste sha
+  local seit liste sha n=0
   deployments_am "$merge"
   status_am "$merge"
   seit=$(jq -rn --argjson t "$ab_epoch" '$t | todateiso8601')
-  hole liste api "repos/$repo/commits?sha=$default_branch&since=$seit&per_page=20" || return 0
+  hole liste api "repos/$repo/commits?sha=$default_branch&since=$seit&per_page=100" || return 0
   while IFS= read -r sha; do
+    [[ $n -lt 10 ]] || break
     [[ -n $sha && $sha != "$merge" ]] || continue
     enthaelt "$sha" || continue
+    n=$((n + 1))
     deployments_am "$sha"
     status_am "$sha"
-  done < <(jq -r 'reverse | .[:10][] | .sha // empty' <<<"$liste")
+  done < <(jq -r 'reverse | .[] | .sha // empty' <<<"$liste")
   return 0
 }
 
@@ -301,13 +309,15 @@ umgebungen_fristen() { # genannte Umgebung ohne Deployment zum Merge: bis zur Fr
   while [[ $i -lt $n_umgebungen ]]; do
     umg=${umgebungen[i]}
     i=$((i + 1))
-    case $umg_gesehen in *"|$umg|"*) continue ;; esac
+    case $umg_gesehen in *"|$(klein "$umg")|"*) continue ;; esac
     if [[ $jetzt -lt $frist ]]; then
       merke "Umgebung $umg" laeuft "Umgebung $umg noch ohne Deployment zum Merge, Frist bis $frist_uhr"
     fi
   done
   return 0
 }
+
+klein() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 
 # Urteil je Ziel, dann über alle Ziele: eine Zeile „art<TAB>text“, art live|laeuft|rot; leer ohne Signal.
 urteil() {
@@ -318,11 +328,15 @@ urteil() {
     }
     END {
       if (n == 0) exit
-      alle_live = 1; erst_laeuft = ""; erst_rot = ""; liste = ""
+      alle_live = 1; erst_laeuft = ""; lauf_laeuft = ""; erst_rot = ""; liste = ""
       for (i = 1; i <= n; i++) {
         z = ziel[i]
         if ((z, "live") in beleg) u = "live"
-        else if ((z, "laeuft") in beleg) { u = "läuft"; alle_live = 0; if (erst_laeuft == "") erst_laeuft = z }
+        else if ((z, "laeuft") in beleg) {
+          u = "läuft"; alle_live = 0
+          if (erst_laeuft == "") erst_laeuft = z
+          if (lauf_laeuft == "" && beleg[z, "laeuft"] ~ /^Lauf [0-9]/) lauf_laeuft = z
+        }
         else { u = "rot"; alle_live = 0; if (erst_rot == "") erst_rot = z }
         liste = liste (i > 1 ? ", " : "") z " " u
       }
@@ -331,7 +345,8 @@ urteil() {
         text = ""
         for (i = 1; i <= n; i++) text = text (i > 1 ? "; " : "") beleg[ziel[i], "live"]
         print "live\t" text
-      } else if (erst_laeuft != "") print "laeuft\t" beleg[erst_laeuft, "laeuft"] zusatz
+      } else if (lauf_laeuft != "") print "laeuft\t" beleg[lauf_laeuft, "laeuft"] zusatz
+      else if (erst_laeuft != "") print "laeuft\t" beleg[erst_laeuft, "laeuft"] zusatz
       else print "rot\t" beleg[erst_rot, "rot"] zusatz
     }'
 }
@@ -356,9 +371,14 @@ ergebnis=$(urteil)
 art=${ergebnis%%$'\t'*}
 text=${ergebnis#*$'\t'}
 case $art in
-  live) echo "live $text$(hinweis)" ;;
+  live)
+    if [[ -n $fehler ]]; then
+      echo "nicht prüfbar Abfrage gescheitert, sonst live: $text$(hinweis)"
+    else
+      echo "live $text"
+    fi ;;
   laeuft) echo "läuft $text$(hinweis)" ;;
-  rot) echo "rot $text" ;;
+  rot) echo "rot $text$(hinweis)" ;;
   *)
     if [[ $n_workflows -gt 0 ]]; then
       was="kein Deploy-Lauf (${workflows[*]})"

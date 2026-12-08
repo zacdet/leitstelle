@@ -215,7 +215,7 @@ fall "Commit-Status failure → rot" "rot https://ci.example/1 (Status deploy/pr
 $(zeile "api repos/$R/commits/$M/status?per_page=100" '{"state":"failure","total_count":2,"statuses":[{"context":"deploy/produktion","state":"failure","target_url":"https://ci.example/1"},{"context":"ci/test","state":"success","target_url":"https://ci.example/2"}]}')
 EOF
 
-fall "pending mit total_count 0 → kein Signal (5 min danach)" "nicht prüfbar" 300 </dev/null
+fall "kombinierter Status pending ohne Einträge → kein Signal (5 min danach)" "nicht prüfbar" 300 </dev/null
 
 fall "nur Nicht-Deploy-Status grün → kein Signal" "nicht prüfbar" 900 <<EOF
 $(zeile "api repos/$R/commits/$M/status?per_page=100" '{"state":"success","total_count":1,"statuses":[{"context":"ci/test","state":"success","target_url":"https://ci.example/2"}]}')
@@ -309,6 +309,71 @@ genannt_fehlt=$(
 fall "genannte Umgebung ohne Deployment, 5 min danach → läuft" "läuft Umgebung staging noch ohne Deployment zum Merge, Frist bis 10:10 UTC; Ziele: Umgebung production live, Umgebung staging läuft" 300 --umgebung production --umgebung staging <<<"$genannt_fehlt"
 fall "genannte Umgebung ohne Deployment, 15 min danach → kein Signal, live" "live Deployment 7 (production) success https://app.example" 900 --umgebung production --umgebung staging <<<"$genannt_fehlt"
 
+
+echo "# Nachbesserung nach der Prüfung"
+fall "Lauf noch nicht fertig, nur Nicht-Deploy-Job grün gelistet → läuft" "läuft Lauf 101 (deploy.yml: Lauf in_progress, noch nicht fertig)" 120 deploy.yml --job deploy <<EOF
+$(zeile "run list -R $R --workflow deploy.yml *" "[$(lauf 101 $M in_progress '' 2026-12-07T10:00:20Z)]")
+$(zeile "run view 101 *" "{\"jobs\":[$(job build completed success)]}")
+EOF
+fall "Lauf noch nicht fertig, ohne --job, ein Job grün → läuft" "läuft Lauf 101 (deploy.yml: Lauf in_progress, noch nicht fertig)" 120 deploy.yml <<EOF
+$(zeile "run list -R $R --workflow deploy.yml *" "[$(lauf 101 $M in_progress '' 2026-12-07T10:00:20Z)]")
+$(zeile "run view 101 *" "{\"jobs\":[$(job build completed success)]}")
+EOF
+
+fall "Lauf startup_failure ohne Jobs → rot" "rot https://github.com/$R/actions/runs/101 (Lauf 101 deploy.yml: Lauf startup_failure)" 900 deploy.yml <<EOF
+$(zeile "run list -R $R --workflow deploy.yml *" "[$(lauf 101 $M completed startup_failure 2026-12-07T10:00:20Z)]")
+$(zeile "run view 101 *" '{"jobs":[]}')
+EOF
+
+fall "Lauf nach dem Merge an einem Commit ohne den Merge zählt nicht" "nicht prüfbar kein Deploy-Lauf (deploy.yml)" 900 deploy.yml <<EOF
+$(zeile "run list -R $R --workflow deploy.yml *" "[$(lauf 103 $X completed success 2026-12-07T10:03:00Z)]")
+$(zeile "api repos/$R/compare/$M...$X" '{"status":"diverged"}')
+EOF
+nie_gefragt "Lauf ohne den Merge: Jobs nicht abgefragt" "run view 103"
+
+fall "gescheiterte Abfrage, sonst live → nicht prüfbar" "nicht prüfbar Abfrage gescheitert, sonst live: Lauf 101 (deploy-a.yml: Job deploy success) https://github.com/$R/actions/runs/101; nicht abgefragt: gh run" 900 deploy-a.yml deploy-b.yml <<EOF
+$(zeile "run list -R $R --workflow deploy-a.yml *" "[$(lauf 101 $M completed success 2026-12-07T10:00:20Z)]")
+$(zeile "run list -R $R --workflow deploy-b.yml *" 'kein JSON')
+$(zeile "run view 101 *" "{\"jobs\":[$(job deploy completed success)]}")
+EOF
+fall "gescheiterte compare-Abfrage, sonst live → nicht prüfbar" "nicht prüfbar Abfrage gescheitert, sonst live: Deployment 7 (production) success https://app.example; nicht abgefragt: gh api" 900 <<EOF
+$(zeile "api repos/$R/deployments?sha=$M&per_page=100" '[{"id":7,"environment":"production","created_at":"2026-12-07T10:01:00Z"}]')
+$(zeile "api repos/$R/deployments/7/statuses?per_page=1" '[{"state":"success","environment_url":"https://app.example"}]')
+$(zeile "api repos/$R/commits?sha=main&since=*" "[{\"sha\":\"$S2\"},{\"sha\":\"$M\"}]")
+$(zeile "api repos/$R/compare/$M...$S2" 'kein JSON')
+EOF
+fall "rot mit gescheiterter Abfrage nennt sie" "rot https://github.com/$R/actions/runs/1/job/deploy (Lauf 101 deploy-a.yml: Job deploy failure); nicht abgefragt: gh run" 900 deploy-a.yml deploy-b.yml <<EOF
+$(zeile "run list -R $R --workflow deploy-a.yml *" "[$(lauf 101 $M completed failure 2026-12-07T10:00:20Z)]")
+$(zeile "run list -R $R --workflow deploy-b.yml *" 'kein JSON')
+$(zeile "run view 101 *" "{\"jobs\":[$(job deploy completed failure)]}")
+EOF
+
+fall "läuft beginnt mit dem laufenden Lauf, auch hinter einer Frist" "läuft Lauf 201 (deploy-b.yml: Job deploy in_progress) https://github.com/$R/actions/runs/201; Ziele: Workflow deploy-a.yml läuft, Workflow deploy-b.yml läuft" 120 deploy-a.yml deploy-b.yml <<EOF
+$(zeile "run list -R $R --workflow deploy-b.yml *" "[$(lauf 201 $M in_progress '' 2026-12-07T10:00:25Z)]")
+$(zeile "run view 201 *" "{\"jobs\":[$(job deploy in_progress '')]}")
+EOF
+
+fall "zwei Deployments einer Umgebung am Merge: success, dann failure → live" "live Deployment 7 (production) success https://app.example" 900 <<EOF
+$(zeile "api repos/$R/deployments?sha=$M&per_page=100" '[{"id":8,"environment":"production","created_at":"2026-12-07T10:03:00Z"},{"id":7,"environment":"production","created_at":"2026-12-07T10:01:00Z"}]')
+$(zeile "api repos/$R/deployments/7/statuses?per_page=1" '[{"state":"success","environment_url":"https://app.example"}]')
+$(zeile "api repos/$R/deployments/8/statuses?per_page=1" '[{"state":"failure","log_url":"https://ci.example/log/8"}]')
+EOF
+
+fremde=$(for i in 1 2 3 4 5 6 7 8 9 10; do printf 'a%039d\n' "$i"; done)
+fall "zehn Commits ohne den Merge verdrängen keinen späteren mit ihm" "rot https://ci.example/log/8 (Deployment 8 (staging) failure); Ziele: Umgebung production live, Umgebung staging rot" 900 <<EOF
+$(zeile "api repos/$R/deployments?sha=$M&per_page=100" '[{"id":7,"environment":"production","created_at":"2026-12-07T10:01:00Z"}]')
+$(zeile "api repos/$R/deployments/7/statuses?per_page=1" '[{"state":"success","environment_url":"https://app.example"}]')
+$(zeile "api repos/$R/commits?sha=main&since=*" "[{\"sha\":\"$S2\"},$(for f in $fremde; do printf '{"sha":"%s"},' "$f"; done){\"sha\":\"$M\"}]")
+$(for f in $fremde; do zeile "api repos/$R/compare/$M...$f" '{"status":"diverged"}'; done)
+$(zeile "api repos/$R/compare/$M...$S2" '{"status":"ahead"}')
+$(zeile "api repos/$R/deployments?sha=$S2&per_page=100" '[{"id":8,"environment":"staging","created_at":"2026-12-07T10:04:00Z"}]')
+$(zeile "api repos/$R/deployments/8/statuses?per_page=1" '[{"state":"failure","log_url":"https://ci.example/log/8"}]')
+EOF
+
+fall "genannte Umgebung in anderer Schreibung → kein zweites Ziel" "live Deployment 7 (production) success https://app.example" 300 --umgebung Production <<EOF
+$(zeile "api repos/$R/deployments?sha=$M&environment=Production&per_page=100" '[{"id":7,"environment":"production","created_at":"2026-12-07T10:01:00Z"}]')
+$(zeile "api repos/$R/deployments/7/statuses?per_page=1" '[{"state":"success","environment_url":"https://app.example"}]')
+EOF
 
 echo "# Fehler"
 fall "Repo nicht lesbar → nicht prüfbar" "nicht prüfbar Repo $R nicht lesbar" 900 <<EOF

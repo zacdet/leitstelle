@@ -227,11 +227,12 @@ genau eine Zeile aus:
 
 - `live <Beleg>…`: jedes Ziel mit Signal hat den Merge oder einen späteren Commit, der ihn enthält,
   grün ausgerollt; je Ziel ein Beleg.
-- `läuft <Beleg>`: mindestens ein Ziel ist noch nicht live und hat einen Deploy unterwegs; der
-  Beleg nennt Lauf oder Deployment.
+- `läuft <Beleg>`: mindestens ein Ziel ist noch nicht live und hat einen Deploy unterwegs; läuft
+  ein Deploy-Lauf, beginnt der Beleg mit `Lauf <id>`.
 - `rot <Link>`: mindestens ein Ziel ist rot, keines läuft. Das ist das Ergebnis, mit Link, auch
   wenn andere Ziele live sind.
-- `nicht prüfbar <Grund>`: kein Signal von GitHub. Dann prüft der Aufrufer selbst: Nennt die
+- `nicht prüfbar <Grund>`: kein Signal von GitHub, oder eine Abfrage ist gescheitert, wo sonst
+  alles live wäre. Dann prüft der Aufrufer selbst: Nennt die
   Repo-Doku einen Versions- oder Commit-Endpunkt der App, zeigt er den Merge-Commit oder einen
   späteren, der ihn enthält (`git merge-base --is-ancestor`). Sonst zählt eine Sichtprüfung erst ab
   zehn Minuten nach `mergedAt`.
