@@ -166,7 +166,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   (Schritt 8, „Läuft“). Ebenso wartet eine andere Frage einer Erkundung nicht mehr, sobald
   „Antwort weitergegeben … Frage vom <Zeitpunkt>“ zu ihr dasteht.
   **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein „Abgenommen …“ trägt und dessen
-  Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done` sind. In einem Repo mit Übergabe:
+  Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done` sind. **Einrücken fällig** ist ein
+  Einsatz-Ticket mit „Abgenommen …“, bei einer Spec zudem mit erledigter Nachbesprechung, zu dem
+  noch eine Session dieses Einsatzes nicht archiviert ist. In einem Repo mit Übergabe:
   je Einsatz, ob die Übergabe fällig ist (`abnahme.md`, **Übergabe**), und je offenem PR mit
   Übergabe, ob sie veraltet ist. In einem Repo mit Nachweis: je gemergtem PR, ob am Ticket
   „Nachweis angefordert …“ und „Nachweis erbracht …“ stehen.
@@ -261,7 +263,8 @@ Tickets, die es blockiert, sind schon mit dem Merge frei (Begriffe).
 Ist das letzte Unterticket einer Spec `Done`: Spec ebenso schließen. Je Einsatz-Ticket mit fälliger
 Abnahme (Schritt 2): Fehlt ein Kommentar „Abnahme vorgelegt …“ nach dem letzten „Nacharbeit statt
 Abnahme“, `~/.claude/leitstelle/skills/leitstelle/abnahme.md` lesen und ihr folgen. Sonst steht die
-Abnahme im Lagebild als eine Zeile mit Link. Ist sie abgeschlossen: Abschnitt **Einrücken**.
+Abnahme im Lagebild als eine Zeile mit Link. Je Einsatz-Ticket mit fälligem Einrücken (Schritt 2):
+Abschnitt **Einrücken**.
 
 Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
 leer ist.

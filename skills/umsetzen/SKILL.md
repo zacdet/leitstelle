@@ -210,7 +210,7 @@ Deploy und Live-Prüfung binden. Der Nachweis liest nur.
    (<Zeitpunkt>): Deploy <Beleg>; <Prüfung>: <Ausgabe>“, „Nachweis gescheitert (<Zeitpunkt>): …“
    oder, wenn die Änderung bei unbekanntem Deploy-Stand nicht zu sehen war bzw. der Deploy nach dem
    Warten noch läuft, „Nachweis offen (<Zeitpunkt>): Deploy-Stand nicht prüfbar, Änderung nicht
-   gesehen; <Ausgabe>“ bzw. „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <Zeitpunkt>“.
+   gesehen; <Ausgabe>“ bzw. „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <mergedAt>“.
 
 Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
 `MAYDAY`; offen: `FEUER AUS` „Nachweis offen“). `Done` setzt die Leitstelle; ohne Leitstelle setzt

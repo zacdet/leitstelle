@@ -20,8 +20,9 @@
 - **Nachbesprechung:** der Rückblick über alle Sessions einer abgeschlossenen Spec.
 - **Zeitpunkt:** `<Zeitpunkt>` in Kommentaren und Meldungen ist die Ausgabe von
   `date -u '+%d.%m.%Y %H:%M UTC'`, im selben Zug abgefragt. Nennt ein Text einen früheren
-  Zeitpunkt („Frage vom <Zeitpunkt>“, „seit <Zeitpunkt>“), wird er wörtlich aus dem Kommentar
-  übernommen, auf den er sich bezieht. Regeln lesen Kommentare nach dieser Zeitfolge.
+  Zeitpunkt („Frage vom <Zeitpunkt>“, „seit <Zeitpunkt>“), wird er übernommen, wo er schon steht
+  (Kommentar, auf den er sich bezieht; `mergedAt`); sonst gilt die Zeit, zu der die Session davon
+  erfuhr, mit `date` im selben Zug. Regeln lesen Kommentare nach dieser Zeitfolge.
 
 ## Quellen
 
