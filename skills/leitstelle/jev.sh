@@ -16,10 +16,12 @@
 # unverändertem Kopf geht eine Frage an Jev. Gesendet werden nur PR-Titel und Dateiliste mit
 # Zeilenzahlen, nie PR-, Ticket- oder Spec-Text.
 #
-# Vor jedem Senden (fail-closed): Sperrliste vorhanden, gültiges UTF-8 und nicht leer, kein Eintrag
-# im Text (nach Unicode-Normalisierung NFKC, ohne Unterschied der Groß- und Kleinschreibung, auch als
-# Wortteil, jeder Leerraum gleich), Größe unter JEV_MAX_BYTES, Adresse https. Braucht python3. Der
-# Schlüssel erscheint nie in Argumenten oder Ausgaben.
+# Vor jedem Senden (fail-closed): bei frage die ganze Eingabe gültiges UTF-8 (geprüft, bevor jq,
+# sed oder awk sie lesen; jq ersetzte ungültige Bytes still durch U+FFFD, und ein Eintrag mit einem
+# solchen Byte darin käme an der Sperrliste vorbei), Sperrliste vorhanden, gültiges UTF-8 und nicht
+# leer, kein Eintrag im Text (nach Unicode-Normalisierung NFKC, ohne Unterschied der Groß- und
+# Kleinschreibung, auch als Wortteil, jeder Leerraum gleich), Größe unter JEV_MAX_BYTES, Adresse
+# https. Braucht python3. Der Schlüssel erscheint nie in Argumenten oder Ausgaben.
 #
 # Umgebung (nur für Tests nötig; die Pfade sind fest):
 #   JEV_ENV         Datei mit TYPESAFE_API_KEY=… (Standard ~/.config/leitstelle/jev.env);
@@ -59,6 +61,12 @@ nicht_gesendet() { echo "Jev: nicht gesendet ($1)" >&2; exit 3; }
 for werkzeug in jq curl; do
   command -v "$werkzeug" >/dev/null || { echo "$werkzeug fehlt" >&2; exit 2; }
 done
+
+utf8_pruefen() { # $1 Datei mit der rohen Eingabe: strikt gültiges UTF-8, sonst Ende mit 3
+  command -v python3 >/dev/null || nicht_gesendet "python3 fehlt für die UTF-8-Prüfung der Eingabe"
+  python3 -I -c 'import sys; open(sys.argv[1], "rb").read().decode("utf-8", "strict")' "$1" 2>/dev/null ||
+    nicht_gesendet "Eingabe kein gültiges UTF-8"
+}
 
 pruefen() { # $1 Datei mit dem Anfrage-JSON: Sperrliste und Größe, sonst Ende mit 3
   local anfrage=$1 text=$tmp/text rc groesse
@@ -140,6 +148,7 @@ frage)
   art=$2
   [[ $art == noul || $art == choice ]] || aufruf
   cat >"$tmp/eingabe"
+  utf8_pruefen "$tmp/eingabe" # vor awk, sed, tr und jq: BSD-sed/tr brechen sonst ab, jq ersetzt still
   # Kopf bis zur ersten Zeile „---“, danach der Zustand.
   awk '/^---[[:space:]]*$/ { exit } { print }' "$tmp/eingabe" >"$tmp/kopf"
   awk 'f { print } /^---[[:space:]]*$/ && !f { f = 1 }' "$tmp/eingabe" >"$tmp/zustand"

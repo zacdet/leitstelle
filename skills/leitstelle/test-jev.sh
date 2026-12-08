@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # test-jev.sh: prüft jev.sh ohne Netz und ohne echten Schlüssel. Geprüft wird alles bis zum Senden:
-# Aufruf und Eingabe, Sperrliste (Kommentare, Groß/Klein, BOM, NBSP, unsichtbare Zeichen), Größe,
-# Adresse, Trockenlauf, fehlender Schlüssel und die Tore von merge (mit Attrappen für gh und
-# abnahme.sh neben einer Kopie von jev.sh). Antworten von Jev (Exit 0 mit Antwort, 4, 6, 8) brauchen
-# eine Naht im Skript und werden hier nicht geprüft.
+# Aufruf und Eingabe, UTF-8 der Eingabe, Sperrliste (Kommentare, Groß/Klein, BOM, NBSP, unsichtbare
+# Zeichen), Größe, Adresse, Trockenlauf, fehlender Schlüssel und die Tore von merge (mit Attrappen
+# für gh und abnahme.sh neben einer Kopie von jev.sh). Antworten von Jev (Exit 0 mit Antwort, 4, 6,
+# 8) brauchen eine Naht im Skript und werden hier nicht geprüft.
 # Jeder Lauf hat HOME, Schlüsseldatei und Sperrliste im Temp-Ordner und eine Adresse, die nichts
 # erreicht; die echten Dateien unter ~/.config werden nie gelesen.
 # Aufruf: bash test-jev.sh   Exit 0, wenn alle Fälle stimmen, sonst 1.
@@ -152,12 +152,30 @@ sperrliste '\357\273\277# BOM, dann nur Kommentar\n'
 fall "Sperrliste nur BOM und Kommentar" 3 "Sperrliste leer" "$sauber" frage noul
 sperrliste 'beispielkunde\nkaputt\377\n'
 fall "Sperrliste kein UTF-8" 3 "kein gültiges UTF-8" "$sauber" frage noul
+
+echo "# Eingabe kein gültiges UTF-8 (Exit 3, auch im Trockenlauf, nichts gezeigt)"
+# jq ersetzte ungültige Bytes still durch U+FFFD; ein Byte mitten im Eintrag kam so an der
+# Sperrliste vorbei. Geprüft wird jetzt die rohe Eingabe, bevor jq, sed oder awk sie lesen.
 sperrliste 'beispielkunde\n'
-# Heutiges Verhalten: jq --rawfile ersetzt ungültige Bytes im Zustand durch U+FFFD, bevor die
-# Sperrliste prüft; der Zweig „Text kein gültiges UTF-8“ ist über frage nicht erreichbar.
-eingabe "$tmp/e" 'Frage: Gut?\n---\nkaputt \377 hier\n'
-fall "Text mit ungültigem Byte (heutiges Verhalten: ersetzt)" 0 "" "$tmp/e" frage noul
-json "ungültiges Byte als U+FFFD im Zustand" '.state == "kaputt � hier\n"'
+kaputt() { # $1 Name, $2 printf-Format der Eingabe, $3 Art (Standard noul)
+  eingabe "$tmp/e" "$2"
+  fall "$1" 3 "Eingabe kein gültiges UTF-8" "$tmp/e" frage "${3:-noul}"
+  if [[ -s $tmp/aus ]]; then
+    echo "FEHL $1: Ausgabe nicht leer: $(head -c 200 "$tmp/aus")"
+    fehler=1
+  fi
+}
+kaputt "Eintrag mit ungültigem Byte im Wort" 'Frage: Gut?\n---\nBeispiel\377kunde\n'
+kaputt "ungültiges Byte im Zustand" 'Frage: Gut?\n---\nkaputt \377 hier\n'
+kaputt "ungültiges Byte in der Frage" 'Frage: Gut\377?\n---\nZustand\n'
+kaputt "ungültiges Byte im Optionsnamen" 'Frage: Welche?\nOption ei\377ns: erste\nOption zwei: zweite\n---\nZustand\n' choice
+kaputt "ungültiges Byte in der Optionsbeschreibung" 'Frage: Welche?\nOption eins: er\377ste\nOption zwei: zweite\n---\nZustand\n' choice
+kaputt "überlange Kodierung" 'Frage: Gut?\n---\nBeispiel\300\257kunde\n'
+kaputt "kodierte Surrogate" 'Frage: Gut?\n---\nBeispiel\355\240\200kunde\n'
+kaputt "abgeschnittene Folge am Ende" 'Frage: Gut?\n---\nZustand \303'
+trocken=0
+kaputt "ungültiges Byte ohne Trockenlauf, vor dem Schlüssel" 'Frage: Gut?\n---\nBeispiel\377kunde\n'
+trocken=1
 
 echo "# Sperrliste: Treffer (Exit 3, auch im Trockenlauf)"
 sperrliste '# Kunden\nBeispielkunde   # Kommentar nach Leerraum\nMuster Firma\nabc#def\n\nZett\n'
