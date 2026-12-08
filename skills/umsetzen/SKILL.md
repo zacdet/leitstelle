@@ -198,10 +198,10 @@ Port wieder frei zeigt. **Meldung** `FEUER AUS` „Vorschau beendet“.
 Auslöser: die Leitstelle schickt nach dem Merge `nachweis <TICKET>`, weil die Repo-Regeln `Done` an
 Deploy und Live-Prüfung binden. Der Nachweis liest nur.
 
-1. Merge-Commit: `gh pr view <n> --json mergeCommit --jq .mergeCommit.oid`.
-2. Den Deploy-Stand belegen und abwarten nach `gemeinsam.md`, **Deploy-Stand** (alle drei Wege,
-   „Wer wartet“: Nachweis). Erscheint ein erwarteter Deploy-Lauf noch nicht, erneut abfragen. Rot:
-   weiter mit 4 als „gescheitert“, mit Link und Fehlerzeile.
+1. Merge-Commit und Zeit: `gh pr view <n> --json mergeCommit,mergedAt`; dazu `<owner/repo>` aus
+   `gh repo view --json nameWithOwner`.
+2. Den Deploy-Stand belegen und abwarten nach `gemeinsam.md`, **Deploy-Stand** (Skript und Endpunkt,
+   „Wer wartet“: Nachweis). Rot: weiter mit 4 als „gescheitert“, mit Link und Fehlerzeile.
 3. Live prüfen, wie die Abschluss-Regeln des Repos es verlangen, nur lesend: API-GETs, Logs,
    lesende MCP-Abfragen, der Browser nach **Umgebung und Jev** (`gemeinsam.md`). Braucht ein
    Schritt eine Anmeldung oder eine Schreibaktion: **Meldung** `SPRECHWUNSCH` mit diesem Schritt.

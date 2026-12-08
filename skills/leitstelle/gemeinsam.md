@@ -214,53 +214,43 @@ Menschen; fehlt **Jev**, gibt es Jev nicht.
 
 ## Deploy-Stand
 
-Vor jeder Sichtprüfung nach einem Merge (Abnahme, Nachweis) belegen, dass der Merge-Commit live ist
-(`gh pr view <n> --json mergeCommit,mergedAt`). Ein Commit **enthält den Merge**, wenn er der
-Merge-Commit ist oder nach `git fetch origin <Default-Branch>` `git merge-base --is-ancestor
-<Merge-SHA> <sha>` Exit 0 gibt. Belege in dieser Folge:
+Vor jeder Sichtprüfung nach einem Merge (Abnahme, Nachweis) belegen, dass der Merge-Commit live ist:
+`gh pr view <n> --json mergeCommit,mergedAt`, dann
 
-1. **GitHub,** je an einem Commit, der den Merge enthält:
-   - **Deploy-Lauf** des Workflows, der laut Repo-Regeln deployt: `gh run list --commit <sha> --json
-     databaseId,workflowName,event,status,conclusion`. Das Urteil geben die Deploy-Jobs, die die
-     Repo-Regeln nennen (`gh run view <id> --json jobs`), sonst alle Jobs, nie das Gesamtergebnis
-     des Laufs. Endet der Lauf `cancelled` (ein späterer Merge hat ihn in seiner Concurrency-Gruppe
-     abgelöst), gilt der nächste abgeschlossene Lauf desselben Workflows, dessen Commit den Merge
-     enthält (`gh run list --workflow <Datei> --branch <Default-Branch> --json
-     databaseId,headSha,status,conclusion`).
-   - **Deployment** der Umgebung, die die Repo-Regeln nennen: `gh api
-     "repos/{owner}/{repo}/deployments?sha=<sha>"`; sein Stand ist sein jüngster Status (`gh api
-     repos/{owner}/{repo}/deployments/<id>/statuses --jq '.[0].state'`).
-   - **Commit-Status** eines Deploys: `gh api repos/{owner}/{repo}/commits/<sha>/statuses`, nur
-     Einträge, deren `context` zu einem Deploy gehört, je `context` der jüngste.
+`bash ~/.claude/leitstelle/skills/leitstelle/deploy-stand.sh <owner/repo> <Merge-SHA> <mergedAt>
+[<Deploy-Workflow-Datei>…] [--umgebung <name>]… [--job <regex>] [--kontext <regex>]`
 
-   Stand: `success` bzw. grüne Deploy-Jobs heißt live; `queued`, `waiting`, `in_progress`,
-   `pending` heißt „Deploy läuft“, ebenso ein Deploy-Workflow aus den Repo-Regeln, dessen Lauf zum
-   Merge bis zehn Minuten nach `mergedAt` noch nicht gelistet ist; `failure`, `error` bzw. ein
-   roter Deploy-Job heißt rot. Kein solcher Lauf (auch nicht nach diesen zehn Minuten, etwa wegen
-   `paths:`-Filter oder abgeschaltetem Workflow), kein Deployment und kein Deploy-Status ist kein
-   Signal, ebenso der kombinierte Status (`commits/<sha>/status`) `pending` mit `total_count: 0`.
-2. **Endpunkt:** Nennt die Repo-Doku einen Versions- oder Commit-Endpunkt der App, zeigt er den
-   Merge-Commit oder einen späteren, der ihn enthält.
-3. **Sonst** (kein Signal nach 1 oder 2): „Deploy-Stand nicht prüfbar“. Eine Sichtprüfung zählt dann
-   erst ab zehn Minuten nach `mergedAt`.
+mit Workflow, Umgebung, Deploy-Jobs und Status-Kontext aus den Repo-Regeln, soweit sie sie nennen
+(was ohne Angabe gilt, steht im Kopf des Skripts). Es urteilt je **Ziel** (jeder Deploy-Workflow,
+jede Umgebung, jeder Deploy-Status-Kontext) und über alle Ziele, fragt GitHub einmal ab und gibt
+genau eine Zeile aus:
 
-Ein Signal nach 1 oder 2 entscheidet; rot ist das Ergebnis, mit Link. Solange der Deploy-Stand
-unbekannt ist, ist eine Sichtprüfung, die die Änderung nicht zeigt, kein Fehlschlag: Sie heißt
-„Deploy-Stand nicht prüfbar, Änderung nicht gesehen“ und bleibt offen.
+- `live <Beleg>…`: jedes Ziel mit Signal hat den Merge oder einen späteren Commit, der ihn enthält,
+  grün ausgerollt; je Ziel ein Beleg.
+- `läuft <Beleg>`: mindestens ein Ziel ist noch nicht live und hat einen Deploy unterwegs; der
+  Beleg nennt Lauf oder Deployment.
+- `rot <Link>`: mindestens ein Ziel ist rot, keines läuft. Das ist das Ergebnis, mit Link, auch
+  wenn andere Ziele live sind.
+- `nicht prüfbar <Grund>`: kein Signal von GitHub. Dann prüft der Aufrufer selbst: Nennt die
+  Repo-Doku einen Versions- oder Commit-Endpunkt der App, zeigt er den Merge-Commit oder einen
+  späteren, der ihn enthält (`git merge-base --is-ancestor`). Sonst zählt eine Sichtprüfung erst ab
+  zehn Minuten nach `mergedAt`.
+
+Solange der Deploy-Stand unbekannt ist, ist eine Sichtprüfung, die die Änderung nicht zeigt, kein
+Fehlschlag: Sie heißt „Deploy-Stand nicht prüfbar, Änderung nicht gesehen“ und bleibt offen.
 
 **Wer wartet:**
 
-- **Abnahme** wartet nie (die Leitstelle hat keine Hintergrundarbeit und keinen Wecker). Läuft der
-  Deploy, oder ist er nicht prüfbar und `mergedAt` jünger als zehn Minuten, steht jeder
-  Schritt, der den Deploy braucht, ungeöffnet da: „nicht angesehen: Deploy läuft“ bzw. „nicht
-  angesehen: Deploy-Stand nicht prüfbar, gemergt <hh:mm>“. Sonst genau eine Sichtprüfung je Schritt.
-- **Nachweis** wartet im Vordergrund: auf einen Deploy-Lauf mit `gh run watch <id>`, auf ein
-  Deployment oder einen Commit-Status mit einer `until`-Schleife, die den Stand alle 30 Sekunden
-  abfragt, bei Weg 3 mit einer `until`-Schleife bis zehn Minuten nach `mergedAt` (`until [
-  "$(date +%s)" -ge <Ziel> ]; do sleep 30; done`), je im Bash-Aufruf mit dem größten Timeout, bei
-  Ablauf erneut, insgesamt höchstens 30 Minuten. Verweigert die Umgebung das Warten im Vordergrund:
-  dieselbe Schleife mit `Monitor`, Zug mit `LAGEMELDUNG` beenden; ihr Ende weckt die Session.
-  Danach eine Sichtprüfung.
+- **Abnahme** wartet nie (die Leitstelle hat keine Hintergrundarbeit und keinen Wecker). Bei
+  `läuft`, oder bei `nicht prüfbar` mit `mergedAt` jünger als zehn Minuten, steht jeder Schritt, der
+  den Deploy braucht, ungeöffnet da: „nicht angesehen: Deploy läuft“ bzw. „nicht angesehen:
+  Deploy-Stand nicht prüfbar, gemergt <hh:mm>“. Sonst genau eine Sichtprüfung je Schritt.
+- **Nachweis** wartet im Vordergrund: das Skript alle 30 Sekunden in einer `until`-Schleife, bis es
+  nicht mehr `läuft` meldet (nennt es einen Lauf, darf `gh run watch <id>` die Wartezeit füllen),
+  bei `nicht prüfbar` bis zehn Minuten nach `mergedAt`; je im Bash-Aufruf mit dem größten Timeout,
+  bei Ablauf erneut, insgesamt höchstens 30 Minuten. Verweigert die Umgebung das Warten im
+  Vordergrund: dieselbe Schleife mit `Monitor`, Zug mit `LAGEMELDUNG` beenden; ihr Ende weckt die
+  Session. Danach eine Sichtprüfung.
 
 ## Worktree
 
