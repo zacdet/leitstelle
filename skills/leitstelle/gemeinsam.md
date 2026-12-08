@@ -61,7 +61,9 @@ Die Liste wandert mit: Einsatzauftrag → Abschnitt „Angenommen“ in Spec bzw
 ## Meldung
 
 Die letzte Nachricht jedes Zuges beginnt mit einer Kurzfassung in höchstens 400 Zeichen, weil die
-Leitstelle nur diesen Anfang sieht. Erste Zeile, auf Deutsch:
+Leitstelle nur diesen Anfang sieht. Ruft die Session `mcp__ccd_turn__wrap_up` auf, gibt die App
+dessen `recap` vor der letzten Nachricht weiter; dann beginnt auch `recap` mit derselben ersten
+Zeile. Erste Zeile, auf Deutsch:
 
 `<STATUS> <TICKET>: <ein Satz>`, bei `MAYDAY` mit 🚨 davor, bei `SPRECHWUNSCH` mit 🙋 davor. Wer eine
 Meldung liest, erkennt den Status am Statuswort in dieser Zeile, mit oder ohne Zeichen und Fettdruck
