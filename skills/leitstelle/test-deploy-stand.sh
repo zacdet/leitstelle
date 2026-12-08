@@ -375,6 +375,18 @@ $(zeile "api repos/$R/deployments?sha=$M&environment=Production&per_page=100" '[
 $(zeile "api repos/$R/deployments/7/statuses?per_page=1" '[{"state":"success","environment_url":"https://app.example"}]')
 EOF
 
+spaetere=$(for i in 1 2 3 4 5 6 7 8 9 10 11; do printf 'b%039d\n' "$i"; done)
+elfter=$(printf 'b%039d' 11)
+fall "höchstens zehn spätere Commits mit dem Merge: der elfte zählt nicht" "live Deployment 7 (production) success https://app.example" 900 <<EOF
+$(zeile "api repos/$R/deployments?sha=$M&per_page=100" '[{"id":7,"environment":"production","created_at":"2026-12-07T10:01:00Z"}]')
+$(zeile "api repos/$R/deployments/7/statuses?per_page=1" '[{"state":"success","environment_url":"https://app.example"}]')
+$(zeile "api repos/$R/commits?sha=main&since=*" "[$(for f in $(printf '%s\n' $spaetere | sort -r); do printf '{"sha":"%s"},' "$f"; done){\"sha\":\"$M\"}]")
+$(for f in $spaetere; do zeile "api repos/$R/compare/$M...$f" '{"status":"ahead"}'; done)
+$(zeile "api repos/$R/deployments?sha=$elfter&per_page=100" '[{"id":8,"environment":"staging","created_at":"2026-12-07T10:20:00Z"}]')
+$(zeile "api repos/$R/deployments/8/statuses?per_page=1" '[{"state":"failure","log_url":"https://ci.example/log/8"}]')
+EOF
+nie_gefragt "elfter späterer Commit nicht abgefragt" "commits/$elfter/status"
+
 echo "# Fehler"
 fall "Repo nicht lesbar → nicht prüfbar" "nicht prüfbar Repo $R nicht lesbar" 900 <<EOF
 $(zeile "api repos/$R" 'kein JSON')

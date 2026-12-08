@@ -34,7 +34,8 @@
 #   status identical oder ahead hat.
 # - Läufe: je Workflow-Datei die Läufe auf dem Default-Branch ab mergedAt − 2 min, deren Commit den
 #   Merge enthält, jüngster zuerst, jeder mit seinem Urteil. Ein Lauf mit conclusion cancelled zählt
-#   nicht, ebenso einer, dessen Deploy-Jobs kein Signal geben.
+#   nicht, ebenso einer, dessen Deploy-Jobs kein Signal geben und der nicht rot endet (Deploy-Jobs
+#   unten).
 # - Ohne Workflow-Datei zählen nur Läufe, deren Workflow-Name „deploy“ enthält (grüne CI ist nie ein
 #   Beleg); die Zehn-Minuten-Regel gilt dann nicht, denn sie gilt nur für Workflows aus den Regeln.
 # - Deploy-Jobs: rot, wenn einer mit failure, timed_out, startup_failure, cancelled oder

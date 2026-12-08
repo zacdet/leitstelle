@@ -232,10 +232,9 @@ genau eine Zeile aus:
 - `rot <Link>`: mindestens ein Ziel ist rot, keines läuft. Das ist das Ergebnis, mit Link, auch
   wenn andere Ziele live sind.
 - `nicht prüfbar <Grund>`: kein Signal von GitHub, oder eine Abfrage ist gescheitert, wo sonst
-  alles live wäre. Dann prüft der Aufrufer selbst: Nennt die
-  Repo-Doku einen Versions- oder Commit-Endpunkt der App, zeigt er den Merge-Commit oder einen
-  späteren, der ihn enthält (`git merge-base --is-ancestor`). Sonst zählt eine Sichtprüfung erst ab
-  zehn Minuten nach `mergedAt`.
+  alles live wäre. Dann prüft der Aufrufer selbst: Nennt die Repo-Doku einen Versions- oder
+  Commit-Endpunkt der App, zeigt er den Merge-Commit oder einen späteren, der ihn enthält (`git
+  merge-base --is-ancestor`). Sonst zählt eine Sichtprüfung erst ab zehn Minuten nach `mergedAt`.
 
 Solange der Deploy-Stand unbekannt ist, ist eine Sichtprüfung, die die Änderung nicht zeigt, kein
 Fehlschlag: Sie heißt „Deploy-Stand nicht prüfbar, Änderung nicht gesehen“ und bleibt offen.
