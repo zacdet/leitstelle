@@ -228,9 +228,10 @@ Vor jeder Sichtprüfung nach einem Merge (Abnahme, Nachweis) belegen, dass der M
 [<Deploy-Workflow-Datei>…] [--umgebung <name>]… [--job <regex>] [--kontext <regex>]`
 
 mit Workflow, Umgebung, Deploy-Jobs und Status-Kontext aus den Repo-Regeln, soweit sie sie nennen.
-Nennen sie keinen Deploy-Workflow, liest der Aufrufer ihn selbst: der Workflow mit Auslöser `push`
-auf den Default-Branch, der deployt (`git show origin/<Default-Branch>:.github/workflows/<Datei>`),
-mit `--job`, wenn er auch anderes tut. Was ohne Angabe gilt, steht im Kopf des Skripts. Es urteilt je **Ziel** (jeder Deploy-Workflow,
+Nennen sie keinen Deploy-Workflow, liest der Aufrufer ihn selbst: jeder Workflow mit Auslöser
+`push` auf den Default-Branch, der deployt und dessen `paths:` der PR trifft (ohne `paths:` jeder;
+`git show origin/<Default-Branch>:.github/workflows/<Datei>`), mit `--job`, wenn er auch anderes
+tut. Was ohne Angabe gilt, steht im Kopf des Skripts. Es urteilt je **Ziel** (jeder Deploy-Workflow,
 jede Umgebung, jeder Deploy-Status-Kontext) und über alle Ziele, fragt GitHub einmal ab und gibt
 genau eine Zeile aus:
 

@@ -6,7 +6,8 @@
 #                         [--umgebung <name>]… [--kontext <regex>] [--job <regex>]
 #   <merge-sha>        volle 40 Zeichen, <mergedAt> in UTC (z. B. 2026-12-07T10:00:00Z); beides aus
 #                      gh pr view <n> --json mergeCommit,mergedAt
-#   Workflow-Datei     Deploy-Workflow laut Repo-Regeln (z. B. deploy.yml), mehrere möglich
+#   Workflow-Datei     Deploy-Workflow laut Repo-Regeln oder vom Aufrufer gelesen (gemeinsam.md),
+#                      z. B. deploy.yml, mehrere möglich
 #   --umgebung         Umgebung laut Repo-Regeln, mehrfach möglich; ohne: Deployments jeder Umgebung
 #   --kontext          Commit-Status-Kontexte eines Deploys; ohne: „deploy“
 #   --job              Deploy-Jobs laut Repo-Regeln; ohne: alle Jobs des Laufs
@@ -37,7 +38,7 @@
 #   nicht, ebenso einer, dessen Deploy-Jobs kein Signal geben und der nicht rot endet (Deploy-Jobs
 #   unten).
 # - Ohne Workflow-Datei zählen nur Läufe, deren Workflow-Name „deploy“ enthält (grüne CI ist nie ein
-#   Beleg); die Zehn-Minuten-Regel gilt dann nicht, denn sie gilt nur für Workflows aus den Regeln.
+#   Beleg); die Zehn-Minuten-Regel gilt dann nicht, denn sie gilt nur für übergebene Workflow-Dateien.
 # - Deploy-Jobs: rot, wenn einer mit failure, timed_out, startup_failure, cancelled oder
 #   action_required endet; läuft, wenn einer nicht fertig ist; live, wenn einer success ist.
 #   Übersprungene Deploy-Jobs sind nie live: ist dann ein anderer Job des Laufs rot, ist das Ergebnis
