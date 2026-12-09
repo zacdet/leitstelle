@@ -66,7 +66,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 ### 1. Eingabe
 
-- **Neuer Einsatz:** als alarmiert merken. Beim ersten Alarm der Sitzung zusätzlich den Browser
+- **Neuer Einsatz:** als alarmiert merken; nennt er Tickets, zuerst **Schon zusammengefasst** (unten)
+  prüfen. Beim ersten Alarm der Sitzung zusätzlich den Browser
   prüfen (`gemeinsam.md`, **Umgebung und Jev**). Ist keiner verbunden, steht unter „Wartet auf
   dich“: „Browser verbinden, damit Abnahme und Nachweis selbst nachsehen können“, ohne Knopf; nennt
   die Repo-Doku für die App eine Adresse mit Anmeldung, dazu „und in <Adresse> anmelden“. Der Punkt
@@ -78,7 +79,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
     „Zusammengefasst in <TICKET> …“ und „Nicht mehr in <TICKET> …“. Ist das bei einem
     „Zusammengefasst in <E> …“ und E nicht `Canceled`, gilt der Alarm für dieses Ticket E, und
     nichts wird angelegt. Ein genanntes Ticket, das nicht zu E gehört, wird ein eigener Einsatz,
-    mit der Zeile „<TICKET> nicht in <E> aufgenommen: <E> läuft schon“ im Lagebild.
+    mit der Zeile „<TICKET> gehört nicht zu <E>: eigener Einsatz“ im Lagebild.
   - **Bedingung:** Jedes genannte Ticket trägt `needs-triage` oder kein Triage-Label, ist kein
     Nacharbeits-Ticket, und zu keinem gibt es eine Session oder einen `Einsatzauftrag v<n>`. Dazu
     haben alle denselben Parent oder alle keinen. Sonst: je Ticket ein Einsatz, mit der Zeile
