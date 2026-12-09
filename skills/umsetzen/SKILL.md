@@ -212,10 +212,11 @@ Abschluss**) ihn verlangt. Der Nachweis liest nur.
    fragen, weiter mit 4 als „offen“. Der Dev-Deploy reicht, außer die Repo-Regeln verlangen
    ausdrücklich Produktion.
 4. Ergebnis als Kommentar am Ticket, mit der tatsächlichen Ausgabe: „Nachweis erbracht
-   (<Zeitpunkt>): Deploy <Beleg>; <Prüfung>: <Ausgabe>“, „Nachweis gescheitert (<Zeitpunkt>): …“
-   oder, wenn die Änderung bei unbekanntem Deploy-Stand nicht zu sehen war bzw. der Deploy nach dem
-   Warten noch läuft, „Nachweis offen (<Zeitpunkt>): Deploy-Stand nicht prüfbar, Änderung nicht
-   gesehen; <Ausgabe>“ bzw. „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <mergedAt>“ bzw.
+   (<Zeitpunkt>): Deploy <Beleg>“, mit Live-Prüfung dahinter „; <Prüfung>: <Ausgabe>“, „Nachweis
+   gescheitert (<Zeitpunkt>): …“ oder, bei unbekanntem Deploy-Stand, „Nachweis offen (<Zeitpunkt>):
+   Deploy-Stand nicht prüfbar“, nach einer Live-Prüfung, die die Änderung nicht zeigte, mit
+   „, Änderung nicht gesehen; <Ausgabe>“ dahinter, bzw., wenn der Deploy nach dem Warten noch
+   läuft, „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <mergedAt>“ bzw.
    „Nachweis offen (<Zeitpunkt>): nicht selbst prüfbar, <braucht Anmeldung in <Adresse> | kein
    Browser verbunden | braucht Schreibaktion>; offen: <Schritt>“.
 
