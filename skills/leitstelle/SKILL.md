@@ -156,7 +156,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`nachweis <TICKET>`:** fordert den Nachweis neu an (Schritt 4), etwa nach „Nachweis
   gescheitert …“ und einer Behebung.
 - **`nachweis <TICKET> gesehen`:** nur, wenn der jüngste Nachweis-Kommentar (Schritt 4) „Nachweis
-  offen …: Deploy-Stand nicht prüfbar …“ oder „Nachweis offen …: braucht Anmeldung …“ ist: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
+  offen …“ lautet und nicht „Deploy läuft“ nennt: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
   (<Wortlaut>)“, weiter mit Schritt 4. Sonst Antwort „kein Nachweis offen“.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
 - **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an, setzt es ihn für die ganze
@@ -216,11 +216,14 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
     (Workflows mit Auslöser `push: tags`, Release-Doku in den Repo-Regeln).
   - **Nachweis:** Binden die Repo-Regeln `Done` an Deploy und Live-Prüfung (etwa
     `docs/agents/issue-tracker.md` oder ein Abschluss-Dokument, auf das sie verweisen), gilt
-    Nachweis für jeden PR des Repos. Sonst gilt er für einen PR, dessen Pfade einen Deploy
-    auslösen (Punkt oben), sofern der Deploy-Stand des Repos prüfbar ist: Der Deploy läuft als
-    GitHub-Workflow, -Deployment oder Commit-Status, oder die Repo-Regeln nennen einen Versions-
-    oder Commit-Endpunkt der App (`gemeinsam.md`, **Deploy-Stand**). Deployt ein Repo ohne solches
-    Signal, gilt dort kein Nachweis.
+    Nachweis für jeden PR des Repos, mit der Live-Prüfung, die sie verlangen. Ohne solche Regel
+    gilt er für einen PR, dessen Pfade einen Deploy auslösen (Punkt oben), sofern der Deploy-Stand
+    des Repos prüfbar ist: Der Deploy läuft als GitHub-Workflow (Punkt oben), das Repo hat
+    GitHub-Deployments (`gh api "repos/{owner}/{repo}/deployments?per_page=1"` ist nicht leer),
+    oder die Repo-Doku nennt einen Deploy-Status oder einen Versions- oder Commit-Endpunkt der App
+    (`gemeinsam.md`, **Deploy-Stand**). Dieser Nachweis belegt nur den Deploy; ansehen bleibt
+    Sache der Abnahme. Deployt ein Repo ohne Abschluss-Regel und ohne solches Signal, gilt dort
+    kein Nachweis.
   - **Rechte:** `gh api repos/{owner}/{repo} --jq .permissions`. Sind darin `push`, `maintain` und
     `admin` alle `false`, kann keine Untersession ihren Branch pushen: Die Leitstelle startet in
     diesem Repo nichts und schreibt einmal unter „Wartet auf dich“: „<owner/repo>: Konto <Konto> hat
@@ -274,7 +277,8 @@ angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“,
 
 - keiner (oder `nachweis <TICKET>` vom Menschen): „Nachweis angefordert (<Zeitpunkt>): #<n> gemergt
   als <Merge-SHA>, <PR-Link>“ kommentieren und per `SendMessage` an den Trupp des Tickets: „Rufe
-  `umsetzen nachweis <TICKET>` auf.“ Läuft keine Session des Tickets mehr: Trupp nach `auftrag.md`
+  `umsetzen nachweis <TICKET>` auf.“, dazu, wenn Schritt 2 den Deploy in einem Workflow fand, den
+  die Repo-Regeln nicht nennen: „Deploy laut Workflows: <Datei> [--job <regex>]“. Läuft keine Session des Tickets mehr: Trupp nach `auftrag.md`
   mit `nachweis <TICKET>` starten (Schritt 6).
 - „angefordert“: Der Nachweis läuft.
 - „erbracht“: `Done`.
@@ -415,9 +419,9 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     `nachweis <TICKET>`.
   - „Nachweis offen …“: Link zum Kommentar. Bei „Deploy-Stand nicht prüfbar“ ➡️ selbst live
     nachsehen, dann `nachweis <TICKET> gesehen`, oder `nachweis <TICKET>` für einen neuen Versuch;
-    bei „Deploy läuft“ ➡️ `nachweis <TICKET>`; bei „braucht Anmeldung“ ➡️ im Browser unter der
-    genannten Adresse anmelden, dann `nachweis <TICKET>` (der Trupp prüft selbst), oder selbst
-    nachsehen und `nachweis <TICKET> gesehen`.
+    bei „Deploy läuft“ ➡️ `nachweis <TICKET>`; bei „nicht selbst prüfbar“ ➡️ den
+    genannten Grund beheben (im Browser anmelden, Browser verbinden), dann `nachweis <TICKET>`
+    (der Trupp prüft selbst), oder selbst nachsehen und `nachweis <TICKET> gesehen`.
   - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;

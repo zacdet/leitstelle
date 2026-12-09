@@ -41,8 +41,9 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
 - Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
 - Binden die Regeln eines Repos `Done` an Deploy und Live-Prüfung, oder deployt ein Merge mit
   prüfbarem Deploy-Stand, prüft der Trupp nach dem Merge nur lesend nach (Nachweis); `Done` kommt
-  danach. Fehlt ihm im Browser die Anmeldung, steht „Nachweis offen: braucht Anmeldung“: dort
-  anmelden, dann `nachweis <TICKET>`, und er prüft selbst.
+  danach. Ohne solche Regeln belegt er nur den Deploy, ansehen bleibt Sache der Abnahme. Kann er
+  etwas nicht selbst prüfen (etwa weil im Browser die Anmeldung fehlt), steht „Nachweis offen:
+  nicht selbst prüfbar“: den Grund beheben, dann `nachweis <TICKET>`, und er prüft selbst.
   Ist der Nachweis gescheitert, fordert `nachweis <TICKET>` ihn nach der Behebung neu an. Steht
   „Nachweis offen“ (Deploy nicht prüfbar): selbst live nachsehen, dann `nachweis <TICKET> gesehen`.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
@@ -69,7 +70,7 @@ stehst, holt der Sessionstart keine Updates.
 | --- | --- | --- |
 | 1 | `erkundung <TICKET oder Idee in 1–2 Sätzen>` | Den Einsatzauftrag beantworten: `ja` oder Antworten zu den Nummern (`1 ja, 2 b` nimmt bei Frage 1 die Empfehlung und wählt bei Frage 2 die Option b). |
 | 2 | `/clear`, dann `umsetzen <TICKET>` | Nichts, bis der PR da ist. |
-| 3 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf. |
+| 3 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf und belegt vorher den Deploy (Nachweis), wo einer gilt. |
 | 4 | Schritt 2–3 je Ticket | Bis alle Tickets durch sind. |
 | 5 | `/clear`, dann „Abnahme <TICKET>“ (Spec, oder das Ticket eines kleinen Einsatzes) | Die Seite lesen, `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <Punkte>` oder Nacharbeit nennen. |
 | 6 | `nachbesprechung <Spec-TICKET>` (nur bei einer Spec) | Sagen, welche Vorschläge umgesetzt werden. |

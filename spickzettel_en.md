@@ -42,8 +42,10 @@ to you have the same form; only questions you answer by number carry a number (j
 - When the Leitstelle shows a card for a start: click it. The app allows starts only on your word.
 - If a repo's rules tie `Done` to deploy and a live check, or a merge deploys and the deploy state
   can be checked, the Trupp checks read-only after the merge (Nachweis); `Done` comes after that.
-  If the browser lacks the login, it says "Nachweis offen: braucht Anmeldung": log in there, then
-  type `nachweis <TICKET>`, and it checks itself. If the check
+  Without such rules it only confirms the deploy; looking at the result stays with the acceptance.
+  If it cannot check something itself (for example because the browser lacks the login), it says
+  "Nachweis offen: nicht selbst prüfbar": fix the cause, then type `nachweis <TICKET>`, and it
+  checks itself. If the check
   failed, `nachweis <TICKET>` requests it again after the fix. If it says "Nachweis offen" (deploy
   not checkable): look at it live yourself, then type `nachweis <TICKET> gesehen`.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
@@ -70,7 +72,7 @@ tag, session start fetches no updates.
 | --- | --- | --- |
 | 1 | `erkundung <TICKET or idea in 1–2 sentences>` | Answer the job brief: `ja` or answers to the numbers (`1 ja, 2 b` accepts the recommendation for question 1 and picks option b for question 2). |
 | 2 | `/clear`, then `umsetzen <TICKET>` | Nothing, until the PR is there. |
-| 3 | Read and merge the PR | Then tell Claude: "merged". Claude cleans up. |
+| 3 | Read and merge the PR | Then tell Claude: "merged". Claude cleans up and first confirms the deploy (Nachweis) where one applies. |
 | 4 | Steps 2–3 per ticket | Until all tickets are done. |
 | 5 | `/clear`, then "Abnahme <TICKET>" (the spec, or the ticket of a small job) | Read the page, write `abgenommen <TICKET>`, `abgenommen <TICKET>, offen: <points>` or name follow-up work. |
 | 6 | `nachbesprechung <spec TICKET>` (only for a spec) | Say which suggestions to adopt. |

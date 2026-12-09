@@ -196,25 +196,32 @@ Port wieder frei zeigt. **Meldung** `FEUER AUS` „Vorschau beendet“.
 ## Nachweis
 
 Auslöser: die Leitstelle schickt nach dem Merge `nachweis <TICKET>`, weil für den PR Nachweis gilt
-(`leitstelle`, Schritt 2). Der Nachweis liest nur.
+(`leitstelle`, Schritt 2); ohne Leitstelle nach „gemergt“, wenn `arbeitsweise.md` (**Merge und
+Abschluss**) ihn verlangt. Der Nachweis liest nur.
 
 1. Merge-Commit und Zeit: `gh pr view <n> --json mergeCommit,mergedAt`; dazu `<owner/repo>` aus
    `gh repo view --json nameWithOwner`.
 2. Den Deploy-Stand belegen und abwarten nach `gemeinsam.md`, **Deploy-Stand** (Skript und Endpunkt,
-   „Wer wartet“: Nachweis). Rot: weiter mit 4 als „gescheitert“, mit Link und Fehlerzeile.
-3. Live prüfen, wie die Abschluss-Regeln des Repos es verlangen, sonst die Kriterien „erst nach dem
-   Deploy prüfbar“ des Tickets aus dem Einsatzauftrag (gibt es keine, genügt der Beleg aus 2), nur
-   lesend: API-GETs, Logs, lesende MCP-Abfragen, der Browser nach **Umgebung und Jev**
-   (`gemeinsam.md`). Fehlt im Browser die Anmeldung: nicht warten, weiter mit 4 als „offen“, mit
-   Adresse und Schritt. Braucht ein Schritt eine Schreibaktion: **Meldung** `SPRECHWUNSCH` mit
-   diesem Schritt. Der Dev-Deploy reicht, außer die Repo-Regeln verlangen ausdrücklich Produktion.
+   „Wer wartet“: Nachweis); nennt der Auftrag „Deploy laut Workflows: …“, gehen diese Angaben an
+   das Skript. Rot: weiter mit 4 als „gescheitert“, mit Link und Fehlerzeile.
+3. Nur wenn die Abschluss-Regeln des Repos eine Live-Prüfung verlangen (sonst genügt der Beleg aus
+   2, und die Kriterien „erst nach dem Deploy prüfbar“ sieht die Abnahme an): so prüfen, wie sie es
+   verlangen, nur lesend: API-GETs, Logs, lesende MCP-Abfragen, der Browser nach **Umgebung und
+   Jev** (`gemeinsam.md`). Kann der Trupp einen Schritt nicht selbst prüfen (im Browser fehlt die
+   Anmeldung, kein Browser verbunden, eine Schreibaktion wäre nötig): nicht warten und nicht
+   fragen, weiter mit 4 als „offen“. Der Dev-Deploy reicht, außer die Repo-Regeln verlangen
+   ausdrücklich Produktion.
 4. Ergebnis als Kommentar am Ticket, mit der tatsächlichen Ausgabe: „Nachweis erbracht
    (<Zeitpunkt>): Deploy <Beleg>; <Prüfung>: <Ausgabe>“, „Nachweis gescheitert (<Zeitpunkt>): …“
    oder, wenn die Änderung bei unbekanntem Deploy-Stand nicht zu sehen war bzw. der Deploy nach dem
    Warten noch läuft, „Nachweis offen (<Zeitpunkt>): Deploy-Stand nicht prüfbar, Änderung nicht
    gesehen; <Ausgabe>“ bzw. „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <mergedAt>“ bzw.
-   „Nachweis offen (<Zeitpunkt>): braucht Anmeldung in <Adresse>; offen: <Schritt>“.
+   „Nachweis offen (<Zeitpunkt>): nicht selbst prüfbar, <braucht Anmeldung in <Adresse> | kein
+   Browser verbunden | braucht Schreibaktion>; offen: <Schritt>“.
 
 Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
-`MAYDAY`; offen: `FEUER AUS` „Nachweis offen“). `Done` setzt die Leitstelle; ohne Leitstelle setzt
-der Trupp es selbst, mit Abschluss-Kommentar und PR-Link.
+`MAYDAY`; offen: `FEUER AUS` „Nachweis offen“). `Done` setzt die Leitstelle. Ohne Leitstelle setzt
+der Trupp es nach „erbracht“ selbst, mit Abschluss-Kommentar und PR-Link; nach „offen“ oder
+„gescheitert“ bleibt das Ticket offen, und ➡️ **Nächster Schritt:** nennt, was zu beheben ist, dann
+`umsetzen nachweis <TICKET>`. Sagt der Mensch stattdessen, er habe es live gesehen: Kommentar
+„Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen (<Wortlaut>)“, dann `Done`.

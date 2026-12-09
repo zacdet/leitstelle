@@ -227,8 +227,9 @@ Vor jeder Sichtprüfung nach einem Merge (Abnahme, Nachweis) belegen, dass der M
 `bash ~/.claude/leitstelle/skills/leitstelle/deploy-stand.sh <owner/repo> <Merge-SHA> <mergedAt>
 [<Deploy-Workflow-Datei>…] [--umgebung <name>]… [--job <regex>] [--kontext <regex>]`
 
-mit Workflow, Umgebung, Deploy-Jobs und Status-Kontext aus den Repo-Regeln, soweit sie sie nennen
-(was ohne Angabe gilt, steht im Kopf des Skripts). Es urteilt je **Ziel** (jeder Deploy-Workflow,
+mit Workflow, Umgebung, Deploy-Jobs und Status-Kontext aus den Repo-Regeln, soweit sie sie nennen,
+sonst aus dem, was die Leitstelle in den Workflows fand (`leitstelle`, Schritt 2; der Trupp bekommt
+es im Auftrag). Was ohne Angabe gilt, steht im Kopf des Skripts. Es urteilt je **Ziel** (jeder Deploy-Workflow,
 jede Umgebung, jeder Deploy-Status-Kontext) und über alle Ziele, fragt GitHub einmal ab und gibt
 genau eine Zeile aus:
 
