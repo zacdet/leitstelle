@@ -26,7 +26,7 @@ Auf die CI wartet der Trupp.
 ## Begriffe
 
 - **Alarm:** was der Mensch in diesem Chat genannt hat (Spec, Tickets, Idee). Nur das wird
-  gestartet. Andere Tickets mit `ready-for-agent` erscheinen im Lagebild als Hinweis.
+  gestartet; bei einem Thema mit mehreren Tickets ist es das Einsatz-Ticket dazu (Schritt 1). Andere Tickets mit `ready-for-agent` erscheinen im Lagebild als Hinweis.
 - **Frei:** ein alarmiertes Ticket mit `ready-for-agent`, dessen Blocker alle `Done` oder `Canceled`
   sind (in einem Repo mit Nachweis zählt ein Blocker schon, sobald sein PR gemergt ist), das nicht
   auf `In Progress`, `In Review` oder `Done` steht und zu dem keine Untersession läuft.
@@ -71,18 +71,26 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   dich“: „Browser verbinden, damit Abnahme und Nachweis selbst nachsehen können“, ohne Knopf; nennt
   die Repo-Doku für die App eine Adresse mit Anmeldung, dazu „und in <Adresse> anmelden“. Der Punkt
   braucht keine Antwort: Jeder Zug prüft erneut und nimmt ihn weg, sobald ein Browser verbunden ist.
-- **Thema mit mehreren Tickets** („<Thema>: ABC-1, ABC-2, …“): ein Einsatz für alle, wenn jedes
-  genannte Ticket `needs-triage` oder kein Triage-Label trägt und alle denselben Parent haben oder
-  keinen. Dann ein Ticket für den Einsatz anlegen, sofern es noch keins gibt, dessen Beschreibung
-  mit derselben Zeile „Fasst zusammen: …“ beginnt: Titel ist das Thema, die Beschreibung beginnt
-  mit „Fasst zusammen: ABC-1, ABC-2, …“ und trägt darunter den Wortlaut des Alarms, Parent ist der
-  gemeinsame Parent der genannten Tickets (falls sie einen haben), Label `needs-triage`, Assignee
-  und Projekt nach den Tracker-Regeln. Es ist das Einsatz-Ticket und gilt als alarmiert. Jedes
-  genannte Ticket bekommt den Kommentar „Zusammengefasst in <Einsatz-TICKET> (<Zeitpunkt>)“ und
-  gilt damit nicht selbst als alarmiert: Es bekommt keine eigene Session, bis die Erkundung es zum
-  Unterticket macht (`erkundung`, Schritt 7). Trifft eine Bedingung nicht zu, oder nennt der Alarm
-  mehrere Tickets ohne Thema: je Ticket ein Einsatz, im ersten Fall mit der Zeile „nicht
-  zusammengefasst: <Grund>“ im Lagebild.
+- **Thema mit mehreren Tickets** („<Thema>: ABC-1, ABC-2, …“): ein Einsatz für alle. Mehrere
+  Tickets ohne Thema bleiben je ein Einsatz.
+  - **Schon zusammengefasst:** zuerst die Kommentare der genannten Tickets lesen. Je Ticket zählt
+    der jüngste der Kommentare „Zusammengefasst in <TICKET> …“ und „Nicht mehr in <TICKET> …“. Ist
+    das bei einem „Zusammengefasst in <E> …“ und E nicht `Canceled`, gilt der Alarm E, und nichts
+    wird angelegt. Nennt der Alarm andere Tickets als die Zeile „Fasst zusammen:“ von E: einmal
+    zurückfragen.
+  - **Bedingung:** Jedes genannte Ticket trägt `needs-triage` oder kein Triage-Label, ist kein
+    Nacharbeits-Ticket, und zu keinem gibt es eine Session oder einen `Einsatzauftrag v<n>`. Dazu
+    haben alle denselben Parent oder alle keinen. Sonst: je Ticket ein Einsatz, mit der Zeile
+    „nicht zusammengefasst: <Grund>“ im Lagebild.
+  - **Anlegen:** ein Ticket für den Einsatz, sofern es noch keins gibt, dessen Beschreibung mit
+    derselben Zeile „Fasst zusammen: …“ beginnt: Titel ist das Thema, die Beschreibung beginnt mit
+    „Fasst zusammen: ABC-1, ABC-2, …“ und trägt darunter den Wortlaut des Alarms, Parent ist der
+    gemeinsame Parent der genannten Tickets (falls sie einen haben), Label `needs-triage`, Assignee
+    und Projekt nach den Tracker-Regeln. Es ist das Einsatz-Ticket und gilt als alarmiert. Danach
+    an jedes genannte Ticket der Kommentar „Zusammengefasst in <Einsatz-TICKET> (<Zeitpunkt>)“.
+  - **Wirkung:** Ein Ticket, dessen jüngster solcher Kommentar „Zusammengefasst in <E> …“ lautet,
+    gilt nicht selbst als alarmiert und bekommt keine eigene Session, bis es Unterticket von E ist
+    (`erkundung`, Schritt 7).
 - **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat, als Punkt
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
@@ -319,8 +327,8 @@ Welche Session ein alarmierter Einsatz bekommt:
 
 - **Ticket mit Untertickets** (eine Spec): keine eigene Session. Seine Untertickets sind die Einheiten.
   Das Sammel-Ticket einer Spec und die Tickets darunter (`erkundung/vorlagen.md`) gelten nicht von
-  selbst als alarmiert, nur wenn der Mensch sie nennt oder die Leitstelle sie zu seinem Alarm
-  anlegt (Schritt 1).
+  selbst als alarmiert, nur wenn der Mensch sie nennt. Ein Einsatz-Ticket darunter (Schritt 1) gilt
+  samt seinen Untertickets als alarmiert.
 - **Freies Ticket ohne Untertickets:** ein Trupp (`umsetzen`).
 - **Idee, Ticket mit `needs-triage` oder ohne Triage-Label:** eine Erkundung (`erkundung`), sofern
   noch keine dazu läuft. Einen kleinen Einsatz setzt sie selbst um (`erkundung` Schritt 8): Steht

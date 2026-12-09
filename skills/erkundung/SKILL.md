@@ -24,12 +24,13 @@ und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung a
 - **Antwort auf einen Einsatzauftrag** (Nachricht der Leitstelle oder der Mensch hier): Schritt 6.
 - **Antwort auf eine Triage-Frage:** Schritt 2.3 abschließen.
 - **Ergebnis der Vorprüfung** (Subagent aus Schritt 7.2): Schritt 7.2 abschließen.
-- **Ticket genannt:** Ticket, Kommentare und Labels lesen. Trägt es `needs-triage` oder kein
-  Triage-Label, weiter mit Schritt 2. Sonst Schritt 3.
 - **Ticket, dessen Beschreibung mit „Fasst zusammen:“ beginnt:** Es ist das Einsatz-Ticket für die
-  dort genannten Tickets. Auch diese samt Kommentaren und Labels lesen, dann Schritt 2 je genanntem
-  Ticket. Der Einsatz ist groß; die Aufteilung (Schritt 5) nennt die genannten Tickets mit ihrer
-  Kennung, und Schritt 7.3 macht sie zu den Untertickets.
+  dort genannten Tickets und durchläuft selbst keine Triage. Die genannten Tickets samt Kommentaren
+  und Labels lesen, dann Schritt 2 je genanntem Ticket. Der Einsatz ist groß; die Aufteilung
+  (Schritt 5) nennt die genannten Tickets mit ihrer Kennung, und Schritt 7.3 macht sie zu den
+  Untertickets.
+- **Anderes Ticket genannt:** Ticket, Kommentare und Labels lesen. Trägt es `needs-triage` oder kein
+  Triage-Label, weiter mit Schritt 2. Sonst Schritt 3.
 - **Idee genannt:** im Tracker nach Dubletten suchen. Gibt es ein passendes Ticket, dieses nehmen.
   Sonst ein Ticket anlegen: Titel aus der Idee, Beschreibung ist der Wortlaut der Idee, Label
   `needs-triage`, Assignee und Projekt nach den Tracker-Regeln. Es ist das **Einsatz-Ticket** und
@@ -52,9 +53,10 @@ Fertig, wenn es ein Einsatz-Ticket gibt und feststeht, ob Triage nötig ist.
      es zur Spec bzw. zum Umsetzungs-Ticket macht.
    - `needs-info`, `wontfix`, `ready-for-human`: Menschenfrage. Nach der Antwort Label und
      Kommentar setzen (Triage-Regeln des Repos), dann **Meldung** `FEUER AUS` und Ende. Bei einem
-     Einsatz-Ticket mit „Fasst zusammen:“ fällt nur dieses Ticket aus dem Einsatz (seinen Eintrag
-     in der Zeile „Fasst zusammen:“ streichen), und die Erkundung läuft mit den übrigen weiter.
-     Bleibt keins: das Einsatz-Ticket mit Kommentar auf `Canceled`, dann `FEUER AUS` und Ende.
+     Einsatz-Ticket mit „Fasst zusammen:“ fällt nur das triagierte Ticket aus dem Einsatz: seinen
+     Eintrag in der Zeile „Fasst zusammen:“ streichen und an ihm kommentieren „Nicht mehr in
+     <Einsatz-TICKET> (<Zeitpunkt>)“. Die Erkundung läuft mit den übrigen weiter. Bleibt keins: das
+     Einsatz-Ticket mit Kommentar auf `Canceled`, dann `FEUER AUS` und Ende.
 
 Fertig, wenn beide Prüfungen ein Ergebnis haben und der Zustand feststeht.
 
@@ -169,7 +171,8 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
 ## 7. Veröffentlichen (groß)
 
 1. Das Einsatz-Ticket wird zur Spec: ursprünglichen Wortlaut in einen Kommentar retten, die
-   Beschreibung nach der Vorlage in `vorlagen.md` ersetzen (mit Zielbild, beiden Klassen der
+   Beschreibung nach der Vorlage in `vorlagen.md` ersetzen; eine Zeile „Fasst zusammen: …“ bleibt
+   ihre erste Zeile (mit Zielbild, beiden Klassen der
    Abnahmekriterien, „Angenommen“ und allem, was die Repo-Regeln für eine Spec zusätzlich
    verlangen). Die Labels bleiben bis Punkt 4.
 2. Nur wenn die Repo-Regeln eine unabhängige Vorprüfung des Briefs verlangen: Vor dem Anlegen der
@@ -181,10 +184,11 @@ Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldu
    Fassung, zurück zu Schritt 5.
 3. Tickets als Untertickets der Spec anlegen, Blocker zuerst, Blocker als native Relation. Sieht
    die Spec Tickets aus der Umsetzung vor: das Sammel-Ticket dazu (`vorlagen.md`, Schnittregeln).
-   Die Tickets aus „Fasst zusammen:“ (Schritt 1) werden selbst Untertickets, statt neue anzulegen:
-   ursprünglichen Wortlaut in einen Kommentar retten, Beschreibung nach der Ticket-Vorlage, Parent
-   auf die Spec, dann `needs-triage` entfernen und `ready-for-agent` hinzufügen (Labels einzeln).
-   Weitere Tickets, die die Aufteilung braucht, kommen neu dazu.
+   Die Tickets aus „Fasst zusammen:“ (Schritt 1) werden selbst Untertickets, statt neue anzulegen.
+   Zuerst die Tickets anlegen, die die Aufteilung zusätzlich braucht. Dann je zusammengefasstem
+   Ticket in dieser Folge: ursprünglichen Wortlaut in einen Kommentar retten, Beschreibung nach der
+   Ticket-Vorlage, Blocker, `needs-triage` entfernen und `ready-for-agent` hinzufügen (Labels
+   einzeln), zuletzt Parent auf die Spec. Erst mit dem Parent kann die Leitstelle es starten.
 4. Erst wenn die Untertickets stehen, an der Spec `needs-triage` entfernen und `ready-for-agent`
    hinzufügen (Labels einzeln). Vorher sähe die Leitstelle sie als freies Ticket ohne Untertickets.
 5. Haben Glossar oder ADRs sich geändert: eigener Docs-Branch nach der Branch-Regel des Repos, PR
