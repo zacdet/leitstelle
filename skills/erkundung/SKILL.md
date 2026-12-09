@@ -76,11 +76,21 @@ Eine Seite in der Form aus **Nachrichten an den Menschen** (`gemeinsam.md`), kur
 dann in dieser Folge:
 
 1. **Menschenfragen,** nummeriert, je `❓ **<Nr> – <Titel>**` mit der Frage, darunter ➡️ die
-   Empfehlung, die `ja` annimmt: Sie ist Option a. Darunter je eine Zeile für jeden weiteren Weg,
-   der ernsthaft in Frage kommt: `b) …`, dann `c) …` und `d) …`, mindestens b, höchstens d. Der
-   Mensch wählt mit Nummer und Buchstabe (`2 b`) oder antwortet mit eigenem Text. Das Zielbild ist
-   immer die erste, außer der Alarm nennt das sichtbare Ergebnis schon. Als Frage trägt es seine
-   beiden Fassungen (Punkt 2) unter sich.
+   Empfehlung als Option a (`➡️ a) …`); `ja` nimmt sie an. Darunter je ein Listenpunkt für jeden
+   weiteren Weg, der ernsthaft in Frage kommt: `- b) …`, dann `- c) …` und `- d) …`, mindestens b,
+   höchstens d. Der Mensch wählt mit Nummer und Buchstabe (`2 b`) oder antwortet mit eigenem Text.
+   Das Zielbild ist immer die erste, außer der Alarm nennt das sichtbare Ergebnis schon. Als Frage
+   trägt es seine beiden Fassungen (Punkt 2) unter sich; a ist die eigene Fassung. Beispiel:
+
+   ```markdown
+   ❓ **2 – Reihenfolge:** Wie ist die Liste sortiert?
+   ➡️ a) nach Datum, neueste zuerst
+   - b) nach Name
+   - c) nach Größe
+
+   Jev: a 0.7 · b 0.2 · c 0.1
+   ```
+
    Gilt „Jev bei Menschenfragen“ in `lokal.md` (Abschnitt **Jev**) für dieses Repo: je Frage eine
    Zeile mit Jevs Zahlen darunter. Sie gilt bei „an“ für jedes Repo, bei „an für owner/repo, …“ nur
    für die genannten; vor dem ersten Aufruf das Repo mit `gh repo view --json nameWithOwner --jq

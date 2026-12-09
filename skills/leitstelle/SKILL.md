@@ -106,8 +106,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
   v<n> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei
-  nichts selbst. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als „<TICKET>: <Nr> <Buchstabe
-  der gewählten Option bzw. freier Text>, …“. Danach Kommentar am Einsatz-Ticket „Antwort weitergegeben
+  nichts selbst. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als „<TICKET>: <Nr> <gewählte
+  Option bzw. freier Text>, …“, bei einer Frage mit Buchstaben statt der Option ihr Buchstabe. Danach Kommentar am Einsatz-Ticket „Antwort weitergegeben
   (<Zeitpunkt>): <Einsatzauftrag v<n> | Frage vom <Zeitpunkt>>“; damit wartet die Frage nicht mehr
   (Schritt 2).
 - **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
