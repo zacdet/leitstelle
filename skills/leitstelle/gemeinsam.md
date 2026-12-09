@@ -125,8 +125,8 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   Session, die selbst fragt, reicht `ja` bzw. die Nummer. Als Wort steht nur, was der Empfänger
   annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein festes Wort verlangt
   (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`), steht dieses statt `ja`.
-- **Details** (Begründung, Gegenvariante, Belege, Signale) stehen unter der ➡️-Zeile ihres Punktes,
-  nie davor.
+- **Details** (Begründung, weitere Optionen, Belege, Signale) stehen unter der ➡️-Zeile ihres
+  Punktes, nie davor.
 - **Trenner:** zwischen zwei Punkten bzw. Fragen eine Zeile `---`, mit Leerzeile davor und danach
   (ohne Leerzeile davor wird die Zeile darüber eine Überschrift).
 - **Zeichen:** 🚨 vor `MAYDAY`, 🙋 vor `SPRECHWUNSCH`, als `🚨 **MAYDAY** <TICKET>: <was gebraucht
@@ -146,7 +146,8 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
     Beschreibung der Option, zu der sie gehören;
   - jede Frage steht für sich und nennt ihr Ticket und ihre Nummer („ABC-69, Frage 2: …?“);
   - die gewählten Optionen und freier Text gelten wie getippte Antworten zu den Nummern (in der
-    Leitstelle mit der Einschränkung aus `leitstelle`, Schritt 9).
+    Leitstelle mit der Einschränkung aus `leitstelle`, Schritt 9); trägt die Frage Buchstaben
+    (Einsatzauftrag), stehen die Optionen in deren Folge, und die gewählte gilt als ihr Buchstabe.
 
   Fragen ohne feste Optionen bleiben Text. Unter einer Leitstelle geht die Kurzfassung vor der
   Karte an sie (**Senden**). Nach der Antwort geht der Zug weiter wie nach einer getippten; schließt

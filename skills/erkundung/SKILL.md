@@ -76,9 +76,11 @@ Eine Seite in der Form aus **Nachrichten an den Menschen** (`gemeinsam.md`), kur
 dann in dieser Folge:
 
 1. **Menschenfragen,** nummeriert, je `❓ **<Nr> – <Titel>**` mit der Frage, darunter ➡️ die
-   Empfehlung, die `ja` annimmt, darunter die Gegenvariante. Das Zielbild ist immer die erste, außer
-   der Alarm nennt das sichtbare Ergebnis schon. Als Frage trägt es seine beiden Fassungen (Punkt 2)
-   unter sich.
+   Empfehlung, die `ja` annimmt: Sie ist Option a. Darunter je eine Zeile für jeden weiteren Weg,
+   der ernsthaft in Frage kommt: `b) …`, dann `c) …` und `d) …`, mindestens b, höchstens d. Der
+   Mensch wählt mit Nummer und Buchstabe (`2 b`) oder antwortet mit eigenem Text. Das Zielbild ist
+   immer die erste, außer der Alarm nennt das sichtbare Ergebnis schon. Als Frage trägt es seine
+   beiden Fassungen (Punkt 2) unter sich.
    Gilt „Jev bei Menschenfragen“ in `lokal.md` (Abschnitt **Jev**) für dieses Repo: je Frage eine
    Zeile mit Jevs Zahlen darunter. Sie gilt bei „an“ für jedes Repo, bei „an für owner/repo, …“ nur
    für die genannten; vor dem ersten Aufruf das Repo mit `gh repo view --json nameWithOwner --jq
@@ -89,17 +91,18 @@ dann in dieser Folge:
    ```bash
    bash ~/.claude/leitstelle/skills/leitstelle/jev.sh frage choice <<'EOF'
    Frage: <Frage in einer Zeile>
-   Option empfehlung: <Empfehlung>
-   Option gegenvariante: <Gegenvariante>
+   Option a: <Empfehlung>
+   Option b: <Option b>
    ---
    <Zustand>
    EOF
    ```
 
-   Zeile: „Jev: Empfehlung <p> · Gegenvariante <q>“ (aus `probabilities`) bzw. „Jev: nicht
-   erreicht“ (Ausgang 4 oder 8) / „Jev: nicht gesendet (<Grund>)“ (Ausgang 2 oder 3). Die Zeilen
-   `Frage:`, `Option`, `---` und `EOF` beginnen in der ersten Spalte. Jev ändert weder Frage noch Empfehlung
-   (`gemeinsam.md`, **Umgebung und Jev**).
+   Je weitere Option eine Zeile `Option c: …` bzw. `Option d: …`. Zeile: „Jev: a <p> · b <q>“, je
+   Option der Frage ein Wert (aus `probabilities`), bzw. „Jev: nicht erreicht“ (Ausgang 4 oder 8) /
+   „Jev: nicht gesendet (<Grund>)“ (Ausgang 2 oder 3). Die Zeilen `Frage:`, `Option`, `---` und
+   `EOF` beginnen in der ersten Spalte. Jev ändert weder Frage noch Empfehlung (`gemeinsam.md`,
+   **Umgebung und Jev**).
 2. **Zielbild,** sofern keine Frage es trägt: der Text des Alarms bzw. Tickets wörtlich, daneben die
    eigene Fassung als sichtbares Ergebnis aus Sicht des Nutzers. Was darüber hinausgeht, ist als
    **Umfangserweiterung** markiert.
@@ -129,7 +132,8 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
 
 1. Die Antwort als Kommentar ans Einsatz-Ticket: „Antwort auf Einsatzauftrag v<n> (<Zeitpunkt>):
    <Wortlaut>“.
-2. „ja“ nimmt jede Empfehlung an. Abweichende Antworten übernehmen. Ändern sie Zielbild,
+2. „ja“ nimmt jede Empfehlung an, ein Buchstabe zu einer Nummer (`2 b`) wählt diese Option.
+   Abweichende Antworten übernehmen. Ändern sie Zielbild,
    Abnahmekriterien oder Aufteilung, oder werfen sie neue Menschenfragen auf: Fassung `v<n+1>`,
    zurück zu Schritt 5.
 

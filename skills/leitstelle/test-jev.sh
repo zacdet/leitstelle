@@ -125,6 +125,10 @@ fall "choice sauber" 0 "" "$tmp/e" frage choice
 json "choice: zwei Kriterien, Zustand ab der ersten Trennzeile" '.questions.antwort.type == "choice"
   and .questions.antwort.criteria == {"datum": "nach Datum", "name": "nach Name, dann Datum"}
   and .state == "Zustand\n--- \nauch das gehört zum Zustand\n"'
+eingabe "$tmp/e" 'Frage: Welche Reihenfolge?\nOption a: nach Datum\nOption b: nach Name\nOption c: nach Größe\nOption d: unsortiert\n---\nZustand\n'
+fall "choice mit vier Optionen a bis d" 0 "" "$tmp/e" frage choice
+json "choice: vier Kriterien unter ihren Buchstaben" '.questions.antwort.criteria
+  == {"a": "nach Datum", "b": "nach Name", "c": "nach Größe", "d": "unsortiert"}'
 printf 'TYPESAFE_API_KEY=test-geheim-123\n' >"$schluessel"
 fall "Trockenlauf mit Schlüsseldatei" 0 "" "$sauber" frage noul
 if grep -qF test-geheim-123 "$tmp/aus" "$tmp/err"; then
