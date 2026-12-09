@@ -6,8 +6,10 @@
 - **Einsatz:** ein Vorhaben: eine Spec, einzelne Tickets oder eine Idee.
 - **Alarm:** Der Mensch nennt einen Einsatz im Chat der Leitstelle.
 - **Erkundung:** die Session, die einen Einsatz plant: Triage, Einsatzauftrag, Spec und Tickets.
-- **Einsatz-Ticket:** das Ticket, das der Mensch alarmiert hat (bei einer Spec: die Spec), oder das
-  die Erkundung zu seiner Idee angelegt hat. Es trägt Einsatzauftrag und Abnahme.
+- **Einsatz-Ticket:** das Ticket, das der Mensch alarmiert hat (bei einer Spec: die Spec), das die
+  Erkundung zu seiner Idee angelegt hat, oder das die Leitstelle für ein Thema mit mehreren Tickets
+  angelegt hat (`leitstelle`, Schritt 1); die so zusammengefassten Tickets sind selbst keine
+  Einsatz-Tickets. Es trägt Einsatzauftrag und Abnahme.
 - **Nacharbeits-Ticket:** entsteht aus einer Abnahme; seine Beschreibung beginnt mit „Nacharbeit zu
   <TICKET>“. Es trägt seinen eigenen Einsatzauftrag, hat aber keine eigene Abnahme: Es zählt zur
   Abnahme des genannten Einsatz-Tickets. Tickets einer Nachbesprechung haben keine Abnahme.

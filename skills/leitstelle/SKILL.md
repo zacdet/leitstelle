@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -71,6 +71,18 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   dich“: „Browser verbinden, damit Abnahme und Nachweis selbst nachsehen können“, ohne Knopf; nennt
   die Repo-Doku für die App eine Adresse mit Anmeldung, dazu „und in <Adresse> anmelden“. Der Punkt
   braucht keine Antwort: Jeder Zug prüft erneut und nimmt ihn weg, sobald ein Browser verbunden ist.
+- **Thema mit mehreren Tickets** („<Thema>: ABC-1, ABC-2, …“): ein Einsatz für alle, wenn jedes
+  genannte Ticket `needs-triage` oder kein Triage-Label trägt und alle denselben Parent haben oder
+  keinen. Dann ein Ticket für den Einsatz anlegen, sofern es noch keins gibt, dessen Beschreibung
+  mit derselben Zeile „Fasst zusammen: …“ beginnt: Titel ist das Thema, die Beschreibung beginnt
+  mit „Fasst zusammen: ABC-1, ABC-2, …“ und trägt darunter den Wortlaut des Alarms, Parent ist der
+  gemeinsame Parent der genannten Tickets (falls sie einen haben), Label `needs-triage`, Assignee
+  und Projekt nach den Tracker-Regeln. Es ist das Einsatz-Ticket und gilt als alarmiert. Jedes
+  genannte Ticket bekommt den Kommentar „Zusammengefasst in <Einsatz-TICKET> (<Zeitpunkt>)“ und
+  gilt damit nicht selbst als alarmiert: Es bekommt keine eigene Session, bis die Erkundung es zum
+  Unterticket macht (`erkundung`, Schritt 7). Trifft eine Bedingung nicht zu, oder nennt der Alarm
+  mehrere Tickets ohne Thema: je Ticket ein Einsatz, im ersten Fall mit der Zeile „nicht
+  zusammengefasst: <Grund>“ im Lagebild.
 - **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat, als Punkt
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
@@ -306,8 +318,9 @@ an den Trupp: Kommentar am Ticket „Nacharbeit vor dem Merge (<Zeitpunkt>): Rev
 Welche Session ein alarmierter Einsatz bekommt:
 
 - **Ticket mit Untertickets** (eine Spec): keine eigene Session. Seine Untertickets sind die Einheiten.
-  Das Sammel-Ticket einer Spec und die Tickets darunter (`erkundung/vorlagen.md`) gelten nicht als
-  alarmiert.
+  Das Sammel-Ticket einer Spec und die Tickets darunter (`erkundung/vorlagen.md`) gelten nicht von
+  selbst als alarmiert, nur wenn der Mensch sie nennt oder die Leitstelle sie zu seinem Alarm
+  anlegt (Schritt 1).
 - **Freies Ticket ohne Untertickets:** ein Trupp (`umsetzen`).
 - **Idee, Ticket mit `needs-triage` oder ohne Triage-Label:** eine Erkundung (`erkundung`), sofern
   noch keine dazu läuft. Einen kleinen Einsatz setzt sie selbst um (`erkundung` Schritt 8): Steht
