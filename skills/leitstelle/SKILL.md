@@ -54,7 +54,8 @@ Auf die CI wartet der Trupp.
   geprüft am Kopf <sha> (<Konto>) …“ am PR ist, dessen Autor das Konto der Sessions ist (Schritt
   2); Kommentare anderer zählen nicht. Sonst ist sie **veraltet**. Seite und Antworten:
   `abnahme.md`, Abschnitt **Übergabe**.
-- **Nachweis:** die Live-Prüfung nach Merge und Deploy durch den Trupp (`umsetzen nachweis`). Wo
+- **Nachweis:** der Beleg des Deploys nach dem Merge durch den Trupp (`umsetzen nachweis`), dazu
+  die Live-Prüfung, wo die Repo-Regeln sie verlangen. Wo
   er gilt, regelt Schritt 2; dort setzt die Leitstelle `Done` erst nach dem Nachweis (Schritt 4).
 
 ## Jeder Zug
@@ -218,10 +219,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
     `docs/agents/issue-tracker.md` oder ein Abschluss-Dokument, auf das sie verweisen), gilt
     Nachweis für jeden PR des Repos, mit der Live-Prüfung, die sie verlangen. Ohne solche Regel
     gilt er für einen PR, dessen Pfade einen Deploy auslösen (Punkt oben), sofern der Deploy-Stand
-    des Repos prüfbar ist: Der Deploy läuft als GitHub-Workflow (Punkt oben), das Repo hat
-    GitHub-Deployments (`gh api "repos/{owner}/{repo}/deployments?per_page=1"` ist nicht leer),
-    oder die Repo-Doku nennt einen Deploy-Status oder einen Versions- oder Commit-Endpunkt der App
-    (`gemeinsam.md`, **Deploy-Stand**). Dieser Nachweis belegt nur den Deploy; ansehen bleibt
+    des Repos prüfbar ist: Der Deploy läuft als GitHub-Workflow (Punkt oben), oder die
+    Repo-Doku nennt ein GitHub-Deployment, einen Deploy-Status oder einen Versions- oder
+    Commit-Endpunkt der App (`gemeinsam.md`, **Deploy-Stand**). Dieser Nachweis belegt nur den Deploy; ansehen bleibt
     Sache der Abnahme. Deployt ein Repo ohne Abschluss-Regel und ohne solches Signal, gilt dort
     kein Nachweis.
   - **Rechte:** `gh api repos/{owner}/{repo} --jq .permissions`. Sind darin `push`, `maintain` und
@@ -277,8 +277,7 @@ angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“,
 
 - keiner (oder `nachweis <TICKET>` vom Menschen): „Nachweis angefordert (<Zeitpunkt>): #<n> gemergt
   als <Merge-SHA>, <PR-Link>“ kommentieren und per `SendMessage` an den Trupp des Tickets: „Rufe
-  `umsetzen nachweis <TICKET>` auf.“, dazu, wenn Schritt 2 den Deploy in einem Workflow fand, den
-  die Repo-Regeln nicht nennen: „Deploy laut Workflows: <Datei> [--job <regex>]“. Läuft keine Session des Tickets mehr: Trupp nach `auftrag.md`
+  `umsetzen nachweis <TICKET>` auf.“ Läuft keine Session des Tickets mehr: Trupp nach `auftrag.md`
   mit `nachweis <TICKET>` starten (Schritt 6).
 - „angefordert“: Der Nachweis läuft.
 - „erbracht“: `Done`.
@@ -419,9 +418,10 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     `nachweis <TICKET>`.
   - „Nachweis offen …“: Link zum Kommentar. Bei „Deploy-Stand nicht prüfbar“ ➡️ selbst live
     nachsehen, dann `nachweis <TICKET> gesehen`, oder `nachweis <TICKET>` für einen neuen Versuch;
-    bei „Deploy läuft“ ➡️ `nachweis <TICKET>`; bei „nicht selbst prüfbar“ ➡️ den
-    genannten Grund beheben (im Browser anmelden, Browser verbinden), dann `nachweis <TICKET>`
-    (der Trupp prüft selbst), oder selbst nachsehen und `nachweis <TICKET> gesehen`.
+    bei „Deploy läuft“ ➡️ `nachweis <TICKET>`; bei „nicht selbst prüfbar“ mit
+    fehlender Anmeldung oder fehlendem Browser ➡️ das beheben, dann `nachweis <TICKET>` (der Trupp
+    prüft selbst), oder selbst nachsehen und `nachweis <TICKET> gesehen`; bei „braucht
+    Schreibaktion“ ➡️ selbst nachsehen, dann `nachweis <TICKET> gesehen`.
   - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;

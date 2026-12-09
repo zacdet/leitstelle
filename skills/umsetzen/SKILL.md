@@ -202,10 +202,10 @@ Abschluss**) ihn verlangt. Der Nachweis liest nur.
 1. Merge-Commit und Zeit: `gh pr view <n> --json mergeCommit,mergedAt`; dazu `<owner/repo>` aus
    `gh repo view --json nameWithOwner`.
 2. Den Deploy-Stand belegen und abwarten nach `gemeinsam.md`, **Deploy-Stand** (Skript und Endpunkt,
-   „Wer wartet“: Nachweis); nennt der Auftrag „Deploy laut Workflows: …“, gehen diese Angaben an
-   das Skript. Rot: weiter mit 4 als „gescheitert“, mit Link und Fehlerzeile.
+   „Wer wartet“: Nachweis). Rot: weiter mit 4 als „gescheitert“, mit Link und Fehlerzeile.
 3. Nur wenn die Abschluss-Regeln des Repos eine Live-Prüfung verlangen (sonst genügt der Beleg aus
-   2, und die Kriterien „erst nach dem Deploy prüfbar“ sieht die Abnahme an): so prüfen, wie sie es
+   2, und die Kriterien „erst nach dem Deploy prüfbar“ sieht die Abnahme an; fehlt der Beleg nach
+   dem Warten, weiter mit 4 als „offen: Deploy-Stand nicht prüfbar“, ohne Sichtprüfung): so prüfen, wie sie es
    verlangen, nur lesend: API-GETs, Logs, lesende MCP-Abfragen, der Browser nach **Umgebung und
    Jev** (`gemeinsam.md`). Kann der Trupp einen Schritt nicht selbst prüfen (im Browser fehlt die
    Anmeldung, kein Browser verbunden, eine Schreibaktion wäre nötig): nicht warten und nicht
