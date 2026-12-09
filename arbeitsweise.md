@@ -79,7 +79,9 @@ Kennung kleingeschrieben.
 - Fertig ist ein Ticket, wenn die Prüfungen mit Ausgabe im PR stehen, der PR gemergt ist, das Ticket auf
   `Done` steht (mit Abschluss-Kommentar und PR-Link) und der Branch remote und lokal gelöscht ist.
   Verlangt das Repo mehr (z. B. Deploy und Live-Prüfung vor `Done`), gilt das Repo; diesen Nachweis
-  macht `umsetzen nachweis <TICKET>`.
+  macht `umsetzen nachweis <TICKET>`. Er kommt auch ohne solche Regel vor `Done`, wenn der Merge
+  des PRs deployt und der Deploy-Stand prüfbar ist (GitHub-Signal oder Versions-Endpunkt laut
+  Repo-Doku).
 - Nach dem letzten Ticket eines Einsatzes: bei einer Spec das Spec-Ticket ebenso schließen, dann die
   Abnahme (`~/.claude/leitstelle/skills/leitstelle/abnahme.md`), bei einer Spec danach die
   Nachbesprechung.

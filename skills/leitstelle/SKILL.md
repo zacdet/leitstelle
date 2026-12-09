@@ -28,7 +28,7 @@ Auf die CI wartet der Trupp.
 - **Alarm:** was der Mensch in diesem Chat genannt hat (Spec, Tickets, Idee). Nur das wird
   gestartet; bei einem Thema mit mehreren Tickets ist es das Einsatz-Ticket dazu (Schritt 1). Andere Tickets mit `ready-for-agent` erscheinen im Lagebild als Hinweis.
 - **Frei:** ein alarmiertes Ticket mit `ready-for-agent`, dessen Blocker alle `Done` oder `Canceled`
-  sind (in einem Repo mit Nachweis zählt ein Blocker schon, sobald sein PR gemergt ist), das nicht
+  sind (wo Nachweis gilt, zählt ein Blocker schon, sobald sein PR gemergt ist), das nicht
   auf `In Progress`, `In Review` oder `Done` steht und zu dem keine Untersession läuft.
 - **Bereitstellung:** freie Tickets, die auf Platz, Last oder Verbrauch warten.
 - **Wahrheit:** der Tracker (Status, Blocker, Assignee), dazu `gh` für PRs und `list_sessions` für
@@ -54,9 +54,8 @@ Auf die CI wartet der Trupp.
   geprüft am Kopf <sha> (<Konto>) …“ am PR ist, dessen Autor das Konto der Sessions ist (Schritt
   2); Kommentare anderer zählen nicht. Sonst ist sie **veraltet**. Seite und Antworten:
   `abnahme.md`, Abschnitt **Übergabe**.
-- **Nachweis:** die Live-Prüfung nach Merge und Deploy durch den Trupp (`umsetzen nachweis`). Sie
-  gilt in Repos, deren Regeln `Done` an Deploy und Live-Prüfung binden (Schritt 2); dort setzt die
-  Leitstelle `Done` erst nach dem Nachweis (Schritt 4).
+- **Nachweis:** die Live-Prüfung nach Merge und Deploy durch den Trupp (`umsetzen nachweis`). Wo
+  er gilt, regelt Schritt 2; dort setzt die Leitstelle `Done` erst nach dem Nachweis (Schritt 4).
 
 ## Jeder Zug
 
@@ -157,7 +156,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`nachweis <TICKET>`:** fordert den Nachweis neu an (Schritt 4), etwa nach „Nachweis
   gescheitert …“ und einer Behebung.
 - **`nachweis <TICKET> gesehen`:** nur, wenn der jüngste Nachweis-Kommentar (Schritt 4) „Nachweis
-  offen …: Deploy-Stand nicht prüfbar …“ ist: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
+  offen …: Deploy-Stand nicht prüfbar …“ oder „Nachweis offen …: braucht Anmeldung …“ ist: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
   (<Wortlaut>)“, weiter mit Schritt 4. Sonst Antwort „kein Nachweis offen“.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
 - **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an, setzt es ihn für die ganze
@@ -192,7 +191,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Einsatz-Ticket mit „Abgenommen …“, bei einer Spec zudem mit erledigter Nachbesprechung, zu dem
   noch eine Session dieses Einsatzes nicht archiviert ist. In einem Repo mit Übergabe:
   je Einsatz, ob die Übergabe fällig ist (`abnahme.md`, **Übergabe**), und je offenem PR mit
-  Übergabe, ob sie veraltet ist. In einem Repo mit Nachweis: je gemergtem PR, ob am Ticket
+  Übergabe, ob sie veraltet ist. Wo Nachweis gilt: je gemergtem PR, ob am Ticket
   „Nachweis angefordert …“ und „Nachweis erbracht …“ stehen.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
   `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
@@ -217,7 +216,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
     (Workflows mit Auslöser `push: tags`, Release-Doku in den Repo-Regeln).
   - **Nachweis:** Binden die Repo-Regeln `Done` an Deploy und Live-Prüfung (etwa
     `docs/agents/issue-tracker.md` oder ein Abschluss-Dokument, auf das sie verweisen), gilt
-    Nachweis für das Repo.
+    Nachweis für jeden PR des Repos. Sonst gilt er für einen PR, dessen Pfade einen Deploy
+    auslösen (Punkt oben), sofern der Deploy-Stand des Repos prüfbar ist: Der Deploy läuft als
+    GitHub-Workflow, -Deployment oder Commit-Status, oder die Repo-Regeln nennen einen Versions-
+    oder Commit-Endpunkt der App (`gemeinsam.md`, **Deploy-Stand**). Deployt ein Repo ohne solches
+    Signal, gilt dort kein Nachweis.
   - **Rechte:** `gh api repos/{owner}/{repo} --jq .permissions`. Sind darin `push`, `maintain` und
     `admin` alle `false`, kann keine Untersession ihren Branch pushen: Die Leitstelle startet in
     diesem Repo nichts und schreibt einmal unter „Wartet auf dich“: „<owner/repo>: Konto <Konto> hat
@@ -266,7 +269,7 @@ steht nur unter „Fertig“; die Spec schließt die Regel zum letzten Untertick
 Ticket eines gemergten PRs noch eine Vorschau (`umsetzen`, **Vorschau**): per `SendMessage` an
 seinen Trupp „Rufe `umsetzen vorschau aus <TICKET>` auf.“
 
-Gilt im Repo **Nachweis**, wartet `Done` darauf. Es zählt der jüngste der Kommentare „Nachweis
+Gilt für den PR **Nachweis** (Schritt 2), wartet `Done` darauf. Es zählt der jüngste der Kommentare „Nachweis
 angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“, „Nachweis offen …“ am Ticket:
 
 - keiner (oder `nachweis <TICKET>` vom Menschen): „Nachweis angefordert (<Zeitpunkt>): #<n> gemergt
@@ -412,7 +415,9 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     `nachweis <TICKET>`.
   - „Nachweis offen …“: Link zum Kommentar. Bei „Deploy-Stand nicht prüfbar“ ➡️ selbst live
     nachsehen, dann `nachweis <TICKET> gesehen`, oder `nachweis <TICKET>` für einen neuen Versuch;
-    bei „Deploy läuft“ ➡️ `nachweis <TICKET>`.
+    bei „Deploy läuft“ ➡️ `nachweis <TICKET>`; bei „braucht Anmeldung“ ➡️ im Browser unter der
+    genannten Adresse anmelden, dann `nachweis <TICKET>` (der Trupp prüft selbst), oder selbst
+    nachsehen und `nachweis <TICKET> gesehen`.
   - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;

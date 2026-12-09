@@ -195,22 +195,25 @@ Port wieder frei zeigt. **Meldung** `FEUER AUS` „Vorschau beendet“.
 
 ## Nachweis
 
-Auslöser: die Leitstelle schickt nach dem Merge `nachweis <TICKET>`, weil die Repo-Regeln `Done` an
-Deploy und Live-Prüfung binden. Der Nachweis liest nur.
+Auslöser: die Leitstelle schickt nach dem Merge `nachweis <TICKET>`, weil für den PR Nachweis gilt
+(`leitstelle`, Schritt 2). Der Nachweis liest nur.
 
 1. Merge-Commit und Zeit: `gh pr view <n> --json mergeCommit,mergedAt`; dazu `<owner/repo>` aus
    `gh repo view --json nameWithOwner`.
 2. Den Deploy-Stand belegen und abwarten nach `gemeinsam.md`, **Deploy-Stand** (Skript und Endpunkt,
    „Wer wartet“: Nachweis). Rot: weiter mit 4 als „gescheitert“, mit Link und Fehlerzeile.
-3. Live prüfen, wie die Abschluss-Regeln des Repos es verlangen, nur lesend: API-GETs, Logs,
-   lesende MCP-Abfragen, der Browser nach **Umgebung und Jev** (`gemeinsam.md`). Braucht ein
-   Schritt eine Anmeldung oder eine Schreibaktion: **Meldung** `SPRECHWUNSCH` mit diesem Schritt.
-   Der Dev-Deploy reicht, außer die Repo-Regeln verlangen ausdrücklich Produktion.
+3. Live prüfen, wie die Abschluss-Regeln des Repos es verlangen, sonst die Kriterien „erst nach dem
+   Deploy prüfbar“ des Tickets aus dem Einsatzauftrag (gibt es keine, genügt der Beleg aus 2), nur
+   lesend: API-GETs, Logs, lesende MCP-Abfragen, der Browser nach **Umgebung und Jev**
+   (`gemeinsam.md`). Fehlt im Browser die Anmeldung: nicht warten, weiter mit 4 als „offen“, mit
+   Adresse und Schritt. Braucht ein Schritt eine Schreibaktion: **Meldung** `SPRECHWUNSCH` mit
+   diesem Schritt. Der Dev-Deploy reicht, außer die Repo-Regeln verlangen ausdrücklich Produktion.
 4. Ergebnis als Kommentar am Ticket, mit der tatsächlichen Ausgabe: „Nachweis erbracht
    (<Zeitpunkt>): Deploy <Beleg>; <Prüfung>: <Ausgabe>“, „Nachweis gescheitert (<Zeitpunkt>): …“
    oder, wenn die Änderung bei unbekanntem Deploy-Stand nicht zu sehen war bzw. der Deploy nach dem
    Warten noch läuft, „Nachweis offen (<Zeitpunkt>): Deploy-Stand nicht prüfbar, Änderung nicht
-   gesehen; <Ausgabe>“ bzw. „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <mergedAt>“.
+   gesehen; <Ausgabe>“ bzw. „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <mergedAt>“ bzw.
+   „Nachweis offen (<Zeitpunkt>): braucht Anmeldung in <Adresse>; offen: <Schritt>“.
 
 Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
 `MAYDAY`; offen: `FEUER AUS` „Nachweis offen“). `Done` setzt die Leitstelle; ohne Leitstelle setzt

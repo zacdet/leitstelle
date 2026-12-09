@@ -40,8 +40,10 @@ to you have the same form; only questions you answer by number carry a number (j
 - `stopp` in a repo whose rules tie pushes to your stop word: the Trupps stop pushing and tagging.
   `weiter frei` allows pushes and tags again.
 - When the Leitstelle shows a card for a start: click it. The app allows starts only on your word.
-- If a repo's rules tie `Done` to deploy and a live check, the Trupp checks read-only after the merge
-  (Nachweis); `Done` comes after that. If it needs a login for that, it asks you. If the check
+- If a repo's rules tie `Done` to deploy and a live check, or a merge deploys and the deploy state
+  can be checked, the Trupp checks read-only after the merge (Nachweis); `Done` comes after that.
+  If the browser lacks the login, it says "Nachweis offen: braucht Anmeldung": log in there, then
+  type `nachweis <TICKET>`, and it checks itself. If the check
   failed, `nachweis <TICKET>` requests it again after the fix. If it says "Nachweis offen" (deploy
   not checkable): look at it live yourself, then type `nachweis <TICKET> gesehen`.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or

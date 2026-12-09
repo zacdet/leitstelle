@@ -39,8 +39,10 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
 - `stopp` in einem Repo, dessen Regeln Pushes an dein Stopp-Wort binden: Die Trupps pushen und
   taggen nicht mehr. `weiter frei` gibt Push und Tag wieder frei.
 - Zeigt die Leitstelle eine Karte für einen Start: anklicken. Die App lässt Starts nur auf dein Wort zu.
-- Binden die Regeln eines Repos `Done` an Deploy und Live-Prüfung, prüft der Trupp nach dem Merge
-  nur lesend nach (Nachweis); `Done` kommt danach. Braucht er dafür eine Anmeldung, fragt er dich.
+- Binden die Regeln eines Repos `Done` an Deploy und Live-Prüfung, oder deployt ein Merge mit
+  prüfbarem Deploy-Stand, prüft der Trupp nach dem Merge nur lesend nach (Nachweis); `Done` kommt
+  danach. Fehlt ihm im Browser die Anmeldung, steht „Nachweis offen: braucht Anmeldung“: dort
+  anmelden, dann `nachweis <TICKET>`, und er prüft selbst.
   Ist der Nachweis gescheitert, fordert `nachweis <TICKET>` ihn nach der Behebung neu an. Steht
   „Nachweis offen“ (Deploy nicht prüfbar): selbst live nachsehen, dann `nachweis <TICKET> gesehen`.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
