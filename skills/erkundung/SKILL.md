@@ -79,19 +79,20 @@ dann in dieser Folge:
    Empfehlung als Option a (`➡️ a) …`); `ja` nimmt sie an. Darunter je ein Listenpunkt für jeden
    weiteren Weg, der ernsthaft in Frage kommt: `- b) …`, dann `- c) …` und `- d) …`, mindestens b,
    höchstens d. Der Mensch wählt mit Nummer und Buchstabe (`2 b`) oder antwortet mit eigenem Text.
-   Optionen, die sich zusammen umsetzen lassen, tragen am Ende „(kombinierbar)“, mindestens zwei
-   je Frage oder keine; der Mensch verbindet sie mit `+` (`2 a+b`). Empfiehlt die Erkundung selbst
-   eine Kombination, steht diese ausgeschrieben als Option a.
+   Optionen, die sich in jeder Auswahl zusammen umsetzen lassen, tragen am Ende „(kombinierbar)“
+   (`- b) E-Mail (kombinierbar)`), mindestens zwei je Frage oder keine; der Mensch verbindet sie
+   mit `+` (`2 a+b`). Empfiehlt die Erkundung selbst eine Kombination, steht sie ausgeschrieben als
+   Option a, und keine Option dieser Frage trägt die Kennzeichnung.
    Das Zielbild ist immer die erste, außer der Alarm nennt das sichtbare Ergebnis schon. Als Frage
    trägt es seine beiden Fassungen (Punkt 2) unter sich; a ist die eigene Fassung. Beispiel:
 
    ```markdown
-   ❓ **2 – Benachrichtigung:** Wie erfährt der Nutzer vom Ergebnis?
-   ➡️ a) Hinweis in der App (kombinierbar)
-   - b) E-Mail (kombinierbar)
-   - c) gar nicht, er sieht es in der Liste
+   ❓ **2 – Reihenfolge:** Wie ist die Liste sortiert?
+   ➡️ a) nach Datum, neueste zuerst
+   - b) nach Name
+   - c) nach Größe
 
-   Jev: a 0.6 · b 0.3 · c 0.1 (einzeln bewertet)
+   Jev: a 0.7 · b 0.2 · c 0.1
    ```
 
    Gilt „Jev bei Menschenfragen“ in `lokal.md` (Abschnitt **Jev**) für dieses Repo: je Frage eine
@@ -148,8 +149,9 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
 1. Die Antwort als Kommentar ans Einsatz-Ticket: „Antwort auf Einsatzauftrag v<n> (<Zeitpunkt>):
    <Wortlaut>“.
 2. „ja“ nimmt jede Empfehlung an, ein Buchstabe zu einer Nummer (`2 b`) wählt diese Option,
-   `2 a+b` beide, sofern beide „(kombinierbar)“ tragen. Verbindet die Antwort Optionen ohne diese
-   Kennzeichnung, ist das eine neue Menschenfrage: nicht raten, was gemeint ist.
+   `2 a+b` alle genannten, sofern jede „(kombinierbar)“ trägt. Verbindet die Antwort Optionen
+   ohne diese Kennzeichnung und sagt nicht, wie sie zusammen gemeint sind, ist das eine neue
+   Menschenfrage: nicht raten.
    Abweichende Antworten übernehmen. Ändern sie Zielbild,
    Abnahmekriterien oder Aufteilung, oder werfen sie neue Menschenfragen auf: Fassung `v<n+1>`,
    zurück zu Schritt 5.
