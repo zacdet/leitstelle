@@ -73,11 +73,12 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   braucht keine Antwort: Jeder Zug prüft erneut und nimmt ihn weg, sobald ein Browser verbunden ist.
 - **Thema mit mehreren Tickets** („<Thema>: ABC-1, ABC-2, …“): ein Einsatz für alle. Mehrere
   Tickets ohne Thema bleiben je ein Einsatz.
-  - **Schon zusammengefasst:** zuerst die Kommentare der genannten Tickets lesen. Je Ticket zählt
-    der jüngste der Kommentare „Zusammengefasst in <TICKET> …“ und „Nicht mehr in <TICKET> …“. Ist
-    das bei einem „Zusammengefasst in <E> …“ und E nicht `Canceled`, gilt der Alarm E, und nichts
-    wird angelegt. Nennt der Alarm andere Tickets als die Zeile „Fasst zusammen:“ von E: einmal
-    zurückfragen.
+  - **Schon zusammengefasst** (gilt für jeden Alarm, der Tickets nennt, auch ohne Thema): zuerst
+    die Kommentare der genannten Tickets lesen. Je Ticket zählt der jüngste der Kommentare
+    „Zusammengefasst in <TICKET> …“ und „Nicht mehr in <TICKET> …“. Ist das bei einem
+    „Zusammengefasst in <E> …“ und E nicht `Canceled`, gilt der Alarm für dieses Ticket E, und
+    nichts wird angelegt. Ein genanntes Ticket, das nicht zu E gehört, wird ein eigener Einsatz,
+    mit der Zeile „<TICKET> nicht in <E> aufgenommen: <E> läuft schon“ im Lagebild.
   - **Bedingung:** Jedes genannte Ticket trägt `needs-triage` oder kein Triage-Label, ist kein
     Nacharbeits-Ticket, und zu keinem gibt es eine Session oder einen `Einsatzauftrag v<n>`. Dazu
     haben alle denselben Parent oder alle keinen. Sonst: je Ticket ein Einsatz, mit der Zeile
@@ -89,8 +90,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
     und Projekt nach den Tracker-Regeln. Es ist das Einsatz-Ticket und gilt als alarmiert. Danach
     an jedes genannte Ticket der Kommentar „Zusammengefasst in <Einsatz-TICKET> (<Zeitpunkt>)“.
   - **Wirkung:** Ein Ticket, dessen jüngster solcher Kommentar „Zusammengefasst in <E> …“ lautet,
-    gilt nicht selbst als alarmiert und bekommt keine eigene Session, bis es Unterticket von E ist
-    (`erkundung`, Schritt 7).
+    gilt, solange E nicht `Canceled` ist, nicht selbst als alarmiert und bekommt keine eigene
+    Session, bis es Unterticket von E ist (`erkundung`, Schritt 7).
 - **`SPRECHWUNSCH` einer Erkundung:** Jede Frage einer Erkundung gehört in diesen Chat, als Punkt
   unter „Wartet auf dich“ (Form: `gemeinsam.md`, **Nachrichten an den Menschen**). Beim
   Einsatzauftrag den jüngsten Kommentar `Einsatzauftrag v<n>` am Einsatz-Ticket lesen; der Punkt
