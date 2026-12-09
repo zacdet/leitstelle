@@ -79,16 +79,19 @@ dann in dieser Folge:
    Empfehlung als Option a (`➡️ a) …`); `ja` nimmt sie an. Darunter je ein Listenpunkt für jeden
    weiteren Weg, der ernsthaft in Frage kommt: `- b) …`, dann `- c) …` und `- d) …`, mindestens b,
    höchstens d. Der Mensch wählt mit Nummer und Buchstabe (`2 b`) oder antwortet mit eigenem Text.
+   Optionen, die sich zusammen umsetzen lassen, tragen am Ende „(kombinierbar)“, mindestens zwei
+   je Frage oder keine; der Mensch verbindet sie mit `+` (`2 a+b`). Empfiehlt die Erkundung selbst
+   eine Kombination, steht diese ausgeschrieben als Option a.
    Das Zielbild ist immer die erste, außer der Alarm nennt das sichtbare Ergebnis schon. Als Frage
    trägt es seine beiden Fassungen (Punkt 2) unter sich; a ist die eigene Fassung. Beispiel:
 
    ```markdown
-   ❓ **2 – Reihenfolge:** Wie ist die Liste sortiert?
-   ➡️ a) nach Datum, neueste zuerst
-   - b) nach Name
-   - c) nach Größe
+   ❓ **2 – Benachrichtigung:** Wie erfährt der Nutzer vom Ergebnis?
+   ➡️ a) Hinweis in der App (kombinierbar)
+   - b) E-Mail (kombinierbar)
+   - c) gar nicht, er sieht es in der Liste
 
-   Jev: a 0.7 · b 0.2 · c 0.1
+   Jev: a 0.6 · b 0.3 · c 0.1 (einzeln bewertet)
    ```
 
    Gilt „Jev bei Menschenfragen“ in `lokal.md` (Abschnitt **Jev**) für dieses Repo: je Frage eine
@@ -109,8 +112,10 @@ dann in dieser Folge:
    ```
 
    Je weitere Option eine Zeile `Option c: …` bzw. `Option d: …`. Zeile: „Jev: a <p> · b <q>“, je
-   Option der Frage ein Wert (aus `probabilities`), bzw. „Jev: nicht erreicht“ (Ausgang 4 oder 8) /
-   „Jev: nicht gesendet (<Grund>)“ (Ausgang 2 oder 3). Die Zeilen `Frage:`, `Option`, `---` und
+   Option der Frage ein Wert (aus `probabilities`); bei einer Frage mit kombinierbaren Optionen
+   endet sie auf „(einzeln bewertet)“, denn Jev bewertet jede Option für sich und keine Kombination.
+   Ohne Antwort heißt die Zeile „Jev: nicht erreicht“ (Ausgang 4 oder 8) bzw. „Jev: nicht gesendet
+   (<Grund>)“ (Ausgang 2 oder 3). Die Zeilen `Frage:`, `Option`, `---` und
    `EOF` beginnen in der ersten Spalte. Jev ändert weder Frage noch Empfehlung (`gemeinsam.md`,
    **Umgebung und Jev**).
 2. **Zielbild,** sofern keine Frage es trägt: der Text des Alarms bzw. Tickets wörtlich, daneben die
@@ -142,7 +147,9 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
 
 1. Die Antwort als Kommentar ans Einsatz-Ticket: „Antwort auf Einsatzauftrag v<n> (<Zeitpunkt>):
    <Wortlaut>“.
-2. „ja“ nimmt jede Empfehlung an, ein Buchstabe zu einer Nummer (`2 b`) wählt diese Option.
+2. „ja“ nimmt jede Empfehlung an, ein Buchstabe zu einer Nummer (`2 b`) wählt diese Option,
+   `2 a+b` beide, sofern beide „(kombinierbar)“ tragen. Verbindet die Antwort Optionen ohne diese
+   Kennzeichnung, ist das eine neue Menschenfrage: nicht raten, was gemeint ist.
    Abweichende Antworten übernehmen. Ändern sie Zielbild,
    Abnahmekriterien oder Aufteilung, oder werfen sie neue Menschenfragen auf: Fassung `v<n+1>`,
    zurück zu Schritt 5.

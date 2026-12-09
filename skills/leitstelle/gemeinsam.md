@@ -147,7 +147,10 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   - jede Frage steht für sich und nennt ihr Ticket und ihre Nummer („ABC-69, Frage 2: …?“);
   - die gewählten Optionen und freier Text gelten wie getippte Antworten zu den Nummern (in der
     Leitstelle mit der Einschränkung aus `leitstelle`, Schritt 9); trägt die Frage Buchstaben
-    (Einsatzauftrag), stehen die Optionen in deren Folge, und die gewählte gilt als ihr Buchstabe.
+    (Einsatzauftrag), stehen die Optionen in deren Folge, und die gewählte gilt als ihr Buchstabe;
+  - eine Frage mit Optionen „(kombinierbar)“ erlaubt Mehrfachauswahl (`multiSelect`), mehrere
+    gewählte gelten als `a+b`. Ob die Auswahl zusammenpasst, prüft die Erkundung (`erkundung`,
+    Schritt 6), nicht die Karte.
 
   Fragen ohne feste Optionen bleiben Text. Unter einer Leitstelle geht die Kurzfassung vor der
   Karte an sie (**Senden**). Nach der Antwort geht der Zug weiter wie nach einer getippten; schließt
