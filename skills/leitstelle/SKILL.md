@@ -122,8 +122,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   trotzdem parallel. Nur bei derselben Funktion oder Komponente kommt beim Einsatzauftrag des
   nachrangigen dazu: „Vorschlag: erst nach dem Merge von ABC-12 starten“, mit ➡️ `später <TICKET>`
   vor `ja <TICKET>`; trägt sein Einsatz-Ticket schon „Später …“ zu ABC-12, steht dort stattdessen
-  „später gesetzt: nach ABC-12“. Ein kleiner Einsatz ohne Menschenfragen hält nicht an
-  (`erkundung`, Schritt 5); für ihn gilt nur die Merge-Reihenfolge.
+  „später gesetzt: nach ABC-12“. Ein kleiner Einsatz, der nicht anhält
+  (`erkundung`, Schritt 5), bekommt keinen Vorschlag; für ihn gilt nur die Merge-Reihenfolge.
 - **`später <TICKET>`:** nur bei offenem Vorschlag (**Berührt-Abgleich**), sonst Antwort „kein
   Vorschlag offen“. Kommentar am Einsatz-Ticket „Später (<Zeitpunkt>): nach <ABC-12>, <Funktion
   oder Komponente>“; Schritt 6 setzt daraus die Blocker. Steht ein Ticket, das er betrifft, schon

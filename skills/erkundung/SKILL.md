@@ -85,11 +85,11 @@ Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest a
   dem Zielbild (Schritt 5) ist keine Grundsatzfrage und bleibt im Einsatzauftrag. Fragen der
   Triage (Schritt 2) bleiben, wie sie sind, und zählen nicht mit.
 - **Einzeln gewünscht:** Steht am Einsatz-Ticket der Kommentar „Einzeln gewünscht …“, kommt jede
-  Menschenfrage als Einzelfrage, ohne Obergrenze, zuerst das Zielbild, dann die, an denen andere
-  hängen; nur Fragen der Triage nicht. Die Kommentare des Einsatz-Tickets vor jeder Menschenfrage
-  und vor jeder Fassung des Einsatzauftrags darauf lesen. Unter einer Leitstelle
-  schreibt sie den Kommentar; sagt der Mensch hier `einzeln`, schreibst du „Einzeln gewünscht
-  (<Zeitpunkt>)“ selbst.
+  Menschenfrage als Einzelfrage, ohne Obergrenze, zuerst das Zielbild, sofern es nach Schritt 5
+  eine Frage ist, dann die, an denen andere hängen; nur Fragen der Triage nicht. Die Kommentare des
+  Einsatz-Tickets vor jeder Menschenfrage und vor jeder Fassung des Einsatzauftrags darauf lesen.
+  Unter einer Leitstelle schreibt sie den Kommentar; sagt der Mensch hier `einzeln`, schreibst du
+  „Einzeln gewünscht (<Zeitpunkt>)“ selbst.
 - **Frage:** Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ am Einsatz-Ticket, <k> ab 1 durch den
   Einsatz. Darunter die Frage in der Form einer Menschenfrage des Einsatzauftrags (Schritt 5,
   Punkt 1), aber ohne Nummer: `❓ **<Titel>**`, ➡️ a) mit der Empfehlung, weitere Optionen, Zeile
@@ -125,8 +125,9 @@ dann in dieser Folge:
    (`- b) E-Mail (kombinierbar)`), mindestens zwei je Frage oder keine; der Mensch verbindet sie
    mit `+` (`2 a+b`). Empfiehlt die Erkundung selbst eine Kombination, steht sie ausgeschrieben als
    Option a, und keine Option dieser Frage trägt die Kennzeichnung.
-   Das Zielbild ist immer die erste, außer der Alarm nennt das sichtbare Ergebnis schon. Als Frage
-   trägt es seine beiden Fassungen (Punkt 2) unter sich; a ist die eigene Fassung.
+   Das Zielbild ist immer die erste, außer der Alarm nennt das sichtbare Ergebnis schon oder eine
+   Einzelfrage hat es entschieden; dann steht in Punkt 2 die entschiedene Fassung. Als Frage trägt
+   es seine beiden Fassungen (Punkt 2) unter sich; a ist die eigene Fassung.
    Unter den Fragen steht „Entschieden:“ mit je einer Zeile für jede beantwortete Einzelfrage
    (Schritt 3): Titel, Antwort, Zeitpunkt. Sie tragen keine Nummer und werden nicht noch einmal
    gefragt. Beispiel einer Frage:
