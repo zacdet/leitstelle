@@ -118,7 +118,8 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
 - **Zuerst, was wartet:** 👉 **Wartet auf dich** steht oben. In einer Meldung steht davor nur ihre
   erste Zeile (**Meldung**), und die Überschrift entfällt.
 - **Frage:** `❓ **<Titel>**`, dann die Frage, so formuliert, dass `ja` die Empfehlung annimmt.
-  Eine Nummer (`❓ **<Nr> – <Titel>**`, ab 1 durch die Seite) tragen nur Fragen, die der Mensch über
+  Eine Nummer (`❓ **<Nr> – <Titel>**`, ab 1 durch die Seite; offene Fragen einer neuen Fassung
+  behalten ihre) tragen nur Fragen, die der Mensch über
   ihre Nummer beantwortet: die Fragen eines Einsatzauftrags, die Vorschläge einer Nachbesprechung,
   die Fragen von `leitstelle-einrichten`. Punkte des Lagebilds tragen keine.
 - **Antwort:** Die Zeile darunter beginnt mit ➡️: die Empfehlung und das genaue Wort zum Tippen in
