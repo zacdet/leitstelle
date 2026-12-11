@@ -32,7 +32,7 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
   einzeln, auch die eines Einsatzauftrags, der schon vorliegt.
 - Knöpfe (Desktop-App): Unter jedem Zug der Leitstelle stehen bis zu zwei Knöpfe mit genau dem
   Wort, das du sonst tippst; ein Klick gilt wie getippt, auch `merge`. `Fragen <TICKET>` zeigt die
-  Fragen eines Einsatzauftrags als Karten zum Anklicken. Die Antworten gehen erst weiter, wenn jede
+  Fragen eines Einsatzauftrags oder eine Einzelfrage als Karten zum Anklicken. Die Antworten gehen erst weiter, wenn jede
   Nummer eine hat; sonst ergänzt du die vorbereitete Zeile `<TICKET>: …`. Ohne App tippst du
   dieselben Wörter.
 - Überschneidet sich ein Einsatz mit einem offenen („Berührt:“ im Ticket), nennt die Leitstelle die
@@ -72,7 +72,7 @@ stehst, holt der Sessionstart keine Updates.
 
 | # | Du tippst | Was du dabei tust |
 | --- | --- | --- |
-| 1 | `erkundung <TICKET oder Idee in 1–2 Sätzen>` | Den Einsatzauftrag beantworten: `ja` oder Antworten zu den Nummern (`1 ja, 2 b` nimmt bei Frage 1 die Empfehlung und wählt bei Frage 2 die Option b). |
+| 1 | `erkundung <TICKET oder Idee in 1–2 Sätzen>` | Den Einsatzauftrag beantworten: `ja` oder Antworten zu den Nummern (`1 ja, 2 b` nimmt bei Frage 1 die Empfehlung und wählt bei Frage 2 die Option b). Grundsatzfragen kommen vorher einzeln; mit `einzeln` kommt jede Frage einzeln. |
 | 2 | `/clear`, dann `umsetzen <TICKET>` | Nichts, bis der PR da ist. |
 | 3 | PR lesen und mergen | Dann in Claude: „gemergt“. Claude räumt auf und belegt vorher den Deploy (Nachweis), wo einer gilt. |
 | 4 | Schritt 2–3 je Ticket | Bis alle Tickets durch sind. |

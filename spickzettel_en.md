@@ -33,7 +33,7 @@ to you have the same form; only questions you answer by number carry a number (j
   comes one at a time, including those of a job brief that is already there.
 - Buttons (desktop app): under every turn of the Leitstelle there are up to two buttons with exactly
   the word you would otherwise type; a click counts as typed, `merge` included. `Fragen <TICKET>`
-  shows the questions of a job brief as cards to click. The answers go on only once every number
+  shows the questions of a job brief, or a single question, as cards to click. The answers go on only once every number
   has one; otherwise you complete the prepared line `<TICKET>: …`. Without the app you type the
   same words.
 - If a job overlaps an open one ("Berührt:" in the ticket), the Leitstelle names the merge order. If
@@ -74,7 +74,7 @@ tag, session start fetches no updates.
 
 | # | You type | What you do |
 | --- | --- | --- |
-| 1 | `erkundung <TICKET or idea in 1–2 sentences>` | Answer the job brief: `ja` or answers to the numbers (`1 ja, 2 b` accepts the recommendation for question 1 and picks option b for question 2). |
+| 1 | `erkundung <TICKET or idea in 1–2 sentences>` | Answer the job brief: `ja` or answers to the numbers (`1 ja, 2 b` accepts the recommendation for question 1 and picks option b for question 2). Fundamental questions come one at a time before it; with `einzeln` every question comes one at a time. |
 | 2 | `/clear`, then `umsetzen <TICKET>` | Nothing, until the PR is there. |
 | 3 | Read and merge the PR | Then tell Claude: "merged". Claude cleans up and first confirms the deploy (Nachweis) where one applies. |
 | 4 | Steps 2–3 per ticket | Until all tickets are done. |

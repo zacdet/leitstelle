@@ -104,8 +104,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Abnahmekriterien, Zahl der Tickets und der Einträge unter „Angenommen“, Link zum Kommentar, die
   Zeilen des **Berührt-Abgleichs**. Eine **Einzelfrage** (`erkundung`, Schritt 3) aus dem jüngsten
   Kommentar „Einzelfrage <k> …“ am Einsatz-Ticket lesen: Der Punkt heißt `Einzelfrage <TICKET>` mit
-  ➡️ `ja <TICKET>` oder `<TICKET>:` mit Buchstabe oder eigener Antwort, darunter die Frage wörtlich
-  mit ihren Optionen und der Zeile „Jev: …“. Eine andere Frage (etwa
+  ➡️ `ja <TICKET>` oder `<TICKET>:` mit Buchstabe oder eigener Antwort, dazu `Fragen <TICKET>`
+  unter denselben Bedingungen; darunter der Kommentar wörtlich (eine Erwiderung der Erkundung, die
+  Frage mit ihren Optionen, die Zeile „Jev: …“). Eine andere Frage (etwa
   aus der Triage) aus der letzten Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`)
   und wörtlich zeigen.
 - **Berührt-Abgleich** (beim Einsatzauftrag, und vor dem Start eines alarmierten Tickets ohne
@@ -196,9 +197,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den Menschen, außer
   „Antwort weitergegeben … Einsatzauftrag v<n>“ steht schon da: Dann ist die Antwort unterwegs
   (Schritt 8, „Läuft“). Ebenso wartet eine andere Frage einer Erkundung nicht mehr, sobald
-  „Antwort weitergegeben … Frage vom <Zeitpunkt>“ zu ihr dasteht. Je Einzelfrage <k> zählt der
-  jüngste ihrer Kommentare: „Einzelfrage <k> …“ wartet, „Antwort weitergegeben … Einzelfrage <k>“
-  ist unterwegs, „Antwort auf Einzelfrage <k> …“ ist erledigt.
+  „Antwort weitergegeben … Frage vom <Zeitpunkt>“ zu ihr dasteht. Je Einzelfrage <k> zählt,
+  was nach ihrem jüngsten Kommentar „Einzelfrage <k> …“ steht: mit „Antwort auf Einzelfrage <k> …“
+  ist sie erledigt, sonst mit „Antwort weitergegeben … Einzelfrage <k>“ unterwegs, sonst wartet
+  sie.
   **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein „Abgenommen …“ trägt und dessen
   Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done` sind. **Einrücken fällig** ist ein
   Einsatz-Ticket mit „Abgenommen …“, bei einer Spec zudem mit erledigter Nachbesprechung, zu dem
@@ -461,7 +463,7 @@ Folge im Zug: erst das Lagebild (Schritt 8) mit dem Punkt als Text, dann die Kar
 Punkt ein Vorschlag `später` (Schritt 1), ist er die erste Kartenfrage („ABC-69, 0 – erst nach dem
 Merge von ABC-12 starten?“, Optionen „Ja, später (Empfohlen)“ und „Nein, gleich“); gewählt, gilt
 er sofort wie `später <TICKET>`, samt Blockern nach Schritt 6. Die Antworten gehen als eine
-Nachricht an die Erkundung (Schritt 1), aber nur, wenn die Karten dieses Zuges jede Nummer des
+Nachricht an die Erkundung (Schritt 1), aber nur, wenn die Karten dieses Zuges jede Frage des
 Punktes beantwortet haben. Sonst (Frage ohne feste Optionen, Karte ohne Antwort geschlossen) geht
 nichts weiter: Der Punkt wartet, und eine ➡️-Zeile nach den Karten trägt die gewählten Antworten
 zum Ergänzen (`ABC-69: 1 …, 2 …, 3 `). Nach dem Weitergeben folgt die Zeile „<TICKET>: Antwort an

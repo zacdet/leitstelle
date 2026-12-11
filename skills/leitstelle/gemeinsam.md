@@ -16,8 +16,8 @@
 - **Einsatzauftrag:** die eine Vorlage der Erkundung an den Menschen: Zielbild, Abnahmekriterien,
   Rahmen, nummerierte Menschenfragen, Anhang (Testpunkte, Aufteilung, Angenommen). Liegt als
   Kommentar am Einsatz-Ticket. Sein **Ja** oder seine Antworten geben den Einsatz frei.
-- **Einzelfrage:** eine Menschenfrage, die die Erkundung allein und vor dem Einsatzauftrag stellt,
-  als Kommentar am Einsatz-Ticket (`erkundung`, Schritt 3). Sie gibt nichts frei.
+- **Einzelfrage:** eine Menschenfrage, die die Erkundung allein und außerhalb des Einsatzauftrags
+  stellt, als Kommentar am Einsatz-Ticket (`erkundung`, Schritt 3). Sie gibt nichts frei.
 - **Trupp:** eine Session, die ein Ticket umsetzt.
 - **Abnahme:** das Urteil des Menschen über einen fertigen Einsatz, gemessen am Einsatzauftrag. Sie
   kommt nach Merge und `Done` und gibt nichts frei.
@@ -150,7 +150,8 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   - höchstens 4 Fragen je Aufruf, bei mehr mehrere Aufrufe nacheinander; je Frage 2–4 Optionen;
   - die Empfehlung zuerst, ihr Label endet auf „ (Empfohlen)“; Jevs Zahlen stehen in der
     Beschreibung der Option, zu der sie gehören;
-  - jede Frage steht für sich und nennt ihr Ticket und ihre Nummer („ABC-69, Frage 2: …?“);
+  - jede Frage steht für sich und nennt ihr Ticket und ihre Nummer („ABC-69, Frage 2: …?“), eine
+    Einzelfrage ihr Ticket („ABC-69, Einzelfrage: …?“);
   - die gewählten Optionen und freier Text gelten wie getippte Antworten zu den Nummern (in der
     Leitstelle mit der Einschränkung aus `leitstelle`, Schritt 9); trägt die Frage Buchstaben
     (Einsatzauftrag, Einzelfrage), stehen die Optionen in deren Folge, und die gewählte gilt als ihr Buchstabe;

@@ -23,8 +23,10 @@ und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung a
 ## 1. Eingang
 
 - **Antwort auf einen Einsatzauftrag** (Nachricht der Leitstelle oder der Mensch hier): Schritt 6.
-- **Antwort auf eine Einzelfrage** oder die Nachricht, der Mensch wolle die Fragen einzeln:
-  Schritt 3, **Einzelfrage**.
+- **Antwort auf eine Einzelfrage:** Schritt 3, **Einzelfrage**.
+- **Nachricht, der Mensch wolle die Fragen einzeln:** Steht am Einsatz-Ticket eine Fassung ohne
+  „Antwort auf Einsatzauftrag v<n> …“, gilt die Nachricht als Antwort `einzeln` auf sie
+  (Schritt 6). Sonst gilt „Einzeln gewünscht“ ab der nächsten Menschenfrage (Schritt 3).
 - **Antwort auf eine Triage-Frage:** Schritt 2.3 abschließen.
 - **Ergebnis der Vorprüfung** (Subagent aus Schritt 7.2): Schritt 7.2 abschließen.
 - **Ticket, dessen Beschreibung mit „Fasst zusammen:“ beginnt:** Es ist das Einsatz-Ticket für die
@@ -74,16 +76,18 @@ Runden:
 - Jede Menschenfrage wird eine **Einzelfrage** (unten) oder eine nummerierte Frage im
   Einsatzauftrag. Hängt eine an der Antwort einer nummerierten, wartet sie auf die nächste Fassung.
 
-**Einzelfrage:** eine Menschenfrage, die allein und vor dem Einsatzauftrag kommt, damit der Mensch
-sie für sich entscheiden kann, bevor der Rest auf ihr aufbaut.
+**Einzelfrage:** eine Menschenfrage, die allein und außerhalb des Einsatzauftrags kommt, in der
+Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest auf ihr aufbaut.
 
 - **Welche:** jede **Grundsatzfrage**, also eine, deren Antwort den Umfang des Einsatzes ändert
   (Zielbild, Aufteilung) oder an der andere Menschenfragen hängen. Höchstens zwei je Einsatz; bei
-  mehr die zwei, an denen am meisten hängt, die übrigen stehen im Einsatzauftrag. Fragen der Triage
-  (Schritt 2) zählen nicht mit.
+  mehr die zwei, an denen am meisten hängt, die übrigen stehen im Einsatzauftrag. Die Frage nach
+  dem Zielbild (Schritt 5) ist keine Grundsatzfrage und bleibt im Einsatzauftrag. Fragen der
+  Triage (Schritt 2) bleiben, wie sie sind, und zählen nicht mit.
 - **Einzeln gewünscht:** Steht am Einsatz-Ticket der Kommentar „Einzeln gewünscht …“, kommt jede
-  Menschenfrage als Einzelfrage, ohne Obergrenze, zuerst die, an denen andere hängen. Die
-  Kommentare des Einsatz-Tickets vor der ersten Menschenfrage darauf lesen. Unter einer Leitstelle
+  Menschenfrage als Einzelfrage, ohne Obergrenze, zuerst das Zielbild, dann die, an denen andere
+  hängen; nur Fragen der Triage nicht. Die Kommentare des Einsatz-Tickets vor jeder Menschenfrage
+  und vor jeder Fassung des Einsatzauftrags darauf lesen. Unter einer Leitstelle
   schreibt sie den Kommentar; sagt der Mensch hier `einzeln`, schreibst du „Einzeln gewünscht
   (<Zeitpunkt>)“ selbst.
 - **Frage:** Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ am Einsatz-Ticket, <k> ab 1 durch den
@@ -93,8 +97,9 @@ sie für sich entscheiden kann, bevor der Rest auf ihr aufbaut.
   die nächste kommt nach der Antwort, denn die kann sie ändern oder erübrigen.
 - **Antwort:** Kommentar „Antwort auf Einzelfrage <k> (<Zeitpunkt>): <Wortlaut>“. `ja` nimmt a,
   ein Buchstabe wählt, `a+b` verbindet wie in Schritt 6; eigener Text gilt, wie er dasteht.
-  Entscheidet die Nachricht nichts (Gegenfrage, „weiß nicht“): darauf eingehen und die Frage in
-  einem neuen Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ noch einmal stellen, mit demselben <k>.
+  Entscheidet die Nachricht nichts (Gegenfrage, „weiß nicht“): ein neuer Kommentar „Einzelfrage
+  <k> (<Zeitpunkt>)“ mit demselben <k>, darin zuerst die Erwiderung, dann die Frage noch einmal.
+  Die Leitstelle zeigt dem Menschen diesen Kommentar, nicht deine Meldung.
 - **Danach:** den Baum mit der Antwort neu durchgehen. Der Einsatzauftrag nennt jede beantwortete
   Einzelfrage unter „Entschieden“ (Schritt 5).
 
@@ -180,7 +185,8 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
 
 - **Groß:** immer warten. **Meldung** `SPRECHWUNSCH` mit Link zum Kommentar und der Zahl der
   Menschenfragen.
-- **Klein:** warten nur, wenn Menschenfragen offen sind. Sonst Kommentar „Antwort auf
+- **Klein:** warten nur, wenn Menschenfragen offen sind, wenn dies die erste Fassung nach einer
+  Einzelfrage ist oder Schritt 6 es verlangt. Sonst Kommentar „Antwort auf
   Einsatzauftrag v<n> (<Zeitpunkt>): keine Menschenfragen, ohne Halt weiter“, den Einsatzauftrag in
   der Meldung nennen und weiter mit Schritt 8.
 
@@ -190,7 +196,7 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
    <Wortlaut>“, mit <n> der jüngsten Fassung am Ticket. Nennt die Nachricht eine ältere (die
    Antwort war unterwegs, als die neue entstand), beantwortet sie nur die noch offenen Fragen, die
    schon dort standen. Hat die jüngste gegenüber der genannten Zielbild, Abnahmekriterien oder
-   Aufteilung geändert, folgt danach in jedem Fall Fassung `v<n+1>`.
+   Aufteilung geändert, folgt danach in jedem Fall Fassung `v<n+1>` und wartet, auch klein.
 2. „ja“ nimmt jede Empfehlung an, ein Buchstabe zu einer Nummer (`2 b`) wählt diese Option,
    `2 a+b` alle genannten, sofern jede „(kombinierbar)“ trägt. Verbindet die Antwort Optionen
    ohne diese Kennzeichnung und sagt nicht, wie sie zusammen gemeint sind, ist das eine neue
@@ -204,7 +210,9 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
    Ändern die Antworten Zielbild, Abnahmekriterien oder Aufteilung, werfen sie neue Menschenfragen
    auf oder bleibt eine Frage offen: Fassung `v<n+1>` mit dem Beantworteten eingearbeitet und nur
    noch den offenen Fragen, die ihre Nummer behalten; eine neue Frage bekommt die nächste Nummer,
-   die noch keine Fassung vergeben hat. Zurück zu Schritt 5.
+   die noch keine Fassung vergeben hat. Steht „Einzeln gewünscht …“ am Ticket, kommt stattdessen
+   jede Frage, die offen bleibt oder neu entsteht, als Einzelfrage (Schritt 3), und `v<n+1>` folgt
+   danach ohne offene Frage. Zurück zu Schritt 5.
 
 Fertig, wenn die Antwort am Ticket steht und keine Menschenfrage mehr offen ist. Soll sich danach
 Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldung** `SPRECHWUNSCH`.
