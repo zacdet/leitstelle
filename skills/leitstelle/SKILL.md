@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | einzeln <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -102,7 +102,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Menschenfrage wörtlich, mit Empfehlung, weiteren Optionen und, falls vorhanden, der Zeile „Jev: …“;
   dann beide Fassungen des Zielbilds, sofern keine Frage sie trägt, Umfangserweiterungen,
   Abnahmekriterien, Zahl der Tickets und der Einträge unter „Angenommen“, Link zum Kommentar, die
-  Zeilen des **Berührt-Abgleichs**. Eine andere Frage (etwa
+  Zeilen des **Berührt-Abgleichs**. Eine **Einzelfrage** (`erkundung`, Schritt 3) aus dem jüngsten
+  Kommentar „Einzelfrage <k> …“ am Einsatz-Ticket lesen: Der Punkt heißt `Einzelfrage <TICKET>` mit
+  ➡️ `ja <TICKET>` oder `<TICKET>:` mit Buchstabe oder eigener Antwort, darunter die Frage wörtlich
+  mit ihren Optionen und der Zeile „Jev: …“. Eine andere Frage (etwa
   aus der Triage) aus der letzten Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`)
   und wörtlich zeigen.
 - **Berührt-Abgleich** (beim Einsatzauftrag, und vor dem Start eines alarmierten Tickets ohne
@@ -127,17 +130,23 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   nimmt ihn der Mensch im Tracker: Kommentar und Blocker löschen.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
-  v<n> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle entscheidet dabei
-  nichts selbst. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als „<TICKET>: <Nr> <gewählte
-  Option bzw. freier Text>, …“, bei einer Frage mit Buchstaben statt der Option ihr Buchstabe, bei
-  mehreren gewählten mit `+` (`2 a+b`). Danach Kommentar am Einsatz-Ticket „Antwort weitergegeben
-  (<Zeitpunkt>): <Einsatzauftrag v<n> | Frage vom <Zeitpunkt>>“; damit wartet die Frage nicht mehr
-  (Schritt 2).
+  v<n> | Einzelfrage <k> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle
+  entscheidet dabei nichts selbst. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als
+  „<TICKET>: <Nr> <gewählte Option bzw. freier Text>, …“ (bei einer Einzelfrage ohne <Nr>), bei
+  einer Frage mit Buchstaben statt der Option ihr Buchstabe, bei mehreren gewählten mit `+`
+  (`2 a+b`). Danach Kommentar am Einsatz-Ticket „Antwort weitergegeben (<Zeitpunkt>):
+  <Einsatzauftrag v<n> | Einzelfrage <k> | Frage vom <Zeitpunkt>>“; damit wartet die Frage nicht
+  mehr (Schritt 2).
+- **`einzeln <TICKET>`:** Der Mensch will die Menschenfragen dieses Einsatzes einzeln. Kommentar
+  „Einzeln gewünscht (<Zeitpunkt>)“ am Einsatz-Ticket, sofern er fehlt. Wartet ein Einsatzauftrag
+  des Einsatzes, geht `einzeln` als dessen Antwort an die Erkundung (voriger Punkt). Sonst, falls
+  die Erkundung schon läuft, per `SendMessage`: „Der Mensch will die Fragen zu <TICKET> einzeln.“
+  Eine wartende Einzelfrage wartet weiter.
 - **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
   (Schritt 9); ohne `AskUserQuestion` noch einmal als Text.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
   geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
-  nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `nachweis`) ist weder Antwort noch
+  nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `einzeln`, `nachweis`) ist weder Antwort noch
   neuer Einsatz. Dann, und wenn es keinen oder mehr als einen solchen Punkt gibt oder unklar ist, ob
   ein Text eine Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller
   wartenden Punkte.
@@ -187,7 +196,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den Menschen, außer
   „Antwort weitergegeben … Einsatzauftrag v<n>“ steht schon da: Dann ist die Antwort unterwegs
   (Schritt 8, „Läuft“). Ebenso wartet eine andere Frage einer Erkundung nicht mehr, sobald
-  „Antwort weitergegeben … Frage vom <Zeitpunkt>“ zu ihr dasteht.
+  „Antwort weitergegeben … Frage vom <Zeitpunkt>“ zu ihr dasteht. Je Einzelfrage <k> zählt der
+  jüngste ihrer Kommentare: „Einzelfrage <k> …“ wartet, „Antwort weitergegeben … Einzelfrage <k>“
+  ist unterwegs, „Antwort auf Einzelfrage <k> …“ ist erledigt.
   **Abnahme fällig** ist ein Einsatz-Ticket, das `Done` ist, kein „Abgenommen …“ trägt und dessen
   Tickets aus dem letzten „Nacharbeit statt Abnahme“ alle `Done` sind. **Einrücken fällig** ist ein
   Einsatz-Ticket mit „Abgenommen …“, bei einer Spec zudem mit erledigter Nachbesprechung, zu dem
@@ -442,8 +453,9 @@ einem Zug, den der Mensch ausgelöst hat (seine Nachricht oder
 ein Klick): für jeden Einsatzauftrag und jede Frage einer Erkundung mit festen Optionen, die in
 diesem Zug neu unter „Wartet auf dich“ steht, und auf `Fragen <TICKET>` für die Fragen dieses
 Tickets. In jedem Zug, den nicht der Mensch ausgelöst hat (Weckruf der App, Nachricht einer
-Untersession, Ereignis), keine Karte, weil sie die Leitstelle bis zur Antwort anhielte. Andere
-Fragen der Leitstelle bleiben Text mit Knopf-Box.
+Untersession, Ereignis), keine Karte, weil sie die Leitstelle bis zur Antwort anhielte. Eine
+Einzelfrage zeigt nur auf `Fragen <TICKET>` eine Karte: Der Mensch soll sie erst lesen können.
+Andere Fragen der Leitstelle bleiben Text mit Knopf-Box.
 
 Folge im Zug: erst das Lagebild (Schritt 8) mit dem Punkt als Text, dann die Karten. Steht beim
 Punkt ein Vorschlag `später` (Schritt 1), ist er die erste Kartenfrage („ABC-69, 0 – erst nach dem

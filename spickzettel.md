@@ -26,6 +26,10 @@ Punkt ❓ und darunter ➡️, was du tippst, mit Ticket (`ja <TICKET>` nimmt di
 🔄 **Läuft** und ✅ **Fertig**. Dieselbe Form haben alle Nachrichten an dich; Nummern tragen nur Fragen,
 die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
 
+- Grundsatzfragen kommen einzeln und vor dem Einsatzauftrag, höchstens zwei je Einsatz: Fragen,
+  deren Antwort den Umfang ändert oder an denen andere Fragen hängen. Du antwortest mit
+  `ja <TICKET>` oder `<TICKET>: b`. Mit `einzeln <TICKET>` kommt jede Frage dieses Einsatzes
+  einzeln, auch die eines Einsatzauftrags, der schon vorliegt.
 - Knöpfe (Desktop-App): Unter jedem Zug der Leitstelle stehen bis zu zwei Knöpfe mit genau dem
   Wort, das du sonst tippst; ein Klick gilt wie getippt, auch `merge`. `Fragen <TICKET>` zeigt die
   Fragen eines Einsatzauftrags als Karten zum Anklicken. Die Antworten gehen erst weiter, wenn jede

@@ -7,7 +7,8 @@ argument-hint: "<TICKET> oder Idee in 1–2 Sätzen"
 # Erkundung
 
 Einen **Einsatz** vom rohen Ticket oder von der Idee bis zu umsetzbaren Tickets bringen, in einem
-Kontextfenster. Vorn steht genau ein Gespräch mit dem Menschen: der **Einsatzauftrag**. Argumente:
+Kontextfenster. Vorn steht das Gespräch mit dem Menschen: Grundsatzfragen einzeln, dann der
+**Einsatzauftrag**. Argumente:
 `$ARGUMENTS`
 
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig (Begriffe, Quellen,
@@ -22,6 +23,8 @@ und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung a
 ## 1. Eingang
 
 - **Antwort auf einen Einsatzauftrag** (Nachricht der Leitstelle oder der Mensch hier): Schritt 6.
+- **Antwort auf eine Einzelfrage** oder die Nachricht, der Mensch wolle die Fragen einzeln:
+  Schritt 3, **Einzelfrage**.
 - **Antwort auf eine Triage-Frage:** Schritt 2.3 abschließen.
 - **Ergebnis der Vorprüfung** (Subagent aus Schritt 7.2): Schritt 7.2 abschließen.
 - **Ticket, dessen Beschreibung mit „Fasst zusammen:“ beginnt:** Es ist das Einsatz-Ticket für die
@@ -68,10 +71,35 @@ Runden:
 
 - Fakten klärt ein Subagent.
 - Umkehrbar-Technisches kommt nach **Angenommen** (`gemeinsam.md`) in die Liste.
-- Jede Menschenfrage wird eine nummerierte Frage im Einsatzauftrag. Hängt eine an der Antwort einer
-  anderen, wartet sie auf die nächste Fassung.
+- Jede Menschenfrage wird eine **Einzelfrage** (unten) oder eine nummerierte Frage im
+  Einsatzauftrag. Hängt eine an der Antwort einer nummerierten, wartet sie auf die nächste Fassung.
 
-Fertig, wenn jede Entscheidung im Baum in der Liste steht oder eine nummerierte Menschenfrage ist.
+**Einzelfrage:** eine Menschenfrage, die allein und vor dem Einsatzauftrag kommt, damit der Mensch
+sie für sich entscheiden kann, bevor der Rest auf ihr aufbaut.
+
+- **Welche:** jede **Grundsatzfrage**, also eine, deren Antwort den Umfang des Einsatzes ändert
+  (Zielbild, Aufteilung) oder an der andere Menschenfragen hängen. Höchstens zwei je Einsatz; bei
+  mehr die zwei, an denen am meisten hängt, die übrigen stehen im Einsatzauftrag. Fragen der Triage
+  (Schritt 2) zählen nicht mit.
+- **Einzeln gewünscht:** Steht am Einsatz-Ticket der Kommentar „Einzeln gewünscht …“, kommt jede
+  Menschenfrage als Einzelfrage, ohne Obergrenze, zuerst die, an denen andere hängen. Die
+  Kommentare des Einsatz-Tickets vor der ersten Menschenfrage darauf lesen. Unter einer Leitstelle
+  schreibt sie den Kommentar; sagt der Mensch hier `einzeln`, schreibst du „Einzeln gewünscht
+  (<Zeitpunkt>)“ selbst.
+- **Frage:** Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ am Einsatz-Ticket, <k> ab 1 durch den
+  Einsatz. Darunter die Frage in der Form einer Menschenfrage des Einsatzauftrags (Schritt 5,
+  Punkt 1), aber ohne Nummer: `❓ **<Titel>**`, ➡️ a) mit der Empfehlung, weitere Optionen, Zeile
+  „Jev: …“. Dann **Meldung** `SPRECHWUNSCH` mit der Frage und warten. Es wartet immer nur eine;
+  die nächste kommt nach der Antwort, denn die kann sie ändern oder erübrigen.
+- **Antwort:** Kommentar „Antwort auf Einzelfrage <k> (<Zeitpunkt>): <Wortlaut>“. `ja` nimmt a,
+  ein Buchstabe wählt, `a+b` verbindet wie in Schritt 6; eigener Text gilt, wie er dasteht.
+  Entscheidet die Nachricht nichts (Gegenfrage, „weiß nicht“): darauf eingehen und die Frage in
+  einem neuen Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ noch einmal stellen, mit demselben <k>.
+- **Danach:** den Baum mit der Antwort neu durchgehen. Der Einsatzauftrag nennt jede beantwortete
+  Einzelfrage unter „Entschieden“ (Schritt 5).
+
+Fertig, wenn jede Entscheidung im Baum in der Liste steht, eine beantwortete Einzelfrage oder eine
+nummerierte Menschenfrage ist.
 
 ## 4. Größe
 
@@ -93,7 +121,10 @@ dann in dieser Folge:
    mit `+` (`2 a+b`). Empfiehlt die Erkundung selbst eine Kombination, steht sie ausgeschrieben als
    Option a, und keine Option dieser Frage trägt die Kennzeichnung.
    Das Zielbild ist immer die erste, außer der Alarm nennt das sichtbare Ergebnis schon. Als Frage
-   trägt es seine beiden Fassungen (Punkt 2) unter sich; a ist die eigene Fassung. Beispiel:
+   trägt es seine beiden Fassungen (Punkt 2) unter sich; a ist die eigene Fassung.
+   Unter den Fragen steht „Entschieden:“ mit je einer Zeile für jede beantwortete Einzelfrage
+   (Schritt 3): Titel, Antwort, Zeitpunkt. Sie tragen keine Nummer und werden nicht noch einmal
+   gefragt. Beispiel einer Frage:
 
    ```markdown
    ❓ **2 – Reihenfolge:** Wie ist die Liste sortiert?
@@ -164,9 +195,12 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
    `2 a+b` alle genannten, sofern jede „(kombinierbar)“ trägt. Verbindet die Antwort Optionen
    ohne diese Kennzeichnung und sagt nicht, wie sie zusammen gemeint sind, ist das eine neue
    Menschenfrage: nicht raten.
-   Abweichende Antworten übernehmen. Nennt die Antwort nur einen Teil der Nummern, sind nur diese
-   beantwortet; die übrigen bleiben offen und gelten nicht als angenommen, außer ein „ja“ ohne
-   Nummer steht dabei (`1 b, sonst ja`): Es gilt für jede Nummer, die die Antwort nicht nennt.
+   Abweichende Antworten übernehmen. Lautet die Antwort `einzeln`: „Einzeln gewünscht
+   (<Zeitpunkt>)“ ans Einsatz-Ticket, sofern es fehlt; jede offene Frage dieser Fassung kommt als
+   Einzelfrage (Schritt 3), danach Fassung `v<n+1>` ohne offene Frage.
+   Nennt die Antwort nur einen Teil der Nummern, sind nur diese beantwortet; die übrigen bleiben
+   offen und gelten nicht als angenommen, außer ein „ja“ ohne Nummer steht dabei
+   (`1 b, sonst ja`): Es gilt für jede Nummer, die die Antwort nicht nennt.
    Ändern die Antworten Zielbild, Abnahmekriterien oder Aufteilung, werfen sie neue Menschenfragen
    auf oder bleibt eine Frage offen: Fassung `v<n+1>` mit dem Beantworteten eingearbeitet und nur
    noch den offenen Fragen, die ihre Nummer behalten; eine neue Frage bekommt die nächste Nummer,

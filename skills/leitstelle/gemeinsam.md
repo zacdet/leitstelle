@@ -16,6 +16,8 @@
 - **Einsatzauftrag:** die eine Vorlage der Erkundung an den Menschen: Zielbild, Abnahmekriterien,
   Rahmen, nummerierte Menschenfragen, Anhang (Testpunkte, Aufteilung, Angenommen). Liegt als
   Kommentar am Einsatz-Ticket. Sein **Ja** oder seine Antworten geben den Einsatz frei.
+- **Einzelfrage:** eine Menschenfrage, die die Erkundung allein und vor dem Einsatzauftrag stellt,
+  als Kommentar am Einsatz-Ticket (`erkundung`, Schritt 3). Sie gibt nichts frei.
 - **Trupp:** eine Session, die ein Ticket umsetzt.
 - **Abnahme:** das Urteil des Menschen über einen fertigen Einsatz, gemessen am Einsatzauftrag. Sie
   kommt nach Merge und `Done` und gibt nichts frei.
@@ -138,7 +140,8 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   ` · ` getrennt. Ohne Einträge entfällt die Zeile. In der Leitstelle ohne Knopf-Box folgt danach
   eine letzte ➡️-Zeile (`leitstelle`, Schritt 9).
 - **Fragen einer Erkundung** gibt die Leitstelle wörtlich in dieser Form weiter, unter dem Punkt
-  ihres Einsatzauftrags, mit ihren eigenen Nummern und der Zeile „Jev: …“ unter ihrer Frage.
+  ihres Einsatzauftrags, mit ihren eigenen Nummern und der Zeile „Jev: …“ unter ihrer Frage; eine
+  Einzelfrage als eigenen Punkt, ohne Nummer.
   „Antworten zu den Nummern“ meint diese Nummern, denn die Antwort geht wörtlich an die Erkundung.
 - **Frage-Karte:** Eine Frage mit festen Optionen zeigt die Session, die der Mensch direkt
   beantwortet, zusätzlich mit `AskUserQuestion` (Felder nach dem geladenen Schema; fehlt das
@@ -150,7 +153,7 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   - jede Frage steht für sich und nennt ihr Ticket und ihre Nummer („ABC-69, Frage 2: …?“);
   - die gewählten Optionen und freier Text gelten wie getippte Antworten zu den Nummern (in der
     Leitstelle mit der Einschränkung aus `leitstelle`, Schritt 9); trägt die Frage Buchstaben
-    (Einsatzauftrag), stehen die Optionen in deren Folge, und die gewählte gilt als ihr Buchstabe;
+    (Einsatzauftrag, Einzelfrage), stehen die Optionen in deren Folge, und die gewählte gilt als ihr Buchstabe;
   - eine Frage mit Optionen „(kombinierbar)“ erlaubt Mehrfachauswahl (`multiSelect`), mehrere
     gewählte gelten als `a+b`; die Kennzeichnung steht in der Beschreibung der Option, nicht im
     Label. Ob die Auswahl zusammenpasst, prüft die Erkundung (`erkundung`, Schritt 6), nicht die
