@@ -120,7 +120,8 @@ Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest a
   - Ist entschieden: **Antwort** (oben), mit der gewählten Antwort ausgeschrieben, nicht nur dem
     Buchstaben. Die Meldung des Zuges, der danach mit einem Ergebnis oder der nächsten Frage
     endet, geht nach **Senden** an die Leitstelle, wie bei jeder Antwort, die hier ankommt.
-  - Kommt währenddessen eine Antwort über die Leitstelle, gilt sie.
+  - Kommt währenddessen eine Antwort über die Leitstelle, gilt sie. Nur ein `ja` von dort bei
+    offener Rückfrage ist doppeldeutig: nicht werten, die Frage neu stellen (**Antwort**).
 - **Danach:** den Baum mit der Antwort neu durchgehen. Der Einsatzauftrag nennt jede beantwortete
   Einzelfrage unter „Entschieden“ (Schritt 5).
 

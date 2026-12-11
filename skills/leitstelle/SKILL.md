@@ -132,10 +132,12 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
   v<n> | Einzelfrage <k> vom <Zeitpunkt> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“.
-  Die Leitstelle entscheidet dabei nichts selbst. Bei einer Einzelfrage vorher ihren jüngsten
-  Kommentar lesen: Ist er jünger als der, den das letzte Lagebild zeigte (im Gespräch geändert),
-  geht nichts weiter, und der Punkt zeigt den neuen Stand mit der Zeile „im Gespräch geändert:
-  bitte neu wählen“. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als
+  Die Leitstelle entscheidet dabei nichts selbst. Bei einer Einzelfrage vorher ihre Kommentare
+  lesen. Steht nach ihrem jüngsten Kommentar schon „Antwort auf Einzelfrage <k> …“, geht nichts
+  weiter: Sie ist erledigt. Ist ihr jüngster Kommentar jünger als der, den dieser Chat zuletzt
+  zeigte (im Gespräch geändert), oder zeigte dieser Chat die Frage noch nicht, geht ebenfalls
+  nichts weiter, und der Punkt zeigt den Stand mit der Zeile „Stand der Frage neu: bitte jetzt
+  wählen“. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als
   „<TICKET>: <Nr> <gewählte Option bzw. freier Text>, …“ (bei einer Einzelfrage ohne <Nr>), bei
   einer Frage mit Buchstaben statt der Option ihr Buchstabe, bei mehreren gewählten mit `+`
   (`2 a+b`). Danach Kommentar am Einsatz-Ticket „Antwort weitergegeben (<Zeitpunkt>):
