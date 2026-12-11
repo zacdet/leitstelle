@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | einzeln <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | einzeln <TICKET> | reden <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -104,8 +104,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Abnahmekriterien, Zahl der Tickets und der Einträge unter „Angenommen“, Link zum Kommentar, die
   Zeilen des **Berührt-Abgleichs**. Eine **Einzelfrage** (`erkundung`, Schritt 3) aus dem jüngsten
   Kommentar „Einzelfrage <k> …“ am Einsatz-Ticket lesen: Der Punkt heißt `Einzelfrage <TICKET>` mit
-  ➡️ `ja <TICKET>` oder `<TICKET>:` mit Buchstabe oder eigener Antwort, dazu `Fragen <TICKET>`
-  unter denselben Bedingungen; darunter der Kommentar wörtlich (eine Erwiderung der Erkundung, die
+  ➡️ `ja <TICKET>` oder `<TICKET>:` mit Buchstabe oder eigener Antwort, oder `reden <TICKET>`, um
+  sie erst in der Erkundung zu besprechen, dazu `Fragen <TICKET>` unter denselben Bedingungen; darunter der Kommentar wörtlich (eine Erwiderung der Erkundung, die
   Frage mit ihren Optionen, die Zeile „Jev: …“). Eine andere Frage (etwa
   aus der Triage) aus der letzten Nachricht der Session lesen (`mcp__ccd_session_mgmt__list_events`)
   und wörtlich zeigen.
@@ -143,11 +143,18 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   des Einsatzes, geht `einzeln` als dessen Antwort an die Erkundung (voriger Punkt). Sonst, falls
   die Erkundung schon läuft, per `SendMessage`: „Der Mensch will die Fragen zu <TICKET> einzeln.“
   Eine wartende Einzelfrage wartet weiter.
+- **`reden <TICKET>`:** Der Mensch will über die wartende Einzelfrage dieses Einsatzes erst reden.
+  Die Erkundung neben der Leitstelle öffnen: `mcp__ccd_window__open_session_in` mit ihrer Session
+  und `target` `split` (vorher per `ToolSearch` laden). Fehlt das Werkzeug oder öffnet es nichts:
+  der Link zur Session. An die Erkundung geht keine Nachricht, und am Stand ändert sich nichts:
+  Die Frage wartet weiter, bis der Mensch dort oder hier wählt. Unter ihrem Punkt steht „Erkundung
+  geöffnet: dort besprechen; gewählt wird dort oder hier.“ Wartet keine Einzelfrage, aber ein
+  Einsatzauftrag: Antwort „➡️ erst `einzeln <TICKET>`, dann kommt jede Frage einzeln“.
 - **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
   (Schritt 9); ohne `AskUserQuestion` noch einmal als Text.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
   geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
-  nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `einzeln`, `nachweis`) ist weder Antwort noch
+  nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `einzeln`, `reden`, `nachweis`) ist weder Antwort noch
   neuer Einsatz. Dann, und wenn es keinen oder mehr als einen solchen Punkt gibt oder unklar ist, ob
   ein Text eine Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller
   wartenden Punkte.
@@ -483,6 +490,8 @@ Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
   Mensch nicht per Klick tun darf (anmelden, in einer Untersession antworten, einen Dialog
   freigeben). Beim Einsatzauftrag zuerst `später <TICKET>`, falls vorgeschlagen, sonst
   `ja <TICKET>`; dann `Fragen <TICKET>`, falls angeboten, sonst `ja <TICKET>`, falls noch nicht da.
+  Bei einer Einzelfrage `ja <TICKET>`, dann `reden <TICKET>`: Der Knopf öffnet die Erkundung nur,
+  geantwortet wird dort getippt.
 - `recap`: was sich in diesem Zug geändert hat, knapp wie 🔄 **Läuft** und ✅ **Fertig**
   (`gemeinsam.md`, **Nachrichten an den Menschen**).
 

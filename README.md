@@ -38,7 +38,9 @@ for a spec, `nachbesprechung`.
 
 Buttons and question cards need the Claude desktop app. There, every turn of the Leitstelle ends with
 up to two reply buttons for the most urgent item, and a job brief's questions with fixed options show up
-as question cards (in the Leitstelle on a turn you started, or after you click `Fragen <TICKET>`). A
+as question cards (in the Leitstelle on a turn you started, or after you click `Fragen <TICKET>`).
+A single fundamental question comes with a `reden <TICKET>` button that opens the planning session
+next to the Leitstelle, so you can discuss it before you choose. A
 click sends exactly the word you would type and counts as your word, `merge` included. Elsewhere the same
 words are typed, and the messages look the same.
 

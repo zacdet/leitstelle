@@ -18,7 +18,8 @@ Angenommen, Meldung, Nachrichten an den Menschen, Vorbehalte des Menschen, Workt
 wörtlich mit Zeitpunkt als Nachricht an dich weiter. Jede Frage an ihn endet deshalb mit **Meldung**
 `SPRECHWUNSCH`; sein Wortlaut kommt als nächste Nachricht. Antwortet er doch hier: Antwort annehmen,
 und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung an: in der Leitstelle
-`weiter` schreiben.“ **Ohne Leitstelle** fragst du ihn hier.
+`weiter` schreiben.“ Über eine Einzelfrage kann er hier mit dir reden (Schritt 3, **Gespräch**).
+**Ohne Leitstelle** fragst du ihn hier.
 
 ## 1. Eingang
 
@@ -100,6 +101,19 @@ Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest a
   Entscheidet die Nachricht nichts (Gegenfrage, „weiß nicht“): ein neuer Kommentar „Einzelfrage
   <k> (<Zeitpunkt>)“ mit demselben <k>, darin zuerst die Erwiderung, dann die Frage noch einmal.
   Die Leitstelle zeigt dem Menschen diesen Kommentar, nicht deine Meldung.
+- **Gespräch:** Schreibt der Mensch hier, während eine Einzelfrage wartet, redet er mit dir über
+  sie (unter einer Leitstelle öffnet `reden <TICKET>` dafür diese Session). Auf das eingehen, was
+  er fragt oder einwendet; Fakten klärt ein Subagent. Entschieden ist erst, wenn er ausdrücklich
+  wählt: `ja`, ein Buchstabe, oder ein Satz, der eine Option oder eine eigene Antwort festlegt. Im
+  Zweifel fragen: „Soll ich das als Antwort nehmen: <Antwort>?“
+  - Solange nichts entschieden ist, endet jeder Zug mit der Frage in ihrem jüngsten Stand, und
+    nichts geht an die Leitstelle (Ausnahme von **Senden**, `gemeinsam.md`). Ändert das Gespräch
+    Optionen oder Empfehlung, steht die Frage als neuer Kommentar „Einzelfrage <k> (<Zeitpunkt>)“
+    am Ticket, damit die Leitstelle denselben Stand zeigt.
+  - Ist entschieden: **Antwort** (oben), mit der gewählten Antwort ausgeschrieben, nicht nur dem
+    Buchstaben. Die Meldung dieses Zuges geht an die Leitstelle wie bei jeder Antwort, die hier
+    ankommt.
+  - Kommt währenddessen eine Antwort über die Leitstelle, gilt sie.
 - **Danach:** den Baum mit der Antwort neu durchgehen. Der Einsatzauftrag nennt jede beantwortete
   Einzelfrage unter „Entschieden“ (Schritt 5).
 

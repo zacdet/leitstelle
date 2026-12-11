@@ -29,7 +29,10 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
 - Grundsatzfragen kommen einzeln und vor dem Einsatzauftrag, höchstens zwei je Einsatz: Fragen,
   deren Antwort den Umfang ändert oder an denen andere Fragen hängen. Du antwortest mit
   `ja <TICKET>` oder `<TICKET>: b`. Mit `einzeln <TICKET>` kommt jede Frage dieses Einsatzes
-  einzeln, auch die eines Einsatzauftrags, der schon vorliegt.
+  einzeln, auch die eines Einsatzauftrags, der schon vorliegt. `reden <TICKET>` öffnet die
+  Erkundung neben der Leitstelle: Dort besprichst du die Frage, bevor du wählst. Entschieden ist
+  erst, wenn du ausdrücklich wählst, dort oder in der Leitstelle; nach einer Wahl dort in der
+  Leitstelle `weiter` schreiben.
 - Knöpfe (Desktop-App): Unter jedem Zug der Leitstelle stehen bis zu zwei Knöpfe mit genau dem
   Wort, das du sonst tippst; ein Klick gilt wie getippt, auch `merge`. `Fragen <TICKET>` zeigt die
   Fragen eines Einsatzauftrags oder eine Einzelfrage als Karten zum Anklicken. Die Antworten gehen erst weiter, wenn jede

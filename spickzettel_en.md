@@ -30,7 +30,10 @@ to you have the same form; only questions you answer by number carry a number (j
 - Fundamental questions (Grundsatzfragen) come one at a time and before the job brief, at most
   two per job: questions whose answer changes the scope or that other questions depend on. You
   answer with `ja <TICKET>` or `<TICKET>: b`. With `einzeln <TICKET>` every question of this job
-  comes one at a time, including those of a job brief that is already there.
+  comes one at a time, including those of a job brief that is already there. `reden <TICKET>`
+  opens the planning session next to the Leitstelle: you discuss the question there before you
+  choose. It is decided only once you choose explicitly, there or in the Leitstelle; after
+  choosing there, type `weiter` in the Leitstelle.
 - Buttons (desktop app): under every turn of the Leitstelle there are up to two buttons with exactly
   the word you would otherwise type; a click counts as typed, `merge` included. `Fragen <TICKET>`
   shows the questions of a job brief, or a single question, as cards to click. The answers go on only once every number
