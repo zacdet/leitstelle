@@ -137,7 +137,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   weiter: Sie ist erledigt. Ist ihr jüngster Kommentar jünger als der, den dieser Chat zuletzt
   zeigte (im Gespräch geändert), oder zeigte dieser Chat die Frage noch nicht, geht ebenfalls
   nichts weiter, und der Punkt zeigt den Stand mit der Zeile „Stand der Frage neu: bitte jetzt
-  wählen“. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als
+  wählen“. Ebenso bei einem Einsatzauftrag, dessen jüngste Fassung dieser Chat noch nicht zeigte. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als
   „<TICKET>: <Nr> <gewählte Option bzw. freier Text>, …“ (bei einer Einzelfrage ohne <Nr>), bei
   einer Frage mit Buchstaben statt der Option ihr Buchstabe, bei mehreren gewählten mit `+`
   (`2 a+b`). Danach Kommentar am Einsatz-Ticket „Antwort weitergegeben (<Zeitpunkt>):

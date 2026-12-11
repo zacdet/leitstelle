@@ -93,7 +93,8 @@ Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest a
   Unter einer Leitstelle schreibt sie den Kommentar; sagt der Mensch hier `einzeln`, schreibst du
   „Einzeln gewünscht (<Zeitpunkt>)“ selbst.
 - **Frage:** Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ am Einsatz-Ticket, <k> ab 1 durch den
-  Einsatz. Darunter die Frage in der Form einer Menschenfrage des Einsatzauftrags (Schritt 5,
+  Einsatz. Trägt das Ticket schon Einzelfragen (frischer Kontext): Beantwortete gelten, eine
+  wartende wird nur noch einmal gemeldet, und <k> zählt weiter. Darunter die Frage in der Form einer Menschenfrage des Einsatzauftrags (Schritt 5,
   Punkt 1), aber ohne Nummer: `❓ **<Titel>**`, ➡️ a) mit der Empfehlung, weitere Optionen, Zeile
   „Jev: …“. Dann **Meldung** `SPRECHWUNSCH` mit der Frage und warten. Es wartet immer nur eine;
   die nächste kommt nach der Antwort, denn die kann sie ändern oder erübrigen.
@@ -107,7 +108,9 @@ Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest a
   Hinweis, dass sich die Frage geändert hat.
 - **Gespräch:** Schreibt der Mensch hier, während eine Einzelfrage wartet, redet er mit dir über
   sie (unter einer Leitstelle öffnet `reden <TICKET>` dafür diese Session). Dasselbe gilt unter
-  einer Leitstelle, während ein Einsatzauftrag wartet, mit dessen Antwortformen (Schritt 6). Auf das eingehen, was
+  einer Leitstelle, während ein Einsatzauftrag wartet, mit dessen Antwortformen (Schritt 6); wo
+  unten ein neuer Kommentar „Einzelfrage <k>“ steht, ist es dort Schritt 6.1 mit dem Wortlaut und
+  eine Fassung `v<n+1>` mit dem Stand des Gesprächs. Auf das eingehen, was
   er fragt oder einwendet; Fakten klärt ein Subagent. Entschieden ist erst, wenn er ausdrücklich
   wählt: `ja`, ein Buchstabe, oder ein Satz, der eine Option oder eine eigene Antwort festlegt. Im
   Zweifel („b, aber was kostet das?“) erst antworten, dann fragen: „Soll ich das als Antwort
