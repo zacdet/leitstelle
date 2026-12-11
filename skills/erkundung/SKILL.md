@@ -98,21 +98,28 @@ Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest a
   die nächste kommt nach der Antwort, denn die kann sie ändern oder erübrigen.
 - **Antwort:** Kommentar „Antwort auf Einzelfrage <k> (<Zeitpunkt>): <Wortlaut>“. `ja` nimmt a,
   ein Buchstabe wählt, `a+b` verbindet wie in Schritt 6; eigener Text gilt, wie er dasteht.
-  Entscheidet die Nachricht nichts (Gegenfrage, „weiß nicht“): ein neuer Kommentar „Einzelfrage
-  <k> (<Zeitpunkt>)“ mit demselben <k>, darin zuerst die Erwiderung, dann die Frage noch einmal.
-  Die Leitstelle zeigt dem Menschen diesen Kommentar, nicht deine Meldung.
+  Entscheidet eine Nachricht der Leitstelle nichts (Gegenfrage, „weiß nicht“): ein neuer
+  Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ mit demselben <k>, darin zuerst die Erwiderung, dann
+  die Frage noch einmal. Die Leitstelle zeigt dem Menschen diesen Kommentar, nicht deine Meldung.
+  Nennt ihre Nachricht einen älteren Stand der Frage als deinen jüngsten Kommentar, und hieße `ja`
+  oder der Buchstabe dort etwas anderes: nicht werten, sondern ebenso neu stellen, mit dem
+  Hinweis, dass sich die Frage geändert hat.
 - **Gespräch:** Schreibt der Mensch hier, während eine Einzelfrage wartet, redet er mit dir über
   sie (unter einer Leitstelle öffnet `reden <TICKET>` dafür diese Session). Auf das eingehen, was
   er fragt oder einwendet; Fakten klärt ein Subagent. Entschieden ist erst, wenn er ausdrücklich
   wählt: `ja`, ein Buchstabe, oder ein Satz, der eine Option oder eine eigene Antwort festlegt. Im
-  Zweifel fragen: „Soll ich das als Antwort nehmen: <Antwort>?“
-  - Solange nichts entschieden ist, endet jeder Zug mit der Frage in ihrem jüngsten Stand, und
-    nichts geht an die Leitstelle (Ausnahme von **Senden**, `gemeinsam.md`). Ändert das Gespräch
-    Optionen oder Empfehlung, steht die Frage als neuer Kommentar „Einzelfrage <k> (<Zeitpunkt>)“
-    am Ticket, damit die Leitstelle denselben Stand zeigt.
+  Zweifel („b, aber was kostet das?“) erst antworten, dann fragen: „Soll ich das als Antwort
+  nehmen: <Antwort>?“ Der Zug endet dann mit dieser Rückfrage statt mit der Einzelfrage, und sein
+  `ja` bestätigt die genannte Antwort.
+  - Solange nichts entschieden ist, endet jeder Zug sonst mit der Frage in ihrem jüngsten Stand,
+    als Text und ohne Frage-Karte. Nach einem Zug, den der Mensch hier ausgelöst hat, und nach
+    einem Subagent-Ergebnis daraus geht nichts an die Leitstelle (Ausnahme von **Senden**,
+    `gemeinsam.md`). Ändert das Gespräch Optionen oder Empfehlung, steht die Frage als neuer
+    Kommentar „Einzelfrage <k> (<Zeitpunkt>)“ am Ticket, damit die Leitstelle denselben Stand
+    zeigt.
   - Ist entschieden: **Antwort** (oben), mit der gewählten Antwort ausgeschrieben, nicht nur dem
-    Buchstaben. Die Meldung dieses Zuges geht an die Leitstelle wie bei jeder Antwort, die hier
-    ankommt.
+    Buchstaben. Die Meldung des Zuges, der danach mit einem Ergebnis oder der nächsten Frage
+    endet, geht nach **Senden** an die Leitstelle, wie bei jeder Antwort, die hier ankommt.
   - Kommt währenddessen eine Antwort über die Leitstelle, gilt sie.
 - **Danach:** den Baum mit der Antwort neu durchgehen. Der Einsatzauftrag nennt jede beantwortete
   Einzelfrage unter „Entschieden“ (Schritt 5).

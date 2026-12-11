@@ -101,8 +101,8 @@ nichts davon: `mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (
 des Kontexts. Zeigt der Zug eine Frage-Karte (**Nachrichten an den Menschen**), geht die
 Kurzfassung `SPRECHWUNSCH` immer vor der Karte an die Leitstelle, gleich was den Zug auslöste:
 Solange die Karte offen ist, endet der Zug nicht, und die App weckt die Leitstelle nicht.
-Nicht gesendet wird im Gespräch über eine Einzelfrage, solange nichts entschieden ist (`erkundung`,
-Schritt 3).
+Nicht gesendet wird im Gespräch des Menschen mit der Erkundung über eine Einzelfrage, solange
+nichts entschieden ist (`erkundung`, Schritt 3).
 
 Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit
 ➡️ **Nächster Schritt:** samt genauem Aufruf enden, z. B. `umsetzen <TICKET>` je freiem Ticket.

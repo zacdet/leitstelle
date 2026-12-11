@@ -131,8 +131,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   nimmt ihn der Mensch im Tracker: Kommentar und Blocker löschen.
 - **Antwort des Menschen auf eine Erkundung** (`ja <TICKET>`, `<TICKET>:` mit Antworten zu den
   Nummern): wörtlich per `SendMessage` an die Erkundung: „Antwort des Menschen auf <Einsatzauftrag
-  v<n> | Einzelfrage <k> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“. Die Leitstelle
-  entscheidet dabei nichts selbst. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als
+  v<n> | Einzelfrage <k> vom <Zeitpunkt> | deine Frage vom <Zeitpunkt>> (<Zeitpunkt>): <Wortlaut>“.
+  Die Leitstelle entscheidet dabei nichts selbst. Bei einer Einzelfrage vorher ihren jüngsten
+  Kommentar lesen: Ist er jünger als der, den das letzte Lagebild zeigte (im Gespräch geändert),
+  geht nichts weiter, und der Punkt zeigt den neuen Stand mit der Zeile „im Gespräch geändert:
+  bitte neu wählen“. Antworten aus Frage-Karten (Schritt 9) gehen ebenso, als
   „<TICKET>: <Nr> <gewählte Option bzw. freier Text>, …“ (bei einer Einzelfrage ohne <Nr>), bei
   einer Frage mit Buchstaben statt der Option ihr Buchstabe, bei mehreren gewählten mit `+`
   (`2 a+b`). Danach Kommentar am Einsatz-Ticket „Antwort weitergegeben (<Zeitpunkt>):
@@ -145,11 +148,14 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Eine wartende Einzelfrage wartet weiter.
 - **`reden <TICKET>`:** Der Mensch will über die wartende Einzelfrage dieses Einsatzes erst reden.
   Die Erkundung neben der Leitstelle öffnen: `mcp__ccd_window__open_session_in` mit ihrer Session
-  und `target` `split` (vorher per `ToolSearch` laden). Fehlt das Werkzeug oder öffnet es nichts:
-  der Link zur Session. An die Erkundung geht keine Nachricht, und am Stand ändert sich nichts:
-  Die Frage wartet weiter, bis der Mensch dort oder hier wählt. Unter ihrem Punkt steht „Erkundung
-  geöffnet: dort besprechen; gewählt wird dort oder hier.“ Wartet keine Einzelfrage, aber ein
-  Einsatzauftrag: Antwort „➡️ erst `einzeln <TICKET>`, dann kommt jede Frage einzeln“.
+  und `target` `split` (vorher per `ToolSearch` laden). An die Erkundung geht keine Nachricht,
+  und am Stand ändert sich nichts: Die Frage wartet weiter, bis der Mensch dort oder hier wählt.
+  Unter ihrem Punkt steht „Erkundung geöffnet: dort besprechen; gewählt wird dort oder hier.“
+  Fehlt das Werkzeug oder öffnet es nichts, steht dort stattdessen „Erkundung: <Link zur
+  Session>, dort besprechen; gewählt wird dort oder hier.“ Wartet zu <TICKET> keine Einzelfrage:
+  nichts öffnen, Antwort „keine Einzelfrage wartet zu <TICKET>“; wartet stattdessen ein
+  Einsatzauftrag mit offenen Fragen, dazu „➡️ erst `einzeln <TICKET>`, dann kommt jede Frage
+  einzeln“.
 - **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
   (Schritt 9); ohne `AskUserQuestion` noch einmal als Text.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
@@ -476,7 +482,7 @@ nichts weiter: Der Punkt wartet, und eine ➡️-Zeile nach den Karten trägt di
 zum Ergänzen (`ABC-69: 1 …, 2 …, 3 `). Nach dem Weitergeben folgt die Zeile „<TICKET>: Antwort an
 die Erkundung unterwegs“; der Punkt bekommt keinen Knopf und ist nicht das `ask`. Zeigte ein Zug
 für einen wartenden Punkt keine Karte, bietet die Knopf-Box `Fragen <TICKET>` an, sofern Schritt 1
-es anbietet.
+es anbietet und der Punkt keine Einzelfrage ist (dort wird `Fragen <TICKET>` getippt).
 
 Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
 
