@@ -156,7 +156,10 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
 ## 6. Antwort
 
 1. Die Antwort als Kommentar ans Einsatz-Ticket: „Antwort auf Einsatzauftrag v<n> (<Zeitpunkt>):
-   <Wortlaut>“. Sie gilt immer der jüngsten Fassung am Ticket, auch wenn sie eine ältere nennt.
+   <Wortlaut>“, mit <n> der jüngsten Fassung am Ticket. Nennt die Nachricht eine ältere (die
+   Antwort war unterwegs, als die neue entstand), beantwortet sie nur die noch offenen Fragen, die
+   schon dort standen. Hat die jüngste gegenüber der genannten Zielbild, Abnahmekriterien oder
+   Aufteilung geändert, folgt danach in jedem Fall Fassung `v<n+1>`.
 2. „ja“ nimmt jede Empfehlung an, ein Buchstabe zu einer Nummer (`2 b`) wählt diese Option,
    `2 a+b` alle genannten, sofern jede „(kombinierbar)“ trägt. Verbindet die Antwort Optionen
    ohne diese Kennzeichnung und sagt nicht, wie sie zusammen gemeint sind, ist das eine neue
@@ -166,7 +169,8 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
    Nummer steht dabei (`1 b, sonst ja`): Es gilt für jede Nummer, die die Antwort nicht nennt.
    Ändern die Antworten Zielbild, Abnahmekriterien oder Aufteilung, werfen sie neue Menschenfragen
    auf oder bleibt eine Frage offen: Fassung `v<n+1>` mit dem Beantworteten eingearbeitet und nur
-   noch den offenen Fragen, die ihre Nummer behalten; zurück zu Schritt 5.
+   noch den offenen Fragen, die ihre Nummer behalten; eine neue Frage bekommt die nächste Nummer,
+   die noch keine Fassung vergeben hat. Zurück zu Schritt 5.
 
 Fertig, wenn die Antwort am Ticket steht und keine Menschenfrage mehr offen ist. Soll sich danach
 Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldung** `SPRECHWUNSCH`.
