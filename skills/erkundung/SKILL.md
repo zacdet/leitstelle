@@ -161,9 +161,11 @@ Als Kommentar `Einsatzauftrag v<n>` an das Einsatz-Ticket schreiben, mit Rollen 
    `2 a+b` alle genannten, sofern jede „(kombinierbar)“ trägt. Verbindet die Antwort Optionen
    ohne diese Kennzeichnung und sagt nicht, wie sie zusammen gemeint sind, ist das eine neue
    Menschenfrage: nicht raten.
-   Abweichende Antworten übernehmen. Ändern sie Zielbild,
-   Abnahmekriterien oder Aufteilung, oder werfen sie neue Menschenfragen auf: Fassung `v<n+1>`,
-   zurück zu Schritt 5.
+   Abweichende Antworten übernehmen. Nennt die Antwort nur einen Teil der Nummern, sind nur diese
+   beantwortet; die übrigen bleiben offen und gelten nicht als angenommen. Ändern die Antworten
+   Zielbild, Abnahmekriterien oder Aufteilung, werfen sie neue Menschenfragen auf oder bleibt eine
+   Frage offen: Fassung `v<n+1>` mit dem Beantworteten eingearbeitet und nur noch den offenen
+   Fragen, zurück zu Schritt 5.
 
 Fertig, wenn die Antwort am Ticket steht und keine Menschenfrage mehr offen ist. Soll sich danach
 Zielbild, ein Abnahmekriterium oder der Umfang ändern: neue Fassung und **Meldung** `SPRECHWUNSCH`.
