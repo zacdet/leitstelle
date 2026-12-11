@@ -26,7 +26,7 @@ Punkt ❓ und darunter ➡️, was du tippst, mit Ticket (`ja <TICKET>` nimmt di
 🔄 **Läuft** und ✅ **Fertig**. Dieselbe Form haben alle Nachrichten an dich; Nummern tragen nur Fragen,
 die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
 
-- Grundsatzfragen kommen einzeln und vor dem Einsatzauftrag, höchstens zwei je Einsatz: Fragen,
+- Grundsatzfragen kommen als Einzelfrage, allein und vor dem Einsatzauftrag, höchstens zwei je Einsatz: Fragen,
   deren Antwort den Umfang ändert oder an denen andere Fragen hängen. Du antwortest mit
   `ja <TICKET>` oder `<TICKET>: b`. Mit `einzeln <TICKET>` kommt jede Frage dieses Einsatzes
   einzeln, auch die eines Einsatzauftrags, der schon vorliegt. `reden <TICKET>` öffnet die

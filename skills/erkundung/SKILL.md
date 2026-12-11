@@ -16,10 +16,11 @@ Angenommen, Meldung, Nachrichten an den Menschen, Vorbehalte des Menschen, Workt
 
 **Unter einer Leitstelle** antwortet der Mensch in ihrem Chat, nicht hier. Sie gibt seine Antwort
 wörtlich mit Zeitpunkt als Nachricht an dich weiter. Jede Frage an ihn endet deshalb mit **Meldung**
-`SPRECHWUNSCH`; sein Wortlaut kommt als nächste Nachricht. Antwortet er doch hier: Antwort annehmen,
-und die Meldung dieses Zuges sagt zusätzlich: „Antwort kam in der Erkundung an: in der Leitstelle
-`weiter` schreiben.“ Über eine Einzelfrage kann er hier mit dir reden (Schritt 3, **Gespräch**).
-**Ohne Leitstelle** fragst du ihn hier.
+`SPRECHWUNSCH`; sein Wortlaut kommt als nächste Nachricht. Schreibt er doch hier, ist das zuerst
+ein Gespräch (Schritt 3, **Gespräch**): Als Antwort gilt nur, was ausdrücklich wählt, auch bei einem
+wartenden Einsatzauftrag (`ja`, Antworten zu den Nummern, `einzeln`); im Zweifel nachfragen. Nach
+einer Antwort sagt die Meldung dieses Zuges zusätzlich: „Antwort kam in der Erkundung an: in der
+Leitstelle `weiter` schreiben.“ **Ohne Leitstelle** fragst du ihn hier.
 
 ## 1. Eingang
 
@@ -105,7 +106,8 @@ Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest a
   oder der Buchstabe dort etwas anderes: nicht werten, sondern ebenso neu stellen, mit dem
   Hinweis, dass sich die Frage geändert hat.
 - **Gespräch:** Schreibt der Mensch hier, während eine Einzelfrage wartet, redet er mit dir über
-  sie (unter einer Leitstelle öffnet `reden <TICKET>` dafür diese Session). Auf das eingehen, was
+  sie (unter einer Leitstelle öffnet `reden <TICKET>` dafür diese Session). Dasselbe gilt unter
+  einer Leitstelle, während ein Einsatzauftrag wartet, mit dessen Antwortformen (Schritt 6). Auf das eingehen, was
   er fragt oder einwendet; Fakten klärt ein Subagent. Entschieden ist erst, wenn er ausdrücklich
   wählt: `ja`, ein Buchstabe, oder ein Satz, der eine Option oder eine eigene Antwort festlegt. Im
   Zweifel („b, aber was kostet das?“) erst antworten, dann fragen: „Soll ich das als Antwort

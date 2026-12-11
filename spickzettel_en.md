@@ -27,7 +27,7 @@ The Leitstelle's **Lagebild** (status board) tells you where you are needed: �
 accepts the recommendation); at the end 🔄 **Läuft** (running) and ✅ **Fertig** (done). All messages
 to you have the same form; only questions you answer by number carry a number (job brief, retro).
 
-- Fundamental questions (Grundsatzfragen) come one at a time and before the job brief, at most
+- Fundamental questions (Grundsatzfragen) come as a single question (Einzelfrage), alone and before the job brief, at most
   two per job: questions whose answer changes the scope or that other questions depend on. You
   answer with `ja <TICKET>` or `<TICKET>: b`. With `einzeln <TICKET>` every question of this job
   comes one at a time, including those of a job brief that is already there. `reden <TICKET>`
