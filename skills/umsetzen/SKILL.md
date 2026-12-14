@@ -204,7 +204,8 @@ Ohne „nicht im Bild“: weiter mit Schritt 5. Sonst je „nicht im Bild“ ein
   neuer Kommentar mit „im Bild“ und weiter mit Schritt 5; sonst wie „Liegt am eigenen Diff“.
 
 Jeder Kommentar bleibt stehen, es gilt der jüngste. Jede erneute Runde von Schritt 4 (**Zwei
-Anläufe**, **Nacharbeit vor dem Merge**) begeht neu; **Nachziehen** nicht.
+Anläufe**, **Nacharbeit vor dem Merge**) begeht neu; **Nachziehen** nicht, die Seiten von
+Übergabe und Abnahme nennen den Kommentar dann „an älterem Kopf“.
 
 **Im PR** (Schritt 6): bei den Ausgaben der Prüfungen, vor den vier Abschnitten, die Kopfzeile
 des jüngsten Kommentars mit seinem Link; nach einer neuen Begehung wird sie nachgeführt

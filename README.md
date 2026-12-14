@@ -159,7 +159,8 @@ a database only this server uses), named in the repo rules, and only with a test
 Otherwise it walks only what shows without saving or logging in, and lists the rest under "Nicht
 geprüft". Screenshots go to the tracker only, never into the repo: through the upload tool of a
 tracker MCP (for example Linear), or with `gh issue comment --attach` where the repo is not public.
-Where neither applies, the comment says in words what was seen. Without the line, nothing changes.
+Where neither applies, the comment says in words what was seen. The hand-over and acceptance pages
+link the comment. Without the line, nothing changes.
 
 ### Optional: Jev as a second opinion
 

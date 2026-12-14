@@ -71,6 +71,13 @@ ihren PRs darin):
    anderen mit „ändert Daten bzw. braucht Anmeldung, nicht angesehen“ (ein Tab, in dem der Mensch
    schon angemeldet ist, braucht keine). Steht am Ticket „Nachweis erbracht …“, gilt, was er
    prüfte, mit seinem Beleg als gesehen; nur das Übrige selbst öffnen.
+
+   Trägt das Ticket eines PRs einen Kommentar „Begehung (…)“ (`umsetzen`, **Begehung**): je PR
+   die Kopfzeile und die Zeile „Daten:“ des jüngsten, mit seinem Link und dem Zusatz „am Kopf des
+   PRs“, wenn sein Kopf der `headRefOid` des PRs ist, sonst „an älterem Kopf“; darunter nur seine
+   Zeilen „nicht im Bild“ und „nicht begangen“. Er zeigt den Stand vor dem Merge auf dem Rechner
+   des Trupps und ersetzt keinen Schritt dieser Liste. Die Bilder sind für den Menschen; die
+   Leitstelle öffnet sie nicht.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 
 Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht

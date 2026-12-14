@@ -59,7 +59,8 @@ to you have the same form; only questions you answer by number carry a number (j
   later (Schwelle: 5-hour limit, Schwelle Woche: weekly limit).
 - Begehung (line "Begehung:" in `lokal.md`, per repo): before the review the Trupp walks a
   change to the user interface in the running app and comments one screenshot per acceptance
-  criterion on the ticket. Set up: `/leitstelle-einrichten`.
+  criterion on the ticket. The hand-over and acceptance pages link the comment. Set up:
+  `/leitstelle-einrichten`.
 - If Claude runs on a server (SSH) and should look at something in a browser: connect Chrome with
   "Claude in Chrome" on your PC. `lokal.md`, section "Umgebung", tells the sessions what exists.
 

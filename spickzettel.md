@@ -57,7 +57,8 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
   oder später aufhören (Schwelle: 5-Stunden-Limit, Schwelle Woche: Wochenlimit).
 - Begehung (Zeile „Begehung:“ in `lokal.md`, je Repo): Der Trupp geht eine Änderung an der
   Oberfläche vor dem Review in der laufenden App durch und legt je Abnahmekriterium ein Bild ans
-  Ticket. Einrichten: `/leitstelle-einrichten`.
+  Ticket. Die Seiten von Übergabe und Abnahme verlinken den Kommentar. Einrichten:
+  `/leitstelle-einrichten`.
 - Läuft Claude auf einem Server (SSH) und soll im Browser nachsehen: Chrome mit „Claude in Chrome“
   auf deinem PC verbinden. `lokal.md`, Abschnitt „Umgebung“, sagt den Sessions, was es gibt.
 
