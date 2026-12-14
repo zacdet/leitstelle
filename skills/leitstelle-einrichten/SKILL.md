@@ -104,7 +104,8 @@ Datei ändert, und auf ein Ja warten.
 - Bei Jev an: `printf 'Frage: Is this a test?\n---\ntest\n' | JEV_TROCKEN=1 bash
   ~/.claude/leitstelle/skills/leitstelle/jev.sh frage noul` zeigt die Anfrage, ohne zu senden;
   danach derselbe Aufruf ohne `JEV_TROCKEN=1` endet mit 0.
-- Bei einer Zeile „Begehung:“: `playwright-cli --help` endet mit 0.
+- Bei einer Zeile „Begehung:“: Eine Sitzung von `playwright-cli` öffnet und schließt sich (`open`,
+  dann `close`); das belegt Werkzeug und Browser.
 - Je Repo der Tabelle, das auf diesem Rechner liegt: ein lesender Aufruf am Tracker gelingt (ein
   Ticket listen, `gh issue list --limit 1`, oder der Ordner `.scratch/` lässt sich anlegen).
 

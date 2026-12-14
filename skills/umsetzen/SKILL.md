@@ -119,64 +119,92 @@ Kein Anlauf sind auch: eine Korrektur am PR-Text für einen Check, der nur den T
 
 ## Begehung
 
-Der Trupp geht vor dem Review jedes Abnahmekriterium des Tickets, das sich in der Oberfläche zeigt,
-einmal in der laufenden App durch, sieht das Ergebnis selbst an und legt je Kriterium ein Bild ans
-Ticket. Sie gilt, wenn das Repo in `lokal.md`, Abschnitt **Umgebung**, in der Zeile „Begehung:“
-steht, das Ticket mindestens ein solches Kriterium hat und der Diff die App berührt, die es zeigt.
-Sonst entfällt sie ohne Eintrag. Gilt sie und fehlt das Werkzeug (`command -v playwright-cli`): im
-PR unter `## Nicht geprüft` „Begehung: `playwright-cli` fehlt“, weiter mit Schritt 5.
+Der Trupp geht vor dem Review in der laufenden App durch, was seine Änderung in der Oberfläche
+zeigen soll, sieht das Ergebnis selbst an und legt je Kriterium ein Bild ans Ticket. Sie gilt, wenn
+das Repo in `lokal.md`, Abschnitt **Umgebung**, in der Zeile „Begehung:“ steht und es mindestens
+ein Kriterium der Begehung gibt; sonst entfällt sie ohne Eintrag.
 
-1. **Kopf:** Den Arbeitsstand committen (Betreff nach Repo-Regel). Fertig, wenn
-   `git status --porcelain` leer ist; `git rev-parse HEAD` ist der Kopf dieser Begehung.
-2. **Daten:** In den Regeln des Repos nachlesen, mit welchen Daten die App lokal läuft. Schreiben
-   (anlegen, speichern, löschen) und Anmelden gibt es nur, wo diese Regeln lokale oder
-   Wegwerf-Daten nennen (Demo-Modus, lokale Datenbank, Seed, Fixtures) und der Server aus Punkt 3
-   damit läuft; angemeldet wird nur mit einem Testzugang aus Seed, Fixtures oder
-   Beispiel-Konfiguration des Repos. Sonst, auch wenn die Regeln dazu schweigen oder die
-   Konfiguration auf eine geteilte oder produktive Datenbank bzw. API zeigt: nur Kriterien, die
-   sich ohne Schreiben und ohne Anmelden zeigen; jedes andere ist „nicht begangen: <Grund>“.
-   Vorbehalt 3 (`gemeinsam.md`, **Vorbehalte des Menschen**) gilt unverändert.
-3. **Server:** wie **Vorschau** Punkte 3 bis 5 (Port, Dev-Befehl, Beleg), mit drei Unterschieden.
-   Gibt es `schwer`, läuft der Dev-Befehl darüber und wartet dort auf seinen Platz (`gemeinsam.md`,
-   **Prüfen**). Es entsteht kein Kommentar „Vorschau …“. Startet er nicht: Jedes Kriterium ist
-   „nicht begangen: App nicht startbar, <Grund>“, weiter mit Punkt 7.
+**Kriterien der Begehung** sind die Abnahmekriterien des Tickets, die sich in der Oberfläche
+zeigen, und die Kriterien „erst nach dem Deploy prüfbar“ aus Einsatzauftrag bzw. Spec, deren
+Klickpfad die Änderung dieses Tickets berührt. Der Kommentar (Punkt 7) nummeriert sie in dieser
+Folge; diese Nummern gelten auch im PR.
+
+Gilt sie und fehlt das Werkzeug (`command -v playwright-cli`): im PR unter `## Nicht geprüft` die
+Zeile „Begehung: `playwright-cli` fehlt“, weiter mit Schritt 5. Der Trupp installiert dafür nichts.
+
+1. **Kopf:** Die Änderung committen (Betreff nach Repo-Regel): alles, was in den PR gehört.
+   `git rev-parse HEAD` ist der Kopf dieser Begehung. Die Ausgabe von `git status --porcelain`
+   merken; Punkt 6 vergleicht damit.
+2. **Server:** Läuft am Ticket eine Vorschau, zuerst `vorschau aus` (unten). Dann wie **Vorschau**
+   Punkte 3 bis 5 (Port, Dev-Befehl, Beleg), ohne deren Kommentare und mit dem, was **Prüfen**
+   (`gemeinsam.md`) für den Server einer Begehung sagt. Wartet der Befehl dort auf seinen Platz:
+   mit dem Beleg warten, bis der Port lauscht oder die Hintergrundaufgabe endet, höchstens 20
+   Minuten. Startet er nicht, auch nach dieser Frist: Jedes Kriterium ist „nicht begangen: App
+   nicht startbar, <Grund>“, weiter mit Punkt 6.
+3. **Daten:** Speichern über die Oberfläche (anlegen, ändern, löschen) und Anmelden gibt es nur
+   mit **eigenen Daten:** Daten, die allein diesem Worktree gehören (ein Demo-Modus im Speicher,
+   eine Datenbank oder Datei, die nur dieser Server nutzt) und die die Regeln des Repos für lokale
+   Läufe nennen. Beleg vor dem ersten Speichern: der Schalter bzw. die Adresse der Datenquelle,
+   mit der der Server aus Punkt 2 tatsächlich läuft, aus seiner Konfiguration oder Ausgabe;
+   Geheimnisse dabei nie ausgeben. Angemeldet wird nur mit einem Testzugang aus Seed, Fixtures
+   oder Beispiel-Konfiguration des Repos. Ohne diesen Beleg, auch bei einem lokalen Dienst, den
+   mehrere Worktrees teilen, und bei einer geteilten oder produktiven Datenbank bzw. API: nur
+   Kriterien, die sich ohne Speichern und ohne Anmelden zeigen; jedes andere ist „nicht begangen:
+   <Grund>“. Nur dieses Speichern über die Oberfläche in eigene Daten nimmt die Begehung von
+   Vorbehalt 3 aus (`gemeinsam.md`, **Vorbehalte des Menschen**); Migrationen, Seed- und
+   Reset-Befehle, Datenbank-Push und Schreibzugriffe per MCP bleiben dort.
 4. **Durchgehen:** mit `playwright-cli` (Befehle: `playwright-cli --help`), ohne Fenster, in einer
-   eigenen Sitzung mit dem Namen des Tickets (`-s=<ticket>`), aufgerufen aus einem Ordner aus
-   `mktemp -d`: Seine Dateien und die Bilder liegen dort, nichts davon im Worktree. Der Browser
-   öffnet nur `http://127.0.0.1:<Port>`. Je Kriterium den Weg gehen, den es meint, über die
-   Bedienelemente, die ein Mensch nähme, und am Ergebnis ein Bild speichern (`k<n>.png`, n nach
-   der Folge der Kriterien im Ticket).
-5. **Ansehen:** Jedes Bild öffnen und urteilen: „im Bild“, wenn es zeigt, was das Kriterium
-   verlangt, sonst „nicht im Bild: <was fehlt>“.
-6. **Aufräumen:** die Sitzung schließen und den Server beenden, vor jeder Korrektur. Fertig, wenn
-   die Prüfung aus **Vorschau** Punkt 3 den Port frei zeigt.
-7. **Kommentar am Ticket:** „Begehung (<Zeitpunkt>): Kopf <sha>, <k> von <n> im Bild“ (n: die
-   Kriterien, die sich in der Oberfläche zeigen), darunter je Kriterium eine Zeile
-   `<n>. <Kriterium in einem Satz>: <im Bild | nicht im Bild: … | nicht begangen: …>` mit seinem
-   Bild. Die Bilder gehen über den Weg des Trackers für Dateien in Kommentaren (bei einem MCP
-   dessen Upload-Werkzeug; nennen die Tracker-Angaben einen anderen, gilt der) und nur dorthin, nie
-   ins Repo. Hat der Tracker keinen (etwa `gh issue`): der Kommentar ohne Bilder, je Zeile mit
-   „gesehen: <was das Bild zeigte>“, am Ende „Bilder nicht abgelegt: <Grund>“.
+   frischen eigenen Sitzung (`-s=<Name>`, der Name aus der Ticket-Kennung, nur Buchstaben, Ziffern
+   und Bindestrich), ohne vorhandene Browser oder Profile anzubinden. Ein Ordner aus `mktemp -d`
+   nimmt alle Dateien auf: jeder Aufruf mit `PLAYWRIGHT_MCP_OUTPUT_DIR=<Ordner>`, jedes Bild mit
+   vollem Pfad (`<Ordner>/k<Nummer>.png`); im Worktree entsteht nichts. Der Browser öffnet nur
+   `http://127.0.0.1:<Port>`. Je Kriterium den Weg gehen, den es meint, über die Bedienelemente,
+   die ein Mensch nähme, und am Ergebnis ein Bild speichern. Startet der Browser nicht: Jedes
+   Kriterium ist „nicht begangen: Browser startet nicht, <Fehlerzeile>“, ohne Install, weiter
+   mit Punkt 6.
+5. **Ansehen:** Jedes Bild öffnen und je Kriterium urteilen:
+   - „im Bild“: Es zeigt, was das Kriterium verlangt.
+   - Es zeigt das nicht, und der Grund ist die Umgebung (Server, Testdaten, Anmeldung): den Server
+     neu starten bzw. die Sitzung neu öffnen und das Kriterium neu gehen, höchstens zweimal; mehr
+     richtet die Begehung an der Umgebung nicht. Danach „nicht begangen: <Grund>“. Das ist kein
+     Anlauf.
+   - Sonst „nicht im Bild: <was fehlt>“.
+6. **Aufräumen,** vor jeder Korrektur: die eigene Sitzung schließen (`-s=<Name> close`, nie alle
+   Sitzungen), den Server beenden bzw. die wartende Hintergrundaufgabe stoppen, vom Server
+   geänderte verfolgte Dateien zurücksetzen (`git restore <Datei>`). Fertig, wenn die Prüfung aus
+   **Vorschau** Punkt 3 den Port frei zeigt, `playwright-cli list` die Sitzung nicht mehr führt
+   und `git status --porcelain` dasselbe zeigt wie in Punkt 1.
+7. **Kommentar am Ticket:** „Begehung (<Zeitpunkt>): Kopf <sha>, <k> von <m> im Bild“, darunter
+   je Kriterium eine Zeile `<Nummer>. <Kriterium in einem Satz>: <im Bild | nicht im Bild: … |
+   nicht begangen: …>` mit seinem Bild. Die Bilder gehen nur an den Tracker, nie ins Repo und nie
+   an einen öffentlichen Ort:
+   - Tracker über einen MCP: dessen Upload-Werkzeug.
+   - GitHub Issues: `gh issue comment --attach`, nur wenn
+     `gh repo view --json visibility --jq .visibility` nicht `PUBLIC` zeigt.
+   - Nennen die Tracker-Angaben einen anderen Weg, gilt der.
+   - Sonst (öffentliches Repo, lokaler Tracker, kein Upload): der Kommentar ohne Bilder, je Zeile
+     mit „gesehen: <was das Bild zeigte>“, am Ende „Bilder nicht abgelegt: <Grund>“.
 
-Sind alle begangenen Kriterien „im Bild“: weiter mit Schritt 5. Ist eines „nicht im Bild“, erst
-einordnen:
+   Danach den Ordner löschen.
 
-- **Eigene Änderung** (Knopf fehlt, falsche Meldung, leere Liste): ein Fehlschlag nach **Zwei
-  Anläufe**. Mit `mattpocock-skills:tdd` zuerst ein Test, der den Fehler zeigt und rot ist, dann
-  die Korrektur an der App; Kriterium, Test und Klickweg bleiben, wie sie sind. Danach Schritt 4
-  von vorn.
-- **Umgebung** (Server, Testdaten, Anmeldung): die Umgebung richten und neu begehen. Das ist kein
-  Anlauf. Hilft das zweimal nicht: „nicht begangen: <Grund>“.
-- **Kriterium mit zwei Lesarten,** von denen das Bild nur eine erfüllt: Menschenfrage nach
-  **Angenommen** (`gemeinsam.md`).
+Ohne „nicht im Bild“: weiter mit Schritt 5. Sonst je „nicht im Bild“ einordnen:
 
-Jeder Kommentar bleibt stehen, es gilt der jüngste. Ändert sich nach einer Begehung noch Code der
-App (Review-Befund, **Nacharbeit vor dem Merge**), folgt eine neue am neuen Kopf; **Nachziehen**
-wiederholt sie nicht.
+- **Liegt am eigenen Diff:** ein Fehlschlag nach **Zwei Anläufe**. Mit `mattpocock-skills:tdd`
+  zuerst ein Test, der den Fehler zeigt und rot ist, wo das Repo für die Stelle Tests kennt, dann
+  die Korrektur an der App. Kriterium und Klickweg bleiben, wie sie sind, und kein bestehender
+  Test wird dafür abgeschwächt. Danach `umsetzen` Schritt 4 von vorn.
+- **Besteht auch ohne den eigenen Diff:** kein Anlauf. Die Zeile bleibt, und der Befund steht im
+  PR unter „Zur Abnahme“ (Nebenbefund nach **Quellen**, `gemeinsam.md`).
+- **Zwei Lesarten des Kriteriums,** von denen das Bild nur eine erfüllt: Menschenfrage nach
+  **Angenommen** (`gemeinsam.md`). Die Antwort ist dann das Kriterium.
+
+Jeder Kommentar bleibt stehen, es gilt der jüngste. Jede erneute Runde von Schritt 4 (**Zwei
+Anläufe**, **Nacharbeit vor dem Merge**) begeht neu; **Nachziehen** nicht.
 
 **Im PR** (Schritt 6): bei den Ausgaben der Prüfungen, vor den vier Abschnitten, die Kopfzeile
-des jüngsten Kommentars mit seinem Link; jedes „nicht begangen“ als Eintrag unter
-`## Nicht geprüft` („Begehung: Kriterium <n> nicht begangen, <Grund>“).
+des jüngsten Kommentars mit seinem Link; nach einer neuen Begehung wird sie nachgeführt
+(`gh pr edit <n> --body-file <Datei>`). Sind Kriterien „nicht begangen“: unter `## Nicht geprüft`
+eine Zeile „Begehung: <j> von <m> nicht begangen (<Nummern>), <Grund>“.
 
 ## Nachziehen
 

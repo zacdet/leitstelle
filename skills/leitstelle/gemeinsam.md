@@ -199,7 +199,8 @@ Leitstelle: in dieser Session). Unter einer Leitstelle gibt es den Merge nur in 
 1. das Zielbild eines Einsatzes,
 2. der Merge in den Default-Branch (einzige Form des Worts vorab: „Merge mit Jev“ in `lokal.md`,
    Abschnitt **Jev**),
-3. der Datenbank-Push und jede schreibende Datenbank-Aktion, auch per MCP,
+3. der Datenbank-Push und jede schreibende Datenbank-Aktion, auch per MCP (nicht gemeint: das
+   Speichern über die Oberfläche in eigene Daten bei einer Begehung, `umsetzen`, **Begehung**),
 4. alles, was Kunden erreicht,
 5. mehr Autonomie: ein Tor abschalten, eine Freigabe ausweiten,
 6. Änderungen an Leitplanken (Skills, Regeln, Settings, Hooks, Repo-Regeln wie `CLAUDE.md`,
@@ -221,10 +222,9 @@ Menschen; fehlt **Jev**, gibt es Jev nicht.
   Browser der App. Fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
   dient nur zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
   schon angemeldet ist. Nichts absenden, speichern, löschen und sich nicht anmelden; ein Schritt, der
-  das verlangt, bleibt dem Menschen. Das gilt für den Browser des Menschen. Die Begehung
-  (`umsetzen`, **Begehung**) nutzt einen eigenen Browser ohne Fenster, nur gegen den eigenen
-  lokalen Server und nur in den Repos der Zeile „Begehung:“; fehlt die Zeile, gibt es sie
-  nirgends.
+  das verlangt, bleibt dem Menschen. Einzige Ausnahme: die Begehung (`umsetzen`, **Begehung**),
+  mit eigenem Browser ohne Fenster gegen den eigenen lokalen Server, in den Repos der Zeile
+  „Begehung:“ dieses Abschnitts.
 - **Jev:** eine zweite Stimme ohne Repo-Wissen, gefragt nur über
   `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh` (Aufruf im Kopf des Skripts). Das Skript sendet nichts ohne Sperrliste
   und nichts, was darauf steht. Jev streicht keine Frage und entscheidet nichts; einzige Ausnahme ist
@@ -306,5 +306,5 @@ großzügigem Timeout; Einzelheiten stehen dann in `~/.claude/CLAUDE.md`. Ohne `
 direkt. Ein Dev-Server (`umsetzen`, **Vorschau**) ist kein schwerer Befehl und belegt keinen Platz
 dort. Hält ein Hook des Rechners ihn trotzdem an, gilt die Ausnahme, die die Regeln des Rechners
 dafür nennen; die Meldung begründet sie. Der Server einer Begehung (`umsetzen`, **Begehung**)
-läuft dagegen über `schwer`: Er lebt nur Minuten, und ohne Platz dort liefen so viele Server wie
-Trupps.
+läuft dagegen über `schwer` und wartet dort auf seinen Platz: Er lebt nur Minuten, und ohne Platz
+liefen so viele Server wie Trupps.

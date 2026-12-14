@@ -151,15 +151,15 @@ browser for it:
 
 ```bash
 npm install -g @playwright/cli@latest
-playwright-cli install-browser --help
+playwright-cli install-browser
 ```
 
-The Trupp clicks, saves and logs in only where the repo rules name local or throwaway data (demo mode,
-a local database, seed data), and only with a test login from the repo. Otherwise it walks only what
-shows without writing or logging in, and lists the rest under "Nicht geprüft". Screenshots go to the
-tracker through its upload tool (for example the Linear MCP), never into the repo. A tracker without
-an upload path (GitHub Issues through `gh`) gets the comment without pictures. Without the line,
-nothing changes.
+The Trupp saves and logs in only with data that belong to its worktree alone (a demo mode in memory,
+a database only this server uses), named in the repo rules, and only with a test login from the repo.
+Otherwise it walks only what shows without saving or logging in, and lists the rest under "Nicht
+geprüft". Screenshots go to the tracker only, never into the repo: through the upload tool of a
+tracker MCP (for example Linear), or with `gh issue comment --attach` where the repo is not public.
+Where neither applies, the comment says in words what was seen. Without the line, nothing changes.
 
 ### Optional: Jev as a second opinion
 

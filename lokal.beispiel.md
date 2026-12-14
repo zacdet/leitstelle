@@ -76,8 +76,8 @@ jede Session.
 - Computer-Use: <„nur nach Freigabe je App“ oder „nein“>.
 - Begehung: owner/meine-app (Repos, in denen der Trupp eine Änderung an der Oberfläche vor dem
   Review in der laufenden App durchgeht und je Abnahmekriterium ein Bild ans Ticket legt. Braucht
-  `playwright-cli` auf dem Rechner der Sessions. Geklickt, gespeichert und angemeldet wird nur, wo
-  die Regeln des Repos lokale oder Wegwerf-Daten nennen. Fehlt die Zeile: nirgends)
+  `playwright-cli` auf dem Rechner der Sessions. Gespeichert und angemeldet wird nur mit Daten, die
+  allein dem Worktree gehören. Fehlt die Zeile: nirgends)
 
 ## Jev (optional)
 
