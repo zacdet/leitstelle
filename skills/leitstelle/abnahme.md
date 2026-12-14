@@ -76,8 +76,12 @@ ihren PRs darin):
    die Kopfzeile und die Zeile „Daten:“ des jüngsten, mit seinem Link und dem Zusatz „am Kopf des
    PRs“, wenn sein Kopf der `headRefOid` des PRs ist, sonst „an älterem Kopf“; darunter nur seine
    Zeilen „nicht im Bild“ und „nicht begangen“. Er zeigt den Stand vor dem Merge auf dem Rechner
-   des Trupps und ersetzt keinen Schritt dieser Liste. Die Bilder sind für den Menschen; die
-   Leitstelle öffnet sie nicht.
+   des Trupps und ersetzt keinen Schritt dieser Liste. Die Bilder sind für den Menschen; wer die
+   Seite baut, öffnet sie nicht. Auf einer kurzen Seite (nach einer Übergabe, oder eine veraltete
+   Übergabe) steht der Kommentar nur, wenn er jünger ist als die letzte Übergabe bzw. Seite
+   dieses PRs. Liegt der Tracker als Dateien im Repo, gilt „am Kopf des PRs“ auch, wenn seit
+   dem Kopf des Kommentars nur Ticket-Dateien geändert wurden, und statt des Links steht der
+   Dateipfad.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 
 Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht

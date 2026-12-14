@@ -133,7 +133,7 @@ Gilt sie und fehlt das Werkzeug (`command -v playwright-cli`): im PR unter `## N
 Zeile „Begehung: `playwright-cli` fehlt“, weiter mit Schritt 5. Der Trupp installiert dafür nichts.
 
 1. **Kopf:** Die Änderung committen (Betreff nach Repo-Regel): alles, was in den PR gehört.
-   `git rev-parse HEAD` ist der Kopf dieser Begehung. Die Ausgabe von `git status --porcelain`
+   `git rev-parse HEAD` ist der Kopf dieser Begehung, überall mit allen 40 Zeichen. Die Ausgabe von `git status --porcelain`
    merken; Punkt 6 vergleicht damit.
 2. **Server:** Läuft am Ticket eine Vorschau, sie zuerst beenden wie bei `vorschau aus` (unten),
    ohne dessen Meldung. Dann wie **Vorschau**
@@ -201,7 +201,7 @@ Ohne „nicht im Bild“: weiter mit Schritt 5. Sonst je „nicht im Bild“ ein
   PR unter „Zur Abnahme“ (Nebenbefund nach **Quellen**, `gemeinsam.md`). Weiter mit Schritt 5.
 - **Zwei Lesarten des Kriteriums,** von denen das Bild nur eine erfüllt: Menschenfrage nach
   **Angenommen** (`gemeinsam.md`). Die Antwort ist dann das Kriterium: Erfüllt das Bild sie, ein
-  neuer Kommentar mit „im Bild“ und weiter mit Schritt 5; sonst wie „Liegt am eigenen Diff“.
+  neuer Kommentar in der Form aus Punkt 7, diese Zeile mit „im Bild“, und weiter mit Schritt 5; sonst wie „Liegt am eigenen Diff“.
 
 Jeder Kommentar bleibt stehen, es gilt der jüngste. Jede erneute Runde von Schritt 4 (**Zwei
 Anläufe**, **Nacharbeit vor dem Merge**) begeht neu; **Nachziehen** nicht, die Seiten von
@@ -210,7 +210,8 @@ Anläufe**, **Nacharbeit vor dem Merge**) begeht neu; **Nachziehen** nicht, die 
 **Im PR** (Schritt 6): bei den Ausgaben der Prüfungen, vor den vier Abschnitten, die Kopfzeile
 des jüngsten Kommentars mit seinem Link; nach einer neuen Begehung wird sie nachgeführt
 (`gh pr edit <n> --body-file <Datei>`). Sind Abnahmekriterien des Tickets „nicht begangen“: unter
-`## Nicht geprüft` eine Zeile „Begehung: <j> von <m> nicht begangen (<Nummern>), <Grund>“. Ein
+`## Nicht geprüft` eine Zeile „Begehung: <j> Abnahmekriterien des Tickets nicht begangen
+(<Nummern>), <Grund>“. Ein
 Kriterium aus Einsatzauftrag bzw. Spec, das „nicht begangen“ ist, steht nur im Kommentar: Es kommt
 ohnehin in die Abnahme.
 

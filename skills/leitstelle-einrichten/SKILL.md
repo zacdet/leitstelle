@@ -32,7 +32,8 @@ Dann prüfen und je Prüfung Befehl und Ergebnis nennen:
   `ToolSearch` die Werkzeuge `claude-in-chrome` und `computer-use`; gibt es `claude-in-chrome`, mit
   `list_connected_browsers` nachsehen, ob ein Browser verbunden ist.
 - **Begehung** (nur wenn `lokal.md` eine Zeile „Begehung:“ hat): `command -v playwright-cli`, dann
-  die Probe: Eine Sitzung öffnet und schließt sich (`open`, dann `close`), mit
+  die Probe: Eine eigene Sitzung (`-s=leitstelle-probe`) öffnet und schließt sich (`open`, dann
+  `close`), mit
   `PLAYWRIGHT_MCP_OUTPUT_DIR` auf einen Ordner aus `mktemp -d`. Sie belegt Werkzeug und Browser.
 - **Schwellen:** Hat `lokal.md` „Schwelle“, aber keine Zeile „Schwelle Woche“: melden („bisher galt
   Schwelle für beide Limits“) und in Schritt 2 die Zeile vorschlagen.
@@ -75,7 +76,8 @@ nach, statt den Menschen zu fragen: Teams und Projekte im Tracker, Repo-Namen, `
    ohne ihn trägt die Übergabe-Seite einen Platzhalter im Befehl für die Weiterleitung).
    Begehung je Repo (Zeile „Begehung: owner/repo, …“): Hat das Repo eine Oberfläche, die lokal mit
    eigenen Daten startet (Demo-Modus, lokale Datenbank, Seed)? Empfehlung: nur solche Repos, sonst
-   keine Zeile. Fehlt dafür `playwright-cli` oder sein Browser (Probe aus Schritt 1): die Befehle
+   keine Zeile. Fehlt dafür `playwright-cli` oder sein Browser (Probe aus Schritt 1; lief sie dort
+   nicht, jetzt): die Befehle
    aus dem README (Abschnitt zur Begehung)
    zeigen und auf sein Ja ausführen, den Install nach **Prüfen** (`gemeinsam.md`).
 6. **Jev:** an oder aus (Empfehlung: aus). Bei an: Sperrliste (Empfehlung: Namen aller Kunden; die
@@ -107,7 +109,7 @@ Datei ändert, und auf ein Ja warten.
 - Bei Jev an: `printf 'Frage: Is this a test?\n---\ntest\n' | JEV_TROCKEN=1 bash
   ~/.claude/leitstelle/skills/leitstelle/jev.sh frage noul` zeigt die Anfrage, ohne zu senden;
   danach derselbe Aufruf ohne `JEV_TROCKEN=1` endet mit 0.
-- Bei einer Zeile „Begehung:“: Die Probe aus Schritt 1 gelingt.
+- Bei einer Zeile „Begehung:“: Die Probe aus Schritt 1 gelingt, jetzt ausgeführt.
 - Je Repo der Tabelle, das auf diesem Rechner liegt: ein lesender Aufruf am Tracker gelingt (ein
   Ticket listen, `gh issue list --limit 1`, oder der Ordner `.scratch/` lässt sich anlegen).
 
