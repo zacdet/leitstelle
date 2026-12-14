@@ -31,7 +31,9 @@ Dann prüfen und je Prüfung Befehl und Ergebnis nennen:
 - **Umgebung:** `hostname`, ob die Session per SSH läuft (`$SSH_CONNECTION` gesetzt), und per
   `ToolSearch` die Werkzeuge `claude-in-chrome` und `computer-use`; gibt es `claude-in-chrome`, mit
   `list_connected_browsers` nachsehen, ob ein Browser verbunden ist.
-- **Begehung** (nur wenn `lokal.md` eine Zeile „Begehung:“ hat): `command -v playwright-cli`.
+- **Begehung** (nur wenn `lokal.md` eine Zeile „Begehung:“ hat): `command -v playwright-cli`, dann
+  die Probe: Eine Sitzung öffnet und schließt sich (`open`, dann `close`), mit
+  `PLAYWRIGHT_MCP_OUTPUT_DIR` auf einen Ordner aus `mktemp -d`. Sie belegt Werkzeug und Browser.
 - **Schwellen:** Hat `lokal.md` „Schwelle“, aber keine Zeile „Schwelle Woche“: melden („bisher galt
   Schwelle für beide Limits“) und in Schritt 2 die Zeile vorschlagen.
 - **Jev** (nur wenn `lokal.md` einen Abschnitt „Jev“ hat): `~/.config/leitstelle/jev.env`
@@ -73,7 +75,8 @@ nach, statt den Menschen zu fragen: Teams und Projekte im Tracker, Repo-Namen, `
    ohne ihn trägt die Übergabe-Seite einen Platzhalter im Befehl für die Weiterleitung).
    Begehung je Repo (Zeile „Begehung: owner/repo, …“): Hat das Repo eine Oberfläche, die lokal mit
    eigenen Daten startet (Demo-Modus, lokale Datenbank, Seed)? Empfehlung: nur solche Repos, sonst
-   keine Zeile. Fehlt dafür `playwright-cli`: die Befehle aus dem README (Abschnitt zur Begehung)
+   keine Zeile. Fehlt dafür `playwright-cli` oder sein Browser (Probe aus Schritt 1): die Befehle
+   aus dem README (Abschnitt zur Begehung)
    zeigen und auf sein Ja ausführen, den Install nach **Prüfen** (`gemeinsam.md`).
 6. **Jev:** an oder aus (Empfehlung: aus). Bei an: Sperrliste (Empfehlung: Namen aller Kunden; die
    Datei schreibt der Mensch oder diese Session nach seinem Diktat, nie ins Repo), Jev bei
@@ -104,8 +107,7 @@ Datei ändert, und auf ein Ja warten.
 - Bei Jev an: `printf 'Frage: Is this a test?\n---\ntest\n' | JEV_TROCKEN=1 bash
   ~/.claude/leitstelle/skills/leitstelle/jev.sh frage noul` zeigt die Anfrage, ohne zu senden;
   danach derselbe Aufruf ohne `JEV_TROCKEN=1` endet mit 0.
-- Bei einer Zeile „Begehung:“: Eine Sitzung von `playwright-cli` öffnet und schließt sich (`open`,
-  dann `close`); das belegt Werkzeug und Browser.
+- Bei einer Zeile „Begehung:“: Die Probe aus Schritt 1 gelingt.
 - Je Repo der Tabelle, das auf diesem Rechner liegt: ein lesender Aufruf am Tracker gelingt (ein
   Ticket listen, `gh issue list --limit 1`, oder der Ordner `.scratch/` lässt sich anlegen).
 

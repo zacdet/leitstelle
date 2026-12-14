@@ -135,7 +135,8 @@ Zeile „Begehung: `playwright-cli` fehlt“, weiter mit Schritt 5. Der Trupp in
 1. **Kopf:** Die Änderung committen (Betreff nach Repo-Regel): alles, was in den PR gehört.
    `git rev-parse HEAD` ist der Kopf dieser Begehung. Die Ausgabe von `git status --porcelain`
    merken; Punkt 6 vergleicht damit.
-2. **Server:** Läuft am Ticket eine Vorschau, zuerst `vorschau aus` (unten). Dann wie **Vorschau**
+2. **Server:** Läuft am Ticket eine Vorschau, sie zuerst beenden wie bei `vorschau aus` (unten),
+   ohne dessen Meldung. Dann wie **Vorschau**
    Punkte 3 bis 5 (Port, Dev-Befehl, Beleg), ohne deren Kommentare und mit dem, was **Prüfen**
    (`gemeinsam.md`) für den Server einer Begehung sagt. Wartet der Befehl dort auf seinen Platz:
    mit dem Beleg warten, bis der Port lauscht oder die Hintergrundaufgabe endet, höchstens 20
@@ -156,8 +157,9 @@ Zeile „Begehung: `playwright-cli` fehlt“, weiter mit Schritt 5. Der Trupp in
 4. **Durchgehen:** mit `playwright-cli` (Befehle: `playwright-cli --help`), ohne Fenster, in einer
    frischen eigenen Sitzung (`-s=<Name>`, der Name aus der Ticket-Kennung, nur Buchstaben, Ziffern
    und Bindestrich), ohne vorhandene Browser oder Profile anzubinden. Ein Ordner aus `mktemp -d`
-   nimmt alle Dateien auf: jeder Aufruf mit `PLAYWRIGHT_MCP_OUTPUT_DIR=<Ordner>`, jedes Bild mit
-   vollem Pfad (`<Ordner>/k<Nummer>.png`); im Worktree entsteht nichts. Der Browser öffnet nur
+   nimmt alle Dateien auf: `PLAYWRIGHT_MCP_OUTPUT_DIR=<Ordner>` schon beim `open` (später gesetzt
+   wirkt es nicht), jedes Bild mit vollem Pfad (`<Ordner>/k<Nummer>.png`); im Worktree entsteht
+   nichts. Der Browser öffnet nur
    `http://127.0.0.1:<Port>`. Je Kriterium den Weg gehen, den es meint, über die Bedienelemente,
    die ein Mensch nähme, und am Ergebnis ein Bild speichern. Startet der Browser nicht: Jedes
    Kriterium ist „nicht begangen: Browser startet nicht, <Fehlerzeile>“, ohne Install, weiter
@@ -165,17 +167,19 @@ Zeile „Begehung: `playwright-cli` fehlt“, weiter mit Schritt 5. Der Trupp in
 5. **Ansehen:** Jedes Bild öffnen und je Kriterium urteilen:
    - „im Bild“: Es zeigt, was das Kriterium verlangt.
    - Es zeigt das nicht, und der Grund ist die Umgebung (Server, Testdaten, Anmeldung): den Server
-     neu starten bzw. die Sitzung neu öffnen und das Kriterium neu gehen, höchstens zweimal; mehr
-     richtet die Begehung an der Umgebung nicht. Danach „nicht begangen: <Grund>“. Das ist kein
+     neu starten bzw. die Sitzung neu öffnen und das Kriterium neu gehen, höchstens zwei
+     Neustarts je Begehung; mehr richtet sie an der Umgebung nicht. Danach „nicht begangen: <Grund>“. Das ist kein
      Anlauf.
    - Sonst „nicht im Bild: <was fehlt>“.
 6. **Aufräumen,** vor jeder Korrektur: die eigene Sitzung schließen (`-s=<Name> close`, nie alle
    Sitzungen), den Server beenden bzw. die wartende Hintergrundaufgabe stoppen, vom Server
-   geänderte verfolgte Dateien zurücksetzen (`git restore <Datei>`). Fertig, wenn die Prüfung aus
+   geänderte verfolgte Dateien zurücksetzen (`git restore <Datei>`), seit Punkt 1 neu entstandene
+   unverfolgte löschen. Fertig, wenn die Prüfung aus
    **Vorschau** Punkt 3 den Port frei zeigt, `playwright-cli list` die Sitzung nicht mehr führt
    und `git status --porcelain` dasselbe zeigt wie in Punkt 1.
 7. **Kommentar am Ticket:** „Begehung (<Zeitpunkt>): Kopf <sha>, <k> von <m> im Bild“, darunter
-   je Kriterium eine Zeile `<Nummer>. <Kriterium in einem Satz>: <im Bild | nicht im Bild: … |
+   „Daten: <eigene, mit Schalter bzw. Art der Datenquelle | nicht belegt, ohne Speichern und
+   Anmelden>“, dann je Kriterium eine Zeile `<Nummer>. <Kriterium in einem Satz>: <im Bild | nicht im Bild: … |
    nicht begangen: …>` mit seinem Bild. Die Bilder gehen nur an den Tracker, nie ins Repo und nie
    an einen öffentlichen Ort:
    - Tracker über einen MCP: dessen Upload-Werkzeug.
@@ -194,17 +198,20 @@ Ohne „nicht im Bild“: weiter mit Schritt 5. Sonst je „nicht im Bild“ ein
   die Korrektur an der App. Kriterium und Klickweg bleiben, wie sie sind, und kein bestehender
   Test wird dafür abgeschwächt. Danach `umsetzen` Schritt 4 von vorn.
 - **Besteht auch ohne den eigenen Diff:** kein Anlauf. Die Zeile bleibt, und der Befund steht im
-  PR unter „Zur Abnahme“ (Nebenbefund nach **Quellen**, `gemeinsam.md`).
+  PR unter „Zur Abnahme“ (Nebenbefund nach **Quellen**, `gemeinsam.md`). Weiter mit Schritt 5.
 - **Zwei Lesarten des Kriteriums,** von denen das Bild nur eine erfüllt: Menschenfrage nach
-  **Angenommen** (`gemeinsam.md`). Die Antwort ist dann das Kriterium.
+  **Angenommen** (`gemeinsam.md`). Die Antwort ist dann das Kriterium: Erfüllt das Bild sie, ein
+  neuer Kommentar mit „im Bild“ und weiter mit Schritt 5; sonst wie „Liegt am eigenen Diff“.
 
 Jeder Kommentar bleibt stehen, es gilt der jüngste. Jede erneute Runde von Schritt 4 (**Zwei
 Anläufe**, **Nacharbeit vor dem Merge**) begeht neu; **Nachziehen** nicht.
 
 **Im PR** (Schritt 6): bei den Ausgaben der Prüfungen, vor den vier Abschnitten, die Kopfzeile
 des jüngsten Kommentars mit seinem Link; nach einer neuen Begehung wird sie nachgeführt
-(`gh pr edit <n> --body-file <Datei>`). Sind Kriterien „nicht begangen“: unter `## Nicht geprüft`
-eine Zeile „Begehung: <j> von <m> nicht begangen (<Nummern>), <Grund>“.
+(`gh pr edit <n> --body-file <Datei>`). Sind Abnahmekriterien des Tickets „nicht begangen“: unter
+`## Nicht geprüft` eine Zeile „Begehung: <j> von <m> nicht begangen (<Nummern>), <Grund>“. Ein
+Kriterium aus Einsatzauftrag bzw. Spec, das „nicht begangen“ ist, steht nur im Kommentar: Es kommt
+ohnehin in die Abnahme.
 
 ## Nachziehen
 
