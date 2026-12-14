@@ -140,6 +140,27 @@ Leitstelle then comments the checked head commit on each PR and ticket. A later 
 stale, and the next page shows only what is new. Where others merge, the Leitstelle never merges; after
 their merge or a review, type `weiter` and it picks up.
 
+### Optional: walk-through before the review (Begehung)
+
+For repos with a user interface, list them in `lokal.md` (section "Umgebung", line "Begehung:
+owner/repo, …"). Before the review, the Trupp then starts the app on its own port, walks each
+acceptance criterion that shows in the interface with a headless browser, looks at the result itself,
+and comments one screenshot per criterion on the ticket. A criterion that does not show is fixed
+test-first before the PR opens. It needs the Playwright CLI on the machine the sessions run on, and a
+browser for it:
+
+```bash
+npm install -g @playwright/cli@latest
+playwright-cli install-browser --help
+```
+
+The Trupp clicks, saves and logs in only where the repo rules name local or throwaway data (demo mode,
+a local database, seed data), and only with a test login from the repo. Otherwise it walks only what
+shows without writing or logging in, and lists the rest under "Nicht geprüft". Screenshots go to the
+tracker through its upload tool (for example the Linear MCP), never into the repo. A tracker without
+an upload path (GitHub Issues through `gh`) gets the comment without pictures. Without the line,
+nothing changes.
+
 ### Optional: Jev as a second opinion
 
 [Jev](https://docs.typesafe.ai) (TypeSafe) is a decision model: it returns probabilities, no prose, and

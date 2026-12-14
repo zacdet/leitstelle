@@ -55,6 +55,9 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
   „Nachweis offen“ (Deploy nicht prüfbar): selbst live nachsehen, dann `nachweis <TICKET> gesehen`.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
   oder später aufhören (Schwelle: 5-Stunden-Limit, Schwelle Woche: Wochenlimit).
+- Begehung (Zeile „Begehung:“ in `lokal.md`, je Repo): Der Trupp geht eine Änderung an der
+  Oberfläche vor dem Review in der laufenden App durch und legt je Abnahmekriterium ein Bild ans
+  Ticket. Einrichten: `/leitstelle-einrichten`.
 - Läuft Claude auf einem Server (SSH) und soll im Browser nachsehen: Chrome mit „Claude in Chrome“
   auf deinem PC verbinden. `lokal.md`, Abschnitt „Umgebung“, sagt den Sessions, was es gibt.
 

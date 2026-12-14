@@ -74,6 +74,10 @@ jede Session.
 - Browser: <„Claude in Chrome auf meinem PC, wenn ich ihn verbunden habe“ oder „keiner“>. Ob er
   gerade verbunden ist, prüft die Session selbst (`list_connected_browsers`).
 - Computer-Use: <„nur nach Freigabe je App“ oder „nein“>.
+- Begehung: owner/meine-app (Repos, in denen der Trupp eine Änderung an der Oberfläche vor dem
+  Review in der laufenden App durchgeht und je Abnahmekriterium ein Bild ans Ticket legt. Braucht
+  `playwright-cli` auf dem Rechner der Sessions. Geklickt, gespeichert und angemeldet wird nur, wo
+  die Regeln des Repos lokale oder Wegwerf-Daten nennen. Fehlt die Zeile: nirgends)
 
 ## Jev (optional)
 

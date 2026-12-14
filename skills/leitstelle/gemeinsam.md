@@ -19,6 +19,9 @@
 - **Einzelfrage:** eine Menschenfrage, die die Erkundung allein und außerhalb des Einsatzauftrags
   stellt, als Kommentar am Einsatz-Ticket (`erkundung`, Schritt 3). Sie gibt nichts frei.
 - **Trupp:** eine Session, die ein Ticket umsetzt.
+- **Begehung:** Der Trupp geht vor dem Review die Abnahmekriterien, die sich in der Oberfläche
+  zeigen, in der laufenden App durch und legt je Kriterium ein Bild ans Ticket (`umsetzen`,
+  **Begehung**). Nur in Repos, die `lokal.md` dafür nennt.
 - **Abnahme:** das Urteil des Menschen über einen fertigen Einsatz, gemessen am Einsatzauftrag. Sie
   kommt nach Merge und `Done` und gibt nichts frei.
 - **Nachbesprechung:** der Rückblick über alle Sessions einer abgeschlossenen Spec.
@@ -218,7 +221,10 @@ Menschen; fehlt **Jev**, gibt es Jev nicht.
   Browser der App. Fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
   dient nur zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
   schon angemeldet ist. Nichts absenden, speichern, löschen und sich nicht anmelden; ein Schritt, der
-  das verlangt, bleibt dem Menschen.
+  das verlangt, bleibt dem Menschen. Das gilt für den Browser des Menschen. Die Begehung
+  (`umsetzen`, **Begehung**) nutzt einen eigenen Browser ohne Fenster, nur gegen den eigenen
+  lokalen Server und nur in den Repos der Zeile „Begehung:“; fehlt die Zeile, gibt es sie
+  nirgends.
 - **Jev:** eine zweite Stimme ohne Repo-Wissen, gefragt nur über
   `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh` (Aufruf im Kopf des Skripts). Das Skript sendet nichts ohne Sperrliste
   und nichts, was darauf steht. Jev streicht keine Frage und entscheidet nichts; einzige Ausnahme ist
@@ -299,4 +305,6 @@ Gibt es auf dem Rechner `schwer` (`command -v schwer`), läuft jeder schwere Bef
 großzügigem Timeout; Einzelheiten stehen dann in `~/.claude/CLAUDE.md`. Ohne `schwer` laufen sie
 direkt. Ein Dev-Server (`umsetzen`, **Vorschau**) ist kein schwerer Befehl und belegt keinen Platz
 dort. Hält ein Hook des Rechners ihn trotzdem an, gilt die Ausnahme, die die Regeln des Rechners
-dafür nennen; die Meldung begründet sie.
+dafür nennen; die Meldung begründet sie. Der Server einer Begehung (`umsetzen`, **Begehung**)
+läuft dagegen über `schwer`: Er lebt nur Minuten, und ohne Platz dort liefen so viele Server wie
+Trupps.

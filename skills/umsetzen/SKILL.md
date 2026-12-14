@@ -49,7 +49,8 @@ Fertig, wenn jedes Abnahmekriterium des Tickets durch einen Test oder eine Prüf
 ## 4. Prüfen
 
 Die Prüfbefehle des Repos für den **Ausschnitt** des Tickets nach **Prüfen** aus `gemeinsam.md`
-ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR.
+ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR. Danach, wo sie gilt,
+die **Begehung** (unten).
 
 ## 5. Review
 
@@ -66,7 +67,8 @@ Rechten: sofort **Meldung** `MAYDAY`, ohne Fork. Den Text mit
 `mattpocock-skills:pr` formen. Hat das Repo eine PR-Vorlage (`.github/pull_request_template*.md`
 oder `.github/PULL_REQUEST_TEMPLATE/`), ist sie das Gerüst: ihre Pflichtabschnitte ausfüllen, die
 Ausgaben der Prüfungen in ihren Prüf-Abschnitt, falls sie einen hat; danach die vier Abschnitte
-unten. Der Text enthält die Ausgabe jeder Prüfung, das Ergebnis des Reviews und diese Abschnitte
+unten. Der Text enthält die Ausgabe jeder Prüfung, nach einer **Begehung** ihre Zeile (dort, „Im
+PR“), das Ergebnis des Reviews und diese Abschnitte
 mit genau diesen Überschriften; ein Abschnitt ohne Einträge enthält das Wort `keine` (die Abnahme
 liest sie maschinell):
 
@@ -114,6 +116,67 @@ Rerun im PR als Zeile `Nur in der CI: Rerun <Lauf-ID>, <Fehlerzeile>` nennen (Sc
 Kein Anlauf sind auch: eine Korrektur am PR-Text für einen Check, der nur den Text liest
 (`gh pr edit <n> --body-file <Datei>`), und ein roter externer Check, der nicht required ist
 (**CI grün** in Schritt 6).
+
+## Begehung
+
+Der Trupp geht vor dem Review jedes Abnahmekriterium des Tickets, das sich in der Oberfläche zeigt,
+einmal in der laufenden App durch, sieht das Ergebnis selbst an und legt je Kriterium ein Bild ans
+Ticket. Sie gilt, wenn das Repo in `lokal.md`, Abschnitt **Umgebung**, in der Zeile „Begehung:“
+steht, das Ticket mindestens ein solches Kriterium hat und der Diff die App berührt, die es zeigt.
+Sonst entfällt sie ohne Eintrag. Gilt sie und fehlt das Werkzeug (`command -v playwright-cli`): im
+PR unter `## Nicht geprüft` „Begehung: `playwright-cli` fehlt“, weiter mit Schritt 5.
+
+1. **Kopf:** Den Arbeitsstand committen (Betreff nach Repo-Regel). Fertig, wenn
+   `git status --porcelain` leer ist; `git rev-parse HEAD` ist der Kopf dieser Begehung.
+2. **Daten:** In den Regeln des Repos nachlesen, mit welchen Daten die App lokal läuft. Schreiben
+   (anlegen, speichern, löschen) und Anmelden gibt es nur, wo diese Regeln lokale oder
+   Wegwerf-Daten nennen (Demo-Modus, lokale Datenbank, Seed, Fixtures) und der Server aus Punkt 3
+   damit läuft; angemeldet wird nur mit einem Testzugang aus Seed, Fixtures oder
+   Beispiel-Konfiguration des Repos. Sonst, auch wenn die Regeln dazu schweigen oder die
+   Konfiguration auf eine geteilte oder produktive Datenbank bzw. API zeigt: nur Kriterien, die
+   sich ohne Schreiben und ohne Anmelden zeigen; jedes andere ist „nicht begangen: <Grund>“.
+   Vorbehalt 3 (`gemeinsam.md`, **Vorbehalte des Menschen**) gilt unverändert.
+3. **Server:** wie **Vorschau** Punkte 3 bis 5 (Port, Dev-Befehl, Beleg), mit drei Unterschieden.
+   Gibt es `schwer`, läuft der Dev-Befehl darüber und wartet dort auf seinen Platz (`gemeinsam.md`,
+   **Prüfen**). Es entsteht kein Kommentar „Vorschau …“. Startet er nicht: Jedes Kriterium ist
+   „nicht begangen: App nicht startbar, <Grund>“, weiter mit Punkt 7.
+4. **Durchgehen:** mit `playwright-cli` (Befehle: `playwright-cli --help`), ohne Fenster, in einer
+   eigenen Sitzung mit dem Namen des Tickets (`-s=<ticket>`), aufgerufen aus einem Ordner aus
+   `mktemp -d`: Seine Dateien und die Bilder liegen dort, nichts davon im Worktree. Der Browser
+   öffnet nur `http://127.0.0.1:<Port>`. Je Kriterium den Weg gehen, den es meint, über die
+   Bedienelemente, die ein Mensch nähme, und am Ergebnis ein Bild speichern (`k<n>.png`, n nach
+   der Folge der Kriterien im Ticket).
+5. **Ansehen:** Jedes Bild öffnen und urteilen: „im Bild“, wenn es zeigt, was das Kriterium
+   verlangt, sonst „nicht im Bild: <was fehlt>“.
+6. **Aufräumen:** die Sitzung schließen und den Server beenden, vor jeder Korrektur. Fertig, wenn
+   die Prüfung aus **Vorschau** Punkt 3 den Port frei zeigt.
+7. **Kommentar am Ticket:** „Begehung (<Zeitpunkt>): Kopf <sha>, <k> von <n> im Bild“ (n: die
+   Kriterien, die sich in der Oberfläche zeigen), darunter je Kriterium eine Zeile
+   `<n>. <Kriterium in einem Satz>: <im Bild | nicht im Bild: … | nicht begangen: …>` mit seinem
+   Bild. Die Bilder gehen über den Weg des Trackers für Dateien in Kommentaren (bei einem MCP
+   dessen Upload-Werkzeug; nennen die Tracker-Angaben einen anderen, gilt der) und nur dorthin, nie
+   ins Repo. Hat der Tracker keinen (etwa `gh issue`): der Kommentar ohne Bilder, je Zeile mit
+   „gesehen: <was das Bild zeigte>“, am Ende „Bilder nicht abgelegt: <Grund>“.
+
+Sind alle begangenen Kriterien „im Bild“: weiter mit Schritt 5. Ist eines „nicht im Bild“, erst
+einordnen:
+
+- **Eigene Änderung** (Knopf fehlt, falsche Meldung, leere Liste): ein Fehlschlag nach **Zwei
+  Anläufe**. Mit `mattpocock-skills:tdd` zuerst ein Test, der den Fehler zeigt und rot ist, dann
+  die Korrektur an der App; Kriterium, Test und Klickweg bleiben, wie sie sind. Danach Schritt 4
+  von vorn.
+- **Umgebung** (Server, Testdaten, Anmeldung): die Umgebung richten und neu begehen. Das ist kein
+  Anlauf. Hilft das zweimal nicht: „nicht begangen: <Grund>“.
+- **Kriterium mit zwei Lesarten,** von denen das Bild nur eine erfüllt: Menschenfrage nach
+  **Angenommen** (`gemeinsam.md`).
+
+Jeder Kommentar bleibt stehen, es gilt der jüngste. Ändert sich nach einer Begehung noch Code der
+App (Review-Befund, **Nacharbeit vor dem Merge**), folgt eine neue am neuen Kopf; **Nachziehen**
+wiederholt sie nicht.
+
+**Im PR** (Schritt 6): bei den Ausgaben der Prüfungen, vor den vier Abschnitten, die Kopfzeile
+des jüngsten Kommentars mit seinem Link; jedes „nicht begangen“ als Eintrag unter
+`## Nicht geprüft` („Begehung: Kriterium <n> nicht begangen, <Grund>“).
 
 ## Nachziehen
 
