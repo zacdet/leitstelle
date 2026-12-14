@@ -151,8 +151,11 @@ browser for it:
 
 ```bash
 npm install -g @playwright/cli@latest
-playwright-cli install-browser
+playwright-cli install-browser chrome-for-testing --no-shell
 ```
+
+The Trupp opens this browser with `open --browser=chromium`. A plain `open` asks for a Google Chrome
+installed on the machine.
 
 The Trupp saves and logs in only with data that belong to its worktree alone (a demo mode in memory,
 a database only this server uses), named in the repo rules, and only with a test login from the repo.

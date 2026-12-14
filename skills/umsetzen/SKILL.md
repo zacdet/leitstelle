@@ -157,9 +157,10 @@ Zeile „Begehung: `playwright-cli` fehlt“, weiter mit Schritt 5. Der Trupp in
 4. **Durchgehen:** mit `playwright-cli` (Befehle: `playwright-cli --help`), ohne Fenster, in einer
    frischen eigenen Sitzung (`-s=<Name>`, der Name aus der Ticket-Kennung, nur Buchstaben, Ziffern
    und Bindestrich), ohne vorhandene Browser oder Profile anzubinden. Ein Ordner aus `mktemp -d`
-   nimmt alle Dateien auf: `PLAYWRIGHT_MCP_OUTPUT_DIR=<Ordner>` schon beim `open` (später gesetzt
+   nimmt alle Dateien auf: `PLAYWRIGHT_MCP_OUTPUT_DIR=<Ordner>` schon beim Öffnen (später gesetzt
    wirkt es nicht), jedes Bild mit vollem Pfad (`<Ordner>/k<Nummer>.png`); im Worktree entsteht
-   nichts. Der Browser öffnet nur
+   nichts. Geöffnet wird mit `open --browser=chromium`: der Browser aus dem README, ein bloßes
+   `open` verlangt ein installiertes Google Chrome. Der Browser öffnet nur
    `http://127.0.0.1:<Port>`. Je Kriterium den Weg gehen, den es meint, über die Bedienelemente,
    die ein Mensch nähme, und am Ergebnis ein Bild speichern. Startet der Browser nicht: Jedes
    Kriterium ist „nicht begangen: Browser startet nicht, <Fehlerzeile>“, ohne Install, weiter

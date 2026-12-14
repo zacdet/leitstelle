@@ -32,8 +32,8 @@ Dann prüfen und je Prüfung Befehl und Ergebnis nennen:
   `ToolSearch` die Werkzeuge `claude-in-chrome` und `computer-use`; gibt es `claude-in-chrome`, mit
   `list_connected_browsers` nachsehen, ob ein Browser verbunden ist.
 - **Begehung** (nur wenn `lokal.md` eine Zeile „Begehung:“ hat): `command -v playwright-cli`, dann
-  die Probe: Eine eigene Sitzung (`-s=leitstelle-probe`) öffnet und schließt sich (`open`, dann
-  `close`), mit
+  die Probe: Eine eigene Sitzung (`-s=leitstelle-probe`) öffnet und schließt sich
+  (`open --browser=chromium`, dann `close`), mit
   `PLAYWRIGHT_MCP_OUTPUT_DIR` auf einen Ordner aus `mktemp -d`. Sie belegt Werkzeug und Browser.
 - **Schwellen:** Hat `lokal.md` „Schwelle“, aber keine Zeile „Schwelle Woche“: melden („bisher galt
   Schwelle für beide Limits“) und in Schritt 2 die Zeile vorschlagen.
