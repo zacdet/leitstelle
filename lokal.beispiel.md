@@ -60,6 +60,11 @@ der Leitstelle lassen sich die Zahlen für die laufende Sitzung ändern (`Grenze
   übergibst, der merged; hier, weil ein Merge Kunden erreicht: das Repo deployt per Release-Tag vom
   Default-Branch auf Produktion. Repos, in denen ein Merge des Kontos der Sessions an den Rechten
   scheiterte, gelten von selbst. Fehlt die Zeile: nur diese)
+- Untertickets: erkunden (jedes Unterticket einer großen Erkundung bekommt vor seinem Trupp eine
+  eigene Erkundung, mit Prüfung am heutigen Code und eigenem Einsatzauftrag. Fehlt die Zeile: Die
+  Untertickets sind mit der Spec bereit für Trupps)
+- Einzeln ab: 4 (hätte ein Einsatzauftrag so viele offene Menschenfragen, kommen sie stattdessen
+  einzeln, als hätte der Mensch `einzeln` geschrieben. Fehlt die Zeile: einzeln nur auf Wunsch)
 
 ## Umgebung (optional)
 
