@@ -27,6 +27,10 @@ bei einer Spec: `nachbesprechung <Spec-TICKET>`.
   „Abweichungen“, „Zur Abnahme“, „Nicht geprüft“ und eine Schattenstufe. Unter „Hinweise“ stehen
   rote externe Checks, die nicht required sind; sie zählen auf der Seite unter 1.4 (Ausnahmen,
   Signale des Skripts).
+- **Sichtprüfung:** je PR der jüngste Ticket-Kommentar „Sichtprüfung <n>/3 (<sha>): grün“ (`umsetzen`,
+  **Sichtprüfung vor dem PR**). Er zählt, wenn <sha> der Kopf des PRs (`headRefOid`) oder ein
+  Vorfahr davon ist (`git merge-base --is-ancestor`); dann steht er als „gesehen am <sha>, seither
+  <n> Commits“ da, mit <n> aus `git rev-list --count <sha>..<Kopf>`.
 - **Mit Jev gemergt:** die Kommentare „Mit Jev gemergt …“ und „Jev zu … ja“ an den Tickets des
   Einsatzes und an den Tickets aus „Nacharbeit statt Abnahme“.
 
@@ -71,6 +75,10 @@ ihren PRs darin):
    anderen mit „ändert Daten bzw. braucht Anmeldung, nicht angesehen“ (ein Tab, in dem der Mensch
    schon angemeldet ist, braucht keine). Steht am Ticket „Nachweis erbracht …“, gilt, was er
    prüfte, mit seinem Beleg als gesehen; nur das Übrige selbst öffnen.
+   Was eine Sichtprüfung (Material) zeigt, steht mit ihrem Screenshot und Link als gesehen da.
+   Darunter je PR die **Ränder** der Sichtprüfung (`umsetzen`, **Sichtprüfung vor dem PR**) mit
+   ihren Screenshots, damit der Mensch sie in den Bildern prüft. Fehlt einer der fünf Punkte ohne
+   „entfällt: <Grund>“, ist das eine Zeile unter 1.
 3. **Schattenstufe** aus dem Skript, mit dem Zusatz „nur zur Messung, ändert nichts“.
 
 Andere Fragen an den Menschen (etwa ob die Nachbesprechung trotz Verbrauch startet) stehen nicht
@@ -131,8 +139,19 @@ Browser): Titel `Übergabe <TICKET>`, Frage „Übergeben? Ziel: <Zielbild in ei
 zuerst je PR `#<n> @<Kopf>`, bei einer Spec mit seinem Unterticket. Unterschiede zur Abnahme:
 
 - **So probierst du es aus** nimmt die Kriterien des Einsatzauftrags, die sich vor dem Merge
-  ausprobieren lassen; der Deploy-Stand entfällt (vor dem Merge gibt es keinen Merge-Commit). Der
-  Zugang, in dieser Folge:
+  ausprobieren lassen; der Deploy-Stand entfällt (vor dem Merge gibt es keinen Merge-Commit).
+  Kriterien, die eine Sichtprüfung (Material) zeigt, stehen mit Screenshot und Video-Link da und
+  brauchen keinen Zugang; eine Vorschau für sie nur, wenn der Mensch sie verlangt. Die Ränder der
+  Sichtprüfung stehen wie in der Abnahme darunter. Für die übrigen
+  der Zugang, in dieser Folge:
+  0. Stehen zwei oder mehr PRs auf der Seite und braucht mindestens ein Kriterium die laufende
+     App: der **Sammelstand** (`umsetzen`, **Vorschau**, `sammelstand`) mit allen PRs der Seite,
+     statt je PR eine Vorschau. Er zeigt, was nach allen Merges zusammen gilt. Per `SendMessage`
+     an den Trupp des ersten PRs „Rufe `umsetzen sammelstand <Einsatz-TICKET> <PR>…` auf.“ (läuft
+     keine Session: Trupp nach `auftrag.md` mit diesen Worten). Bis er läuft, wartet die Seite wie
+     bei der Vorschau. „Sammelstand nicht baubar …“ am Einsatz-Ticket: Die Seite kommt mit diesen
+     Zeilen als Ausnahmen und je betroffenem PR dem Vorschlag `nacharbeit <TICKET>: …`; danach
+     geht es weiter mit Punkt 1.
   1. Das Preview-Deployment des PRs, falls das Repo eines hat, ohne Weiterleitung: `environment_url`
      des jüngsten Status aus `gh api "repos/{owner}/{repo}/deployments?sha=<Kopf>" --jq
      '.[0].statuses_url'`, sonst ein Link aus `gh pr checks <n> --json name,link`, dessen Name
@@ -182,4 +201,6 @@ Danach Kommentar am Einsatz-Ticket: „Übergabe vorgelegt (<Zeitpunkt>): #<n> @
   kurz wieder.
 
 Fertig, wenn jeder PR der Seite eine aktuelle Übergabe trägt. Wer merged, regelt `SKILL.md`,
-**Merge**.
+**Merge**. Merged ein anderer: Unter „Wartet auf dich“ steht dann ein Entwurf der Nachricht an ihn,
+kurz und im Ton des Menschen, mit den übergebenen PRs in der Folge ihrer Blocker und dem Satz, dass
+sie zusammen ausprobiert wurden, wo ein Sammelstand lief. Die Leitstelle schickt sie nicht.

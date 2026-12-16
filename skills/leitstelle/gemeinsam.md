@@ -13,6 +13,9 @@
 - **Nacharbeits-Ticket:** entsteht aus einer Abnahme; seine Beschreibung beginnt mit „Nacharbeit zu
   <TICKET>“. Es trägt seinen eigenen Einsatzauftrag, hat aber keine eigene Abnahme: Es zählt zur
   Abnahme des genannten Einsatz-Tickets. Tickets einer Nachbesprechung haben keine Abnahme.
+- **Unterticket zum Erkunden:** ein Unterticket einer Spec mit `needs-triage`, wo `lokal.md`
+  (Abschnitt „Leitstelle“) „Untertickets: erkunden“ sagt. Wie ein Nacharbeits-Ticket trägt es
+  seinen eigenen Einsatzauftrag und hat keine eigene Abnahme: Es zählt zur Abnahme der Spec.
 - **Einsatzauftrag:** die eine Vorlage der Erkundung an den Menschen: Zielbild, Abnahmekriterien,
   Rahmen, nummerierte Menschenfragen, Anhang (Testpunkte, Aufteilung, Angenommen). Liegt als
   Kommentar am Einsatz-Ticket. Sein **Ja** oder seine Antworten geben den Einsatz frei.
@@ -47,14 +50,22 @@ PR-Vorlage und `docs/agents/`. Sie gelten unverändert. Diese Skills ersetzen do
 Jede Entscheidung ist entweder eine **Menschenfrage** oder **umkehrbar-technisch**.
 
 - **Menschenfrage:** Umfang und Produktverhalten; Kundenzusagen und Lastenheft; Schema und Daten;
-  Kosten; alles, was ein späterer PR nicht ohne Folgen zurückdrehen kann. Sie geht an den Menschen,
-  mit Empfehlung, in der Form aus **Nachrichten an den Menschen**.
+  Kosten; Fehlerverhalten, das Daten oder Nutzer trifft (was bei fehlendem Wert, Fehler oder
+  Zeitüberschreitung geschieht, etwa überspringen, abbrechen oder still weitermachen); alles, was
+  ein späterer PR nicht ohne Folgen zurückdrehen kann. Sie geht an den Menschen, mit Empfehlung, in
+  der Form aus **Nachrichten an den Menschen**.
+- **Fremder Bereich:** Nennen Spec, PRD, Ticket oder Repo-Regeln für einen berührten Bereich einen
+  anderen Zuständigen als den Menschen, ist eine Entscheidung dort eine Menschenfrage, sobald sie
+  etwas festlegt, worauf der Zuständige aufbaut (Schnittstelle, Schema, Verhalten); Details im
+  Innern einer Änderung bleiben umkehrbar-technisch. Unter ihr steht die Zeile „Entscheidet: <Rolle>“; der Mensch gibt sie weiter. Gilt
+  dort eine jüngere Absprache (etwa ein Kommentar, wer einen Blocker baut), zählt sie.
 - **Umkehrbar-technisch:** alles andere. Die Empfehlung gilt als angenommen und kommt als eine Zeile
   (Entscheidung, Grund) in die Liste **Angenommen**.
 - Im Zweifel ist es eine Menschenfrage.
 - **Im Trupp** ist eine Entscheidung nur dann eine Menschenfrage, wenn sie Zielbild,
   Abnahmekriterien, Definition of Done oder Nicht-Umfang ändert, einen Vorbehalt des Menschen, das
-  Lastenheft, Schema, Daten oder Kosten berührt, oder wenn eine Regel des Repos oder des Rechners
+  Lastenheft, Schema, Daten oder Kosten berührt, im fremden Bereich (oben) etwas festlegt,
+  Fehlerverhalten festlegt, das Daten oder Nutzer trifft, oder wenn eine Regel des Repos oder des Rechners
   dafür eine Rückfrage verlangt (im Zweifel: ja). Sonst baut der Trupp so, dass ein Revert seines
   PRs die Entscheidung zurückdreht, und führt sie im PR unter „Zur Abnahme“ auf, wenn sie Umfang
   oder Verhalten betrifft.
@@ -218,7 +229,8 @@ Menschen; fehlt **Jev**, gibt es Jev nicht.
   Browser der App. Fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
   dient nur zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
   schon angemeldet ist. Nichts absenden, speichern, löschen und sich nicht anmelden; ein Schritt, der
-  das verlangt, bleibt dem Menschen.
+  das verlangt, bleibt dem Menschen. Ausgenommen ist der eigene Browser der Sichtprüfung am
+  eigenen lokalen Server (`umsetzen`, **Sichtprüfung vor dem PR**).
 - **Jev:** eine zweite Stimme ohne Repo-Wissen, gefragt nur über
   `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh` (Aufruf im Kopf des Skripts). Das Skript sendet nichts ohne Sperrliste
   und nichts, was darauf steht. Jev streicht keine Frage und entscheidet nichts; einzige Ausnahme ist
