@@ -227,6 +227,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 ### 2. Lage lesen
 
+- **Repo-Regeln:** Der Ordner fällt mit jedem Merge zurück, und den geteilten Ordner zieht die
+  Leitstelle nie selbst nach (kein `pull`, `merge`, `checkout`). Deshalb liest sie die Repo-Regeln
+  immer aus `origin/<Default-Branch>`: `git fetch origin <Default-Branch>`, dann `git show
+  origin/<Default-Branch>:<Datei>`, im ersten Zug und nach jedem Merge neu.
 - Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern. Je Einsatz- und
   Nacharbeits-Ticket die Kommentare (auch „Merge mit Jev …“, „Push-Stopp …“, „Fremder Merge …“,
   „Einrichtung offen …“):
@@ -255,10 +259,6 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   die Leitstelle. Trägt einer ihrer offenen PRs `autoMergeRequest` (`gh pr view <n> --json
   autoMergeRequest` nicht `null`): Warnung wie bei **Selbst-Merge** unten.
 - **Einmal je Repo,** im ersten Zug der Leitstelle:
-  - **Stand des Ordners:** Der Ordner fällt mit jedem Merge zurück, und den geteilten Ordner zieht
-    die Leitstelle nie selbst nach (kein `pull`, `merge`, `checkout`). Deshalb liest sie die
-    Repo-Regeln immer aus `origin/<Default-Branch>`: `git fetch origin <Default-Branch>`, dann
-    `git show origin/<Default-Branch>:<Datei>`, nach jedem Merge neu.
   - **Was ein Merge auslöst:** die Workflows mit Auslöser `push` auf den Default-Branch lesen
     (`git show origin/<Default-Branch>:.github/workflows/<Datei>`, samt der Workflows, die sie per
     `uses:` einbinden), dazu die Repo-Regeln. Festhalten, ob ein Merge deployt und ob er
