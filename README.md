@@ -130,10 +130,12 @@ deploy). If it stays open because the deploy cannot be checked or the session ca
 itself (no login, no browser), fix the cause and type `nachweis <TICKET>`, or look yourself and type
 `nachweis <TICKET> gesehen`.
 
-The browser is for looking only, with one exception: a setup that has to happen once before a
-deploy is reachable (an app at the hoster, DNS, network access). While one is open, the Lagebild
-lists its steps as "Dein Teil / mein Teil" in order; after your part, `einrichten <TICKET>` lets
-the Leitstelle do its part in your signed-in tab, saving included, for that setup only.
+The browser is for looking only, with two exceptions. One is a setup that has to happen once
+before a deploy is reachable (an app at the hoster, DNS, network access). While one is open, the
+Lagebild lists its steps as "Dein Teil / mein Teil" in order; after your part, `einrichten
+<TICKET>` lets the Leitstelle do its part in your signed-in tab, saving included, for that setup
+only. The other is applying a migration after `merge <TICKET> mit migration`, where the repo docs
+name browser steps for it (for example a terminal in the hoster's web interface).
 
 ### Optional: hand-over before the merge (Übergabe)
 
