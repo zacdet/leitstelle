@@ -294,7 +294,8 @@ Fehlschlag: Sie heißt „Deploy-Stand nicht prüfbar, Änderung nicht gesehen�
   Sonst wartet er im Vordergrund: das Skript alle 30 Sekunden in einer `until`-Schleife, bis es
   nicht mehr `läuft` meldet (nennt es einen Lauf, darf `gh run watch <id>` die Wartezeit füllen),
   bei `nicht prüfbar` bis zehn Minuten nach `mergedAt` bzw. bis der Endpunkt nicht mehr `läuft`
-  meldet; je im Bash-Aufruf mit dem größten Timeout, bei Ablauf erneut. 30 Minuten nach Beginn
+  meldet; je im Bash-Aufruf mit dem größten Timeout, bei Ablauf erneut. Hat der Endpunkt zu Beginn
+  geantwortet, gilt ein späteres `keine Route` als `läuft` (der Container wird gerade ersetzt). 30 Minuten nach Beginn
   des Wartens endet es in jedem Fall, auch wenn noch etwas läuft. Verweigert die Umgebung das Warten im
   Vordergrund: dieselbe Schleife mit `Monitor`, Zug mit `LAGEMELDUNG` beenden; ihr Ende weckt die
   Session. Danach eine Sichtprüfung, wo der Nachweis eine verlangt (`umsetzen`, **Nachweis**).

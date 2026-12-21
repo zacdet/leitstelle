@@ -192,9 +192,13 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`nachweis <TICKET> gesehen`:** nur, wenn der jüngste Nachweis-Kommentar (Schritt 4) „Nachweis
   offen …“ lautet und nicht „Deploy läuft“ nennt: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
   (<Wortlaut>)“, weiter mit Schritt 4. Sonst Antwort „kein Nachweis offen“.
-- **Meldung einer Untersession, dass eine Einrichtung fehlt** (`gemeinsam.md`, **Umgebung und
-  Jev**): Kommentar „Einrichtung offen (<Zeitpunkt>): <owner/repo>, <was fehlt>“ am Einsatz-Ticket,
-  sofern sie dort nicht schon offen ist.
+- **Einrichtung fehlt** (`gemeinsam.md`, **Umgebung und Jev**): meldet das eine Untersession, oder
+  lautet der jüngste Nachweis-Kommentar eines Tickets „Nachweis offen …: keine Route …“ (Schritt 4,
+  in jedem Abgleich geprüft, auch ohne Meldung): Kommentar „Einrichtung offen (<Zeitpunkt>):
+  <owner/repo>, <was fehlt>“ am Einsatz-Ticket, sofern sie dort nicht schon offen ist. Darunter
+  schreibt die Leitstelle einmal die Schritte, nummeriert in der Folge, in der sie geschehen
+  müssen, je mit „Dein Teil“ oder „Mein Teil“, aus der Repo-Doku und der Meldung; das Lagebild
+  zeigt sie aus diesem Kommentar.
 - **`einrichten <TICKET>`:** nur bei offener Einrichtung an <TICKET>, sonst Antwort „keine
   Einrichtung offen“. Das Wort gibt Mein Teil im angemeldeten Tab frei und sagt zugleich, dass Dein
   Teil bis dahin erledigt ist. Die Leitstelle macht ihre Schritte in der Reihenfolge der Zeile
@@ -493,8 +497,7 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     Schreibaktion“ ➡️ selbst nachsehen, dann `nachweis <TICKET> gesehen`.
   - Einrichtung offen (`gemeinsam.md`, **Umgebung und Jev**): je Repo ein Punkt „Einrichtung
     <owner/repo>“ mit der festen Zeile „Dein Teil / mein Teil, in dieser Reihenfolge:“, darunter
-    ihre Schritte nummeriert in der Folge, in der sie geschehen müssen, je mit „Dein Teil“ oder
-    „Mein Teil“, darunter die Tickets, deren Nachweis auf sie wartet (Schritt 4). ➡️ `einrichten
+    die Schritte aus dem Kommentar „Einrichtung offen …“ (Schritt 1), darunter die Tickets, deren Nachweis auf sie wartet (Schritt 4). ➡️ `einrichten
     <TICKET>`, nachdem Dein Teil bis zum ersten Mein Teil erledigt ist.
     Der Punkt steht oben, solange die Einrichtung offen ist.
   - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
