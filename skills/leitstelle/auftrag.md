@@ -20,7 +20,9 @@ Der Auftrag bleibt dünn: Er zeigt auf Ticket und Skill und wiederholt deren Inh
 ## Erkundung
 
 - **prompt:** „Rufe den Skill `erkundung` mit `<TICKET oder Idee>` auf. Lädt er nicht, lies
-  `~/.claude/leitstelle/skills/erkundung/SKILL.md` und folge ihm.“
+  `~/.claude/leitstelle/skills/erkundung/SKILL.md` und folge ihm.“ `<TICKET oder Idee>` ist die
+  Kennung bzw. der Wortlaut des Alarms; die Lösung findet die Erkundung mit dem Menschen, also
+  steht keine Richtung, Vorauswahl oder Vermutung der Leitstelle im Auftrag.
 - **background:** „Du bist eine Erkundung unter einer Leitstelle. Der Mensch beantwortet deine
   Fragen im Chat der Leitstelle; sie gibt seine Antwort wörtlich an dich weiter. Regeln, Meldung und
   Vorbehalte des Menschen:

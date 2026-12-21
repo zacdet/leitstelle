@@ -82,7 +82,9 @@ Runden:
 Regel vor ihm, damit der Mensch sie für sich entscheiden kann, bevor der Rest auf ihr aufbaut.
 
 - **Welche:** jede **Grundsatzfrage**, also eine, deren Antwort den Umfang des Einsatzes ändert
-  (Zielbild, Aufteilung) oder an der andere Menschenfragen hängen. Höchstens zwei je Einsatz; bei
+  (Zielbild, Aufteilung) oder an der andere Menschenfragen hängen. Die erste gilt Zweck und
+  Problem (wofür, was heute schiefgeht), sofern Alarm, Ticket und Kommentare sie nicht schon
+  nennen; Optionen zum Umfang kommen erst nach ihrer Antwort, denn sie bauen darauf auf. Höchstens zwei je Einsatz; bei
   mehr die zwei, an denen am meisten hängt, die übrigen stehen im Einsatzauftrag. Die Frage nach
   dem Zielbild (Schritt 5) ist keine Grundsatzfrage und bleibt im Einsatzauftrag. Fragen der
   Triage (Schritt 2) bleiben, wie sie sind, und zählen nicht mit.
@@ -199,6 +201,10 @@ dann in dieser Folge:
    - **bis zum PR prüfbar:** je Kriterium ein Prüfbefehl des Repos für den **Ausschnitt**
      (`gemeinsam.md`, Prüfen), ein Test oder die CI. Nur diese zählen für den Merge.
    - **erst nach dem Deploy prüfbar:** Adresse und Klickpfad. Sie kommen in die Abnahme.
+
+   Vor der Fassung prüft ein Subagent jedes Kriterium gegen den Code des Default-Branchs: Ist es
+   heute schon erfüllt, ist es kein Kriterium; gibt es Befehl, Test, Adresse oder Feld, das es
+   nennt, so wirklich. Befunde ändern das Kriterium, bevor es der Mensch sieht.
 4. **Rahmen:** Nicht-Umfang; Abdeckung des Lastenhefts, wenn das Repo eines kennt; Leitlinien nur als
    Verweis.
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur

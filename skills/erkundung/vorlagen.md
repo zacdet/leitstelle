@@ -22,7 +22,8 @@ Schema, Typform), und die Zeile „Berührt:“ des Tickets.
 - **Exklusive Ressource:** Brauchen die Prüfbefehle des Repos für ein Ticket einen geteilten
   lokalen Dienst (etwa einen lokalen Datenbank-Stack mit festem Namen und festen Ports), trägt die
   Beschreibung des Tickets die Zeile „Exklusiv: <Ressource>“. Die Leitstelle startet dann höchstens
-  einen Trupp je Ressource zugleich.
+  einen Trupp je Ressource zugleich. Trennen die Prüfbefehle die Trupps schon selbst (eigene
+  Datenbank je Testlauf, eigene Ports je Worktree; Repo-Doku lesen), entfällt die Zeile.
 - **Berührt:** Jedes Ticket nennt in der Zeile „Berührt:“ die Dateien oder Bereiche, die es
   voraussichtlich ändert, Funktionen und Komponenten mit Namen. Die Leitstelle legt danach die
   Merge-Reihenfolge fest (`leitstelle`, Schritt 1, **Berührt-Abgleich**; Merge-Reihenfolge im
