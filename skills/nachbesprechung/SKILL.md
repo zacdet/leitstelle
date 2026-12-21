@@ -23,8 +23,10 @@ Freigabe-Dialoge und Wartezeiten sieht man nur dort.
 
 - Die Logs liegen unter `~/.claude/projects/`; Worktree-Sessions in einem eigenen Projektordner,
   nicht in dem des Repos, die Leitstelle in dem des Repos. `get_session` nennt den Ordner.
-- Vor dem Lesen verdichten (Text, Werkzeugaufrufe gekürzt, Fehler) und die Dichtfassung an die
-  Subagents geben, z. B. mit `jq` über die `.jsonl`.
+- Vor dem Lesen verdichten: `bash ~/.claude/leitstelle/skills/nachbesprechung/verdichte.sh
+  <Ziel-Ordner> <protokoll.jsonl>…` (Ausgabe im Kopf des Skripts), Protokolle der Leitstelle und
+  der Ursprungs-Sessions zuerst, dann die Dichtfassungen an die Subagents geben. Eingaben des
+  Menschen stehen dort als `USER:` und `USER (mitten im Zug):`; beide zählen in Schritt 3.
 
 Dazu die Spec mit Untertickets, die PRs und ihre Review-Befunde, die CI-Läufe (`gh run list`,
 Versuche größer 1). Fehlen Session-IDs: Sessions suchen, deren Titel eine Ticket-Kennung der Spec
