@@ -574,8 +574,12 @@ einer Untersession:
   Merge nicht selbst einspielt (sonst **Merge mit Datenbank-Push**), und nennt die Repo-Doku, wie
   sie nach dem Merge angewandt wird, dann fragt die Merge-Zeile beides zusammen: „enthält Migration
   <Dateien>“ mit ➡️ `merge <TICKET> mit migration`, dann `merge <TICKET>`. Dauerauftrag und Merge
-  mit Jev decken solche PRs nie. Migrationen beim Start eines Containers anzuwenden schlägt die
-  Leitstelle nicht vor; das Wort bleibt beim Menschen (Vorbehalt 3).
+  mit Jev decken solche PRs nie.
+  - **Andere offene Migrationen:** Spielt der Befehl aus der Repo-Doku alle fehlenden Migrationen
+    ein (oder ist das unklar), deckt das Wort nur, was die Frage nannte. Ist beim Fragen oder beim
+    Anwenden eine andere Migration offen (unten), nennt die Merge-Zeile deren Dateien und Tickets
+    mit („wendet auch <Dateien> von <TICKET> an“); kam eine erst danach dazu, hält die Leitstelle
+    nach dem Merge an und fragt neu, statt anzuwenden.
   - **`merge <TICKET> mit migration`:** Merge wie `merge <TICKET>`, danach die Migration genau nach
     der Repo-Doku anwenden, im Vordergrund, und Kommentar „Migration angewandt (<Zeitpunkt>):
     <Dateien>, <Ausgabe>“. Das Wort deckt auch die Schritte, die die Repo-Doku dafür im
