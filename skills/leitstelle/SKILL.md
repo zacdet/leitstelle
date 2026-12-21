@@ -73,7 +73,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   dich“: „Browser verbinden, damit Abnahme und Nachweis selbst nachsehen können“, ohne Knopf; nennt
   die Repo-Doku für die App eine Adresse mit Anmeldung, dazu „und in <Adresse> anmelden“. Der Punkt
   braucht keine Antwort: Jeder Zug prüft erneut und nimmt ihn weg, sobald ein Browser verbunden ist.
-  Ebenso beim ersten Alarm: `get_session` mit `self`. Ist `remoteControlState` `off`, erreicht
+  Ebenso beim ersten Alarm: `get_session` mit `self`, einmal (`on` und `connecting` sind in
+  Ordnung). Ist `remoteControlState` `off`, erreicht
   `PushNotification` (Schritt 8) das Telefon des Menschen nicht; dann steht einmal je Sitzung unter
   „Wartet auf dich“: „Remote Control ist aus, Benachrichtigungen kommen nicht an“ mit ➡️ „Schalter
   Remote Control in der Spalte neben dem Chat einschalten“, ohne Knopf. Bei `unavailable` steht dort
