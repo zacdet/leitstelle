@@ -55,8 +55,8 @@ ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR
 
 Das Skill-Werkzeug mit `mattpocock-skills:code-review` (voller Name) aufrufen. Fester Punkt: der
 Default-Branch. Spec-Quelle: Ticket → Parent, dazu die Tickets, die dieses blockiert: Was sie von
-ihm brauchen (Exporte, Schnittstellen, Felder), ist verlangt und gehört in diesen PR. Eine Lücke
-außerhalb der Zeile „Berührt:“ bleibt draußen: Nennt die Spec ein Sammel-Ticket, legt der Trupp
+ihm brauchen (Exporte, Schnittstellen, Felder), ist verlangt und gehört in diesen PR, soweit es
+innerhalb der Zeile „Berührt:“ liegt. Eine Lücke außerhalb davon, auch eine solche, bleibt draußen: Nennt die Spec ein Sammel-Ticket, legt der Trupp
 darunter ein Ticket an (Schritt 3), sonst steht sie im PR unter „Zur Abnahme“ als
 „Ticket-Kandidat: <was>“, und die Meldung nennt die Zahl. Die Review-Agenten laufen im Hintergrund: Den Zug mit
 **Meldung** `LAGEMELDUNG` („Review läuft“) beenden; ihre Ergebnisse wecken die Session. Befunde
