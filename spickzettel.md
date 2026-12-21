@@ -61,6 +61,8 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
   angemeldeten Browser-Tab auch zu speichern. Anmelden bleibt dein Teil.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
   oder später aufhören (Schwelle: 5-Stunden-Limit, Schwelle Woche: Wochenlimit).
+- Meldet die Leitstelle „Remote Control ist aus“: den Schalter in der Spalte neben dem Chat
+  einschalten, sonst kommen ihre Benachrichtigungen nicht aufs Telefon.
 - Läuft Claude auf einem Server (SSH) und soll im Browser nachsehen: Chrome mit „Claude in Chrome“
   auf deinem PC verbinden. `lokal.md`, Abschnitt „Umgebung“, sagt den Sessions, was es gibt.
 

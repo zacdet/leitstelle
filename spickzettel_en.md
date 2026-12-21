@@ -63,6 +63,8 @@ to you have the same form; only questions you answer by number carry a number (j
   this setup only. Signing in stays your part.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
   later (Schwelle: 5-hour limit, Schwelle Woche: weekly limit).
+- If the Leitstelle says "Remote Control ist aus": turn on the switch in the column beside the
+  chat, or its notifications do not reach your phone.
 - If Claude runs on a server (SSH) and should look at something in a browser: connect Chrome with
   "Claude in Chrome" on your PC. `lokal.md`, section "Umgebung", tells the sessions what exists.
 

@@ -13,7 +13,8 @@ Buch und merged auf Zuruf. Eingabe: `$ARGUMENTS`
 Lies zuerst `~/.claude/leitstelle/skills/leitstelle/gemeinsam.md` vollständig.
 
 Sie braucht die Session-Werkzeuge der Desktop-App (`mcp__ccd_session__start_session`,
-`mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__get_usage`, `SendMessage`,
+`mcp__ccd_session_mgmt__list_sessions`, `mcp__ccd_session_mgmt__get_session`,
+`mcp__ccd_session_mgmt__get_usage`, `SendMessage`,
 `PushNotification`; per `ToolSearch` laden). Fehlen sie, das dem Menschen sagen und enden. Dazu,
 falls vorhanden, `mcp__ccd_turn__wrap_up` und `AskUserQuestion` (Schritt 9); fehlen diese, gilt
 der Ersatzweg aus Schritt 9 bzw. `gemeinsam.md`, **Nachrichten an den Menschen**.
@@ -72,6 +73,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   dich“: „Browser verbinden, damit Abnahme und Nachweis selbst nachsehen können“, ohne Knopf; nennt
   die Repo-Doku für die App eine Adresse mit Anmeldung, dazu „und in <Adresse> anmelden“. Der Punkt
   braucht keine Antwort: Jeder Zug prüft erneut und nimmt ihn weg, sobald ein Browser verbunden ist.
+  Ebenso beim ersten Alarm: `get_session` mit `self`. Ist `remoteControlState` `off`, erreicht
+  `PushNotification` (Schritt 8) das Telefon des Menschen nicht; dann steht einmal je Sitzung unter
+  „Wartet auf dich“: „Remote Control ist aus, Benachrichtigungen kommen nicht an“ mit ➡️ „Schalter
+  Remote Control in der Spalte neben dem Chat einschalten“, ohne Knopf. Bei `unavailable` steht dort
+  einmal „Remote Control nicht verfügbar: keine Benachrichtigungen aufs Telefon“.
 - **Thema mit mehreren Tickets** („<Thema>: ABC-1, ABC-2, …“): ein Einsatz für alle. Mehrere
   Tickets ohne Thema bleiben je ein Einsatz.
   - **Schon zusammengefasst** (gilt für jeden Alarm, der Tickets nennt, auch ohne Thema): zuerst
