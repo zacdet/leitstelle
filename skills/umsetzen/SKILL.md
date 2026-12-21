@@ -54,7 +54,11 @@ ausführen und die tatsächliche Ausgabe aufheben; sie kommt wörtlich in den PR
 ## 5. Review
 
 Das Skill-Werkzeug mit `mattpocock-skills:code-review` (voller Name) aufrufen. Fester Punkt: der
-Default-Branch. Spec-Quelle: Ticket → Parent. Die Review-Agenten laufen im Hintergrund: Den Zug mit
+Default-Branch. Spec-Quelle: Ticket → Parent, dazu die Tickets, die dieses blockiert: Was sie von
+ihm brauchen (Exporte, Schnittstellen, Felder), ist verlangt und gehört in diesen PR. Eine Lücke
+außerhalb der Zeile „Berührt:“ bleibt draußen: Nennt die Spec ein Sammel-Ticket, legt der Trupp
+darunter ein Ticket an (Schritt 3), sonst steht sie im PR unter „Zur Abnahme“ als
+„Ticket-Kandidat: <was>“, und die Meldung nennt die Zahl. Die Review-Agenten laufen im Hintergrund: Den Zug mit
 **Meldung** `LAGEMELDUNG` („Review läuft“) beenden; ihre Ergebnisse wecken die Session. Befunde
 beheben. Ab hier löst ein Subagent den Zug aus: Die Meldung am Ende von **6. PR** geht nach
 **Senden** (`gemeinsam.md`) an die Leitstelle.

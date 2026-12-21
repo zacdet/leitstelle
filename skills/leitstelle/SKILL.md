@@ -463,7 +463,8 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
   - PR offen und grün: Frage „<TICKET> mergen?“ mit ➡️ lesen, dann `merge <TICKET>`. Überschneiden
     sich zwei solche Tickets (**Berührt-Abgleich**, Schritt 1, in jedem Abgleich neu), steht das
     vorrangige zuerst und das andere mit „nach <TICKET> mergen“. Darunter drei Zeilen
-    Kurzfassung aus der Meldung, geprüft gegen `gh`. Wurde er nach einer früheren
+    Kurzfassung aus der Meldung, geprüft gegen `gh`, dazu je „Ticket-Kandidat:“ unter „Zur
+    Abnahme“ im PR eine Zeile. Wurde er nach einer früheren
     Lagebild-Zeile nachgezogen: „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das
     Tor zu: eine Zeile, warum (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“,
     „Jev: nicht gesendet (<Grund>)“). Löst sein Merge einen Datenbank-Push aus, steht dabei die
