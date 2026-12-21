@@ -53,6 +53,10 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
   nicht selbst prüfbar“: den Grund beheben, dann `nachweis <TICKET>`, und er prüft selbst.
   Ist der Nachweis gescheitert, fordert `nachweis <TICKET>` ihn nach der Behebung neu an. Steht
   „Nachweis offen“ (Deploy nicht prüfbar): selbst live nachsehen, dann `nachweis <TICKET> gesehen`.
+- Fehlt noch eine Einrichtung (Anwendung beim Hoster, DNS, Netzzugang), zeigt das Lagebild oben
+  „Dein Teil / mein Teil, in dieser Reihenfolge“. Erledige deinen Teil bis zum ersten „Mein Teil“,
+  dann `einrichten <TICKET>`: Das erlaubt der Leitstelle für genau diese Einrichtung, in deinem
+  angemeldeten Browser-Tab auch zu speichern. Anmelden bleibt dein Teil.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: mehr oder weniger Trupps gleichzeitig, früher
   oder später aufhören (Schwelle: 5-Stunden-Limit, Schwelle Woche: Wochenlimit).
 - Läuft Claude auf einem Server (SSH) und soll im Browser nachsehen: Chrome mit „Claude in Chrome“

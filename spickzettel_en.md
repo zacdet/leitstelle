@@ -55,6 +55,10 @@ to you have the same form; only questions you answer by number carry a number (j
   checks itself. If the check
   failed, `nachweis <TICKET>` requests it again after the fix. If it says "Nachweis offen" (deploy
   not checkable): look at it live yourself, then type `nachweis <TICKET> gesehen`.
+- If a setup is still missing (app at the hoster, DNS, network access), the Lagebild shows "Dein
+  Teil / mein Teil, in dieser Reihenfolge" at the top. Do your part up to the first "Mein Teil",
+  then type `einrichten <TICKET>`: that lets the Leitstelle save in your signed-in browser tab, for
+  this setup only. Signing in stays your part.
 - `Grenze 7`, `Schwelle 95 %`, `Schwelle Woche 98 %`: more or fewer Trupps at once, stop earlier or
   later (Schwelle: 5-hour limit, Schwelle Woche: weekly limit).
 - If Claude runs on a server (SSH) and should look at something in a browser: connect Chrome with

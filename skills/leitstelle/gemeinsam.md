@@ -131,7 +131,7 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   `merge ABC-12`, ➡️ `ja ABC-69` oder `ABC-69:` mit Antworten zu den Nummern); in der Nachricht einer
   Session, die selbst fragt, reicht `ja` bzw. die Nummer. Als Wort steht nur, was der Empfänger
   annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein festes Wort verlangt
-  (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`), steht dieses statt `ja`.
+  (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`, `einrichten <TICKET>`), steht dieses statt `ja`.
 - **Details** (Begründung, weitere Optionen, Belege, Signale) stehen unter der ➡️-Zeile ihres
   Punktes, nie davor.
 - **Trenner:** zwischen zwei Punkten bzw. Fragen eine Zeile `---`, mit Leerzeile davor und danach
@@ -216,9 +216,18 @@ Menschen; fehlt **Jev**, gibt es Jev nicht.
   erreichbar ist. Ob er gerade verbunden ist, zeigt erst `list_connected_browsers` (Werkzeuge
   `claude-in-chrome`, per `ToolSearch` laden); auf dem eigenen Rechner taugt auch der eingebaute
   Browser der App. Fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
-  dient nur zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
-  schon angemeldet ist. Nichts absenden, speichern, löschen und sich nicht anmelden; ein Schritt, der
-  das verlangt, bleibt dem Menschen.
+  dient zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
+  schon angemeldet ist. Absenden, speichern und löschen bleiben dem Menschen, ebenso das Anmelden;
+  einzige Ausnahme ist die **Einrichtung** (nächster Punkt).
+- **Einrichtung:** was einmal geschehen muss, bevor ein Deploy erreichbar ist: Anwendung beim
+  Hoster anlegen, DNS, Zugang zum Firmennetz, Umgebungsvariablen. Sie ist **offen**, solange der
+  jüngste Kommentar „Einrichtung offen (<Zeitpunkt>): <owner/repo>, <was fehlt>“ bzw. „Einrichtung
+  erledigt (<Zeitpunkt>): <owner/repo>“ am Einsatz-Ticket „offen“ lautet. Ihre Schritte stehen in
+  der Repo-Doku oder im Kommentar, je Schritt mit „Dein Teil“ (der Mensch) oder „Mein Teil“ (die
+  Session). Mein Teil darf im angemeldeten Tab des Menschen auch absenden und speichern, sobald der
+  Mensch das für genau diese Einrichtung ausdrücklich sagt (eine Freigabe ausweiten, Vorbehalt 5);
+  das Anmelden bleibt ihm. Unter einer Leitstelle ist dieses Wort `einrichten <TICKET>`
+  (`leitstelle`, Schritt 1).
 - **Jev:** eine zweite Stimme ohne Repo-Wissen, gefragt nur über
   `bash ~/.claude/leitstelle/skills/leitstelle/jev.sh` (Aufruf im Kopf des Skripts). Das Skript sendet nichts ohne Sperrliste
   und nichts, was darauf steht. Jev streicht keine Frage und entscheidet nichts; einzige Ausnahme ist

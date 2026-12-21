@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | einzeln <TICKET> | reden <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | einzeln <TICKET> | reden <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | einrichten <TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -162,7 +162,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   (Schritt 9); ohne `AskUserQuestion` noch einmal als Text.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
   geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
-  nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `einzeln`, `reden`, `nachweis`) ist weder Antwort noch
+  nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `einzeln`, `reden`, `nachweis`, `einrichten`) ist weder Antwort noch
   neuer Einsatz. Dann, und wenn es keinen oder mehr als einen solchen Punkt gibt oder unklar ist, ob
   ein Text eine Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller
   wartenden Punkte.
@@ -185,6 +185,14 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`nachweis <TICKET> gesehen`:** nur, wenn der jüngste Nachweis-Kommentar (Schritt 4) „Nachweis
   offen …“ lautet und nicht „Deploy läuft“ nennt: Kommentar „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen
   (<Wortlaut>)“, weiter mit Schritt 4. Sonst Antwort „kein Nachweis offen“.
+- **Meldung einer Untersession, dass eine Einrichtung fehlt** (`gemeinsam.md`, **Umgebung und
+  Jev**): Kommentar „Einrichtung offen (<Zeitpunkt>): <owner/repo>, <was fehlt>“ am Einsatz-Ticket,
+  sofern sie dort nicht schon offen ist.
+- **`einrichten <TICKET>`:** nur bei offener Einrichtung an <TICKET>, sonst Antwort „keine
+  Einrichtung offen“. Das Wort gibt Mein Teil im angemeldeten Tab frei und sagt zugleich, dass Dein
+  Teil bis dahin erledigt ist. Die Leitstelle macht ihre Schritte in der Reihenfolge der Zeile
+  (Schritt 8) bis zum nächsten Schritt des Menschen, im Vordergrund. Ist kein Schritt mehr offen und
+  der Deploy erreichbar: Kommentar „Einrichtung erledigt (<Zeitpunkt>): <owner/repo>“.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
 - **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an, setzt es ihn für die ganze
   Leitstelle aus: Kommentar „Merge mit Jev ausgesetzt (<Zeitpunkt>)“ an jedes alarmierte Einsatz-
@@ -208,7 +216,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 ### 2. Lage lesen
 
 - Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern. Je Einsatz- und
-  Nacharbeits-Ticket die Kommentare (auch „Merge mit Jev …“, „Push-Stopp …“, „Fremder Merge …“):
+  Nacharbeits-Ticket die Kommentare (auch „Merge mit Jev …“, „Push-Stopp …“, „Fremder Merge …“,
+  „Einrichtung offen …“):
   Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den Menschen, außer
   „Antwort weitergegeben … Einsatzauftrag v<n>“ steht schon da: Dann ist die Antwort unterwegs
   (Schritt 8, „Läuft“). Ebenso wartet eine andere Frage einer Erkundung nicht mehr, sobald
@@ -454,6 +463,11 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     fehlender Anmeldung oder fehlendem Browser ➡️ das beheben, dann `nachweis <TICKET>` (der Trupp
     prüft selbst), oder selbst nachsehen und `nachweis <TICKET> gesehen`; bei „braucht
     Schreibaktion“ ➡️ selbst nachsehen, dann `nachweis <TICKET> gesehen`.
+  - Einrichtung offen (`gemeinsam.md`, **Umgebung und Jev**): je Repo ein Punkt „Einrichtung
+    <owner/repo>“ mit der festen Zeile „Dein Teil / mein Teil, in dieser Reihenfolge:“, darunter
+    ihre Schritte nummeriert in der Folge, in der sie geschehen müssen, je mit „Dein Teil“ oder
+    „Mein Teil“. ➡️ `einrichten <TICKET>`, nachdem Dein Teil bis zum ersten Mein Teil erledigt ist.
+    Der Punkt steht oben, solange die Einrichtung offen ist.
   - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;
