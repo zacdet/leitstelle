@@ -131,7 +131,8 @@ jede Menschenfrage. Die Skills legen nur fest, was darin steht.
   `merge ABC-12`, ➡️ `ja ABC-69` oder `ABC-69:` mit Antworten zu den Nummern); in der Nachricht einer
   Session, die selbst fragt, reicht `ja` bzw. die Nummer. Als Wort steht nur, was der Empfänger
   annimmt (Eingabe der Leitstelle, Antwort des Skills); wo die Leitstelle ein festes Wort verlangt
-  (`merge <TICKET>`, `übergeben <TICKET>`, `abgenommen <TICKET>`, `einrichten <TICKET>`), steht dieses statt `ja`.
+  (`merge <TICKET>`, `merge <TICKET> mit migration`, `übergeben <TICKET>`, `abgenommen <TICKET>`,
+  `einrichten <TICKET>`), steht dieses statt `ja`.
 - **Details** (Begründung, weitere Optionen, Belege, Signale) stehen unter der ➡️-Zeile ihres
   Punktes, nie davor.
 - **Trenner:** zwischen zwei Punkten bzw. Fragen eine Zeile `---`, mit Leerzeile davor und danach

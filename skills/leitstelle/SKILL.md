@@ -1,7 +1,7 @@
 ---
 name: leitstelle
 description: "Leitstelle: verteilt alarmierte Einsätze auf Untersessions, führt das Lagebild, merged auf Zuruf. Nur in der Desktop-App."
-argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge alle <Spec-TICKET> | Fragen <TICKET> | einzeln <TICKET> | reden <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | einrichten <TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
+argument-hint: "<Spec-TICKET>, <TICKET> …, <Thema>: <TICKET> …, eine Idee, oder: weiter | übergeben <TICKET> | nacharbeit <TICKET>: <Text> | merge <TICKET> | merge <TICKET> ohne Übergabe | merge <TICKET> mit migration | migration <TICKET> angewandt | merge alle <Spec-TICKET> | Fragen <TICKET> | einzeln <TICKET> | reden <TICKET> | später <TICKET> | nachweis <TICKET> | nachweis <TICKET> gesehen | einrichten <TICKET> | abgenommen <TICKET> | stopp | weiter frei | Jev weiter | Grenze <n> | Schwelle <n> % | Schwelle Woche <n> %"
 disable-model-invocation: true
 ---
 
@@ -177,8 +177,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
   denselben Abgleich. Die Nachbesprechung setzt sie selbst um: Es startet kein Trupp dazu. Ein
   Dauerauftrag der Spec deckt sie nicht.
-- **`merge <TICKET>`**, **`merge <TICKET> ohne Übergabe`** oder **`merge alle <Spec-TICKET>`:**
-  Abschnitt **Merge**. Freie Wörter mit derselben Absicht („alles nacheinander mergen“) vor dem
+- **`merge <TICKET>`**, **`merge <TICKET> ohne Übergabe`**, **`merge <TICKET> mit migration`** oder
+  **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. **`migration <TICKET> angewandt`:** dort,
+  **Merge mit Migration**. Freie Wörter mit derselben Absicht („alles nacheinander mergen“) vor dem
   Merge einmal als `merge alle <Spec>` zurückfragen.
 - **`übergeben <TICKET>`:** `abnahme.md`, Abschnitt **Übergabe**, Antwort.
 - **`nacharbeit <TICKET>: <Text>`** (oder freie Worte mit dieser Absicht): Ist der PR des Tickets
@@ -297,7 +298,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 
 Gilt ein Dauerauftrag (Abschnitt **Merge**): jeden offenen PR eines Untertickets seiner Spec gegen
 die drei Merge-Bedingungen prüfen und mergen, was sie erfüllt, außer PRs, deren Merge einen
-Datenbank-Push auslöst (**Merge mit Datenbank-Push** im Abschnitt **Merge**), und PRs ohne
+Datenbank-Push auslöst (**Merge mit Datenbank-Push** im Abschnitt **Merge**) oder eine Migration
+enthält (**Merge mit Migration**), und PRs ohne
 aktuelle Übergabe, wo sie gilt (**Merge mit Übergabe**). Was sie nicht erfüllt, steht im Lagebild
 mit der fehlenden Bedingung. Ist „Merge mit Jev“ für das Repo an und
 nicht ausgesetzt: jeden übrigen offenen, grünen PR eines alarmierten Tickets danach prüfen
@@ -317,7 +319,9 @@ steht nur unter „Fertig“; die Spec schließt die Regel zum letzten Untertick
 Ticket eines gemergten PRs noch eine Vorschau (`umsetzen`, **Vorschau**): per `SendMessage` an
 seinen Trupp „Rufe `umsetzen vorschau aus <TICKET>` auf.“
 
-Gilt für den PR **Nachweis** (Schritt 2), wartet `Done` darauf. Es zählt der jüngste der Kommentare „Nachweis
+Gilt für den PR **Nachweis** (Schritt 2), wartet `Done` darauf. Ist für ihn eine Migration offen
+(**Merge mit Migration**), wartet schon die Anforderung des Nachweises auf „Migration angewandt …“:
+Ohne das neue Schema scheitert der Deploy an der Datenbank. Es zählt der jüngste der Kommentare „Nachweis
 angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“, „Nachweis offen …“ am Ticket:
 
 Solange eine Einrichtung für das Repo offen ist (`gemeinsam.md`, **Umgebung und Jev**), fordert die
@@ -457,7 +461,8 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     Lagebild-Zeile nachgezogen: „seit deinem Lesen geändert“. Ist „Merge mit Jev“ an und blieb das
     Tor zu: eine Zeile, warum (Stufe, Jev-Wert, „Jev: nicht erreicht“, „Jev: Antwort unbrauchbar“,
     „Jev: nicht gesendet (<Grund>)“). Löst sein Merge einen Datenbank-Push aus, steht dabei die
-    Zeile aus **Merge mit Datenbank-Push** (Abschnitt **Merge**). In einem Repo mit Übergabe steht
+    Zeile aus **Merge mit Datenbank-Push** (Abschnitt **Merge**), enthält er eine Migration, die
+    Zeile aus **Merge mit Migration**. In einem Repo mit Übergabe steht
     der PR hier erst mit aktueller Übergabe, mit „übergeben @<sha>“ unter der ➡️-Zeile, vorher
     unter „Läuft“ als „wartet auf die Übergabe“; bei fremdem Merge steht er auch danach unter
     „Läuft“, als „übergeben @<sha>, merged durch andere; nach deren Merge oder einem Review
@@ -525,7 +530,8 @@ Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
 - `ask`: der eine dringendste Punkt unter „Wartet auf dich“, in dieser Folge: `MAYDAY`,
   `SPRECHWUNSCH` (außer Einsatzauftrag), Merge (in der Folge der Merge-Punkte, Schritt 8),
   Einsatzauftrag, Übergabe, Abnahme, der Rest. Löst ein Merge einen Datenbank-Push aus, endet das
-  `ask` mit der Zeile aus **Merge mit Datenbank-Push** (Abschnitt **Merge**).
+  `ask` mit der Zeile aus **Merge mit Datenbank-Push** (Abschnitt **Merge**); enthält er eine
+  Migration, mit der Zeile aus **Merge mit Migration** (das Wort ist zu lang für einen Knopf).
 - `actions`: höchstens zwei Knöpfe, die Empfehlung zuerst. Ein Label ist genau ein Wort aus der
   ➡️-Zeile dieses Punktes, höchstens 24 Zeichen und 1–3 Wörter: `merge ABC-57`, `ja ABC-69`,
   `übergeben ABC-12`, `Fragen ABC-69`. Kein Knopf für ein längeres Wort und für alles, was der
@@ -557,6 +563,23 @@ einer Untersession:
   `merge <TICKET>`. Jede Zeile zu einem solchen PR im Lagebild nennt das, samt dem Deploy, der den
   Push trägt: „Merge = Datenbank-Push auf <Umgebung> (<Workflow>), braucht `merge <TICKET>`“, bei
   fremdem Merge „…, merged durch andere“.
+- **Merge mit Migration:** Enthält der PR eine Migration (Pfad wie im Kopf von `paket.sh`), die der
+  Merge nicht selbst einspielt (sonst **Merge mit Datenbank-Push**), und nennt die Repo-Doku, wie
+  sie nach dem Merge angewandt wird, dann fragt die Merge-Zeile beides zusammen: „enthält Migration
+  <Dateien>“ mit ➡️ `merge <TICKET> mit migration`, dann `merge <TICKET>`. Dauerauftrag und Merge
+  mit Jev decken solche PRs nie. Migrationen beim Start eines Containers anzuwenden schlägt die
+  Leitstelle nicht vor; das Wort bleibt beim Menschen (Vorbehalt 3).
+  - **`merge <TICKET> mit migration`:** Merge wie `merge <TICKET>`, danach die Migration genau nach
+    der Repo-Doku anwenden, im Vordergrund, und Kommentar „Migration angewandt (<Zeitpunkt>):
+    <Dateien>, <Ausgabe>“. Das Wort deckt auch die Schritte, die die Repo-Doku dafür im
+    Browser nennt (etwa ein Terminal in der Web-Oberfläche des Hosters), im angemeldeten Tab.
+  - Nach `merge <TICKET>`, oder wenn die Leitstelle den Weg nicht gehen kann (kein Browser, keine
+    Anmeldung, Fehler): Kommentar „Migration offen (<Zeitpunkt>): <Dateien>, <Grund>“. Solange
+    danach kein „Migration angewandt …“ steht, ist unter „Wartet auf dich“ ein Punkt „Migration
+    <TICKET> offen“ mit dem Befehl aus der Repo-Doku als Dein Teil und ➡️ `migration <TICKET>
+    angewandt`, sobald er gelaufen ist.
+  - **`migration <TICKET> angewandt`:** Kommentar „Migration angewandt (<Zeitpunkt>): vom Menschen
+    (<Wortlaut>)“.
 - **Merge mit Übergabe:** In einem Repo mit Übergabe gilt zusätzlich zu den drei Bedingungen unten:
   Der PR hat eine aktuelle Übergabe. Das gilt für `merge <TICKET>`, den Dauerauftrag und Merge mit
   Jev. Fehlt sie oder ist sie veraltet, lautet die Antwort auf `merge <TICKET>`: „➡️ erst
