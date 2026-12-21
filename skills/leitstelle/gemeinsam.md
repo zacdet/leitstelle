@@ -212,8 +212,9 @@ OK des Menschen binden, sind eine Menschenfrage (`SPRECHWUNSCH`), bevor sie gesc
 
 ## Umgebung und Jev
 
-`lokal.md` kann zwei Abschnitte haben. Fehlt **Umgebung**, laufen die Sessions auf dem Rechner des
-Menschen; fehlt **Jev**, gibt es Jev nicht.
+`lokal.md` kann dazu die Abschnitte **Umgebung**, **Jev** und **Zusatzpflichten** haben. Fehlt
+**Umgebung**, laufen die Sessions auf dem Rechner des Menschen; fehlt **Jev**, gibt es Jev nicht;
+fehlt **Zusatzpflichten**, gibt es keine.
 
 - **Umgebung:** wo die Sessions laufen (per SSH mit der Zeile „SSH-Host:“) und welcher Browser
   erreichbar ist. Ob er gerade verbunden ist, zeigt erst `list_connected_browsers` (Werkzeuge
@@ -237,6 +238,13 @@ Menschen; fehlt **Jev**, gibt es Jev nicht.
   „Merge mit Jev“ (`leitstelle`, **Merge**). Scheitert der Aufruf, steht „Jev: nicht erreicht“ bzw.
   „Jev: nicht gesendet (<Grund>)“ da, und der Ablauf geht ohne Jev weiter. Nie Lastenheft-Text,
   Kundennamen oder Zugangsdaten an Jev geben, auch nicht umschrieben.
+
+- **Zusatzpflichten:** Schritte außerhalb des Trackers, die je Ticket beim Start und bei `Done`
+  geschehen (etwa eine Aufgabe in einem zweiten Werkzeug pflegen), je Zeile mit Repo und Anlass.
+  Unter einer Leitstelle führt sie die Leitstelle aus (`leitstelle`, Schritte 4 und 6), ohne
+  Leitstelle der Trupp bei Reservierung und Abschluss. Kommentar ans Ticket: „Zusatzpflicht
+  (<Zeitpunkt>): <Zeile>, <Ergebnis>“; scheitert sie, steht das unter „Wartet auf dich“ bzw. in der
+  Meldung, und der Ablauf geht weiter.
 
 ## Deploy-Stand
 

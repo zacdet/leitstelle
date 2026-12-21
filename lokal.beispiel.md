@@ -75,6 +75,15 @@ jede Session.
   gerade verbunden ist, prüft die Session selbst (`list_connected_browsers`).
 - Computer-Use: <„nur nach Freigabe je App“ oder „nein“>.
 
+## Zusatzpflichten (optional)
+
+Was zusätzlich zum Tracker bei jedem Ticket geschieht, je Repo oder für alle. Die Leitstelle führt
+die Zeilen beim Start eines Tickets und bei `Done` aus. Fehlt der Abschnitt, gibt es keine.
+
+- owner/mein-repo, Start: Aufgabe im Firmen-Wiki über den MCP `<Server>` anlegen, in einfacher
+  Sprache, mit Link zum Ticket
+- owner/mein-repo, Done: dieselbe Aufgabe mit Kommentar und PR-Link schließen
+
 ## Jev (optional)
 
 Jev (TypeSafe) als zweite Stimme. Fehlt der Abschnitt, gilt „aus“. Die Pfade sind fest: Schlüssel

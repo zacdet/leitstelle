@@ -84,7 +84,8 @@ Fertig, wenn jede Frage eine Antwort hat.
 ## 3. Schreiben
 
 `lokal.md` nach dem Muster in `lokal.beispiel.md` schreiben: nur die gewählte Tracker-Art, die
-Repo-Tabelle, der Assignee, die Abschnitte „Leitstelle“, „Umgebung“ und, wenn gewählt, „Jev“. Vorher zeigen, was sich gegenüber der alten
+Repo-Tabelle, der Assignee, die Abschnitte „Leitstelle“, „Umgebung“ und, wenn gewählt, „Jev“; ein
+vorhandener Abschnitt „Zusatzpflichten“ bleibt unverändert. Vorher zeigen, was sich gegenüber der alten
 Datei ändert, und auf ein Ja warten.
 
 - Zugangsschlüssel kommen nie in `lokal.md`. Jevs Schlüssel trägt der Mensch selbst in

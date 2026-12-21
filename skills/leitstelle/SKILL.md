@@ -315,7 +315,8 @@ dort, dessen Merge scheiterte, wartet auf `merge <TICKET>`.
 ### 4. Einsatzende
 
 Für jeden gemergten PR, dessen Ticket noch nicht `Done` ist und keine Untertickets hat: Abschluss
-nach den Repo-Regeln (Ticket `Done`, Kommentar mit PR-Link, Remote-Branch gelöscht). Das gilt auch
+nach den Repo-Regeln (Ticket `Done`, Kommentar mit PR-Link, Remote-Branch gelöscht), dazu die
+Zusatzpflichten „Done“ (`gemeinsam.md`, **Umgebung und Jev**). Das gilt auch
 für einen PR, den andere gemergt haben. Der gemergte PR einer Spec (etwa der Docs-PR der Erkundung)
 steht nur unter „Fertig“; die Spec schließt die Regel zum letzten Unterticket unten. Läuft zum
 Ticket eines gemergten PRs noch eine Vorschau (`umsetzen`, **Vorschau**): per `SendMessage` an
@@ -418,7 +419,8 @@ In Reihenfolge der Tracker-Priorität, je Start:
    mit `working` hat, in diesem Zug gestartet wurde oder eine offene Startkarte hat.
 5. Ohne Einsatzauftrag: **Berührt-Abgleich** (Schritt 1); seine Zeilen stehen bei der Session im
    Lagebild.
-6. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`.
+6. Starten nach `~/.claude/leitstelle/skills/leitstelle/auftrag.md`, danach die Zusatzpflichten
+   „Start“ für das Ticket (`gemeinsam.md`, **Umgebung und Jev**).
 
 Scheitert 1–4, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
 Starten (`user_asked`) darf die Leitstelle in einem Zug, den der Mensch ausgelöst hat (auch per
