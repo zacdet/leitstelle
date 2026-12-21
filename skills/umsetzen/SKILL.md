@@ -216,12 +216,14 @@ Abschluss**) ihn verlangt. Der Nachweis liest nur.
    gescheitert (<Zeitpunkt>): …“ oder, bei unbekanntem Deploy-Stand, „Nachweis offen (<Zeitpunkt>):
    Deploy-Stand nicht prüfbar“, nach einer Live-Prüfung, die die Änderung nicht zeigte, mit
    „, Änderung nicht gesehen; <Ausgabe>“ dahinter, bzw., wenn der Deploy nach dem Warten noch
-   läuft, „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <mergedAt>“ bzw.
+   läuft, „Nachweis offen (<Zeitpunkt>): Deploy läuft seit <mergedAt>“, bei `keine Route` am
+   Endpunkt „Nachweis offen (<Zeitpunkt>): keine Route zu <url> (<Grund>)“ bzw.
    „Nachweis offen (<Zeitpunkt>): nicht selbst prüfbar, <braucht Anmeldung in <Adresse> | kein
    Browser verbunden | braucht Schreibaktion>; offen: <Schritt>“.
 
 Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
-`MAYDAY`; offen: `FEUER AUS` „Nachweis offen“). `Done` setzt die Leitstelle. Ohne Leitstelle setzt
+`MAYDAY`; offen: `FEUER AUS` „Nachweis offen“; keine Route: `FEUER AUS` „Nachweis offen: keine
+Route, Einrichtung fehlt“). `Done` setzt die Leitstelle. Ohne Leitstelle setzt
 der Trupp es nach „erbracht“ selbst, mit Abschluss-Kommentar und PR-Link; nach „offen“ oder
 „gescheitert“ bleibt das Ticket offen, und ➡️ **Nächster Schritt:** nennt, was zu beheben ist, dann
 `umsetzen nachweis <TICKET>`. Sagt der Mensch stattdessen, er habe es live gesehen: Kommentar

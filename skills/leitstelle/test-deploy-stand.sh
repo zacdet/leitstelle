@@ -392,10 +392,81 @@ fall "Repo nicht lesbar → nicht prüfbar" "nicht prüfbar Repo $R nicht lesbar
 $(zeile "api repos/$R" 'kein JSON')
 EOF
 
+echo "# Endpunkt (zweite Form)"
+# curl-Attrappe: schreibt $MOCK_KOERPER nach -o, gibt $MOCK_CODE aus und endet mit $MOCK_RC.
+cat >"$tmp/curl" <<'EOF'
+#!/usr/bin/env bash
+echo "$*" >>"$MOCK_PROTOKOLL"
+aus=
+while [[ $# -gt 0 ]]; do
+  if [[ $1 == -o ]]; then aus=$2; shift; fi
+  shift
+done
+if [[ ${MOCK_RC:-0} != 0 ]]; then
+  echo "curl: ($MOCK_RC) ${MOCK_FEHLER:-Fehler}" >&2
+  exit "$MOCK_RC"
+fi
+printf '%s' "${MOCK_KOERPER:-}" >"$aus"
+printf '%s' "${MOCK_CODE:-200}"
+EOF
+chmod +x "$tmp/curl"
+export DEPLOY_STAND_CURL="$tmp/curl"
+U=https://app.example/api/version
+
+endpunkt() { # $1 Name, $2 erwarteter Anfang, Rest: zusätzliche Argumente; Antworten für gh auf stdin
+  local name=$1 erwartet=$2 aus code zeilen
+  shift 2
+  cat >"$MOCK_ANTWORTEN"
+  : >"$MOCK_PROTOKOLL"
+  aus=$(bash "$skript" --endpunkt "$U" "$R" "$M" "$@" 2>"$tmp/stderr")
+  code=$?
+  zeilen=$(printf '%s' "$aus" | awk 'END { print NR }')
+  if [[ $code -eq 0 && $zeilen -eq 1 && $aus == "$erwartet"* ]]; then
+    echo "ok   $name → $aus"
+  else
+    echo "FEHL $name → Exit $code, $zeilen Zeilen: $aus (erwartet: $erwartet…)"
+    sed 's/^/       stderr: /' "$tmp/stderr"
+    fehler=1
+  fi
+}
+
+MOCK_RC=7 MOCK_FEHLER="Failed to connect to app.example port 443: Connection refused" \
+  endpunkt "Verbindung abgelehnt → keine Route" "keine Route $U (curl 7: curl: (7) Failed to connect" </dev/null
+MOCK_RC=6 endpunkt "Name nicht auflösbar → keine Route" "keine Route $U (curl 6:" </dev/null
+MOCK_RC=28 endpunkt "Zeitüberschreitung → keine Route" "keine Route $U (curl 28:" </dev/null
+MOCK_RC=35 endpunkt "anderer curl-Fehler → nicht prüfbar" "nicht prüfbar Endpunkt $U (curl 35:" </dev/null
+MOCK_CODE=503 MOCK_KOERPER="no available server" endpunkt "503 no available server → keine Route" "keine Route $U (HTTP 503 no available server)" </dev/null
+nie_gefragt "keine Route fragt GitHub nicht" "compare"
+MOCK_CODE=503 MOCK_KOERPER="Service Unavailable" endpunkt "503 sonst → nicht prüfbar" "nicht prüfbar Endpunkt $U (HTTP 503)" </dev/null
+MOCK_CODE=401 endpunkt "401 → braucht Anmeldung" "braucht Anmeldung $U (HTTP 401)" </dev/null
+MOCK_CODE=302 endpunkt "Weiterleitung → braucht Anmeldung" "braucht Anmeldung $U (HTTP 302)" </dev/null
+MOCK_KOERPER="{\"commit\":\"$M\"}" endpunkt "Commit ist der Merge → live" "live Endpunkt $U: Commit $M" </dev/null
+MOCK_KOERPER="{\"commit\":\"$S2\"}" endpunkt "späterer Commit mit dem Merge → live" "live Endpunkt $U: Commit $S2" <<EOF
+$(zeile "api repos/$R/compare/$M...$S2" '{"status":"ahead"}')
+EOF
+MOCK_KOERPER="{\"commit\":\"$X\"}" endpunkt "Commit ohne den Merge → läuft" "läuft Endpunkt $U: Commit $X ohne den Merge" <<EOF
+$(zeile "api repos/$R/compare/$M...$X" '{"status":"behind"}')
+EOF
+MOCK_KOERPER="Version 1.2, Bau $S2" endpunkt "Commit im Text statt JSON" "live Endpunkt $U: Commit $S2" <<EOF
+$(zeile "api repos/$R/compare/$M...$S2" '{"status":"identical"}')
+EOF
+MOCK_KOERPER="{\"commit\":\"$X\"}" endpunkt "compare scheitert → nicht prüfbar" "nicht prüfbar Endpunkt $U (Commit $X; nicht abgefragt: gh api" </dev/null
+MOCK_KOERPER='{"commit":null}' endpunkt "kein Commit in der Antwort → nicht prüfbar" "nicht prüfbar Endpunkt $U (HTTP 200, kein Commit in der Antwort)" </dev/null
+printf 'Cookie: sitzung=x\n' >"$tmp/kopf"
+MOCK_KOERPER="{\"commit\":\"$M\"}" endpunkt "Kopf-Datei geht als -H @datei an curl" "live Endpunkt $U: Commit $M" --kopf-datei "$tmp/kopf" </dev/null
+if grep -q -e "-H @$tmp/kopf" "$MOCK_PROTOKOLL"; then
+  echo "ok   Kopf-Datei im curl-Aufruf"
+else
+  echo "FEHL Kopf-Datei fehlt im curl-Aufruf"
+  fehler=1
+fi
+
 aufruf_fehler "ohne Argumente"
 aufruf_fehler "SHA zu kurz" "$R" 1111111 "$MERGED"
 aufruf_fehler "mergedAt nicht lesbar" "$R" "$M" "gestern"
 aufruf_fehler "unbekannte Option" "$R" "$M" "$MERGED" --sonst x
 aufruf_fehler "--umgebung ohne Wert" "$R" "$M" "$MERGED" --umgebung
+aufruf_fehler "--endpunkt ohne SHA" --endpunkt "$U" "$R"
+aufruf_fehler "--endpunkt mit fehlender Kopf-Datei" --endpunkt "$U" "$R" "$M" --kopf-datei "$tmp/fehlt"
 
 exit "$fehler"

@@ -258,9 +258,14 @@ genau eine Zeile aus:
 - `rot <Link>`: mindestens ein Ziel ist rot, keines läuft. Das ist das Ergebnis, mit Link, auch
   wenn andere Ziele live sind.
 - `nicht prüfbar <Grund>`: kein Signal von GitHub, oder eine Abfrage ist gescheitert, wo sonst
-  alles live wäre. Dann prüft der Aufrufer selbst: Nennt die Repo-Doku einen Versions- oder
-  Commit-Endpunkt der App, zeigt er den Merge-Commit oder einen späteren, der ihn enthält (`git
-  merge-base --is-ancestor`). Sonst zählt eine Sichtprüfung erst ab zehn Minuten nach `mergedAt`.
+  alles live wäre. Dann gilt der **Endpunkt** (unten), sofern die Repo-Doku einen nennt; sonst
+  zählt eine Sichtprüfung erst ab zehn Minuten nach `mergedAt`.
+
+**Endpunkt:** Nennt die Repo-Doku einen Versions- oder Commit-Endpunkt der App, prüft ihn
+`bash ~/.claude/leitstelle/skills/leitstelle/deploy-stand.sh --endpunkt <url> <owner/repo>
+<Merge-SHA> [--kopf-datei <datei>]` (Ausgaben im Kopf des Skripts). `keine Route` heißt: Kein
+Server antwortet unter der Adresse, der Deploy ist nicht erreichbar, und Warten ändert daran nichts.
+`braucht Anmeldung` ohne Kopf-Datei zählt wie kein Endpunkt.
 
 Solange der Deploy-Stand unbekannt ist, ist eine Sichtprüfung, die die Änderung nicht zeigt, kein
 Fehlschlag: Sie heißt „Deploy-Stand nicht prüfbar, Änderung nicht gesehen“ und bleibt offen.
@@ -271,10 +276,13 @@ Fehlschlag: Sie heißt „Deploy-Stand nicht prüfbar, Änderung nicht gesehen�
   `läuft`, oder bei `nicht prüfbar` mit `mergedAt` jünger als zehn Minuten, steht jeder Schritt, der
   den Deploy braucht, ungeöffnet da: „nicht angesehen: Deploy läuft“ bzw. „nicht angesehen:
   Deploy-Stand nicht prüfbar, gemergt <hh:mm>“. Sonst genau eine Sichtprüfung je Schritt.
-- **Nachweis** wartet im Vordergrund: das Skript alle 30 Sekunden in einer `until`-Schleife, bis es
+- **Nachweis** prüft zuerst den Zugang: einmal den Endpunkt, sofern es einen gibt. Bei `keine
+  Route` wartet er nicht, sondern endet sofort als „offen: keine Route“ (`umsetzen`, **Nachweis**).
+  Sonst wartet er im Vordergrund: das Skript alle 30 Sekunden in einer `until`-Schleife, bis es
   nicht mehr `läuft` meldet (nennt es einen Lauf, darf `gh run watch <id>` die Wartezeit füllen),
-  bei `nicht prüfbar` bis zehn Minuten nach `mergedAt`; je im Bash-Aufruf mit dem größten Timeout,
-  bei Ablauf erneut, insgesamt höchstens 30 Minuten. Verweigert die Umgebung das Warten im
+  bei `nicht prüfbar` bis zehn Minuten nach `mergedAt` bzw. bis der Endpunkt nicht mehr `läuft`
+  meldet; je im Bash-Aufruf mit dem größten Timeout, bei Ablauf erneut. 30 Minuten nach Beginn
+  des Wartens endet es in jedem Fall, auch wenn noch etwas läuft. Verweigert die Umgebung das Warten im
   Vordergrund: dieselbe Schleife mit `Monitor`, Zug mit `LAGEMELDUNG` beenden; ihr Ende weckt die
   Session. Danach eine Sichtprüfung, wo der Nachweis eine verlangt (`umsetzen`, **Nachweis**).
 

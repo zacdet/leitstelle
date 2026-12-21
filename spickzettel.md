@@ -53,6 +53,8 @@ die du über ihre Nummer beantwortest (Einsatzauftrag, Nachbesprechung).
   nicht selbst prüfbar“: den Grund beheben, dann `nachweis <TICKET>`, und er prüft selbst.
   Ist der Nachweis gescheitert, fordert `nachweis <TICKET>` ihn nach der Behebung neu an. Steht
   „Nachweis offen“ (Deploy nicht prüfbar): selbst live nachsehen, dann `nachweis <TICKET> gesehen`.
+  „Nachweis offen: keine Route“ heißt: Unter der Adresse antwortet kein Server; die Leitstelle
+  zeigt dann die fehlende Einrichtung (nächster Punkt) statt weiterer Nachweise.
 - Fehlt noch eine Einrichtung (Anwendung beim Hoster, DNS, Netzzugang), zeigt das Lagebild oben
   „Dein Teil / mein Teil, in dieser Reihenfolge“. Erledige deinen Teil bis zum ersten „Mein Teil“,
   dann `einrichten <TICKET>`: Das erlaubt der Leitstelle für genau diese Einrichtung, in deinem

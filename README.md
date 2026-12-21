@@ -121,7 +121,10 @@ GitHub deploy run, deployment or status, or a version endpoint named in the repo
 deploy targets, every one of them). Where nothing shows that, it notes "Deploy-Stand nicht prüfbar"
 instead of reporting a failure: the acceptance page never waits and marks a step it could not look at
 yet with the merge time, while the check after the merge (Nachweis) waits for the deploy, at most ten
-minutes where nothing shows it. The Nachweis applies where the repo rules ask for a live check before
+minutes where nothing shows it and never longer than 30 minutes. It first tries the version endpoint:
+if no server answers there at all ("keine Route": connection refused, or a proxy's "503 no available
+server"), it stops at once, and the Leitstelle treats the repo as not set up yet and requests no
+further Nachweis there until the endpoint answers. The Nachweis applies where the repo rules ask for a live check before
 `Done`, and where a merge deploys with a deploy state that can be checked (there it only confirms the
 deploy). If it stays open because the deploy cannot be checked or the session cannot check a step
 itself (no login, no browser), fix the cause and type `nachweis <TICKET>`, or look yourself and type

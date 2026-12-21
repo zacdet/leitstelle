@@ -24,8 +24,20 @@
 # gh-Aufrufe melden sich auf stderr und stehen kurz in der Zeile („nicht abgefragt: …“). Wäre ohne
 # sie alles live, heißt das Ergebnis „nicht prüfbar“, denn ein nicht abgefragtes Ziel kann rot sein.
 #
-# Einen Versions- oder Commit-Endpunkt der App prüft das Skript nicht; den prüft der Aufrufer.
-# Warten ist ebenfalls Sache des Aufrufers: das Skript fragt einmal ab.
+# Warten ist Sache des Aufrufers: das Skript fragt einmal ab.
+#
+# Zweite Form, für den Versions- oder Commit-Endpunkt der App (Repo-Doku), vor dem Warten:
+#   deploy-stand.sh --endpunkt <url> <owner/repo> <merge-sha> [--kopf-datei <datei>]
+#   --kopf-datei   Datei mit Kopfzeilen für curl (-H @datei), etwa der Anmeldung; nie auf der Zeile
+# Ausgabe: genau eine Zeile, eine von
+#   live Endpunkt <url>: Commit <sha>          der Commit enthält den Merge
+#   läuft Endpunkt <url>: Commit <sha> ohne den Merge   (alter Bau läuft noch)
+#   keine Route <url> (<grund>)                kein Server antwortet: Name nicht auflösbar, Verbindung
+#                                              abgelehnt, Zeitüberschreitung, oder HTTP 503 mit „no
+#                                              available server“ (Proxy ohne Ziel). Warten hilft nicht.
+#   braucht Anmeldung <url> (HTTP <code>)      401, 403 oder Weiterleitung (3xx): Route steht
+#   nicht prüfbar Endpunkt <url> (<grund>)     anderer Code, kein Commit in der Antwort, compare scheitert
+# Der Commit kommt aus .commit der JSON-Antwort, sonst aus der ersten Folge von 7–40 Hex-Zeichen.
 #
 # Auslegung:
 # - Ziele: jede Workflow-Datei (ohne Workflow-Datei: jeder Workflow mit „deploy“ im Namen), jede
@@ -62,30 +74,58 @@
 # - Urteil über alle Ziele: live, wenn jedes Ziel mit Signal live ist; sonst läuft vor rot. Ziele ohne
 #   Signal zählen nicht; hat keines ein Signal: nicht prüfbar.
 #
-# Umgebung (für Tests): DEPLOY_STAND_GH (Standard gh), DEPLOY_STAND_JETZT (Epoch-Sekunden).
+# Umgebung (für Tests): DEPLOY_STAND_GH (Standard gh), DEPLOY_STAND_CURL (Standard curl),
+# DEPLOY_STAND_JETZT (Epoch-Sekunden).
 set -euo pipefail
 
 aufruf() {
   echo "Aufruf: $0 <owner/repo> <merge-sha> <mergedAt-ISO> [<deploy-workflow-datei>…] [--umgebung <name>]… [--kontext <regex>] [--job <regex>]" >&2
+  echo "        $0 --endpunkt <url> <owner/repo> <merge-sha> [--kopf-datei <datei>]" >&2
   exit 2
 }
 
 gh_aufruf() { "${DEPLOY_STAND_GH:-gh}" "$@" </dev/null; }
 
+endpunkt=
+kopf_datei=
+if [[ ${1:-} == --endpunkt ]]; then
+  [[ $# -ge 4 && -n $2 ]] || aufruf
+  endpunkt=$2
+  set -- "$3" "$4" "${@:5}"
+fi
+
 for werkzeug in "${DEPLOY_STAND_GH:-gh}" jq; do
   command -v "$werkzeug" >/dev/null || { echo "$werkzeug fehlt" >&2; exit 2; }
 done
+if [[ -n $endpunkt ]]; then
+  command -v "${DEPLOY_STAND_CURL:-curl}" >/dev/null || { echo "${DEPLOY_STAND_CURL:-curl} fehlt" >&2; exit 2; }
+fi
 
-[[ $# -ge 3 ]] || aufruf
+[[ $# -ge 2 ]] || aufruf
 repo=$1
 merge=$2
-merged_at=$3
-shift 3
 [[ $repo =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "owner/repo ungültig: $repo" >&2; aufruf; }
 [[ $merge =~ ^[0-9a-f]{40}$ ]] || { echo "merge-sha braucht 40 Hex-Zeichen: $merge" >&2; aufruf; }
-merged_epoch=$(jq -rn --arg t "$merged_at" '$t | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601' 2>/dev/null) ||
-  { echo "mergedAt nicht lesbar (ISO 8601 in UTC, z. B. 2026-12-07T10:00:00Z): $merged_at" >&2; aufruf; }
-[[ $merged_epoch =~ ^[0-9]+$ ]] || aufruf
+if [[ -n $endpunkt ]]; then
+  shift 2
+  while [[ $# -gt 0 ]]; do
+    case $1 in
+      --kopf-datei)
+        [[ $# -ge 2 && -f $2 ]] || aufruf
+        kopf_datei=$2
+        shift 2 ;;
+      *) aufruf ;;
+    esac
+  done
+  merged_epoch=0
+else
+  [[ $# -ge 3 ]] || aufruf
+  merged_at=$3
+  shift 3
+  merged_epoch=$(jq -rn --arg t "$merged_at" '$t | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601' 2>/dev/null) ||
+    { echo "mergedAt nicht lesbar (ISO 8601 in UTC, z. B. 2026-12-07T10:00:00Z): $merged_at" >&2; aufruf; }
+  [[ $merged_epoch =~ ^[0-9]+$ ]] || aufruf
+fi
 
 workflows=()
 n_workflows=0
@@ -354,6 +394,57 @@ urteil() {
 }
 
 hinweis() { [[ -z $fehler ]] || printf '; nicht abgefragt: %s' "$fehler"; }
+
+endpunkt_pruefen() {
+  local koerper=$tmp_dir/koerper fehlertext=$tmp_dir/fehler code rc=0 sha grund
+  local -a kopf
+  kopf=()
+  if [[ -n $kopf_datei ]]; then kopf=(-H "@$kopf_datei"); fi
+  code=$("${DEPLOY_STAND_CURL:-curl}" -sS -o "$koerper" -w '%{http_code}' --max-time 15 \
+    ${kopf[@]+"${kopf[@]}"} "$endpunkt" 2>"$fehlertext" </dev/null) || rc=$?
+  if [[ $rc != 0 ]]; then
+    grund="curl $rc: $(head -n 1 "$fehlertext" | tr -d '\r')"
+    case $rc in
+      6 | 7 | 28) echo "keine Route $endpunkt ($grund)" ;;
+      *) echo "nicht prüfbar Endpunkt $endpunkt ($grund)" ;;
+    esac
+    return 0
+  fi
+  case $code in
+    503)
+      if grep -q -i 'no available server' "$koerper"; then
+        echo "keine Route $endpunkt (HTTP 503 no available server)"
+      else
+        echo "nicht prüfbar Endpunkt $endpunkt (HTTP 503)"
+      fi
+      return 0 ;;
+    401 | 403 | 3[0-9][0-9]) echo "braucht Anmeldung $endpunkt (HTTP $code)"; return 0 ;;
+    200) ;;
+    *) echo "nicht prüfbar Endpunkt $endpunkt (HTTP $code)"; return 0 ;;
+  esac
+  sha=$(jq -r '.commit // empty' "$koerper" 2>/dev/null | tr '[:upper:]' '[:lower:]') || sha=
+  if [[ ! $sha =~ ^[0-9a-f]{7,40}$ ]]; then
+    sha=$(grep -o -i -E '[0-9a-f]{7,40}' "$koerper" | head -n 1 | tr '[:upper:]' '[:lower:]') || sha=
+  fi
+  if [[ ! $sha =~ ^[0-9a-f]{7,40}$ ]]; then
+    echo "nicht prüfbar Endpunkt $endpunkt (HTTP 200, kein Commit in der Antwort)"
+    return 0
+  fi
+  if [[ $merge == "$sha"* ]] || enthaelt "$sha"; then
+    echo "live Endpunkt $endpunkt: Commit $sha"
+  elif [[ -n $fehler ]]; then
+    echo "nicht prüfbar Endpunkt $endpunkt (Commit $sha$(hinweis))"
+  else
+    echo "läuft Endpunkt $endpunkt: Commit $sha ohne den Merge"
+  fi
+}
+
+if [[ -n $endpunkt ]]; then
+  tmp_dir=$(mktemp -d)
+  trap 'rm -rf "$tmp_dir"' EXIT
+  endpunkt_pruefen
+  exit 0
+fi
 
 if ! hole repo_json api "repos/$repo"; then
   echo "nicht prüfbar Repo $repo nicht lesbar (gh api repos/$repo gescheitert)"

@@ -192,7 +192,8 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Einrichtung offen“. Das Wort gibt Mein Teil im angemeldeten Tab frei und sagt zugleich, dass Dein
   Teil bis dahin erledigt ist. Die Leitstelle macht ihre Schritte in der Reihenfolge der Zeile
   (Schritt 8) bis zum nächsten Schritt des Menschen, im Vordergrund. Ist kein Schritt mehr offen und
-  der Deploy erreichbar: Kommentar „Einrichtung erledigt (<Zeitpunkt>): <owner/repo>“.
+  der Deploy erreichbar (Endpunkt nicht mehr `keine Route`, Schritt 4): Kommentar „Einrichtung
+  erledigt (<Zeitpunkt>): <owner/repo>“.
 - **`abgenommen <TICKET>` oder Nacharbeit zu einer Abnahme:** `abnahme.md`, Abschnitt 3.
 - **`stopp`:** beendet jeden Dauerauftrag. Ist „Merge mit Jev“ an, setzt es ihn für die ganze
   Leitstelle aus: Kommentar „Merge mit Jev ausgesetzt (<Zeitpunkt>)“ an jedes alarmierte Einsatz-
@@ -312,6 +313,13 @@ seinen Trupp „Rufe `umsetzen vorschau aus <TICKET>` auf.“
 
 Gilt für den PR **Nachweis** (Schritt 2), wartet `Done` darauf. Es zählt der jüngste der Kommentare „Nachweis
 angefordert …“, „Nachweis erbracht …“, „Nachweis gescheitert …“, „Nachweis offen …“ am Ticket:
+
+Solange eine Einrichtung für das Repo offen ist (`gemeinsam.md`, **Umgebung und Jev**), fordert die
+Leitstelle dort keinen Nachweis an; die Tickets stehen unter ihrem Punkt (Schritt 8). Nennt die
+Repo-Doku einen Endpunkt (`gemeinsam.md`, **Deploy-Stand**), prüft ihn jeder Abgleich dann einmal;
+meldet er nicht mehr `keine Route`, gilt die Einrichtung als erledigt (Kommentar „Einrichtung
+erledigt …“), und jedes Ticket, dessen jüngster Nachweis-Kommentar „keine Route“ nennt, zählt wie
+„keiner“.
 
 - keiner (oder `nachweis <TICKET>` vom Menschen): „Nachweis angefordert (<Zeitpunkt>): #<n> gemergt
   als <Merge-SHA>, <PR-Link>“ kommentieren und per `SendMessage` an den Trupp des Tickets: „Rufe
@@ -457,6 +465,8 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
   - „Nachweis gescheitert …“: Link zum Kommentar, ➡️ `nacharbeit <TICKET>: <was zu beheben ist>`
     (**Eingabe**), nach dem Merge ihres PRs `nachweis <TICKET>`; lag es nur am Deploy, gleich
     `nachweis <TICKET>`.
+  - „Nachweis offen …: keine Route …“: kein eigener Punkt; das Ticket steht unter dem Punkt seiner
+    Einrichtung (unten), die die Meldung geöffnet hat (Schritt 1).
   - „Nachweis offen …“: Link zum Kommentar. Bei „Deploy-Stand nicht prüfbar“ ➡️ selbst live
     nachsehen, dann `nachweis <TICKET> gesehen`, oder `nachweis <TICKET>` für einen neuen Versuch;
     bei „Deploy läuft“ ➡️ `nachweis <TICKET>`; bei „nicht selbst prüfbar“ mit
@@ -466,7 +476,8 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
   - Einrichtung offen (`gemeinsam.md`, **Umgebung und Jev**): je Repo ein Punkt „Einrichtung
     <owner/repo>“ mit der festen Zeile „Dein Teil / mein Teil, in dieser Reihenfolge:“, darunter
     ihre Schritte nummeriert in der Folge, in der sie geschehen müssen, je mit „Dein Teil“ oder
-    „Mein Teil“. ➡️ `einrichten <TICKET>`, nachdem Dein Teil bis zum ersten Mein Teil erledigt ist.
+    „Mein Teil“, darunter die Tickets, deren Nachweis auf sie wartet (Schritt 4). ➡️ `einrichten
+    <TICKET>`, nachdem Dein Teil bis zum ersten Mein Teil erledigt ist.
     Der Punkt steht oben, solange die Einrichtung offen ist.
   - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
