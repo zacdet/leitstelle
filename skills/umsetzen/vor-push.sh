@@ -9,11 +9,12 @@
 #       aktuell                      nichts zu tun, Exit 0
 #       nachgezogen <n> Commits      gemergt, Exit 0; die betroffenen Prüfungen laufen danach erneut
 #       Konflikt: <datei>, …         der Merge steht mit Konflikten im Worktree, Exit 3
+#       Merge verweigert: <Meldung>  etwa wegen ungesicherter Änderungen, nichts gemergt, Exit 4
 #       fetch gescheitert            Exit 4
 #   vor-push.sh ohne-checks <PR>
 #     Meldet gh pr checks „no checks reported“, liest es mergeable, weil ein Konflikt mit dem
 #     Default-Branch den Start der CI verhindert. Ausgabe, genau eine Zeile:
-#       checks da                    die CI hat Prüfungen gemeldet, Exit 0
+#       checks da                    die CI hat Prüfungen gemeldet (Zeilen mit Tabulator), Exit 0
 #       Konflikt                     mergeable CONFLICTING: erst nachziehen, Exit 3
 #       warten                       MERGEABLE oder UNKNOWN: die CI ist noch nicht gestartet, Exit 5
 #       nicht prüfbar <grund>        Exit 4
@@ -38,12 +39,16 @@ case $1 in
       exit 0
     fi
     n=$(git rev-list --count "HEAD..origin/$basis")
-    if git merge --no-edit --quiet "origin/$basis" >/dev/null 2>&1; then
+    if meldung=$(git merge --no-edit --quiet "origin/$basis" 2>&1); then
       echo "nachgezogen $n Commits"
       exit 0
     fi
     konflikt=$(git -c core.quotePath=false diff --name-only --diff-filter=U | paste -s -d ',' - | sed 's/,/, /g')
-    echo "Konflikt: ${konflikt:-unbekannt}"
+    if [[ -z $konflikt ]]; then
+      echo "Merge verweigert: $(printf '%s\n' "$meldung" | head -n 1)"
+      exit 4
+    fi
+    echo "Konflikt: $konflikt"
     exit 3 ;;
   ohne-checks)
     pr=$2
@@ -51,8 +56,12 @@ case $1 in
     gh=${VOR_PUSH_GH:-gh}
     aus=$("$gh" pr checks "$pr" 2>&1 </dev/null)
     if ! printf '%s' "$aus" | grep -q -i 'no checks reported'; then
-      echo "checks da"
-      exit 0
+      if printf '%s' "$aus" | grep -q "$(printf '\t')"; then
+        echo "checks da"
+        exit 0
+      fi
+      echo "nicht prüfbar $(printf '%s\n' "$aus" | head -n 1)"
+      exit 4
     fi
     if ! m=$("$gh" pr view "$pr" --json mergeable --jq .mergeable 2>/dev/null </dev/null); then
       echo "nicht prüfbar gh pr view $pr gescheitert"

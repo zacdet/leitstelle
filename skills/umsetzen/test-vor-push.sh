@@ -64,6 +64,15 @@ git -C "$tmp/a" merge --abort
 
 aus=$(lauf nachziehen gibtsnicht); pruefe "unbekannter Branch" "fetch gescheitert" 4 "$aus" $?
 
+commit "$tmp/b" fremd3.txt d
+git -C "$tmp/b" push --quiet origin main
+printf 'ungesichert\n' >"$tmp/a/fremd3.txt"
+aus=$(lauf nachziehen main); code=$?
+case $aus in
+  "Merge verweigert: "*) pruefe "ungesicherte Datei im Weg" "$aus" 4 "$aus" $code ;;
+  *) pruefe "ungesicherte Datei im Weg" "Merge verweigert: …" 4 "$aus" $code ;;
+esac
+
 echo "# ohne-checks"
 cat >"$tmp/gh" <<'EOF'
 #!/usr/bin/env bash
@@ -84,6 +93,7 @@ gh_fall "Checks gemeldet" $'CI\tpass\t1m\thttps://example.invalid' MERGEABLE "ch
 gh_fall "keine Checks, Konflikt" "no checks reported on the 'feat/x' branch" CONFLICTING "Konflikt" 3
 gh_fall "keine Checks, mergeable" "no checks reported on the 'feat/x' branch" MERGEABLE "warten" 5
 gh_fall "keine Checks, unbekannt" "no checks reported on the 'feat/x' branch" UNKNOWN "warten" 5
+gh_fall "gh-Fehler statt Checks" "no pull requests found for branch \"feat/x\"" "" "nicht prüfbar no pull requests found for branch \"feat/x\"" 4
 gh_fall "keine Checks, gh pr view scheitert" "no checks reported on the 'feat/x' branch" "" "nicht prüfbar gh pr view 12 gescheitert" 4
 
 echo "# Aufruf"
