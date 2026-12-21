@@ -167,7 +167,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
   (Schritt 9); ohne `AskUserQuestion` noch einmal als Text.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
-  geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`) nimmt sie
+  geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`, `einrichten`, `migration`) nimmt sie
   nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `einzeln`, `reden`, `nachweis`, `einrichten`) ist weder Antwort noch
   neuer Einsatz. Dann, und wenn es keinen oder mehr als einen solchen Punkt gibt oder unklar ist, ob
   ein Text eine Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller
@@ -580,11 +580,12 @@ einer Untersession:
     der Repo-Doku anwenden, im Vordergrund, und Kommentar „Migration angewandt (<Zeitpunkt>):
     <Dateien>, <Ausgabe>“. Das Wort deckt auch die Schritte, die die Repo-Doku dafür im
     Browser nennt (etwa ein Terminal in der Web-Oberfläche des Hosters), im angemeldeten Tab.
-  - Nach `merge <TICKET>`, oder wenn die Leitstelle den Weg nicht gehen kann (kein Browser, keine
-    Anmeldung, Fehler): Kommentar „Migration offen (<Zeitpunkt>): <Dateien>, <Grund>“. Solange
-    danach kein „Migration angewandt …“ steht, ist unter „Wartet auf dich“ ein Punkt „Migration
-    <TICKET> offen“ mit dem Befehl aus der Repo-Doku als Dein Teil und ➡️ `migration <TICKET>
-    angewandt`, sobald er gelaufen ist.
+  - **Migration offen** ist jeder gemergte PR mit einer solchen Migration, an dessen Ticket kein
+    „Migration angewandt …“ steht, gleich wer gemergt hat (`merge <TICKET>`, fremder Merge, von
+    Hand) und auch, wenn die Leitstelle den Weg nicht gehen konnte (kein Browser, keine Anmeldung,
+    Fehler; den Grund nennt ein Kommentar „Migration nicht angewandt (<Zeitpunkt>): <Grund>“).
+    Dann steht unter „Wartet auf dich“ ein Punkt „Migration <TICKET> offen“ mit dem Befehl aus der
+    Repo-Doku als Dein Teil und ➡️ `migration <TICKET> angewandt`, sobald er gelaufen ist.
   - **`migration <TICKET> angewandt`:** Kommentar „Migration angewandt (<Zeitpunkt>): vom Menschen
     (<Wortlaut>)“.
 - **Merge mit Übergabe:** In einem Repo mit Übergabe gilt zusätzlich zu den drei Bedingungen unten:

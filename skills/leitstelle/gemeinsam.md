@@ -223,7 +223,8 @@ fehlt **Zusatzpflichten**, gibt es keine.
   Browser der App. Fehlen die Werkzeuge oder ist keiner verbunden: „Browser nicht verbunden“. Der Browser
   dient zum Ansehen: Adresse öffnen, Seite lesen, messen, auch in einem Tab, in dem der Mensch
   schon angemeldet ist. Absenden, speichern und löschen bleiben dem Menschen, ebenso das Anmelden;
-  einzige Ausnahme ist die **Einrichtung** (nächster Punkt).
+  Ausnahmen sind die **Einrichtung** (nächster Punkt) und die Browser-Schritte, mit denen eine
+  Migration nach `merge <TICKET> mit migration` angewandt wird (`leitstelle`, **Merge**).
 - **Einrichtung:** was einmal geschehen muss, bevor ein Deploy erreichbar ist: Anwendung beim
   Hoster anlegen, DNS, Zugang zum Firmennetz, Umgebungsvariablen. Sie ist **offen**, solange der
   jüngste Kommentar „Einrichtung offen (<Zeitpunkt>): <owner/repo>, <was fehlt>“ bzw. „Einrichtung
