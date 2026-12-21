@@ -9,7 +9,9 @@
 #       aktuell                      nichts zu tun, Exit 0
 #       nachgezogen <n> Commits      gemergt, Exit 0; die betroffenen Prüfungen laufen danach erneut
 #       Konflikt: <datei>, …         der Merge steht mit Konflikten im Worktree, Exit 3
-#       Merge verweigert: <Meldung>  etwa wegen ungesicherter Änderungen, nichts gemergt, Exit 4
+#       Merge verweigert: <Grund>    nichts gemergt, Exit 4: ungesicherte Änderungen an verfolgten
+#                                    Dateien, abgelöster HEAD, HEAD ist der Default-Branch, oder
+#                                    git verweigert den Merge (Meldung von git)
 #       fetch gescheitert            Exit 4
 #   vor-push.sh ohne-checks <PR>
 #     Meldet gh pr checks „no checks reported“, liest es mergeable, weil ein Konflikt mit dem
@@ -33,6 +35,18 @@ aufruf() {
 case $1 in
   nachziehen)
     basis=$2
+    if ! zweig=$(git symbolic-ref -q --short HEAD); then
+      echo "Merge verweigert: abgelöster HEAD"
+      exit 4
+    fi
+    if [[ $zweig == "$basis" ]]; then
+      echo "Merge verweigert: HEAD ist $basis"
+      exit 4
+    fi
+    if [[ -n $(git status --porcelain --untracked-files=no) ]]; then
+      echo "Merge verweigert: ungesicherte Änderungen"
+      exit 4
+    fi
     git fetch --quiet origin "$basis" >/dev/null 2>&1 || { echo "fetch gescheitert"; exit 4; }
     if git merge-base --is-ancestor "origin/$basis" HEAD; then
       echo "aktuell"

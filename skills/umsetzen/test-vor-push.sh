@@ -73,6 +73,15 @@ case $aus in
   *) pruefe "ungesicherte Datei im Weg" "Merge verweigert: …" 4 "$aus" $code ;;
 esac
 
+rm -f "$tmp/a/fremd3.txt"
+printf 'geändert\n' >>"$tmp/a/eigen.txt"
+aus=$(lauf nachziehen main); pruefe "ungesicherte Änderung an verfolgter Datei" "Merge verweigert: ungesicherte Änderungen" 4 "$aus" $?
+git -C "$tmp/a" checkout --quiet -- eigen.txt
+git -C "$tmp/a" checkout --quiet --detach
+aus=$(lauf nachziehen main); pruefe "abgelöster HEAD" "Merge verweigert: abgelöster HEAD" 4 "$aus" $?
+git -C "$tmp/a" checkout --quiet main 2>/dev/null || git -C "$tmp/a" checkout --quiet -b main origin/main
+aus=$(lauf nachziehen main); pruefe "HEAD ist der Default-Branch" "Merge verweigert: HEAD ist main" 4 "$aus" $?
+
 echo "# ohne-checks"
 cat >"$tmp/gh" <<'EOF'
 #!/usr/bin/env bash
