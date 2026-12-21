@@ -581,8 +581,12 @@ einer Untersession:
     mit („wendet auch <Dateien> von <TICKET> an“); kam eine erst danach dazu, hält die Leitstelle
     nach dem Merge an und fragt neu, statt anzuwenden.
   - **`merge <TICKET> mit migration`:** Merge wie `merge <TICKET>`, danach die Migration genau nach
-    der Repo-Doku anwenden, im Vordergrund, und Kommentar „Migration angewandt (<Zeitpunkt>):
-    <Dateien>, <Ausgabe>“. Das Wort deckt auch die Schritte, die die Repo-Doku dafür im
+    der Repo-Doku anwenden, im Vordergrund. Läuft der Befehl in einem Dienst, der seine Dateien
+    aus dem Bau hat (Container, Image), erst, wenn dessen Deploy den Merge enthält: Beleg nach
+    `gemeinsam.md`, **Deploy-Stand**, für genau diesen Dienst (ein Versions-Endpunkt kann einem
+    anderen gehören). Nennt die Ausgabe die Dateien des PRs als angewandt: Kommentar „Migration
+    angewandt (<Zeitpunkt>): <Dateien>, <Ausgabe>“; sonst „Migration nicht angewandt (<Zeitpunkt>):
+    <Ausgabe>“. Das Wort deckt auch die Schritte, die die Repo-Doku dafür im
     Browser nennt (etwa ein Terminal in der Web-Oberfläche des Hosters), im angemeldeten Tab.
   - **Migration offen** ist jeder gemergte PR mit einer solchen Migration, an dessen Ticket kein
     „Migration angewandt …“ steht, gleich wer gemergt hat (`merge <TICKET>`, fremder Merge, von
