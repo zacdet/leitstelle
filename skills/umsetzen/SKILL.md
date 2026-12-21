@@ -18,6 +18,7 @@ direkt zum Abschnitt **Nachziehen**, **Nacharbeit vor dem Merge**, **Nachweis** 
 Ticket, Kommentare und Parent (die Spec) lesen. Steht das Ticket schon auf `In Progress` oder
 `In Review`, oder gibt es einen offenen PR dazu: **Meldung** `MAYDAY` und Ende. Sonst Ticket auf
 `In Progress` setzen, mit Assignee. Das ist die Reservierung und der erste Schreibzugriff der Session.
+Ohne Leitstelle danach die Zusatzpflichten „Start“ (`gemeinsam.md`, **Umgebung und Jev**).
 
 Die Spec einmal ganz lesen. Danach nur gezielt (`fields`, einzelne Kommentare): Jeder Abruf und
 jedes Schreiben an ihrer Beschreibung bringt den ganzen Text zurück in den Kontext.
@@ -233,7 +234,8 @@ Abschluss**) ihn verlangt. Der Nachweis liest nur.
 Fertig, wenn der Kommentar steht. Dann **Meldung** `FEUER AUS` „Nachweis erbracht“ (gescheitert:
 `MAYDAY`; offen: `FEUER AUS` „Nachweis offen“; keine Route: `FEUER AUS` „Nachweis offen: keine
 Route, Einrichtung fehlt“). `Done` setzt die Leitstelle. Ohne Leitstelle setzt
-der Trupp es nach „erbracht“ selbst, mit Abschluss-Kommentar und PR-Link; nach „offen“ oder
+der Trupp es nach „erbracht“ selbst, mit Abschluss-Kommentar, PR-Link und den Zusatzpflichten
+„Done“; nach „offen“ oder
 „gescheitert“ bleibt das Ticket offen, und ➡️ **Nächster Schritt:** nennt, was zu beheben ist, dann
 `umsetzen nachweis <TICKET>`. Sagt der Mensch stattdessen, er habe es live gesehen: Kommentar
 „Nachweis erbracht (<Zeitpunkt>): vom Menschen live gesehen (<Wortlaut>)“, dann `Done`.
