@@ -393,11 +393,14 @@ In Reihenfolge der Tracker-Priorität, je Start:
 
 Scheitert 1–4, bleibt das Ticket in der Bereitstellung und steht im Lagebild mit dem Grund.
 Starten (`user_asked`) darf die Leitstelle in einem Zug, den der Mensch ausgelöst hat (auch per
-Knopf, Schritt 9), und in jedem Weckzug danach, solange seitdem kein Zug von einer Nachricht einer
-Untersession oder einem Ereignis (Fertigmeldung, Cron) ausgelöst wurde. Ist das geschehen, gleich mit `initiation: own_initiative`
-und ohne `wake_when_done` aufrufen. Ebenso, wenn die App einen `user_asked`-Start verweigert; nie
-ein zweites Mal mit `user_asked`. Das
-legt dem Menschen eine Karte vor, die er anklickt. Das Ticket steht unter „Wartet auf dich“.
+Knopf, Schritt 9), und in jedem Weckzug danach. Ein Weckzug ist ein Zug, den die App auslöst, weil
+eine Untersession einen Zug beendet hat („finished a turn“); der erste direkt nach dem Zug des
+Menschen zählt mit, auch wenn die Untersession darin `FEUER AUS` meldet. Die Kette reißt erst, wenn
+ein Zug von einer Nachricht einer Untersession („Another Claude session sent a message“) oder einem
+anderen Ereignis (Cron, Ergebnis eines Subagents) ausgelöst wurde. Danach gleich mit
+`initiation: own_initiative` und ohne `wake_when_done` aufrufen. Ebenso, wenn die App einen
+`user_asked`-Start verweigert; nie ein zweites Mal mit `user_asked`. Das legt dem Menschen eine
+Karte vor, die er anklickt. Das Ticket steht unter „Wartet auf dich“.
 
 - Je Ticket höchstens eine offene Karte, je Zug höchstens drei neue. Liegt zu einem Ticket schon
   eine Karte vor, schlägt kein späterer Abgleich es erneut vor.
