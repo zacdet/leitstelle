@@ -241,7 +241,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Übergabe, ob sie veraltet ist. Wo Nachweis gilt: je gemergtem PR, ob am Ticket
   „Nachweis angefordert …“ und „Nachweis erbracht …“ stehen.
 - Sessions: `list_sessions` mit `linked: true`; Zustand je Session (`needs_input`, `working`,
-  `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung.
+  `unread`, `idle`, `failed`). Der Session-Titel enthält die Ticket-Kennung. Je Ticket einer nicht
+  archivierten Untersession den jüngsten Kommentar „Meldung an die Leitstelle …“ (`gemeinsam.md`,
+  **Senden**): Ist er jünger als die letzte Meldung, die hier ankam, gilt er als ihre Meldung.
 - PRs: `gh pr list` und `gh pr view` für jedes Ticket auf `In Review`: offen oder gemergt, CI-Stand,
   Kopf (`headRefOid`), in einem Repo mit Übergabe auch `reviewDecision` und `reviews`.
   Ein PR gehört zur Leitstelle, wenn die Kennung eines alarmierten Tickets im Branch oder im Titel

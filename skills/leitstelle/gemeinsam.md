@@ -98,7 +98,9 @@ der Session noch eine Nachricht der Leitstelle ausgelöst (sondern ein Subagent-
 oder der Mensch hier), dann geht die Kurzfassung zusätzlich an die Leitstelle, sonst erfährt sie
 nichts davon: `mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (vorher per
 `ToolSearch` laden). Das ist ein eigener Schritt vor dem Zugende, auch nach einer Zusammenfassung
-des Kontexts. Zeigt der Zug eine Frage-Karte (**Nachrichten an den Menschen**), geht die
+des Kontexts. Meldet der Aufruf einen Fehler oder fehlt das Werkzeug: Kommentar „Meldung an die
+Leitstelle (<Zeitpunkt>): <Kurzfassung>“ an das eigene Ticket (die Leitstelle liest ihn), und im
+nächsten Zug dieser Session erneut senden. Zeigt der Zug eine Frage-Karte (**Nachrichten an den Menschen**), geht die
 Kurzfassung `SPRECHWUNSCH` immer vor der Karte an die Leitstelle, gleich was den Zug auslöste:
 Solange die Karte offen ist, endet der Zug nicht, und die App weckt die Leitstelle nicht.
 Nicht gesendet wird im Gespräch des Menschen mit der Erkundung über eine Einzelfrage oder einen
