@@ -252,10 +252,12 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   autoMergeRequest` nicht `null`): Warnung wie bei **Selbst-Merge** unten.
 - **Einmal je Repo,** im ersten Zug der Leitstelle:
   - **Stand des Ordners:** `git fetch origin <Default-Branch>`, dann `git rev-list --count
-    <Default-Branch>..origin/<Default-Branch>`. Ist die Zahl größer als 0, steht unter „Wartet auf
-    dich“: „Leitstelle läuft <n> Commits hinter origin/<Default-Branch>, ihre Repo-Regeln können
-    veraltet sein: Leitstelle aus einem aktuellen Checkout neu starten.“ Den geteilten Ordner zieht
-    die Leitstelle nie selbst nach (kein `pull`, `merge`, `checkout`).
+    <Default-Branch>..origin/<Default-Branch>`. Ist die Zahl größer als 0, liest die Leitstelle die
+    Repo-Regeln ab dann aus `origin/<Default-Branch>` (`git show
+    origin/<Default-Branch>:<Datei>`, nach jedem `git fetch` neu), statt aus dem Ordner, und
+    nennt das einmal unter ✅ **Fertig**: „Repo-Regeln aus origin/<Default-Branch> (Ordner <n>
+    Commits zurück)“. Den geteilten Ordner zieht sie nie selbst nach (kein `pull`, `merge`,
+    `checkout`).
   - **Was ein Merge auslöst:** die Workflows mit Auslöser `push` auf den Default-Branch lesen
     (`git show origin/<Default-Branch>:.github/workflows/<Datei>`, samt der Workflows, die sie per
     `uses:` einbinden), dazu die Repo-Regeln. Festhalten, ob ein Merge deployt und ob er
