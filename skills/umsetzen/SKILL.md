@@ -61,8 +61,11 @@ beheben. Ab hier löst ein Subagent den Zug aus: Die Meldung am Ende von **6. PR
 
 ## 6. PR
 
-Commit-Betreff nach Repo-Regel, Push, PR gegen den Default-Branch. Scheitert der Push an fehlenden
-Rechten: sofort **Meldung** `MAYDAY`, ohne Fork. Den Text mit
+Commit-Betreff nach Repo-Regel. Vor jedem Push
+`bash ~/.claude/leitstelle/skills/umsetzen/vor-push.sh nachziehen <Default-Branch>` (Ausgaben im
+Kopf des Skripts): Bei `nachgezogen` die betroffenen Prüfungen nach **Prüfen** wiederholen, bei
+`Konflikt` lösen wie **Nachziehen** Schritt 2. Dann Push, PR gegen den Default-Branch. Scheitert der
+Push an fehlenden Rechten: sofort **Meldung** `MAYDAY`, ohne Fork. Den Text mit
 `mattpocock-skills:pr` formen. Hat das Repo eine PR-Vorlage (`.github/pull_request_template*.md`
 oder `.github/PULL_REQUEST_TEMPLATE/`), ist sie das Gerüst: ihre Pflichtabschnitte ausfüllen, die
 Ausgaben der Prüfungen in ihren Prüf-Abschnitt, falls sie einen hat; danach die vier Abschnitte
@@ -87,7 +90,8 @@ Ticket auf
 (er läuft bei `edited` neu, etwa für einen Pflichtabschnitt der Vorlage), wird mit
 `gh pr edit <n> --body-file <Datei>` behoben. Dann die CI am PR im selben Zug abwarten:
 `gh pr checks <n> --watch` im Vordergrund mit dem größten Timeout, bei Ablauf erneut. Meldet er
-direkt nach dem Push „no checks reported“: kurz warten, erneut. `mcp__ccd_pr__bind_pr` erkennt das
+„no checks reported“: `bash ~/.claude/leitstelle/skills/umsetzen/vor-push.sh ohne-checks <n>`;
+bei `Konflikt` erst nachziehen (wie oben), dann pushen, bei `warten` kurz warten und erneut. `mcp__ccd_pr__bind_pr` erkennt das
 Repo aus einem Worktree nicht; nicht aufrufen.
 
 **CI grün** heißt: jede Prüfung aus einem Actions-Workflow und jeder required Check grün (je
@@ -120,7 +124,8 @@ Kein Anlauf sind auch: eine Korrektur am PR-Text für einen Check, der nur den T
 Auslöser: die Leitstelle meldet, dass der Default-Branch sich bewegt hat und dieser PR damit
 kollidiert oder dasselbe Paket berührt.
 
-1. `git fetch`, dann den Default-Branch in den Feature-Branch mergen (kein Rebase, kein Force-Push).
+1. `bash ~/.claude/leitstelle/skills/umsetzen/vor-push.sh nachziehen <Default-Branch>` (kein
+   Rebase, kein Force-Push).
 2. Konflikte nach Absicht lösen: für jede Seite nachlesen, was ihr Commit bzw. Ticket wollte. Ist
    unklar, welche Absicht gilt: **Meldung** `SPRECHWUNSCH`.
 3. Betroffene Prüfungen nach **Prüfen** wiederholen, pushen.
