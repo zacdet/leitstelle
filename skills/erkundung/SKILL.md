@@ -203,9 +203,9 @@ dann in dieser Folge:
    - **erst nach dem Deploy prüfbar:** Adresse und Klickpfad. Sie kommen in die Abnahme.
 
    Vor der Fassung prüft ein Subagent jedes Kriterium gegen den Code des Default-Branchs: Ist es
-   heute schon erfüllt, ist es kein Kriterium. Jeder Befehl, Test, jede Adresse und jedes Feld, das
-   ein Kriterium nennt, muss es im Code so geben. Befunde ändern das Kriterium, bevor es der Mensch
-   sieht.
+   heute schon erfüllt, ist es kein Kriterium. Was ein Kriterium als vorhanden voraussetzt (Befehl,
+   Test, Adresse, Feld), muss es im Code so geben; was das Ticket erst schafft, nicht. Befunde
+   ändern das Kriterium, bevor es der Mensch sieht.
 4. **Rahmen:** Nicht-Umfang; Abdeckung des Lastenhefts, wenn das Repo eines kennt; Leitlinien nur als
    Verweis.
 5. **Anhang:** Testpunkte (die Seams, vorhandene vor neuen, so hoch wie möglich), Aufteilung (nur
