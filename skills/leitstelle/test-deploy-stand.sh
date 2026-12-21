@@ -451,6 +451,8 @@ MOCK_KOERPER="Version 1.2, Bau $S2" endpunkt "Commit im Text statt JSON" "live E
 $(zeile "api repos/$R/compare/$M...$S2" '{"status":"identical"}')
 EOF
 MOCK_KOERPER="{\"commit\":\"$X\"}" endpunkt "compare scheitert → nicht prüfbar" "nicht prüfbar Endpunkt $U (Commit $X; nicht abgefragt: gh api" </dev/null
+MOCK_KOERPER="Bau 2026-12-07 10:00, Zeit 1765101600, ${S2}ab" endpunkt "Datum, Epoch-Zeit und angeklebte Hex-Folge zählen nicht" "nicht prüfbar Endpunkt $U (HTTP 200, kein Commit in der Antwort)" </dev/null
+MOCK_KOERPER="{\"version\":\"$S2\"}" endpunkt "JSON ohne commit: kein Ersatzweg" "nicht prüfbar Endpunkt $U (HTTP 200, kein Commit in der Antwort)" </dev/null
 MOCK_KOERPER='{"commit":null}' endpunkt "kein Commit in der Antwort → nicht prüfbar" "nicht prüfbar Endpunkt $U (HTTP 200, kein Commit in der Antwort)" </dev/null
 printf 'Cookie: sitzung=x\n' >"$tmp/kopf"
 MOCK_KOERPER="{\"commit\":\"$M\"}" endpunkt "Kopf-Datei geht als -H @datei an curl" "live Endpunkt $U: Commit $M" --kopf-datei "$tmp/kopf" </dev/null

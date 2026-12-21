@@ -37,7 +37,8 @@
 #                                              available server“ (Proxy ohne Ziel). Warten hilft nicht.
 #   braucht Anmeldung <url> (HTTP <code>)      401, 403 oder Weiterleitung (3xx): Route steht
 #   nicht prüfbar Endpunkt <url> (<grund>)     anderer Code, kein Commit in der Antwort, compare scheitert
-# Der Commit kommt aus .commit der JSON-Antwort, sonst aus der ersten Folge von 7–40 Hex-Zeichen.
+# Der Commit kommt aus .commit einer JSON-Antwort (7–40 Hex-Zeichen); ist die Antwort kein JSON,
+# aus dem ersten freistehenden Wort aus genau 40 Hex-Zeichen (kein Datum, keine Epoch-Zeit).
 #
 # Auslegung:
 # - Ziele: jede Workflow-Datei (ohne Workflow-Datei: jeder Workflow mit „deploy“ im Namen), jede
@@ -423,8 +424,8 @@ endpunkt_pruefen() {
     *) echo "nicht prüfbar Endpunkt $endpunkt (HTTP $code)"; return 0 ;;
   esac
   sha=$(jq -r '.commit // empty' "$koerper" 2>/dev/null | tr '[:upper:]' '[:lower:]') || sha=
-  if [[ ! $sha =~ ^[0-9a-f]{7,40}$ ]]; then
-    sha=$(grep -o -i -E '[0-9a-f]{7,40}' "$koerper" | head -n 1 | tr '[:upper:]' '[:lower:]') || sha=
+  if [[ ! $sha =~ ^[0-9a-f]{7,40}$ ]] && ! jq -e . "$koerper" >/dev/null 2>&1; then
+    sha=$(tr -c '0-9A-Fa-f' '\n' <"$koerper" | grep -i -E '^[0-9a-f]{40}$' | head -n 1 | tr '[:upper:]' '[:lower:]') || sha=
   fi
   if [[ ! $sha =~ ^[0-9a-f]{7,40}$ ]]; then
     echo "nicht prüfbar Endpunkt $endpunkt (HTTP 200, kein Commit in der Antwort)"
