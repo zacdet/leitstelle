@@ -208,7 +208,7 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 ### 2. Lage lesen
 
 - Tracker: je alarmierter Spec alle Untertickets mit Status, Labels, Blockern. Je Einsatz- und
-  Nacharbeits-Ticket die Kommentare (auch „Merge mit Jev …“, „Push-Stopp …“, „Fremder Merge …“):
+  Nacharbeits-Ticket und je Unterticket zum Erkunden die Kommentare (auch „Merge mit Jev …“, „Push-Stopp …“, „Fremder Merge …“):
   Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den Menschen, außer
   „Antwort weitergegeben … Einsatzauftrag v<n>“ steht schon da: Dann ist die Antwort unterwegs
   (Schritt 8, „Läuft“). Ebenso wartet eine andere Frage einer Erkundung nicht mehr, sobald
@@ -326,6 +326,14 @@ Abschnitt **Einrücken**.
 Fertig, wenn der Tracker `Done` mit Kommentar zeigt und `git ls-remote --heads origin <branch>`
 leer ist.
 
+**Reste:** Einmal je Abgleich und Repo `bash ~/.claude/leitstelle/skills/leitstelle/reste.sh
+<owner/repo> <Konto>` (Konto wie in Schritt 2). Jede Zeile „rest #<n> <branch> …“ zu einem PR, der
+nicht zu diesem Einsatz gehört, ist ein Merge, den keine Leitstelle abgeschlossen hat. Im Tracker
+dazu das Ticket aus Branch oder Titel und, falls es einen hat, sein Parent. Unter „Wartet auf dich“
+eine Zeile je Rest: „#<n> gemergt, Branch <branch> steht noch“, dazu „<TICKET> nicht `Done`“ bzw.
+„Spec <Spec> hat nur noch `Done`-Untertickets“, wo das zutrifft. Löschen, `Done` setzen oder die
+Spec schließen erst auf das Wort des Menschen, denn diese PRs hat kein Alarm erfasst.
+
 Der lokale Branch gehört dem Worktree der Untersession und verschwindet erst mit ihm, beim
 **Einrücken**. Bis dahin führt das Lagebild ihn unter „Fertig“ mit dem Vermerk „lokaler Branch
 bis zum Einrücken“.
@@ -370,7 +378,10 @@ Welche Session ein alarmierter Einsatz bekommt:
   noch keine dazu läuft. Einen kleinen Einsatz setzt sie selbst um (`erkundung` Schritt 8): Steht
   ihr Ticket auf `In Progress`, zählt sie als Trupp, und es startet kein zweiter dazu. Meldet sie
   „bereit, wartet auf <Blocker>“, startet ein Trupp, sobald das Ticket frei ist; ihre Session
-  zählt dann nicht als laufend.
+  zählt dann nicht als laufend. Ein **Unterticket zum Erkunden** (`gemeinsam.md`, Begriffe)
+  bekommt seine Erkundung erst, wenn seine Blocker es frei ließen (Begriffe, **Frei**, ohne das
+  Label): So prüft sie den Code, auf dem der Trupp baut, und die Fragen kommen, wenn sie dran sind.
+  Die Leitstelle setzt `ready-for-agent` nie selbst.
 
 Vor den Starts: Trägt ein Einsatz-Ticket „Später …“ (Schritt 1), bekommt jedes betroffene Ticket den
 dort genannten Blocker als native Relation, falls er fehlt. Hat sein Einsatzauftrag eine Aufteilung
