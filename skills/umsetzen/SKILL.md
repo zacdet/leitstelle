@@ -60,8 +60,8 @@ außerhalb der Zeile „Berührt:“ bleibt draußen: Nennt die Spec ein Sammel-
 darunter ein Ticket an (Schritt 3), sonst steht sie im PR unter „Zur Abnahme“ als
 „Ticket-Kandidat: <was>“, und die Meldung nennt die Zahl. Die Review-Agenten laufen im Hintergrund: Den Zug mit
 **Meldung** `LAGEMELDUNG` („Review läuft“) beenden; ihre Ergebnisse wecken die Session. Befunde
-beheben. Ab hier löst ein Subagent den Zug aus: Die Meldung am Ende von **6. PR** geht nach
-**Senden** (`gemeinsam.md`) an die Leitstelle.
+beheben. Ab hier löst ein Subagent den Zug aus: Die Meldung am Ende von **6. PR** geht unter einer
+Leitstelle nach **Senden** (`gemeinsam.md`) an sie.
 
 ## 6. PR
 

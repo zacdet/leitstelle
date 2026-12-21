@@ -93,7 +93,8 @@ die CI im Vordergrund ab (`gh pr checks <n> --watch`). Subagents laufen dagegen 
 Hintergrund: Wer auf sie wartet, beendet den Zug mit `LAGEMELDUNG`, und ihr Ergebnis löst einen
 neuen Zug aus.
 
-**Senden:** Endet ein Zug mit `FEUER AUS`, `SPRECHWUNSCH` oder `MAYDAY`, und hat ihn weder der Start
+**Senden** (nur unter einer Leitstelle, also wenn der Auftrag der Session das sagt, `auftrag.md`):
+Endet ein Zug mit `FEUER AUS`, `SPRECHWUNSCH` oder `MAYDAY`, und hat ihn weder der Start
 der Session noch eine Nachricht der Leitstelle ausgelöst (sondern ein Subagent-Ergebnis, ein Weckruf
 oder der Mensch hier), dann geht die Kurzfassung zusätzlich an die Leitstelle, sonst erfährt sie
 nichts davon: `mcp__ccd_session_mgmt__send_message` mit `session_id: "parent"` (vorher per
@@ -106,7 +107,7 @@ Solange die Karte offen ist, endet der Zug nicht, und die App weckt die Leitstel
 Nicht gesendet wird im Gespräch des Menschen mit der Erkundung über eine Einzelfrage oder einen
 wartenden Einsatzauftrag, solange nichts entschieden ist (`erkundung`, Schritt 3).
 
-Ohne Leitstelle (von Hand gestartet, Terminal): die Meldung an den Menschen richten und mit
+Ohne Leitstelle (von Hand gestartet, Terminal) gibt es kein `parent`: die Meldung an den Menschen richten und mit
 ➡️ **Nächster Schritt:** samt genauem Aufruf enden, z. B. `umsetzen <TICKET>` je freiem Ticket.
 
 **Push-Stopp:** Nach der Nachricht der Leitstelle „Kein Push, kein Tag bis zur Freigabe.“ gibt es
