@@ -168,13 +168,18 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`Fragen <TICKET>`:** zeigt die wartenden Fragen der Erkundung von <TICKET> als Frage-Karten
   (Schritt 9); ohne `AskUserQuestion` noch einmal als Text.
 - **Antwort ohne Ticket** (`ja`, `nein`, Nummern oder Text, der eine wartende Frage beantwortet):
-  geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`, `einrichten`, `migration`) nimmt sie
+  geht an den einen Punkt unter „Wartet auf dich“, der eine Antwort annimmt (Frage einer Erkundung,
+  Vorschläge einer Nachbesprechung). Ein Punkt mit festem Wort (`merge`, `übergeben`, `abgenommen`, `einrichten`, `migration`) nimmt sie
   nie an. Ein festes Wort ohne Ticket (`später`, `Fragen`, `einzeln`, `reden`, `nachweis`, `einrichten`) ist weder Antwort noch
   neuer Einsatz. Dann, und wenn es keinen oder mehr als einen solchen Punkt gibt oder unklar ist, ob
   ein Text eine Antwort oder ein neuer Einsatz ist: einmal zurückfragen, mit den ➡️-Zeilen aller
   wartenden Punkte.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
+- **Antwort des Menschen auf eine Nachbesprechung** (`ja <Spec-TICKET>`, `<Spec-TICKET>:` mit
+  Nummern oder Text): wörtlich per `SendMessage` an die Nachbesprechung: „Antwort des Menschen auf
+  deine Vorschläge (<Zeitpunkt>): <Wortlaut>“. Was `ja` oder eine Nummer dort heißt, legt die
+  Nachbesprechung fest; die Leitstelle gibt den Wortlaut ohne Deutung weiter.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
   denselben Abgleich. Die Nachbesprechung setzt sie selbst um: Es startet kein Trupp dazu. Ein
   Dauerauftrag der Spec deckt sie nicht.
@@ -500,7 +505,8 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     die Schritte aus dem Kommentar „Einrichtung offen …“ (Schritt 1), darunter die Tickets, deren Nachweis auf sie wartet (Schritt 4). ➡️ `einrichten
     <TICKET>`, nachdem Dein Teil bis zum ersten Mein Teil erledigt ist.
     Der Punkt steht oben, solange die Einrichtung offen ist.
-  - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen.
+  - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen, oder hier `ja <Spec-TICKET>` bzw.
+    `<Spec-TICKET>:` mit Nummern (**Eingabe**).
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;
   „Nachweis <TICKET>: wartet auf Deploy bzw. Prüfung“ zwischen „Nachweis angefordert“ und
