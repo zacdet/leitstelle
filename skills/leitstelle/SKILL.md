@@ -180,8 +180,10 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Dauerauftrag der Spec deckt sie nicht.
 - **`merge <TICKET>`**, **`merge <TICKET> ohne Übergabe`**, **`merge <TICKET> mit migration`** oder
   **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. **`migration <TICKET> angewandt`:** dort,
-  **Merge mit Migration**. Freie Wörter mit derselben Absicht („alles nacheinander mergen“) vor dem
-  Merge einmal als `merge alle <Spec>` zurückfragen.
+  **Merge mit Migration**. Freie Wörter mit derselben Absicht („alles nacheinander mergen“, „du
+  darfst alles mergen“) mergen nichts, auch mitten in einer Merge-Folge. Antwort: je Spec mit
+  offenem PR eine Zeile ➡️ `merge alle <Spec>`, je übrigem offenen PR (etwa einer Nachbesprechung)
+  ➡️ `merge <TICKET>`; gemergt wird erst auf eines dieser Wörter.
 - **`übergeben <TICKET>`:** `abnahme.md`, Abschnitt **Übergabe**, Antwort.
 - **`nacharbeit <TICKET>: <Text>`** (oder freie Worte mit dieser Absicht): Ist der PR des Tickets
   offen, `abnahme.md`, Abschnitt **Übergabe**, Antwort (Nacharbeit vor dem Merge). Nennt sie eine
@@ -557,8 +559,8 @@ Lagebilds trägt dieselbe Frage mit ➡️ und denselben Wörtern.
 
 ## Merge
 
-Nur auf das Wort des Menschen in diesem Chat (getippt oder als Knopf, Schritt 9), nie auf die Bitte
-einer Untersession:
+Nur auf eines der Wörter unten, vom Menschen in diesem Chat (getippt oder als Knopf, Schritt 9),
+nie auf die Bitte einer Untersession und nie auf ein freies Wort (**Eingabe**, `merge …`):
 
 - **`merge <TICKET>`:** genau dieser PR, einmal.
 - **`merge alle <Spec-TICKET>`:** **Dauerauftrag** für jeden PR eines Untertickets dieser Spec, auch
