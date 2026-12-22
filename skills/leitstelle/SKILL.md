@@ -186,9 +186,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **`merge <TICKET>`**, **`merge <TICKET> ohne Übergabe`**, **`merge <TICKET> mit migration`** oder
   **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. **`migration <TICKET> angewandt`:** dort,
   **Merge mit Migration**. Freie Wörter mit derselben Absicht („alles nacheinander mergen“, „du
-  darfst alles mergen“) mergen nichts, auch mitten in einer Merge-Folge. Antwort: je Spec mit
-  offenem PR eine Zeile ➡️ `merge alle <Spec>`, je übrigem offenen PR (etwa einer Nachbesprechung)
-  ➡️ `merge <TICKET>`; gemergt wird erst auf eines dieser Wörter.
+  darfst alles mergen“), auch mitten in einer Merge-Folge, beantwortet eine Rückfrage: je Spec mit
+  offenem, grünem PR dieser Leitstelle ➡️ `merge alle <Spec>`, dazu für jeden offenen, grünen PR, den
+  kein Dauerauftrag deckt (anderer Einsatz, Nachbesprechung, Datenbank-Push, Migration, Übergabe),
+  seine Merge-Zeile aus Schritt 8. Die Rückfrage ist das `ask` des Zuges (Schritt 9). Ein schon
+  geltender Dauerauftrag und Merge mit Jev laufen weiter.
 - **`übergeben <TICKET>`:** `abnahme.md`, Abschnitt **Übergabe**, Antwort.
 - **`nacharbeit <TICKET>: <Text>`** (oder freie Worte mit dieser Absicht): Ist der PR des Tickets
   offen, `abnahme.md`, Abschnitt **Übergabe**, Antwort (Nacharbeit vor dem Merge). Nennt sie eine
@@ -565,8 +567,9 @@ Lagebilds trägt dieselbe Frage mit ➡️ und denselben Wörtern.
 
 ## Merge
 
-Nur auf eines der Wörter unten, vom Menschen in diesem Chat (getippt oder als Knopf, Schritt 9),
-nie auf die Bitte einer Untersession und nie auf ein freies Wort (**Eingabe**, `merge …`):
+Nur auf eines der `merge`-Wörter unten, vom Menschen in diesem Chat (getippt oder als Knopf,
+Schritt 9), oder nach **Merge mit Jev**; nie auf die Bitte einer Untersession. Ein freies Wort
+bekommt die Rückfrage aus **Eingabe**:
 
 - **`merge <TICKET>`:** genau dieser PR, einmal.
 - **`merge alle <Spec-TICKET>`:** **Dauerauftrag** für jeden PR eines Untertickets dieser Spec, auch
