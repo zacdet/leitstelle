@@ -180,19 +180,20 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Nummern oder Text), wenn zur Spec keine Frage der Erkundung wartet (sonst einmal zurückfragen,
   mit beiden ➡️-Zeilen): wörtlich per `SendMessage` an die Nachbesprechung: „Antwort des Menschen
   auf deine Frage (<Zeitpunkt>): <Wortlaut>“. Was `ja` oder eine Nummer dort heißt, legt die
-  Nachbesprechung fest. Bis sie meldet, steht unter „Läuft“ „<Spec>: Antwort an die
-  Nachbesprechung unterwegs“, und der Punkt wartet nicht mehr.
+  Nachbesprechung fest. Danach Kommentar an der Spec „Antwort weitergegeben (<Zeitpunkt>):
+  Nachbesprechung“; bis die Nachbesprechung danach meldet, wartet ihr Punkt nicht, und unter „Läuft“
+  steht „<Spec>: Antwort an die Nachbesprechung unterwegs“ (Schritt 2).
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
   denselben Abgleich. Die Nachbesprechung setzt sie selbst um: Es startet kein Trupp dazu. Ein
   Dauerauftrag der Spec deckt sie nicht.
 - **`merge <TICKET>`**, **`merge <TICKET> ohne Übergabe`**, **`merge <TICKET> mit migration`** oder
   **`merge alle <Spec-TICKET>`:** Abschnitt **Merge**. **`migration <TICKET> angewandt`:** dort,
-  **Merge mit Migration**. Freie Wörter mit derselben Absicht („alles nacheinander mergen“, „du
-  darfst alles mergen“), auch mitten in einer Merge-Folge, beantwortet eine Rückfrage: je Spec mit
-  offenem, grünem PR dieser Leitstelle ➡️ `merge alle <Spec>`, dazu für jeden offenen, grünen PR, den
-  kein Dauerauftrag deckt (anderer Einsatz, Nachbesprechung, Datenbank-Push, Migration, Übergabe),
-  seine Merge-Zeile aus Schritt 8. Die Rückfrage ist das `ask` des Zuges (Schritt 9). Ein schon
-  geltender Dauerauftrag und Merge mit Jev laufen weiter.
+  **Merge mit Migration**. Auf freie Wörter mit derselben Absicht („alles nacheinander mergen“, „du
+  darfst alles mergen“), auch mitten in einer Merge-Folge, folgt eine Rückfrage, die **Merge-Rückfrage**:
+  je Spec mit offenem, grünem PR dieser Leitstelle ➡️ `merge alle <Spec>`, dazu je offenem, grünem PR
+  dieser Leitstelle, den kein Dauerauftrag deckt (anderer Einsatz, Nachbesprechung, Datenbank-Push,
+  Migration, fehlende Übergabe), seine ➡️-Zeile aus Schritt 8, auch wenn er dort unter „Läuft“
+  steht. Ein schon geltender Dauerauftrag und Merge mit Jev laufen weiter.
 - **`übergeben <TICKET>`:** `abnahme.md`, Abschnitt **Übergabe**, Antwort.
 - **`nacharbeit <TICKET>: <Text>`** (oder freie Worte mit dieser Absicht): Ist der PR des Tickets
   offen, `abnahme.md`, Abschnitt **Übergabe**, Antwort (Nacharbeit vor dem Merge). Nennt sie eine
@@ -249,7 +250,9 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
   Ein `Einsatzauftrag v<n>` ohne „Antwort auf Einsatzauftrag v<n>“ wartet auf den Menschen, außer
   „Antwort weitergegeben … Einsatzauftrag v<n>“ steht schon da: Dann ist die Antwort unterwegs
   (Schritt 8, „Läuft“). Ebenso wartet eine andere Frage einer Erkundung nicht mehr, sobald
-  „Antwort weitergegeben … Frage vom <Zeitpunkt>“ zu ihr dasteht. Je Einzelfrage <k> zählt,
+  „Antwort weitergegeben … Frage vom <Zeitpunkt>“ zu ihr dasteht. Eine Nachbesprechung, nach deren
+  jüngster Meldung „Antwort weitergegeben … Nachbesprechung“ an der Spec steht, wartet nicht,
+  auch bei `needs_input`. Je Einzelfrage <k> zählt,
   was nach ihrem jüngsten Kommentar „Einzelfrage <k> …“ steht: mit „Antwort auf Einzelfrage <k> …“
   ist sie erledigt, sonst mit „Antwort weitergegeben … Einzelfrage <k>“ unterwegs, sonst wartet
   sie.
@@ -548,7 +551,9 @@ es anbietet und der Punkt keine Einzelfrage ist (dort wird `Fragen <TICKET>` get
 
 Jeder Zug endet mit `mcp__ccd_turn__wrap_up` (Felder nach dem geladenen Schema):
 
-- `ask`: der eine dringendste Punkt unter „Wartet auf dich“, in dieser Folge: `MAYDAY`,
+- `ask`: gab es in diesem Zug eine **Merge-Rückfrage** (Schritt 1), ist sie es, mit ihren
+  ➡️-Wörtern als Knöpfen (`merge alle <Spec>` zuerst); sonst der eine dringendste Punkt unter
+  „Wartet auf dich“, in dieser Folge: `MAYDAY`,
   `SPRECHWUNSCH` (außer Einsatzauftrag), Merge (in der Folge der Merge-Punkte, Schritt 8),
   Einsatzauftrag, Übergabe, Abnahme, der Rest. Löst ein Merge einen Datenbank-Push aus, endet das
   `ask` mit der Zeile aus **Merge mit Datenbank-Push** (Abschnitt **Merge**); enthält er eine
@@ -572,7 +577,7 @@ Lagebilds trägt dieselbe Frage mit ➡️ und denselben Wörtern.
 
 Nur auf eines der `merge`-Wörter unten, vom Menschen in diesem Chat (getippt oder als Knopf,
 Schritt 9), oder nach **Merge mit Jev**; nie auf die Bitte einer Untersession. Ein freies Wort
-bekommt die Rückfrage aus **Eingabe**:
+bekommt die **Merge-Rückfrage** (Schritt 1):
 
 - **`merge <TICKET>`:** genau dieser PR, einmal.
 - **`merge alle <Spec-TICKET>`:** **Dauerauftrag** für jeden PR eines Untertickets dieser Spec, auch
