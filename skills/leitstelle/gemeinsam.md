@@ -82,7 +82,8 @@ davor. Was folgt, hat die Form aus **Nachrichten an den Menschen**.
 - `FEUER AUS`: Ergebnis steht (Tickets veröffentlicht, PR offen und grün, Nachbesprechung
   vorgelegt, Nachweis erbracht). Link dazu.
 - `SPRECHWUNSCH`: Der Mensch muss antworten, auch zu einem Vorbehalt des Menschen. Sagen, worauf.
-  Eine Erkundung unter einer Leitstelle bekommt die Antwort von dort, Trupp und Nachbesprechung hier.
+  Eine Erkundung unter einer Leitstelle bekommt die Antwort von dort, ein Trupp hier, eine
+  Nachbesprechung hier oder wörtlich aus der Leitstelle.
 - `MAYDAY`: Zwei Anläufe verbraucht oder festgefahren. Was gebraucht wird, darunter was versucht
   wurde.
 

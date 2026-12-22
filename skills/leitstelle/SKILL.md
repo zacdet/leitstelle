@@ -177,9 +177,11 @@ nichts. So repariert ein einfaches `weiter` jeden verpassten Weckruf.
 - **Meldung einer Erkundung mit einer Spec:** Zeigt der Tracker die Spec mit ihren Untertickets,
   gilt sie als alarmiert. Sie gehört zu dem Einsatz, den der Mensch alarmiert hat.
 - **Antwort des Menschen auf eine Nachbesprechung** (`ja <Spec-TICKET>`, `<Spec-TICKET>:` mit
-  Nummern oder Text): wörtlich per `SendMessage` an die Nachbesprechung: „Antwort des Menschen auf
-  deine Vorschläge (<Zeitpunkt>): <Wortlaut>“. Was `ja` oder eine Nummer dort heißt, legt die
-  Nachbesprechung fest; die Leitstelle gibt den Wortlaut ohne Deutung weiter.
+  Nummern oder Text), wenn zur Spec keine Frage der Erkundung wartet (sonst einmal zurückfragen,
+  mit beiden ➡️-Zeilen): wörtlich per `SendMessage` an die Nachbesprechung: „Antwort des Menschen
+  auf deine Frage (<Zeitpunkt>): <Wortlaut>“. Was `ja` oder eine Nummer dort heißt, legt die
+  Nachbesprechung fest. Bis sie meldet, steht unter „Läuft“ „<Spec>: Antwort an die
+  Nachbesprechung unterwegs“, und der Punkt wartet nicht mehr.
 - **Meldung einer Nachbesprechung mit Tickets:** Sie gelten als alarmiert; ihre PRs laufen durch
   denselben Abgleich. Die Nachbesprechung setzt sie selbst um: Es startet kein Trupp dazu. Ein
   Dauerauftrag der Spec deckt sie nicht.
@@ -467,8 +469,8 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
 
 - 👉 **Wartet auf dich**
   - Jede Frage einer Erkundung: wie unter **Eingabe**.
-  - Trupp oder Nachbesprechung mit `needs_input` oder Meldung `SPRECHWUNSCH`: 🙋 mit ➡️ dort
-    antworten. Wartet sie auf die Push-Freigabe (`gemeinsam.md`, **Push-Stopp**): ➡️ `weiter frei`
+  - Trupp oder Nachbesprechung mit `needs_input` oder Meldung `SPRECHWUNSCH` (eine Nachbesprechung
+    mit wartender Frage: Zeile unten): 🙋 mit ➡️ dort antworten. Wartet sie auf die Push-Freigabe (`gemeinsam.md`, **Push-Stopp**): ➡️ `weiter frei`
     gibt Push und Tag frei.
   - Meldung `MAYDAY`: 🚨 mit dem, was gebraucht wird.
   - PR offen und grün: Frage „<TICKET> mergen?“ mit ➡️ lesen, dann `merge <TICKET>`. Überschneiden
@@ -507,12 +509,13 @@ Session (`[Titel](#<sessionId>)`) oder zum PR. Was wohin gehört:
     die Schritte aus dem Kommentar „Einrichtung offen …“ (Schritt 1), darunter die Tickets, deren Nachweis auf sie wartet (Schritt 4). ➡️ `einrichten
     <TICKET>`, nachdem Dein Teil bis zum ersten Mein Teil erledigt ist.
     Der Punkt steht oben, solange die Einrichtung offen ist.
-  - Nachbesprechung vorgelegt: ➡️ dort Vorschläge wählen, oder hier `ja <Spec-TICKET>` bzw.
-    `<Spec-TICKET>:` mit Nummern (**Eingabe**).
+  - Nachbesprechung wartet auf den Menschen (Vorschläge oder Ja zum Diff): ➡️ dort antworten, oder
+    hier `ja <Spec-TICKET>` bzw. `<Spec-TICKET>:` mit Nummern (**Eingabe**).
 - 🔄 **Läuft:** Sessions mit `working` oder Meldung `LAGEMELDUNG`; die Bereitstellung mit dem Grund,
   auf den sie wartet; „Nacharbeit zu <TICKET>: <Tickets>“, solange Nacharbeit offen ist;
   „Nachweis <TICKET>: wartet auf Deploy bzw. Prüfung“ zwischen „Nachweis angefordert“ und
-  Ergebnis; „<TICKET>: Antwort an die Erkundung unterwegs“ (Schritt 2).
+  Ergebnis; „<TICKET>: Antwort an die Erkundung unterwegs“ (Schritt 2); „<Spec>: Antwort an die
+  Nachbesprechung unterwegs“ (**Eingabe**).
 - ✅ **Fertig:** seit dem letzten Lagebild abgeschlossen; mit Jev gemergte PRs mit „mit Jev gemergt
   (noul <p>)“.
 

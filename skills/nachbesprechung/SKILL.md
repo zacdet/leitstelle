@@ -66,7 +66,8 @@ Die Kandidaten nach Schwere geordnet zeigen, in der Form aus **Nachrichten an de
 (umsetzen oder zurückstellen), darunter der Beleg (Session, Stelle). Über der ersten Frage steht
 ➡️ `ja` (setzt die empfohlenen um) oder die Nummern, etwa `1–3 umsetzen`. Der Mensch wählt hier
 oder in der Leitstelle; von dort kommt seine Wahl wörtlich als „Antwort des Menschen auf deine
-Vorschläge …“ und gilt wie hier getippt: **Meldung** `SPRECHWUNSCH`.
+Frage …“ und gilt wie hier getippt, ebenso sein Ja zum Diff (Schritt 5). Ist nicht eindeutig,
+welche Nummern gemeint sind, einmal zurückfragen, mit der Liste: **Meldung** `SPRECHWUNSCH`.
 
 ## 5. Umsetzen
 
